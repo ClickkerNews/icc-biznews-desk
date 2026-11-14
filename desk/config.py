@@ -68,7 +68,7 @@ NEGATIVE_TERMS = ["cricket", "bollywood", "movie", "film", "celebrity", "horosco
 
 HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ICCBizNewsDesk/1.0; +https://www.iccbiznews.com)"}
 
-MEDIA_DIR = "media"
 STATE_FILE = "state/history.json"
-GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ClickkerNews/icc-biznews-desk")
-MEDIA_BRANCH = os.getenv("GITHUB_REF_NAME", "main")
+GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ClickkerNews/icc-biznews-desk")  # private: code, reports
+MEDIA_REPO = os.getenv("MEDIA_REPO", "ClickkerNews/iccbiznews-media")         # public: images only
+MEDIA_BRANCH = "main"
