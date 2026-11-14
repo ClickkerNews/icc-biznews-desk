@@ -49,7 +49,8 @@ def index_status(history):
 def make_story(topic, posts):
     """Write, check and automatically fix one story. Returns (story, sources, image, problems) or None."""
     sources = gather_sources(topic)
-    if len(sources) < 2 and not any(s["official"] for s in sources):
+    if not sources or (len(sources) < 2 and not any(s["official"] for s in sources)
+                       and len(topic.get("outlets", [])) < 3):
         log("not enough readable sources, next topic")
         return None
     story = write_story(topic, sources)
@@ -82,7 +83,8 @@ def run():
     stories_hist = [h for h in history if h.get("kind", "story") == "story"]
     posts = google.recent_posts()
     terms = glossary_map(google.live_pages())
-    covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]]
+    covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]
+                                              if h.get("status") == "live"]  # test drafts don't block a topic
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
     topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
