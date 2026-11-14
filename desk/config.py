@@ -15,7 +15,7 @@ MODE = os.getenv("DESK_MODE", "publish").strip().lower()
 PAUSED = os.getenv("DESK_PAUSED", "false").strip().lower() == "true"
 
 GEMINI_MODELS = [m for m in os.getenv(
-    "GEMINI_MODELS", "gemini-2.5-flash,gemini-flash-latest,gemini-2.0-flash").split(",") if m]
+    "GEMINI_MODELS", "").split(",") if m.strip()]  # empty = pick the newest free flash model automatically
 
 # Score a story must reach to also get the homepage "Top Story" label.
 TOP_STORY_MIN_SCORE = float(os.getenv("TOP_STORY_MIN_SCORE", "6"))
@@ -66,7 +66,18 @@ BFSI_TERMS = {
 NEGATIVE_TERMS = ["cricket", "bollywood", "movie", "film", "celebrity", "horoscope", "football",
                   "election rally", "murder", "crime", "weather"]
 
-HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ICCBizNewsDesk/1.0; +https://www.iccbiznews.com)"}
+HTTP_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
+                  "Chrome/130.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,application/rss+xml,*/*;q=0.8",
+    "Accept-Language": "en-IN,en;q=0.9",
+}
+
+# Names that must never appear on a cover photo (stock sites often mislabel bank buildings and logos).
+BRAND_WORDS = ["sbi", "state bank", "hdfc", "icici", "axis", "kotak", "paytm", "phonepe", "google pay",
+               "gpay", "mobikwik", "bajaj", "lic", "pnb", "bank of baroda", "canara", "yes bank", "indusind",
+               "idfc", "rbi", "reserve bank", "sebi", "irdai", "npci", "bse", "nse", "logo", "visa", "mastercard",
+               "amazon", "flipkart", "jio", "airtel", "tata", "reliance", "adani", "infosys", "wipro"]
 
 STATE_FILE = "state/history.json"
 GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ClickkerNews/icc-biznews-desk")  # private: code, reports
