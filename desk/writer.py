@@ -85,7 +85,16 @@ def _call(model, prompt, key):
         if time.time() - started > 600:
             raise RuntimeError("answer took longer than 10 minutes")
     log(f"{model} answered in {time.time() - started:.0f} s")
-    return json.loads("".join(text))
+    return parse_json("".join(text))
+
+
+def parse_json(raw):
+    """Read the first complete JSON object, ignoring code fences or anything after it."""
+    raw = raw.strip()
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw)
+    start = raw.find("{")
+    obj, _ = json.JSONDecoder().raw_decode(raw[start:] if start >= 0 else raw)
+    return obj
 
 
 def available_models(key):
@@ -145,7 +154,7 @@ def _groq(prompt, key):
                                                  {"role": "user", "content": prompt}]})
             if r.status_code >= 300:
                 raise RuntimeError(f"{r.status_code} {r.text[:200]}")
-            story = json.loads(r.json()["choices"][0]["message"]["content"])
+            story = parse_json(r.json()["choices"][0]["message"]["content"])
             story["model"] = "groq:" + model
             log(f"draft written with groq {model}")
             return story
@@ -156,21 +165,23 @@ def _groq(prompt, key):
 
 
 _gemini_down = False  # once Gemini has failed in a run, later calls go straight to the backup
+_good_model = None    # the Gemini model that worked last in this run is tried first
 
 
 def ask_json(prompt, short_prompt=None, budget=300):
     """Ask Gemini (free) for a JSON answer; fall back to Groq (free) if Google is busy."""
-    global _gemini_down
+    global _gemini_down, _good_model
     key = need_env("GEMINI_API_KEY")
     last = None
     if not _gemini_down:
         models = []
-        for m in config.GEMINI_MODELS + ["gemini-flash-latest"] + available_models(key):
+        for m in ([_good_model] if _good_model else []) + config.GEMINI_MODELS + ["gemini-flash-latest"] + \
+                available_models(key):
             m = m.strip()
             if m and m not in models:
                 models.append(m)
         start = time.time()
-        for model in models[:4]:
+        for model in models[:6]:
             if time.time() - start > budget:  # Gemini gets a time budget, then the backup writes
                 log("Gemini time budget used up")
                 break
@@ -180,13 +191,14 @@ def ask_json(prompt, short_prompt=None, budget=300):
                 try:
                     out = _call(model, prompt, key)
                     out["model"] = model
+                    _good_model = model
                     return out
                 except Exception as e:
                     last = e
                     log(f"gemini {model} attempt {attempt + 1} failed: {e}")
-                    if "404" in str(e):
-                        break  # model name retired: try the next one straight away
-                    time.sleep(15)
+                    if "404" in str(e) or "rate limited" in str(e):
+                        break  # retired or out of free quota: try the next model straight away
+                    time.sleep(10)
         _gemini_down = True
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if groq_key:
@@ -220,6 +232,8 @@ RULES
   Never keep or invent an unsupported figure. Update "facts" to match.
 - Passages too close to the source wording must be rewritten in fresh words with the same meaning.
 - Headline options: 55-75 characters. Description: 120-150 characters, one sentence.
+- If the story is too short or has fewer than 3 sections: expand it to 450-700 words with at least 3 sections,
+  using ONLY further facts, context and background found in the SOURCES (never invent anything).
 - Keep everything else unchanged.
 
 DRAFT
