@@ -78,6 +78,11 @@ def run():
     if config.PAUSED:
         log("DESK_PAUSED is true: nothing to do.")
         return 0
+    if config.START:
+        from datetime import datetime
+        if now_ist() < datetime.fromisoformat(config.START):
+            log(f"scheduled start is {config.START}: nothing to do yet.")
+            return 0
     draft_mode = config.MODE != "publish"
     history = load_json(config.STATE_FILE, [])
     stories_hist = [h for h in history if h.get("kind", "story") == "story"]
