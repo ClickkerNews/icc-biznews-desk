@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 import feedparser
 import requests
 
-from . import config
+from . import config, signals
 from .util import log, tokens, jaccard
 
 STOP = set("""a an the of to in on for and or with by at from as is are was were be been its it this that
@@ -72,12 +72,23 @@ def collect_items():
     return [i for i in items if i["title"] and i["age"] <= 36]
 
 
-def trending_terms():
-    terms = []
-    for e in _fetch_feed(config.TRENDS_RSS).entries:
-        terms.append(e.get("title", "").lower())
-    log(f"google trends terms: {terms[:15]}")
-    return terms
+SECTION_RULES = [
+    ("insurance", ["insurance", "insurer", "irdai", "premium", "lic ", "policyholder", "health cover"]),
+    ("mutual funds", ["mutual fund", " sip", " amc", "nav ", "fund house", "sif "]),
+    ("NBFC", ["nbfc", "microfinance", "gold loan", "housing finance", "non-banking"]),
+    ("fintech", ["upi", "fintech", "payment", "wallet", "npci", "paytm", "phonepe", "digital lending"]),
+    ("Indian stock market", ["sensex", "nifty", "ipo", "shares", "stock", "listing", "sebi"]),
+    ("Indian economy", ["gdp", "inflation", "cpi", "fiscal", "rupee", "exports", "economy"]),
+    ("RBI", ["rbi", "reserve bank", "repo", "monetary policy", "mpc"]),
+]
+
+
+def section_of(text):
+    low = " " + text.lower() + " "
+    for sec, words in SECTION_RULES:
+        if any(w in low for w in words):
+            return sec
+    return "banking"
 
 
 def cluster(items, threshold=0.34):
@@ -99,7 +110,7 @@ def cluster(items, threshold=0.34):
     return clusters
 
 
-def score_clusters(clusters, trends, covered_titles):
+def score_clusters(clusters, sig, covered_titles, recent_sections=()):
     out = []
     for c in clusters:
         its = c["items"]
@@ -113,28 +124,34 @@ def score_clusters(clusters, trends, covered_titles):
             continue
         freshest = min(i["age"] for i in its)
         official = any(i["official"] for i in its)
-        trend_hit = any(t and t in text.lower() for t in trends)
+        demand, hits = signals.demand_score(text, sig)
+        trend_hit = any(h.startswith("trend:") for h in hits)
         momentum = math.log2(1 + len(outlets)) * (1 + min(len(its), 12) / 12)
         fresh = math.exp(-freshest / 10)
         score = momentum * (1 + fresh) * (1 + min(rel, 12) / 6)
-        score *= 1.6 if official else 1.0
-        score *= 1.5 if trend_hit else 1.0
+        score *= 1.4 if official else 1.0
+        score *= 1 + 0.6 * demand          # search demand is the strongest signal
         head = max(real_sources, key=lambda i: (i["official"], -i["age"]))
+        section = section_of(head["title"] + " " + text[:600])
+        if section in recent_sections:
+            score *= 0.55                   # keep the homepage sections mixed
         dup = max((jaccard(_key_tokens(head["title"]), _key_tokens(t)) for t in covered_titles), default=0)
         if dup >= 0.45:
             log(f"skip (already covered): {head['title']}")
             continue
         out.append({"headline": head["title"], "score": round(score, 2), "outlets": sorted(outlets),
                     "official": official, "trend": trend_hit, "items": its, "relevance": rel,
-                    "freshest_hours": round(freshest, 1)})
+                    "freshest_hours": round(freshest, 1), "demand": round(demand, 2), "signals": hits,
+                    "section": section})
     out.sort(key=lambda x: x["score"], reverse=True)
     return out
 
 
-def find_topics(covered_titles):
+def find_topics(covered_titles, google_api, recent_sections=()):
     items = collect_items()
-    trends = trending_terms()
-    ranked = score_clusters(cluster(items), trends, covered_titles)
+    sig = signals.collect(google_api)
+    ranked = score_clusters(cluster(items), sig, covered_titles, recent_sections)
     for r in ranked[:8]:
-        log(f"  {r['score']:6.2f} | {len(r['outlets'])} outlets | official={r['official']} | {r['headline']}")
+        log(f"  {r['score']:6.2f} | {r['section']} | {len(r['outlets'])} outlets | demand={r['demand']} "
+            f"{r['signals'][:2]} | {r['headline']}")
     return ranked
