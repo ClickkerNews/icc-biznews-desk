@@ -1,0 +1,239 @@
+"""Find a real photo, crop it so faces stay in frame, add ICC BizNews branding, host it on GitHub."""
+import base64
+import io
+import os
+import re
+
+import cv2
+import numpy as np
+import requests
+from PIL import Image, ImageDraw, ImageFont
+
+from . import config
+from .util import log
+
+W, H = 1200, 630
+NAVY = (11, 31, 58)
+GOLD = (176, 138, 62)
+GOLD_ON_DARK = (201, 165, 92)
+IVORY = (247, 244, 238)
+FONT_DIR = os.getenv("FONT_DIR", "fonts")
+
+
+# ---------- search ----------
+def search_unsplash(query):
+    key = os.getenv("UNSPLASH_ACCESS_KEY", "")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://api.unsplash.com/search/photos", timeout=20,
+                         params={"query": query, "orientation": "landscape", "per_page": 10,
+                                 "content_filter": "high"},
+                         headers={"Authorization": f"Client-ID {key}", "Accept-Version": "v1"})
+        r.raise_for_status()
+        out = []
+        for p in r.json().get("results", []):
+            if p.get("premium") or p.get("plus") or p.get("width", 0) < 1600:
+                continue
+            out.append({"url": p["urls"]["raw"] + "&w=1800&q=85&fm=jpg", "by": p["user"]["name"],
+                        "credit_url": p["user"]["links"]["html"] + "?utm_source=icc_biznews&utm_medium=referral",
+                        "site": "Unsplash", "site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+                        "download_location": p["links"].get("download_location"),
+                        "desc": (p.get("alt_description") or "")})
+        return out
+    except Exception as e:
+        log(f"unsplash failed: {e}")
+        return []
+
+
+def search_pixabay(query):
+    key = os.getenv("PIXABAY_API_KEY", "")
+    if not key:
+        return []
+    try:
+        r = requests.get("https://pixabay.com/api/", timeout=20,
+                         params={"key": key, "q": query, "image_type": "photo", "orientation": "horizontal",
+                                 "min_width": 1600, "safesearch": "true", "per_page": 10})
+        r.raise_for_status()
+        return [{"url": h.get("largeImageURL"), "by": h.get("user", "Pixabay"), "credit_url": h.get("pageURL"),
+                 "site": "Pixabay", "site_url": "https://pixabay.com", "desc": h.get("tags", "")}
+                for h in r.json().get("hits", [])]
+    except Exception as e:
+        log(f"pixabay failed: {e}")
+        return []
+
+
+def search_wikimedia(query):
+    ok_licences = ("cc0", "public domain", "pd", "cc by 4.0", "cc by 3.0", "cc by 2.0",
+                   "cc by-sa 4.0", "cc by-sa 3.0", "cc by-sa 2.0")
+    try:
+        r = requests.get("https://commons.wikimedia.org/w/api.php", timeout=20, headers=config.HTTP_HEADERS,
+                         params={"action": "query", "format": "json", "generator": "search",
+                                 "gsrsearch": f"{query} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 10,
+                                 "prop": "imageinfo", "iiprop": "url|size|extmetadata", "iiurlwidth": 1800})
+        r.raise_for_status()
+        out = []
+        for pg in (r.json().get("query", {}).get("pages", {}) or {}).values():
+            ii = (pg.get("imageinfo") or [{}])[0]
+            meta = ii.get("extmetadata", {})
+            lic = (meta.get("LicenseShortName", {}).get("value") or "").lower()
+            if ii.get("width", 0) < 1600 or not any(l in lic for l in ok_licences):
+                continue
+            artist = re.sub("<[^>]+>", "", meta.get("Artist", {}).get("value", "Wikimedia Commons")).strip()
+            out.append({"url": ii.get("thumburl") or ii.get("url"), "by": artist[:60],
+                        "credit_url": ii.get("descriptionurl"), "site": "Wikimedia Commons",
+                        "site_url": ii.get("descriptionurl"), "licence": meta.get("LicenseShortName", {}).get("value"),
+                        "desc": pg.get("title", "")})
+        return out
+    except Exception as e:
+        log(f"wikimedia failed: {e}")
+        return []
+
+
+def find_photo(queries):
+    for q in [q for q in queries if q]:
+        for finder in (search_unsplash, search_pixabay, search_wikimedia):
+            for cand in finder(q)[:4]:
+                try:
+                    r = requests.get(cand["url"], timeout=40, headers=config.HTTP_HEADERS)
+                    r.raise_for_status()
+                    img = Image.open(io.BytesIO(r.content)).convert("RGB")
+                    if img.width < 1200 or img.height < 600:
+                        continue
+                    if cand.get("download_location"):  # Unsplash API rule: register the download
+                        try:
+                            requests.get(cand["download_location"], timeout=10, headers={
+                                "Authorization": f"Client-ID {os.getenv('UNSPLASH_ACCESS_KEY', '')}"})
+                        except Exception:
+                            pass
+                    cand["query"] = q
+                    log(f"photo: {cand['site']} / {cand['by']} for '{q}'")
+                    return img, cand
+                except Exception as e:
+                    log(f"photo download failed: {e}")
+    return None, None
+
+
+# ---------- crop & brand ----------
+def _faces(img):
+    try:
+        cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        gray = cv2.cvtColor(np.array(img.resize((img.width // 2, img.height // 2))), cv2.COLOR_RGB2GRAY)
+        found = cascade.detectMultiScale(gray, 1.1, 5, minSize=(30, 30))
+        return [(x * 2, y * 2, w * 2, h * 2) for (x, y, w, h) in found]
+    except Exception:
+        return []
+
+
+def smart_crop(img):
+    s = max(W / img.width, H / img.height)
+    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+    faces = _faces(img)
+    if faces:
+        top = min(y for _, y, _, _ in faces)
+        bottom = max(y + h for _, y, _, h in faces)
+        cx = sum(x + w / 2 for x, _, w, _ in faces) / len(faces)
+        y0 = max(0, min(img.height - H, int(top - 0.25 * H)))
+        if bottom > y0 + H * 0.8:  # keep chins above the branding strip
+            y0 = max(0, min(img.height - H, int(bottom - 0.8 * H)))
+        x0 = max(0, min(img.width - W, int(cx - W / 2)))
+    else:
+        x0 = (img.width - W) // 2
+        y0 = int((img.height - H) * 0.4)
+    return img.crop((x0, y0, x0 + W, y0 + H))
+
+
+def _font(name, size, fallback_bold=False):
+    for f in name:
+        p = os.path.join(FONT_DIR, f)
+        if os.path.exists(p):
+            try:
+                ft = ImageFont.truetype(p, size)
+                try:
+                    ft.set_variation_by_name("Bold" if fallback_bold else "Medium")
+                except Exception:
+                    pass
+                return ft
+            except Exception:
+                pass
+    try:
+        return ImageFont.truetype("DejaVuSans-Bold.ttf" if fallback_bold else "DejaVuSans.ttf", size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def brand(img, credit):
+    img = smart_crop(img).convert("RGBA")
+    grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(grad)
+    start = int(H * 0.55)
+    for y in range(start, H):
+        a = int(0.82 * 255 * ((y - start) / (H - start)))
+        gd.line([(0, y), (W, y)], fill=NAVY + (a,))
+    img = Image.alpha_composite(img, grad)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, H - 6, W, H], fill=GOLD)
+    # logo mark (100-unit viewBox scaled to 40 px)
+    sc, lx, ly = 0.40, 40, H - 74
+    def box(r):
+        return [lx + (50 - r) * sc, ly + (50 - r) * sc, lx + (50 + r) * sc, ly + (50 + r) * sc]
+    lw = max(2, round(6 * sc))
+    d.arc(box(39), 45, 315, fill=IVORY, width=lw)
+    d.arc(box(25), 45, 315, fill=GOLD_ON_DARK, width=lw)
+    for (x, y, w, h) in [(47, 39.5, 6, 21), (43.5, 37, 13, 3), (43.5, 60, 13, 3)]:
+        d.rectangle([lx + x * sc, ly + y * sc, lx + (x + w) * sc, ly + (y + h) * sc], fill=GOLD_ON_DARK)
+    wordmark = _font(["PlayfairDisplay.ttf"], 25, True)
+    d.text((lx + 48, ly + 20), "ICC BizNews", font=wordmark, fill=IVORY, anchor="lm")
+    small = _font(["Inter.ttf"], 15)
+    d.text((W - 32, ly + 20), credit, font=small, fill=IVORY + (230,), anchor="rm")
+    out = io.BytesIO()
+    q = 86
+    while True:
+        out.seek(0); out.truncate()
+        img.convert("RGB").save(out, "JPEG", quality=q, optimize=True, progressive=True)
+        if out.tell() <= 180_000 or q <= 60:
+            break
+        q -= 6
+    return out.getvalue()
+
+
+# ---------- host on GitHub (served by jsDelivr CDN) ----------
+def host(jpeg_bytes, path):
+    token = os.getenv("GITHUB_TOKEN", "")
+    repo = config.GITHUB_REPO
+    if not token:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(jpeg_bytes)
+        log(f"no GITHUB_TOKEN, saved locally: {path}")
+        return None
+    r = requests.put(f"https://api.github.com/repos/{repo}/contents/{path}", timeout=60,
+                     headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+                     json={"message": f"image: {os.path.basename(path)}", "branch": config.MEDIA_BRANCH,
+                           "content": base64.b64encode(jpeg_bytes).decode()})
+    r.raise_for_status()
+    sha = r.json()["commit"]["sha"]
+    url = f"https://cdn.jsdelivr.net/gh/{repo}@{sha}/{path}"
+    # warm the CDN so the first reader does not wait
+    for _ in range(3):
+        try:
+            if requests.get(url, timeout=30).status_code == 200:
+                break
+        except Exception:
+            pass
+    return url
+
+
+def make_image(queries, slug, ym):
+    img, cand = find_photo(queries)
+    if img is None:
+        return None
+    credit = f"Photo: {cand['by']} / {cand['site']}"
+    if len(credit) > 60:
+        credit = credit[:57] + "..."
+    data = brand(img, credit)
+    url = host(data, f"{config.MEDIA_DIR}/{ym}/{slug}.jpg")
+    cand["hosted_url"] = url
+    cand["credit_text"] = credit
+    cand["bytes"] = len(data)
+    return cand
