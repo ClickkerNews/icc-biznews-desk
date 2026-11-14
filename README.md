@@ -26,7 +26,8 @@ Run by hand: Actions > ICC BizNews Desk > Run workflow.
 
 ## Secrets
 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` (from `tools/get_refresh_token.py`),
-`GEMINI_API_KEY`, `UNSPLASH_ACCESS_KEY`, optional `PIXABAY_API_KEY`.
+`GEMINI_API_KEY`, `UNSPLASH_ACCESS_KEY`, `MEDIA_TOKEN` (fine-grained token with Contents read/write on
+`ClickkerNews/iccbiznews-media` only), optional `PIXABAY_API_KEY`.
 
-Images are stored in `media/` and served through the jsDelivr CDN, so this repository must stay **public**.
-No secret is ever stored in the code.
+This repository is private. Images go to the public `iccbiznews-media` repository and are served through the
+jsDelivr CDN. No secret is ever stored in the code.
