@@ -56,20 +56,35 @@ SOURCES
 
 
 def _call(model, prompt, key):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    """Stream the answer so a slow but working model never hits a timeout."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent"
     gen = {"temperature": 0.4, "responseMimeType": "application/json", "maxOutputTokens": 16384,
            "thinkingConfig": {"thinkingBudget": 1024}}  # keep "thinking" short so answers come back fast
     body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen}
-    r = requests.post(url, params={"key": key}, json=body, timeout=330)
+
+    def post():
+        return requests.post(url, params={"key": key, "alt": "sse"}, json=body, stream=True,
+                             timeout=(20, 120))  # 120 s of silence = give up; slow but steady is fine
+    r = post()
     if r.status_code == 400 and "thinking" in r.text.lower():  # model does not accept a thinking budget
         gen.pop("thinkingConfig")
-        r = requests.post(url, params={"key": key}, json=body, timeout=330)
+        r = post()
     if r.status_code == 429:
         raise RuntimeError("rate limited")
     r.raise_for_status()
-    data = r.json()
-    text = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(text)
+    text, started = [], time.time()
+    for line in r.iter_lines(decode_unicode=True):
+        if not line or not line.startswith("data:"):
+            continue
+        chunk = json.loads(line[5:].strip())
+        for cand in chunk.get("candidates", []):
+            for part in cand.get("content", {}).get("parts", []):
+                if part.get("text") and not part.get("thought"):
+                    text.append(part["text"])
+        if time.time() - started > 600:
+            raise RuntimeError("answer took longer than 10 minutes")
+    log(f"{model} answered in {time.time() - started:.0f} s")
+    return json.loads("".join(text))
 
 
 def available_models(key):
