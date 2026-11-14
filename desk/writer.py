@@ -1,5 +1,6 @@
 """Write the story with Gemini (free tier) from the source texts only."""
 import json
+import os
 import re
 import time
 
@@ -110,6 +111,50 @@ def available_models(key):
     return flash
 
 
+def _groq_models(key):
+    """Groq's free models change over time: pick the biggest general text models available."""
+    try:
+        r = requests.get("https://api.groq.com/openai/v1/models", timeout=20,
+                         headers={"Authorization": f"Bearer {key}"})
+        r.raise_for_status()
+        ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+    except Exception as e:
+        log(f"groq model list failed: {e}")
+        return []
+    bad = ("whisper", "tts", "guard", "embed", "vision", "audio", "playai", "orpheus", "compound", "prompt")
+    ids = [i for i in ids if not any(b in i.lower() for b in bad)]
+
+    def size(i):
+        m = re.findall(r"(\d+)b", i.lower())
+        return max([int(x) for x in m] or [0])
+    ids.sort(key=size, reverse=True)
+    log(f"groq models available: {ids[:5]}")
+    return ids
+
+
+def _groq(prompt, key):
+    """Free backup writer (Groq, OpenAI-compatible API)."""
+    last = None
+    for model in _groq_models(key)[:3]:
+        try:
+            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=(20, 180),
+                              headers={"Authorization": f"Bearer {key}"},
+                              json={"model": model, "temperature": 0.4, "max_tokens": 6000,
+                                    "response_format": {"type": "json_object"},
+                                    "messages": [{"role": "system", "content": "Reply with valid JSON only."},
+                                                 {"role": "user", "content": prompt}]})
+            if r.status_code >= 300:
+                raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+            story = json.loads(r.json()["choices"][0]["message"]["content"])
+            story["model"] = "groq:" + model
+            log(f"draft written with groq {model}")
+            return story
+        except Exception as e:
+            last = e
+            log(f"groq {model} failed: {e}")
+    raise RuntimeError(f"Groq failed: {last}")
+
+
 def write_story(topic, sources):
     key = need_env("GEMINI_API_KEY")
     src_txt = "\n\n".join(
@@ -122,7 +167,7 @@ def write_story(topic, sources):
         m = m.strip()
         if m and m not in models:
             models.append(m)
-    for model in models[:6]:
+    for model in models[:4]:
         for attempt in range(2):
             try:
                 story = _call(model.strip(), prompt, key)
@@ -135,4 +180,12 @@ def write_story(topic, sources):
                 if "404" in str(e):
                     break  # model name retired: try the next one straight away
                 time.sleep(15)
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key:
+        log("Gemini unavailable, switching to the Groq backup")
+        short = "\n\n".join(  # Groq's free tier accepts smaller requests: trim each source
+            f"[{i}] {s['outlet']}{' (OFFICIAL)' if s['official'] else ''} | {s['title']} | {s['url']}\n{s['text'][:3500]}"
+            for i, s in enumerate(sources))
+        return _groq(PROMPT.format(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS),
+                                   sources=short), groq_key)
     raise RuntimeError(f"Gemini failed: {last}")
