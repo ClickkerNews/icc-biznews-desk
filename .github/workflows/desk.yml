@@ -1,0 +1,65 @@
+name: ICC BizNews Desk
+
+on:
+  schedule:
+    - cron: "0 2 * * *"    # 07:30 IST
+    - cron: "0 10 * * *"   # 15:30 IST
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "publish = go live, draft = test run (saves a draft only)"
+        default: "draft"
+        type: choice
+        options: [draft, publish]
+      stories:
+        description: "How many stories in this run"
+        default: "1"
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: desk
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Brand fonts
+        run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/PlayfairDisplay.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" || true
+          curl -sfL -o fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" || true
+          ls -la fonts
+      - name: Run the desk
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DESK_PAUSED: ${{ vars.DESK_PAUSED }}
+          DESK_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.DESK_MODE || 'publish' }}
+          STORIES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.stories || vars.STORIES_PER_RUN || '1' }}
+        run: python -m desk.main
+      - name: Save history
+        if: always()
+        run: |
+          git config user.name "icc-desk-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/history.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "desk history $(date -u +%F-%H%M)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
