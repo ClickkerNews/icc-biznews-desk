@@ -22,6 +22,10 @@ RULES
 - Every NUMBER (rates, amounts, limits, dates, percentages) must come from the SOURCES below, with its
   source index. If the sources do not support a number, leave it out.
 - If the term is too narrow, a company name, or there is not enough to say, set "worth_it": false.
+- Facts tiles must be general facts about the TERM (limits, thresholds, counts, market size), never details
+  of one company's news event (a single penalty, one firm's profit). If the sources have no such facts, use
+  fewer tiles.
+- Length: 500-800 words across "what", "why", "regulation", "latest" and "faq".
 - Plain, precise Indian English. "Rs", "crore", "lakh". No hype.
 - category: one of {categories}.
 
@@ -142,6 +146,20 @@ def _check_numbers(g, sources):
 
 
 # ---------- hub page ----------
+def _hub_category(html, category):
+    """Match the AI's category (e.g. 'Payments') to the exact hub heading ('Payments, Fintech & Cyber')."""
+    heads = [H.unescape(re.sub("<[^>]+>", "", h)).strip() for h in re.findall(r"<h3[^>]*>(.*?)</h3>", html, re.S)]
+    want = set(tokens(category))
+    best = max(heads, key=lambda h: len(want & set(tokens(h))), default=category)
+    return best if want & set(tokens(best)) else category
+
+
+def _words(g):
+    parts = [g.get("definition", "")] + g.get("what", []) + g.get("why", []) + [g.get("regulation", "")] + \
+        g.get("latest", []) + [f.get("q", "") + " " + f.get("a", "") for f in g.get("faq", [])]
+    return len(re.sub(r"<[^>]+>", " ", " ".join(parts)).split())
+
+
 def add_to_hub(pages, title, url, category):
     hub = next((p for p in pages if p.get("url", "").endswith(HUB_PATH)), None)
     if not hub:
@@ -153,6 +171,7 @@ def add_to_hub(pages, title, url, category):
     if href in html:
         return True
     item = f'<li><a href="{href}">{H.escape(title)}</a></li>'
+    category = _hub_category(html, category)
     # find the category's list
     m = re.search(r"<h3[^>]*>\s*" + re.escape(H.escape(category)).replace("\\&amp;", "&(?:amp;)?") +
                   r"\s*</h3>\s*<ul[^>]*>(.*?)</ul>", html, re.S | re.I)
@@ -255,6 +274,9 @@ def run(story, post, sources, history, new_today, draft=False):
                     f"SOURCES:\n{writer._sources_text(sources, 4000)}", budget=120)
             if _check_numbers(g, sources):
                 log("glossary: numbers could not be verified, skipped")
+                continue
+            if _words(g) < 450:
+                log(f"glossary: '{g['title']}' too thin ({_words(g)} words), skipped")
                 continue
             slug_words = " ".join(slugify(g.get("slug_words") or g["title"], 6).split("-"))
             known = {}
