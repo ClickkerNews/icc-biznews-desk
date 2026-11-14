@@ -57,10 +57,13 @@ SOURCES
 
 def _call(model, prompt, key):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"temperature": 0.4, "responseMimeType": "application/json",
-                                 "maxOutputTokens": 16384}}
-    r = requests.post(url, params={"key": key}, json=body, timeout=180)
+    gen = {"temperature": 0.4, "responseMimeType": "application/json", "maxOutputTokens": 16384,
+           "thinkingConfig": {"thinkingBudget": 1024}}  # keep "thinking" short so answers come back fast
+    body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}], "generationConfig": gen}
+    r = requests.post(url, params={"key": key}, json=body, timeout=330)
+    if r.status_code == 400 and "thinking" in r.text.lower():  # model does not accept a thinking budget
+        gen.pop("thinkingConfig")
+        r = requests.post(url, params={"key": key}, json=body, timeout=330)
     if r.status_code == 429:
         raise RuntimeError("rate limited")
     r.raise_for_status()
