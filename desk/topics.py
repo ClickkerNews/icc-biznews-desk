@@ -73,8 +73,8 @@ def collect_items():
 
 
 SECTION_RULES = [
-    ("insurance", ["insurance", "insurer", "irdai", "premium", "lic ", "policyholder", "health cover"]),
-    ("mutual funds", ["mutual fund", " sip", " amc", "nav ", "fund house", "sif "]),
+    ("insurance", ["insurance", "insurer", "irdai", " premium", " lic ", "policyholder", "health cover"]),
+    ("mutual funds", ["mutual fund", " sip ", " amc", " nav ", "fund house", " sif "]),
     ("NBFC", ["nbfc", "microfinance", "gold loan", "housing finance", "non-banking"]),
     ("fintech", ["upi", "fintech", "payment", "wallet", "npci", "paytm", "phonepe", "digital lending"]),
     ("Indian stock market", ["sensex", "nifty", "ipo", "shares", "stock", "listing", "sebi"]),
