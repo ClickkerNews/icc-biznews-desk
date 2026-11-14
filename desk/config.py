@@ -11,6 +11,9 @@ STORIES_PER_RUN = int(os.getenv("STORIES_PER_RUN", "1"))
 # "publish" = go live automatically; "draft" = save as draft only (test mode).
 MODE = os.getenv("DESK_MODE", "publish").strip().lower()
 
+# Scheduled runs before this moment do nothing (ISO time, e.g. 2026-11-15T10:50:00+05:30). Empty = no limit.
+START = os.getenv("DESK_START", "").strip()
+
 # Kill switch: set the GitHub repository variable DESK_PAUSED to "true" to stop posting.
 PAUSED = os.getenv("DESK_PAUSED", "false").strip().lower() == "true"
 
