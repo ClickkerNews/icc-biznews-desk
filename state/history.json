@@ -121,5 +121,43 @@
     "url": "https://www.iccbiznews.com/",
     "page_id": "5963235593990648520",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India imposes monetary penalty on One Mobikwik Systems Limited",
+    "title": "RBI Imposes Rs 9 Lakh Penalty on One Mobikwik Systems Limited",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-imposes-penalty-one-mobikwik-systems.html",
+    "post_id": "8051816451226233916",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8051816451226233916",
+    "labels": [
+      "fintech",
+      "RBI",
+      "Regulatory Compliance",
+      "MobiKwik",
+      "PPI",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 9.87,
+    "outlets": [
+      "GN:ETLegalWorld.com",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-15T04:02:50.008419+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@301803fd640295976080338a6afbdeb4fbc87aaa/2026/11/rbi-imposes-penalty-one-mobikwik-systems-150402.jpg",
+    "model": "groq:openai/gpt-oss-120b"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-15T04:03:10.183614+05:30",
+    "action": "new",
+    "title": "Prepaid Payment Instrument (PPI)",
+    "url": "https://www.iccbiznews.com/p/prepaid-payment-instrument-ppi.html",
+    "category": "Payments"
   }
 ]
