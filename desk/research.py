@@ -1,0 +1,34 @@
+"""Read the source articles for a chosen topic."""
+import requests
+import trafilatura
+
+from . import config
+from .util import log
+
+
+def fetch_text(url):
+    try:
+        r = requests.get(url, headers=config.HTTP_HEADERS, timeout=25)
+        r.raise_for_status()
+        text = trafilatura.extract(r.text, include_comments=False, include_tables=True, favor_precision=True)
+        return (text or "").strip()
+    except Exception as e:
+        log(f"source failed: {url} ({e})")
+        return ""
+
+
+def gather_sources(topic, limit=5):
+    seen, sources = set(), []
+    cands = [i for i in topic["items"] if i.get("link") and not i.get("gn")]
+    cands.sort(key=lambda i: (not i["official"], i["age"]))
+    for it in cands:
+        if it["link"] in seen or len(sources) >= limit:
+            continue
+        seen.add(it["link"])
+        text = fetch_text(it["link"])
+        if len(text) < 400:
+            continue
+        sources.append({"outlet": it["outlet"], "title": it["title"], "url": it["link"],
+                        "official": it["official"], "text": text[:9000]})
+    log(f"usable sources: {len(sources)} for '{topic['headline']}'")
+    return sources
