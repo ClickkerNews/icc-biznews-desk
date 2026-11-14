@@ -242,10 +242,32 @@ def host(jpeg_bytes, path):
     return url
 
 
-def make_image(queries, slug, ym):
+def fallback_card(section):
+    """Branded navy card used only when no suitable photo exists (no headline text, as agreed)."""
+    img = Image.new("RGB", (W, H), NAVY)
+    d = ImageDraw.Draw(img, "RGBA")
+    for r in range(120, 700, 70):  # faint gold arcs off the right edge
+        d.ellipse([W - r, H / 2 - r, W + r, H / 2 + r], outline=GOLD + (36,), width=3)
+    kicker = _font(["Inter.ttf"], 22)
+    d.rectangle([64, 230, 108, 233], fill=GOLD_ON_DARK)
+    d.text((64, 250), section.upper(), font=kicker, fill=GOLD_ON_DARK)
+    big = _font(["PlayfairDisplay.ttf"], 64, True)
+    d.text((64, 290), "ICC BizNews", font=big, fill=IVORY)
+    small = _font(["Inter.ttf"], 26)
+    d.text((64, 380), "Banking  \u00b7  NBFC  \u00b7  Fintech  \u00b7  Insurance", font=small, fill=(200, 209, 222))
+    return img
+
+
+def make_image(queries, slug, ym, section="banking"):
     img, cand = find_photo(queries)
     if img is None:
-        return None
+        log("no suitable photo: using the branded fallback card")
+        card = fallback_card(section)
+        out = io.BytesIO()
+        card.save(out, "JPEG", quality=88, optimize=True)
+        url = host(out.getvalue(), f"{ym}/{slug}.jpg")
+        return {"hosted_url": url, "by": "ICC BizNews", "site": "ICC BizNews", "credit_url": "", "site_url": "",
+                "fallback": True, "query": "fallback card", "credit_text": ""}
     credit = f"Photo: {cand['by']} / {cand['site']}"
     if len(credit) > 60:
         credit = credit[:57] + "..."
