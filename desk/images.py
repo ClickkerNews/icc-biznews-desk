@@ -90,10 +90,28 @@ def search_wikimedia(query):
         return []
 
 
+def clean_query(q):
+    """Stock photo search must stay generic: drop bank, company and regulator names."""
+    low = " " + q.lower() + " "
+    for b in config.BRAND_WORDS:
+        low = low.replace(" " + b + " ", " ")
+    return " ".join(low.split())
+
+
+def branded(cand):
+    text = (cand.get("desc") or "").lower()
+    return any(re.search(r"\b" + re.escape(b) + r"\b", text) for b in config.BRAND_WORDS)
+
+
 def find_photo(queries):
-    for q in [q for q in queries if q]:
+    qs = []
+    for q in queries:
+        c = clean_query(q or "")
+        if len(c.split()) >= 1 and c not in qs:
+            qs.append(c)
+    for q in qs:
         for finder in (search_unsplash, search_pixabay, search_wikimedia):
-            for cand in finder(q)[:4]:
+            for cand in [c for c in finder(q) if not branded(c)][:4]:
                 try:
                     r = requests.get(cand["url"], timeout=40, headers=config.HTTP_HEADERS)
                     r.raise_for_status()
