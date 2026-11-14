@@ -24,7 +24,8 @@ def issue(title, body, labels):
 def story_report(entry, story, sources, image, problems, index_lines):
     title = entry["title"]
     status = "PUBLISHED" if entry["status"] == "live" else "SAVED AS DRAFT"
-    lines = [f"## {status}: [{title}]({entry.get('url') or entry.get('edit_url')})", ""]
+    link = entry.get("url") if entry["status"] == "live" else entry.get("edit_url")
+    lines = [f"## {status}: [{title}]({link})", ""]
     if image and image.get("hosted_url"):
         lines += [f"![cover]({image['hosted_url']})", ""]
     lines += [f"**Description:** {story.get('description')}",
