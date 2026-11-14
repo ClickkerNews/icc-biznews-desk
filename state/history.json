@@ -53,5 +53,35 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c4a7e593274545963de207d554930d4ae9ca763a/2026/11/mufin-green-finance-rbi-forex-licence-150206.jpg",
     "problems": [],
     "model": "gemini-3.6-flash"
+  },
+  {
+    "topic": "Paytm gets preliminary RBI nod for wallet licence; shares hit record high",
+    "title": "Paytm gets in-principle RBI nod for wallets, shares touch Rs 1,960",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "727801197978770964",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/727801197978770964",
+    "labels": [
+      "fintech",
+      "RBI",
+      "Regulatory Compliance",
+      "Indian stock market",
+      "Paytm"
+    ],
+    "score": 7.63,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:Dealroom"
+    ],
+    "official": false,
+    "trend": false,
+    "time": "2026-11-15T02:33:04.429264+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@10d5b0279fc2fd20a439b78a99a575643680c927/2026/11/paytm-rbi-wallet-licence-stock-high-150233.jpg",
+    "problems": [
+      "story too short (314 words)",
+      "numbers not found in sources: 97"
+    ],
+    "model": "gemini-3.6-flash"
   }
 ]
