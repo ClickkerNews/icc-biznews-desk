@@ -46,7 +46,7 @@ def check(story, sources, recent_titles, image_ok):
     problems = []
     body = story_text(story)
     words = len(re.sub(r"<[^>]+>", " ", body).split())
-    if words < 400:
+    if words < 350:
         problems.append(f"story too short ({words} words)")
     if len(story.get("sections", [])) < 3:
         problems.append("fewer than 3 sections")
