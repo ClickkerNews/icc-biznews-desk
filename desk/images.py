@@ -197,15 +197,15 @@ def brand(img, credit):
     return out.getvalue()
 
 
-# ---------- host on GitHub (served by jsDelivr CDN) ----------
+# ---------- host in the public media repository (served by jsDelivr CDN) ----------
 def host(jpeg_bytes, path):
-    token = os.getenv("GITHUB_TOKEN", "")
-    repo = config.GITHUB_REPO
+    token = os.getenv("MEDIA_TOKEN", "")
+    repo = config.MEDIA_REPO
     if not token:
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "wb") as f:
             f.write(jpeg_bytes)
-        log(f"no GITHUB_TOKEN, saved locally: {path}")
+        log(f"no MEDIA_TOKEN, saved locally: {path}")
         return None
     r = requests.put(f"https://api.github.com/repos/{repo}/contents/{path}", timeout=60,
                      headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
@@ -232,7 +232,7 @@ def make_image(queries, slug, ym):
     if len(credit) > 60:
         credit = credit[:57] + "..."
     data = brand(img, credit)
-    url = host(data, f"{config.MEDIA_DIR}/{ym}/{slug}.jpg")
+    url = host(data, f"{ym}/{slug}.jpg")
     cand["hosted_url"] = url
     cand["credit_text"] = credit
     cand["bytes"] = len(data)
