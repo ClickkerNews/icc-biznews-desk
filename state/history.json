@@ -83,5 +83,43 @@
       "numbers not found in sources: 97"
     ],
     "model": "gemini-3.6-flash"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Commercial Banks – Forthcoming Instructions) Second Amendment Directions, 2026",
+    "title": "New RBI directives tighten capital buffers: 4% leverage for D‑SIBs, 3.5% for others",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "7548554785482223823",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7548554785482223823",
+    "labels": [
+      "RBI",
+      "banking",
+      "Regulatory Compliance",
+      "leverage ratio",
+      "operational risk"
+    ],
+    "section": "RBI",
+    "score": 6.91,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:bank of india"
+    ],
+    "time": "2026-11-15T03:40:17.981575+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@16068cc77ba349b29be0f3c926e3560426777479/2026/11/rbi-amendment-2026-leverage-operational-risk-150340.jpg",
+    "model": "groq:qwen/qwen3.8-27b"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-15T03:40:30.676645+05:30",
+    "action": "draft",
+    "title": "Leverage Ratio (LR)",
+    "url": "https://www.iccbiznews.com/",
+    "page_id": "5963235593990648520",
+    "category": "Financial Metrics & Reporting"
   }
 ]
