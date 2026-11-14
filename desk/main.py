@@ -1,109 +1,153 @@
-"""ICC BizNews Desk: find the hottest BFSI story, write it, illustrate it, publish it, tell Google."""
-import os
+"""ICC BizNews Desk: find the BFSI story people are searching for, write it, fix it, illustrate it,
+publish it, add a glossary explainer, tell Google, and email a report."""
 import sys
 import traceback
 
-from . import config, gates, google, images, report
+from . import config, gates, glossary, google, images, report
 from .builder import build_html, glossary_map, related
 from .research import gather_sources
 from .topics import find_topics
 from .util import log, load_json, save_json, now_ist, slugify
-from .writer import write_story
+from .writer import write_story, revise
 
 GENERIC_PHOTO = {"insurance": "Indian family", "RBI": "Mumbai skyline", "banking": "bank branch India",
                  "NBFC": "Indian small business", "fintech": "mobile payment India",
                  "Indian stock market": "stock market screen", "mutual funds": "investment chart",
                  "Indian economy": "Mumbai skyline", "IRDAI": "insurance documents"}
+SERIOUS = ("numbers not found", "too close to source", "story too short", "fewer than 3 sections",
+           "title length", "description length")
 
 
-def fix_labels(labels):
-    section = {l.lower(): l for l in config.SECTION_LABELS}
+def fix_labels(labels, section):
+    sec = {l.lower(): l for l in config.SECTION_LABELS}
     out = []
     for l in labels or []:
-        l = (l or "").strip()
-        if not l:
-            continue
-        l = section.get(l.lower(), l)
-        if l not in out and len(l) <= 40:
+        l = sec.get((l or "").strip().lower(), (l or "").strip())
+        if l and l not in out and len(l) <= 40:
             out.append(l)
+    if section in config.SECTION_LABELS and section not in out:
+        out.insert(0, section)
     if not any(l in config.SECTION_LABELS for l in out):
         out.insert(0, "banking")
     return out[:6]
 
 
+def today(entries, key=None):
+    d = f"{now_ist():%Y-%m-%d}"
+    return [e for e in entries if e.get("time", "").startswith(d) and (key is None or key(e))]
+
+
 def index_status(history):
     lines = []
-    for h in history[-6:]:
+    for h in history[-8:]:
         if h.get("status") == "live" and h.get("url") and h.get("index") != "Submitted and indexed":
             h["index"] = google.inspect(h["url"])
             lines.append(f"- {h['title']}: {h['index']}")
     return lines
 
 
+def make_story(topic, posts):
+    """Write, check and automatically fix one story. Returns (story, sources, image, problems) or None."""
+    sources = gather_sources(topic)
+    if len(sources) < 2 and not any(s["official"] for s in sources):
+        log("not enough readable sources, next topic")
+        return None
+    story = write_story(topic, sources)
+    recent = [p["title"] for p in posts[:80]]
+    for rnd in range(3):
+        problems = gates.check(story, sources, recent, image_ok=True)
+        if any(p.startswith("looks like an existing post") for p in problems):
+            log("duplicate of an existing post, next topic")
+            return None
+        if not problems:
+            break
+        if rnd == 2:
+            log(f"could not fix: {problems}; next topic")
+            return None
+        log(f"fixing (round {rnd + 1}): {problems}")
+        try:
+            story = revise(story, problems, sources)
+        except Exception as e:
+            log(f"revision failed: {e}")
+            return None
+    return story, sources
+
+
 def run():
     if config.PAUSED:
         log("DESK_PAUSED is true: nothing to do.")
         return 0
+    draft_mode = config.MODE != "publish"
     history = load_json(config.STATE_FILE, [])
+    stories_hist = [h for h in history if h.get("kind", "story") == "story"]
     posts = google.recent_posts()
-    pages = google.live_pages()
-    terms = glossary_map(pages)
-    covered = [p["title"] for p in posts] + [h["topic"] for h in history[-60:]]
-    topics = find_topics(covered)
-    if not topics:
-        report.issue(f"Desk run {now_ist():%d %b %H:%M}: no suitable topic", "No BFSI topic passed the filters.",
-                     ["desk-report"])
-        return 0
+    terms = glossary_map(google.live_pages())
+    covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]]
+    recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
+    topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
     published = 0
-    for topic in topics[:6]:
+    for topic in topics[:8]:
         if published >= config.STORIES_PER_RUN:
             break
-        sources = gather_sources(topic)
-        if len(sources) < 2 and not any(s["official"] for s in sources):
-            log("not enough readable sources, next topic")
-            continue
         try:
-            story = write_story(topic, sources)
-            title = story["titles"][story.get("best_title_index", 0)].strip()
+            made = make_story(topic, posts)
         except Exception as e:
-            log(f"writing failed: {e}")
+            log(f"story failed: {e}")
+            made = None
+        if not made:
             continue
-        labels = fix_labels(story.get("labels"))
+        story, sources = made
+        title = story["titles"][story.get("best_title_index", 0)].strip()
+        labels = fix_labels(story.get("labels"), topic["section"])
         slug_words = " ".join(slugify(story.get("slug_words") or title, 6).split("-"))
         slug = slugify(slug_words, 6) or slugify(title, 6)
         now = now_ist()
-        queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(labels[0], "Mumbai skyline")]
-        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}")
-        problems = gates.check(story, sources, [p["title"] for p in posts[:80]],
-                               bool(image and image.get("hosted_url")))
-        draft = config.MODE != "publish" or bool(problems)
-        if not draft and topic["score"] >= config.TOP_STORY_MIN_SCORE and "Top Story" not in labels:
+        queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(topic["section"], "Mumbai skyline")]
+        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"])
+        tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
+        if not draft_mode and topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2:
             labels.append("Top Story")
-        rel = related(title, labels, posts)
-        html = build_html(story, sources, image, terms, rel, f"{now:%d %B %Y}")
-        post = google.publish_post(title, slug_words, html, labels, draft)
-        entry = {"topic": topic["headline"], "title": title, "status": "draft" if draft else "live",
-                 "url": post.get("url"), "post_id": post.get("id"),
+        html = build_html(story, sources, image, terms, related(title, labels, posts), f"{now:%d %B %Y}")
+        post = google.publish_post(title, slug_words, html, labels, draft_mode)
+        entry = {"kind": "story", "topic": topic["headline"], "title": title,
+                 "status": "draft" if draft_mode else "live", "url": post.get("url"), "post_id": post.get("id"),
                  "edit_url": f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}",
-                 "labels": labels, "score": topic["score"], "outlets": topic["outlets"],
-                 "official": topic["official"], "trend": topic["trend"], "time": now.isoformat(),
-                 "image": image and image.get("hosted_url"), "problems": problems, "model": story.get("model")}
+                 "labels": labels, "section": topic["section"], "score": topic["score"],
+                 "outlets": topic["outlets"], "official": topic["official"], "trend": topic["trend"],
+                 "signals": topic.get("signals", []), "time": now.isoformat(),
+                 "image": image and image.get("hosted_url"), "model": story.get("model")}
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")
-        body = report.story_report(entry, story, sources, image, problems, index_lines)
-        report.issue(("Published: " if not draft else "Draft (check): ") + title, body,
-                     ["desk-report", "published" if not draft else "needs-review"])
+
+        gl = None
+        try:
+            new_today = len(today(history, lambda e: e.get("kind") == "glossary" and e.get("action") == "new"))
+            gl = glossary.run(story, post, sources, history, new_today, draft=draft_mode)
+            if gl:
+                history.append({"kind": "glossary", "time": now_ist().isoformat(), **gl})
+                save_json(config.STATE_FILE, history)
+        except Exception as e:
+            log(f"glossary step failed: {e}")
+        body = report.story_report(entry, story, sources, image, [], index_lines, gl)
+        report.issue(("Published: " if not draft_mode else "Test draft: ") + title, body,
+                     ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
         published += 1
-    if any(h["status"] == "live" for h in history[-config.STORIES_PER_RUN:]):
+
+    if published and not draft_mode:
         google.submit_sitemap()
-    save_json(config.STATE_FILE, history)
     if published == 0:
         report.issue(f"Desk run {now_ist():%d %b %H:%M}: nothing published",
-                     "Topics were found but none had enough readable sources or the writer failed. "
-                     "See the Actions log for details.", ["desk-report", "needs-review"])
+                     "No topic produced a story that passed the checks after automatic fixing. "
+                     "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
+    now = now_ist()
+    if now.hour >= 22 and not draft_mode:
+        report.daily_summary(history)
+    if now.weekday() == 0 and now.hour < 9 and not draft_mode:
+        report.weekly_search_report(google)
+    save_json(config.STATE_FILE, history)
     return 0
 
 
