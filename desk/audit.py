@@ -1,0 +1,347 @@
+"""Archive audit and cleanup for iccbiznews.com.
+
+Step 1 (audit, read-only): every live post gets clicks/impressions (Search Console), index status (URL Inspection,
+max ~1,900 a day to stay under Google's 2,000/day limit), word count, BFSI relevance, foreign images and duplicates.
+Each post is put in one group: fix / rewrite / merge / remove. A spreadsheet is committed and emailed.
+
+Step 2: the owner reviews the spreadsheet (and can change the 'action' column) and sets the repository variable
+CLEANUP_APPROVED=true.
+
+Step 3 (cleanup, daily batches): remove = revert to draft (reversible), merge = revert + redirect list,
+fix = replace foreign images with our own branded photos, rewrite = evergreen rewrite at the same URL.
+"""
+import csv
+import io
+import os
+import re
+import sys
+import time
+import traceback
+from datetime import datetime, timezone
+
+import requests
+
+from . import config, google, images, report, writer
+from .topics import relevance, section_of
+from .util import log, load_json, save_json, now_ist, tokens, jaccard
+
+DIR = "state/audit"
+CSV = f"{DIR}/audit.csv"
+XLSX = f"{DIR}/audit.xlsx"
+INSPECTED = f"{DIR}/inspected.json"
+DONE = f"{DIR}/done.json"
+STATUS = f"{DIR}/status.json"
+INSPECT_PER_DAY = 1900
+LIMITS = {"remove": 300, "merge": 100, "fix": 20, "rewrite": 4}
+OWN_IMAGE_HOSTS = ("blogger.googleusercontent.com", "bp.blogspot.com", "blogspot.com", "iccbiznews.com",
+                   "cdn.jsdelivr.net/gh/clickkernews", "googleusercontent.com")
+KNOWN_BACKLINKS = {  # from Search Console > Links (14 Nov 2026)
+    "/2024/08/ecos-india-mobility-ipo-allotment-how.html", "/2024/09/aditya-ultra-steel-ipo-sees-strong.html",
+    "/2024/09/gala-precision-engineering-marks-strong.html", "/2026/06/turtlemint-ipo-opens-to-muted-demand.html"}
+TIME_BOUND = re.compile(r"\b(gmp|allotment|live|today|subscription status|day \d|listing date|q[1-4]|fy\d\d|"
+                        r"results|quarter|this week|share price)\b", re.I)
+
+
+def _path(url):
+    return re.sub(r"^https?://(www\.)?iccbiznews\.com", "", (url or "").split("?")[0].split("#")[0])
+
+
+def _text(html):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html or "")).strip()
+
+
+def foreign_images(html):
+    out = []
+    for src in re.findall(r"<img[^>]+src=[\"']([^\"']+)", html or "", re.I):
+        low = src.lower()
+        if low.startswith("data:"):
+            continue
+        if not any(h in low for h in OWN_IMAGE_HOSTS):
+            out.append(src)
+    return out
+
+
+# ---------------- audit ----------------
+def audit():
+    status = load_json(STATUS, {})
+    posts = google.all_posts(with_bodies=True)
+    log(f"live posts: {len(posts)}")
+    sc = {}
+    for r in google.search_analytics(480, ["page"], 25000):
+        p = _path(r["keys"][0])
+        cur = sc.setdefault(p, {"clicks": 0, "impressions": 0, "position": 0})
+        cur["clicks"] += r.get("clicks", 0)
+        cur["impressions"] += r.get("impressions", 0)
+        cur["position"] = r.get("position", 0)
+    inspected = load_json(INSPECTED, {})
+    todo = [p for p in posts if _path(p["url"]) not in inspected and sc.get(_path(p["url"]), {}).get("impressions", 0) == 0]
+    log(f"to inspect: {len(todo)} (already {len(inspected)})")
+    n = 0
+    for p in todo:
+        if n >= INSPECT_PER_DAY:
+            break
+        try:
+            inspected[_path(p["url"])] = google.inspect_full(p["url"])
+        except Exception as e:
+            log(f"inspection stopped: {e}")
+            break
+        n += 1
+        if n % 100 == 0:
+            save_json(INSPECTED, inspected)
+            log(f"inspected {n}")
+        time.sleep(0.12)  # stay well under 600 per minute
+    save_json(INSPECTED, inspected)
+    remaining = len([p for p in posts if _path(p["url"]) not in inspected
+                     and sc.get(_path(p["url"]), {}).get("impressions", 0) == 0])
+    rows = classify(posts, sc, inspected)
+    write_sheets(rows)
+    complete = remaining == 0
+    status.update({"audit_complete": complete, "remaining_inspections": remaining, "posts": len(posts),
+                   "updated": now_ist().isoformat()})
+    save_json(STATUS, status)
+    counts = {}
+    for r in rows:
+        counts[r["action"]] = counts.get(r["action"], 0) + 1
+    if complete and not status.get("audit_emailed"):
+        status["audit_emailed"] = True
+        save_json(STATUS, status)
+        body = audit_email(rows, counts)
+        report.issue(f"Archive audit ready: {len(rows)} posts, approval needed", body, ["audit", "needs-review"])
+    else:
+        log(f"audit progress: {remaining} posts still to inspect; counts so far {counts}")
+    return rows
+
+
+def classify(posts, sc, inspected):
+    rows = []
+    for p in posts:
+        path = _path(p["url"])
+        html = p.get("content", "")
+        text = _text(html)
+        s = sc.get(path, {})
+        ins = inspected.get(path, {})
+        indexed = s.get("impressions", 0) > 0 or ins.get("verdict") == "PASS"
+        rel = relevance(p.get("title", "") + " " + text[:3000])
+        rows.append({
+            "post_id": p["id"], "title": p.get("title", ""), "url": p["url"], "published": p.get("published", "")[:10],
+            "words": len(text.split()), "labels": ", ".join(p.get("labels", []) or []),
+            "clicks": int(s.get("clicks", 0)), "impressions": int(s.get("impressions", 0)),
+            "position": round(s.get("position", 0), 1), "indexed": "yes" if indexed else "no",
+            "coverage": ins.get("coverage") or ("has impressions" if s.get("impressions") else "not checked yet"),
+            "backlinks": "yes" if path in KNOWN_BACKLINKS else "",
+            "foreign_images": len(foreign_images(html)), "relevance": rel, "duplicate_of": "",
+            "action": "", "reason": ""})
+    # duplicates: same story told more than once -> keep the strongest, merge the rest into it
+    by_tok = [(r, set(t for t in tokens(r["title"]) if len(t) > 3)) for r in rows]
+    for i, (a, ta) in enumerate(by_tok):
+        if a["duplicate_of"] or len(ta) < 4:
+            continue
+        group = [a] + [b for b, tb in by_tok[i + 1:] if not b["duplicate_of"] and jaccard(ta, tb) >= 0.6]
+        if len(group) > 1:
+            best = max(group, key=lambda r: (r["clicks"], r["impressions"], r["indexed"] == "yes", r["words"]))
+            for r in group:
+                if r is not best:
+                    r["duplicate_of"] = best["url"]
+    for r in rows:
+        valuable = r["clicks"] > 0 or r["impressions"] >= 10 or r["backlinks"]
+        if r["duplicate_of"] and not valuable:
+            r["action"], r["reason"] = "merge", "duplicate story; redirect to the stronger version"
+        elif valuable or (r["indexed"] == "yes" and r["relevance"] >= 3):
+            r["action"] = "fix"
+            r["reason"] = "brings search traffic or links" if valuable else "indexed and on-topic"
+            if r["foreign_images"]:
+                r["reason"] += f"; replace {r['foreign_images']} image(s) taken from other websites"
+        elif r["relevance"] >= 6 and not TIME_BOUND.search(r["title"]) and r["words"] >= 150:
+            r["action"], r["reason"] = "rewrite", "evergreen BFSI topic, not indexed: rewrite at the same URL"
+        else:
+            why = []
+            if r["relevance"] < 3:
+                why.append("off-topic for BFSI")
+            if TIME_BOUND.search(r["title"]):
+                why.append("time-bound news that has expired")
+            if r["words"] < 250:
+                why.append(f"thin ({r['words']} words)")
+            why.append("not indexed, no clicks, no links")
+            r["action"], r["reason"] = "remove", "; ".join(why)
+    return rows
+
+
+def write_sheets(rows):
+    os.makedirs(DIR, exist_ok=True)
+    cols = list(rows[0].keys()) if rows else []
+    with open(CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(rows)
+    try:
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill
+        wb = Workbook()
+        ws = wb.active
+        ws.title = "Summary"
+        counts = {}
+        for r in rows:
+            counts[r["action"]] = counts.get(r["action"], 0) + 1
+        ws.append(["ICC BizNews archive audit", now_ist().strftime("%d %b %Y")])
+        ws.append([])
+        ws.append(["Action", "Posts", "What happens"])
+        what = {"fix": "kept; foreign images replaced, labels tidied", "rewrite": "rewritten at the same URL",
+                "merge": "reverted to draft, redirected to the stronger post", "remove": "reverted to draft (reversible)"}
+        for k in ["fix", "rewrite", "merge", "remove"]:
+            ws.append([k, counts.get(k, 0), what[k]])
+        ws.append([])
+        ws.append(["To change a decision: edit the 'action' column in state/audit/audit.csv, then set the "
+                   "repository variable CLEANUP_APPROVED to true."])
+        for c in ws[3]:
+            c.font = Font(bold=True)
+        sheet = wb.create_sheet("All posts")
+        sheet.append(cols)
+        for c in sheet[1]:
+            c.font = Font(bold=True, color="FFFFFF")
+            c.fill = PatternFill("solid", fgColor="0B1F3A")
+        for r in rows:
+            sheet.append([r[c] for c in cols])
+        sheet.freeze_panes = "A2"
+        sheet.auto_filter.ref = sheet.dimensions
+        wb.save(XLSX)
+    except Exception as e:
+        log(f"xlsx not written: {e}")
+
+
+def audit_email(rows, counts):
+    repo = config.GITHUB_REPO
+    lines = ["## Archive audit is ready for your approval", "",
+             f"Checked **{len(rows)} live posts** with Search Console data and Google's URL Inspection.", "",
+             "| Action | Posts | What will happen |", "|---|---|---|",
+             f"| Keep & fix | {counts.get('fix', 0)} | kept; images taken from other websites replaced with our own |",
+             f"| Rewrite | {counts.get('rewrite', 0)} | rewritten as fresh evergreen content at the same URL (4 a day) |",
+             f"| Merge | {counts.get('merge', 0)} | duplicate: reverted to draft and redirected to the stronger post |",
+             f"| Remove | {counts.get('remove', 0)} | reverted to draft (nothing is deleted, all reversible) |", "",
+             f"**Spreadsheet:** [audit.xlsx](https://github.com/{repo}/blob/main/{XLSX}) "
+             f"(or [audit.csv](https://github.com/{repo}/blob/main/{CSV}))", "",
+             "### Biggest removals (sample)"]
+    rem = [r for r in rows if r["action"] == "remove"][:15]
+    lines += [f"- {r['title']} ({r['reason']})" for r in rem]
+    lines += ["", "### To approve",
+              "1. Optional: change any row's `action` in audit.csv (fix / rewrite / merge / remove / keep).",
+              "2. Go to Settings > Secrets and variables > Actions > Variables and add `CLEANUP_APPROVED` = `true`.",
+              "", f"The cleanup then runs every night in batches (up to {LIMITS['remove']} removals, "
+                  f"{LIMITS['fix']} image fixes and {LIMITS['rewrite']} rewrites a day) and emails progress."]
+    return "\n".join(lines)
+
+
+# ---------------- cleanup ----------------
+REWRITE = """Rewrite this old ICC BizNews article as an evergreen explainer for Indian BFSI readers.
+Use ONLY facts in the OLD ARTICLE. Where facts are time-bound, say "as of {date}". Original wording only.
+Return JSON {{"html": "the article body as simple HTML: <p>, <h2>, <ul><li>, <strong>; 400-700 words; end with
+<h2>Frequently asked questions</h2> and 3 Q&As", "description": "120-150 characters"}}
+
+OLD ARTICLE (published {date})
+TITLE: {title}
+{text}
+"""
+
+
+def fix_images(post):
+    html = post["content"]
+    bad = foreign_images(html)
+    if not bad:
+        return html, 0
+    sec = section_of(post.get("title", "") + " " + " ".join(post.get("labels", []) or []))
+    words = [w for w in re.findall(r"[A-Za-z]{4,}", post.get("title", ""))][:3]
+    queries = [" ".join(words), {"insurance": "Indian family", "fintech": "mobile payment India",
+                                  "NBFC": "Indian small business", "Indian stock market": "stock market screen"}
+               .get(sec, "Mumbai skyline")]
+    now = now_ist()
+    cand = images.make_image(queries, f"fix-{post['id']}", f"archive/{now:%Y/%m}", sec)
+    new = cand.get("hosted_url") if cand else None
+    for i, src in enumerate(bad):
+        # unwrap links that point to the foreign image, then swap (first) or drop (others) the image
+        html = re.sub(r"<a[^>]+href=[\"']" + re.escape(src) + r"[\"'][^>]*>(.*?)</a>", r"\1", html, flags=re.S)
+        if i == 0 and new:
+            html = html.replace(src, new)
+        else:
+            html = re.sub(r"<img[^>]+src=[\"']" + re.escape(src) + r"[\"'][^>]*>", "", html)
+    return html, len(bad)
+
+
+def cleanup():
+    if os.getenv("CLEANUP_APPROVED", "").lower() != "true":
+        log("cleanup not approved yet")
+        return
+    if not os.path.exists(CSV):
+        log("no audit spreadsheet yet")
+        return
+    rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    done = load_json(DONE, {})
+    used = {k: 0 for k in LIMITS}
+    redirects, log_lines = [], []
+    for r in rows:
+        act = (r.get("action") or "").strip().lower()
+        if act not in LIMITS or r["post_id"] in done or used[act] >= LIMITS[act]:
+            continue
+        try:
+            if act in ("remove", "merge"):
+                google.revert_post(r["post_id"])
+                if act == "merge":
+                    redirects.append(f"{_path(r['url'])} -> {_path(r['duplicate_of'])}")
+            elif act == "fix":
+                post = google.get_post(r["post_id"])
+                html, n = fix_images(post)
+                labels = list(post.get("labels", []) or [])
+                sec = section_of(post.get("title", "") + " " + " ".join(labels))
+                if sec in config.SECTION_LABELS and sec not in labels:
+                    labels.append(sec)
+                if n or labels != (post.get("labels") or []):
+                    google.update_post(r["post_id"], content=html, labels=labels)
+                log_lines.append(f"- fixed: [{r['title']}]({r['url']}) ({n} image(s) replaced)")
+            elif act == "rewrite":
+                post = google.get_post(r["post_id"])
+                out = writer.ask_json(REWRITE.format(date=r["published"], title=post["title"],
+                                                     text=_text(post["content"])[:9000]), budget=180)
+                body = out.get("html", "")
+                if len(_text(body).split()) < 300:
+                    raise RuntimeError("rewrite too short")
+                body += (f'<p style="font-size:13px;color:#64748b"><em>Originally published {r["published"]}; '
+                         f'updated {now_ist():%d %B %Y} by the ICC BizNews Desk.</em></p>')
+                html, _ = fix_images({"content": body, "title": post["title"], "id": post["id"],
+                                      "labels": post.get("labels")})
+                google.update_post(r["post_id"], content=html)
+                log_lines.append(f"- rewritten: [{r['title']}]({r['url']})")
+            done[r["post_id"]] = {"action": act, "time": now_ist().isoformat()}
+            used[act] += 1
+        except Exception as e:
+            log(f"{act} failed for {r['url']}: {e}")
+        if sum(used.values()) % 25 == 0:
+            save_json(DONE, done)
+    save_json(DONE, done)
+    left = {k: sum(1 for r in rows if (r.get("action") or "").lower() == k and r["post_id"] not in done) for k in LIMITS}
+    if sum(used.values()):
+        google.submit_sitemap()
+    lines = [f"## Archive cleanup: {now_ist():%d %B %Y}", "",
+             "| Action | Done today | Remaining |", "|---|---|---|"]
+    lines += [f"| {k} | {used[k]} | {left[k]} |" for k in LIMITS]
+    if redirects:
+        lines += ["", "### Redirects to add (Blogger > Settings > Custom redirects, permanent)", "```",
+                  *redirects, "```"]
+    lines += ["", *log_lines[:40]]
+    report.issue(f"Archive cleanup {now_ist():%d %b}: {sum(used.values())} posts processed", "\n".join(lines),
+                 ["audit", "cleanup"])
+
+
+def main():
+    status = load_json(STATUS, {})
+    if not status.get("audit_complete"):
+        audit()
+    else:
+        cleanup()
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        traceback.print_exc()
+        report.issue(f"Archive audit {now_ist():%d %b} FAILED", "```\n" + traceback.format_exc()[-5000:] + "\n```",
+                     ["audit", "error"])
+        sys.exit(1)
