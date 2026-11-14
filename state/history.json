@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "topic": "Reserve Bank of India imposes monetary penalty on One Mobikwik Systems Limited",
+    "title": "RBI Penalty on MobiKwik: Rs 9.00 Lakh Fine Over PPI and Fraud Lapses",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "1792730932551988242",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1792730932551988242",
+    "labels": [
+      "fintech",
+      "RBI",
+      "Regulatory Compliance",
+      "One Mobikwik Systems Limited"
+    ],
+    "score": 12.44,
+    "outlets": [
+      "GN:ETLegalWorld.com",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "time": "2026-11-15T01:25:27.778897+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a127e802b5f05036146fed7b8c1c4236028bc087/2026/11/rbi-penalty-one-mobikwik-systems-ppi-150125.jpg",
+    "problems": [],
+    "model": "gemini-flash-latest"
+  }
+]
