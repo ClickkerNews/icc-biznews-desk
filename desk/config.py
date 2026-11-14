@@ -1,0 +1,74 @@
+"""Settings for the ICC BizNews Desk robot. Change values here, not in the code."""
+import os
+
+BLOG_ID = "5309869344449401587"
+SITE = "https://www.iccbiznews.com"
+SC_PROPERTY = "sc-domain:iccbiznews.com"
+
+# How many stories each scheduled run publishes (2 runs a day -> 2 stories/day).
+STORIES_PER_RUN = int(os.getenv("STORIES_PER_RUN", "1"))
+
+# "publish" = go live automatically; "draft" = save as draft only (test mode).
+MODE = os.getenv("DESK_MODE", "publish").strip().lower()
+
+# Kill switch: set the GitHub repository variable DESK_PAUSED to "true" to stop posting.
+PAUSED = os.getenv("DESK_PAUSED", "false").strip().lower() == "true"
+
+GEMINI_MODELS = [m for m in os.getenv(
+    "GEMINI_MODELS", "gemini-2.5-flash,gemini-flash-latest,gemini-2.0-flash").split(",") if m]
+
+# Score a story must reach to also get the homepage "Top Story" label.
+TOP_STORY_MIN_SCORE = float(os.getenv("TOP_STORY_MIN_SCORE", "6"))
+
+# Section labels used by the homepage blocks (must match existing Blogger labels).
+SECTION_LABELS = ["banking", "NBFC", "fintech", "insurance", "IRDAI", "RBI",
+                  "Regulatory Compliance", "Indian stock market", "Indian economy", "mutual funds"]
+
+# Publisher RSS feeds used to find what is moving right now (outlet count = momentum).
+NEWS_FEEDS = {
+    "Economic Times BFSI": "https://economictimes.indiatimes.com/industry/banking/finance/rssfeeds/13358259.cms",
+    "Economic Times Markets": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms",
+    "Livemint Money": "https://www.livemint.com/rss/money",
+    "Livemint Markets": "https://www.livemint.com/rss/markets",
+    "Livemint Companies": "https://www.livemint.com/rss/companies",
+    "Business Standard Finance": "https://www.business-standard.com/rss/finance-103.rss",
+    "Business Standard Markets": "https://www.business-standard.com/rss/markets-106.rss",
+    "BusinessLine Money & Banking": "https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss",
+    "BusinessLine Markets": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
+    "Moneycontrol Business": "https://www.moneycontrol.com/rss/business.xml",
+    "Financial Express Banking": "https://www.financialexpress.com/about/banking-finance/feed/",
+    "NDTV Profit": "https://feeds.feedburner.com/ndtvprofit-latest",
+}
+
+# Official sources: a story backed by one of these gets a big boost and is used as the primary fact source.
+OFFICIAL_FEEDS = {
+    "RBI press releases": "https://www.rbi.org.in/pressreleases_rss.xml",
+    "RBI notifications": "https://www.rbi.org.in/notifications_rss.xml",
+    "SEBI": "https://www.sebi.gov.in/sebirss.xml",
+    "PIB Finance": "https://www.pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3",
+}
+
+GOOGLE_NEWS_QUERIES = ["RBI", "SEBI", "IRDAI", "NBFC", "UPI NPCI", "bank results India",
+                       "insurance India", "mutual fund India", "fintech India", "Sensex Nifty"]
+
+TRENDS_RSS = "https://trends.google.com/trending/rss?geo=IN"
+
+# Words that make a topic relevant to an Indian BFSI audience (weight).
+BFSI_TERMS = {
+    "rbi": 3, "repo": 3, "sebi": 3, "irdai": 3, "npci": 3, "upi": 3, "nbfc": 3, "bank": 2, "banks": 2,
+    "banking": 2, "lender": 2, "loan": 2, "loans": 2, "credit": 2, "deposit": 2, "deposits": 2, "npa": 3,
+    "insurance": 2, "insurer": 2, "premium": 2, "mutual fund": 2, "sip": 2, "amc": 2, "fintech": 2,
+    "payments": 2, "ipo": 1, "sensex": 1, "nifty": 1, "inflation": 2, "gdp": 2, "rupee": 1, "bond": 1,
+    "yield": 1, "q2": 1, "q3": 1, "q4": 1, "q1": 1, "profit": 1, "nii": 3, "nim": 3, "gst": 1,
+    "microfinance": 3, "gold loan": 3, "home loan": 2, "hdfc": 1, "sbi": 2, "icici": 1, "axis": 1,
+    "kotak": 1, "lic": 2, "pension": 2, "pfrda": 3, "ibc": 3, "nclt": 2, "rbi governor": 3,
+}
+NEGATIVE_TERMS = ["cricket", "bollywood", "movie", "film", "celebrity", "horoscope", "football",
+                  "election rally", "murder", "crime", "weather"]
+
+HTTP_HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; ICCBizNewsDesk/1.0; +https://www.iccbiznews.com)"}
+
+MEDIA_DIR = "media"
+STATE_FILE = "state/history.json"
+GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ClickkerNews/icc-biznews-desk")
+MEDIA_BRANCH = os.getenv("GITHUB_REF_NAME", "main")
