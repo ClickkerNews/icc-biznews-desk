@@ -80,17 +80,21 @@ def collect(google):
             "queries": own_queries(google)}
 
 
+GENERIC = {"bank", "banks", "india", "indian", "rate", "rates", "loan", "loans", "news", "today", "2026", "2025",
+           "money", "share", "shares", "price", "list", "latest", "reserve", "check", "online", "apply"}
+
+
 def demand_score(text, sig):
     """0..~4: how much search demand this topic text shows across the signals."""
     low = text.lower()
-    words = {w for w in re.findall(r"[a-z0-9]{4,}", low)}
+    words = {w for w in re.findall(r"[a-z0-9]{4,}", low)} - GENERIC
     score, hits = 0.0, []
     for t in sig.get("trends", []):
         term = t["term"]
         if term and (term in low or (len(term.split()) == 1 and term in words)):
             score += 1.5
             hits.append("trend:" + term)
-    ac = [s for s in sig.get("autocomplete", []) if len(set(s.split()) & words) >= 2]
+    ac = [s for s in sig.get("autocomplete", []) if len((set(s.split()) - GENERIC) & words) >= 2]
     if ac:
         score += min(1.0, 0.25 * len(ac))
         hits.append("search:" + ac[0])
@@ -98,7 +102,7 @@ def demand_score(text, sig):
     if rd:
         score += min(1.0, 0.3 * len(rd))
         hits.append("reddit")
-    q = [s for s in sig.get("queries", []) if len(set(s.split()) & words) >= 2]
+    q = [s for s in sig.get("queries", []) if len((set(s.split()) - GENERIC) & words) >= 2]
     if q:
         score += 0.5
         hits.append("our-searchers:" + q[0])
