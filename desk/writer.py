@@ -167,8 +167,14 @@ def write_story(topic, sources):
         m = m.strip()
         if m and m not in models:
             models.append(m)
+    gemini_start = time.time()
     for model in models[:4]:
+        if time.time() - gemini_start > 300:  # Gemini gets 5 minutes in total, then the backup writes
+            log("Gemini time budget used up")
+            break
         for attempt in range(2):
+            if time.time() - gemini_start > 300:
+                break
             try:
                 story = _call(model.strip(), prompt, key)
                 story["model"] = model.strip()
