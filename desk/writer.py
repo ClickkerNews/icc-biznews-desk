@@ -100,12 +100,12 @@ def write_story(topic, sources):
     prompt = PROMPT.format(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS), sources=src_txt)
     last = None
     models = []
-    for m in config.GEMINI_MODELS + available_models(key) + ["gemini-flash-latest"]:
+    for m in config.GEMINI_MODELS + ["gemini-flash-latest"] + available_models(key):
         m = m.strip()
         if m and m not in models:
             models.append(m)
-    for model in models[:5]:
-        for attempt in range(3):
+    for model in models[:6]:
+        for attempt in range(2):
             try:
                 story = _call(model.strip(), prompt, key)
                 story["model"] = model.strip()
@@ -116,5 +116,5 @@ def write_story(topic, sources):
                 log(f"gemini {model} attempt {attempt + 1} failed: {e}")
                 if "404" in str(e):
                     break  # model name retired: try the next one straight away
-                time.sleep(20 * (attempt + 1))
+                time.sleep(15)
     raise RuntimeError(f"Gemini failed: {last}")
