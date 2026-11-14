@@ -1,0 +1,124 @@
+"""Turn the structured story into Blogger HTML in the ICC BizNews house style."""
+import html as H
+import re
+
+from .util import tokens, jaccard
+
+ALLOWED = re.compile(r"</?(strong|em|b|i)>", re.I)
+
+
+def clean(text):
+    """Escape everything except a few inline tags."""
+    text = text or ""
+    keep = {}
+    def stash(m):
+        k = f"\x00{len(keep)}\x00"
+        keep[k] = m.group(0).lower()
+        return k
+    text = ALLOWED.sub(stash, text)
+    text = H.escape(text, quote=False)
+    for k, v in keep.items():
+        text = text.replace(k, v)
+    return text
+
+
+def glossary_map(pages):
+    terms = []
+    for p in pages:
+        t = p.get("title", "")
+        url = p.get("url", "").replace("http://", "https://")
+        if "/p/" not in url or t.lower() in {"about us", "contact us", "privacy policy", "disclaimer"}:
+            continue
+        m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", t)
+        if m:
+            full, acr = m.group(1).strip(), m.group(2).strip()
+            if len(full) > 3:
+                terms.append((full, url, False))
+            if 2 < len(acr) <= 8 and acr.isupper():
+                terms.append((acr, url, True))
+        elif 3 < len(t) <= 40:
+            terms.append((t, url, False))
+    terms.sort(key=lambda x: -len(x[0]))
+    return terms
+
+
+def link_terms(paragraphs, terms, limit=4):
+    used, n = set(), 0
+    out = []
+    for para in paragraphs:
+        for term, url, case in terms:
+            if n >= limit or url in used:
+                continue
+            flags = 0 if case else re.I
+            pat = re.compile(r"(?<![\w/>])(" + re.escape(term) + r")(?![\w<])", flags)
+            if pat.search(para) and "<a " not in para:
+                para = pat.sub(lambda m: f'<a href="{url}">{m.group(1)}</a>', para, count=1)
+                used.add(url)
+                n += 1
+        out.append(para)
+    return out
+
+
+def related(title, labels, posts, k=3):
+    tt = set(tokens(title)) | {l.lower() for l in labels}
+    scored = []
+    for p in posts:
+        s = jaccard(tt, set(tokens(p.get("title", ""))) | {l.lower() for l in p.get("labels", [])})
+        if s > 0.08:
+            scored.append((s, p))
+    scored.sort(key=lambda x: -x[0])
+    return [p for _, p in scored[:k]]
+
+
+def build_html(story, sources, image, terms, rel_posts, date_str):
+    title = story["titles"][story.get("best_title_index", 0)]
+    parts = []
+    if image and image.get("hosted_url"):
+        credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
+                       f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
+                       f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
+        if image.get("licence"):
+            credit_link += f" ({H.escape(image['licence'])})"
+        parts.append(
+            f'<div class="separator" style="clear:both;text-align:center"><img src="{image["hosted_url"]}" '
+            f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
+            f'style="max-width:100%;height:auto"></div>'
+            f'<p style="font-size:12px;color:#64748b;text-align:right;margin-top:4px">Photo: {credit_link}</p>')
+    parts.append(f'<p><strong>Synopsis:</strong> {clean(story.get("synopsis"))}</p>')
+
+    paras = [clean(story.get("lead"))]
+    body = []
+    for sec in story.get("sections", []):
+        body.append(("h2", clean(sec.get("heading"))))
+        for p in sec.get("paragraphs", []):
+            body.append(("p", clean(p)))
+        bl = [clean(b) for b in sec.get("bullets", []) if b]
+        if bl:
+            body.append(("ul", bl))
+    flat = paras + [x[1] for x in body if x[0] == "p"]
+    linked = iter(link_terms(flat, terms))
+    parts.append(f"<p>{next(linked)}</p>")
+    for kind, val in body:
+        if kind == "h2":
+            parts.append(f"<h2>{val}</h2>")
+        elif kind == "p":
+            parts.append(f"<p>{next(linked)}</p>")
+        else:
+            parts.append("<ul>" + "".join(f"<li>{b}</li>" for b in val) + "</ul>")
+    if story.get("what_it_means"):
+        parts.append("<h2>What it means for you</h2>")
+        parts.append(f"<p>{clean(story['what_it_means'])}</p>")
+    if story.get("faq"):
+        parts.append("<h2>Frequently asked questions</h2>")
+        for f in story["faq"]:
+            parts.append(f"<p><strong>{clean(f.get('q'))}</strong><br>{clean(f.get('a'))}</p>")
+    if rel_posts:
+        links = " &middot; ".join(f'<a href="{p["url"]}">{H.escape(p["title"])}</a>' for p in rel_posts)
+        parts.append(f"<p><strong>Read also:</strong> {links}</p>")
+    src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
+                    f'{H.escape(s["outlet"])}</a>' for s in sources)
+    parts.append(f'<p style="font-size:13px;color:#64748b"><em>Sources: {src}. Written by the ICC BizNews Desk '
+                 f'on {date_str}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
+                 f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
+                 f'information only and is not investment advice.</em></p>')
+    return "\n".join(parts)
