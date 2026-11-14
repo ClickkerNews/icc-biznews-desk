@@ -24,5 +24,34 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a127e802b5f05036146fed7b8c1c4236028bc087/2026/11/rbi-penalty-one-mobikwik-systems-ppi-150125.jpg",
     "problems": [],
     "model": "gemini-flash-latest"
+  },
+  {
+    "topic": "Mufin Green Finance gets RBI licence to offer forex, remittance services",
+    "title": "Mufin Green Secures RBI AD-II Forex Licence as Q2 Profit Hits Rs 15 Crore",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "2092051230067706926",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2092051230067706926",
+    "labels": [
+      "NBFC",
+      "RBI",
+      "Regulatory Compliance",
+      "Mufin Green Finance"
+    ],
+    "score": 11.72,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:BusinessLine",
+      "GN:India Business Trade",
+      "GN:The Economic Times",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "time": "2026-11-15T02:06:44.972225+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c4a7e593274545963de207d554930d4ae9ca763a/2026/11/mufin-green-finance-rbi-forex-licence-150206.jpg",
+    "problems": [],
+    "model": "gemini-3.6-flash"
   }
 ]
