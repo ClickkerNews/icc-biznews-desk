@@ -155,43 +155,87 @@ def _groq(prompt, key):
     raise RuntimeError(f"Groq failed: {last}")
 
 
-def write_story(topic, sources):
+_gemini_down = False  # once Gemini has failed in a run, later calls go straight to the backup
+
+
+def ask_json(prompt, short_prompt=None, budget=300):
+    """Ask Gemini (free) for a JSON answer; fall back to Groq (free) if Google is busy."""
+    global _gemini_down
     key = need_env("GEMINI_API_KEY")
-    src_txt = "\n\n".join(
-        f"[{i}] {s['outlet']}{' (OFFICIAL)' if s['official'] else ''} | {s['title']} | {s['url']}\n{s['text']}"
-        for i, s in enumerate(sources))
-    prompt = PROMPT.format(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS), sources=src_txt)
     last = None
-    models = []
-    for m in config.GEMINI_MODELS + ["gemini-flash-latest"] + available_models(key):
-        m = m.strip()
-        if m and m not in models:
-            models.append(m)
-    gemini_start = time.time()
-    for model in models[:4]:
-        if time.time() - gemini_start > 300:  # Gemini gets 5 minutes in total, then the backup writes
-            log("Gemini time budget used up")
-            break
-        for attempt in range(2):
-            if time.time() - gemini_start > 300:
+    if not _gemini_down:
+        models = []
+        for m in config.GEMINI_MODELS + ["gemini-flash-latest"] + available_models(key):
+            m = m.strip()
+            if m and m not in models:
+                models.append(m)
+        start = time.time()
+        for model in models[:4]:
+            if time.time() - start > budget:  # Gemini gets a time budget, then the backup writes
+                log("Gemini time budget used up")
                 break
-            try:
-                story = _call(model.strip(), prompt, key)
-                story["model"] = model.strip()
-                log(f"draft written with {model}")
-                return story
-            except Exception as e:
-                last = e
-                log(f"gemini {model} attempt {attempt + 1} failed: {e}")
-                if "404" in str(e):
-                    break  # model name retired: try the next one straight away
-                time.sleep(15)
+            for attempt in range(2):
+                if time.time() - start > budget:
+                    break
+                try:
+                    out = _call(model, prompt, key)
+                    out["model"] = model
+                    return out
+                except Exception as e:
+                    last = e
+                    log(f"gemini {model} attempt {attempt + 1} failed: {e}")
+                    if "404" in str(e):
+                        break  # model name retired: try the next one straight away
+                    time.sleep(15)
+        _gemini_down = True
     groq_key = os.getenv("GROQ_API_KEY", "").strip()
     if groq_key:
-        log("Gemini unavailable, switching to the Groq backup")
-        short = "\n\n".join(  # Groq's free tier accepts smaller requests: trim each source
-            f"[{i}] {s['outlet']}{' (OFFICIAL)' if s['official'] else ''} | {s['title']} | {s['url']}\n{s['text'][:3500]}"
-            for i, s in enumerate(sources))
-        return _groq(PROMPT.format(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS),
-                                   sources=short), groq_key)
+        log("using the Groq backup")
+        return _groq(short_prompt or prompt, groq_key)
     raise RuntimeError(f"Gemini failed: {last}")
+
+
+def _sources_text(sources, limit=None):
+    return "\n\n".join(
+        f"[{i}] {s['outlet']}{' (OFFICIAL)' if s['official'] else ''} | {s['title']} | {s['url']}\n"
+        f"{s['text'][:limit] if limit else s['text']}" for i, s in enumerate(sources))
+
+
+def write_story(topic, sources):
+    fill = dict(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS))
+    story = ask_json(PROMPT.format(sources=_sources_text(sources), **fill),
+                     PROMPT.format(sources=_sources_text(sources, 3500), **fill))
+    log(f"draft written with {story.get('model')}")
+    return story
+
+
+FIX_PROMPT = """You are the copy editor at ICC BizNews. Below is a draft story (JSON) and the SOURCES it must be
+based on. Fix ONLY these problems and return the full corrected story in exactly the same JSON shape:
+
+PROBLEMS
+{problems}
+
+RULES
+- A number that is not in the SOURCES must be removed or replaced by the exact figure from the SOURCES.
+  Never keep or invent an unsupported figure. Update "facts" to match.
+- Passages too close to the source wording must be rewritten in fresh words with the same meaning.
+- Headline options: 55-75 characters. Description: 120-150 characters, one sentence.
+- Keep everything else unchanged.
+
+DRAFT
+{draft}
+
+SOURCES
+{sources}
+"""
+
+
+def revise(story, problems, sources):
+    keep = {k: story[k] for k in story if k not in ("model", "copied_ratio")}
+    draft = json.dumps(keep, ensure_ascii=False)
+    fixed = ask_json(FIX_PROMPT.format(problems="\n".join("- " + p for p in problems), draft=draft,
+                                       sources=_sources_text(sources)),
+                     FIX_PROMPT.format(problems="\n".join("- " + p for p in problems), draft=draft,
+                                       sources=_sources_text(sources, 3000)), budget=180)
+    log(f"story revised with {fixed.get('model')}")
+    return fixed
