@@ -190,6 +190,41 @@
     "signals": [],
     "time": "2026-11-15T13:28:46.678845+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
-    "model": "gemini-flash-latest"
+    "model": "gemini-flash-latest",
+    "index": "URL is unknown to Google"
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi to issue AI guidelines for capital markets soon, focus on investor protection and human oversight",
+    "title": "SEBI to unveil 2026 AI guidelines for Indian markets, protecting investors",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-ai-guidelines-capital-markets-2026.html",
+    "post_id": "4076113699069850195",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4076113699069850195",
+    "labels": [
+      "Regulatory Compliance",
+      "Indian stock market",
+      "fintech",
+      "cybersecurity",
+      "quantum computing"
+    ],
+    "section": "Indian stock market",
+    "score": 12.33,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Livemint",
+      "GN:Storyboard18",
+      "GN:The Times of India",
+      "GN:Times Now",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi chairman"
+    ],
+    "time": "2026-11-15T22:05:07.876578+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26826811c090e6a933f017db6a61af85252d2a36/2026/11/sebi-ai-guidelines-capital-markets-2026-152205.jpg",
+    "model": "groq:qwen/qwen3.8-27b"
   }
 ]
