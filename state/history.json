@@ -150,7 +150,8 @@
     "signals": [],
     "time": "2026-11-15T04:02:50.008419+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@301803fd640295976080338a6afbdeb4fbc87aaa/2026/11/rbi-imposes-penalty-one-mobikwik-systems-150402.jpg",
-    "model": "groq:openai/gpt-oss-120b"
+    "model": "groq:openai/gpt-oss-120b",
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -159,5 +160,36 @@
     "title": "Prepaid Payment Instrument (PPI)",
     "url": "https://www.iccbiznews.com/p/prepaid-payment-instrument-ppi.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Bank holidays next week: SBI, HDFC, ICICI branches to closed on three days from 16-22 November? Check RBI calendar",
+    "title": "Bank holidays: SBI, HDFC Bank branches closed on 3 days between 16-22 Nov",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/bank-holidays-rbi-sbi-hdfc-branch.html",
+    "post_id": "9084655436974575980",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9084655436974575980",
+    "labels": [
+      "banking",
+      "RBI",
+      "Regulatory Compliance",
+      "HDFC Bank",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 12.88,
+    "outlets": [
+      "GN:CNBC TV18",
+      "GN:ET Now",
+      "GN:Livemint",
+      "GN:TradingView",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-15T13:28:46.678845+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
+    "model": "gemini-flash-latest"
   }
 ]
