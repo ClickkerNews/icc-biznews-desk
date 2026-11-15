@@ -191,7 +191,7 @@
     "time": "2026-11-15T13:28:46.678845+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
     "model": "gemini-flash-latest",
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -225,6 +225,49 @@
     ],
     "time": "2026-11-15T22:05:07.876578+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26826811c090e6a933f017db6a61af85252d2a36/2026/11/sebi-ai-guidelines-capital-markets-2026-152205.jpg",
-    "model": "groq:qwen/qwen3.8-27b"
+    "model": "groq:qwen/qwen3.8-27b",
+    "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI to issue AI norms for capital markets, safeguard investor interests: Pandey",
+    "title": "SEBI AI Guidelines Planned Soon to Protect Market Investors",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-ai-norms-capital-markets-pandey.html",
+    "post_id": "3498221423871139987",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3498221423871139987",
+    "labels": [
+      "Regulatory Compliance",
+      "Indian stock market",
+      "fintech",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 9.43,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:India.com",
+      "GN:Storyboard18",
+      "GN:The Hawk",
+      "GN:The Hindu"
+    ],
+    "official": false,
+    "trend": true,
+    "signals": [
+      "trend:up",
+      "search:sebi chairman"
+    ],
+    "time": "2026-11-16T03:25:01.710400+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
+    "model": "gemini-flash-latest"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-16T03:27:27.865578+05:30",
+    "action": "new",
+    "title": "Financial Incident Reporting Exchange Template (FIRE)",
+    "url": "https://www.iccbiznews.com/p/fire-reporting-template-sebi.html",
+    "category": "Fintech & Cyber"
   }
 ]
