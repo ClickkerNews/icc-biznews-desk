@@ -188,7 +188,7 @@
     "time": "2026-11-15T13:28:46.678845+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
     "model": "gemini-flash-latest",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -256,7 +256,7 @@
     "time": "2026-11-16T03:25:01.710400+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
     "model": "gemini-flash-latest",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -312,8 +312,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4302876349410745631",
     "labels": [
       "fintech",
-      "payment systems",
       "financial inclusion",
+      "payment systems",
       "Top Story"
     ],
     "section": "fintech",
@@ -327,6 +327,41 @@
     "signals": [],
     "time": "2026-11-16T14:15:35.374222+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Commercial Banks – Forthcoming Instructions) Second Amendment Directions, 2026",
+    "title": "Reserve Bank of India sets 4% leverage ratio for D‑SIBs in 2026 amendment",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-amendment-leverage-ratio-2026.html",
+    "post_id": "617751701877122378",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/617751701877122378",
+    "labels": [
+      "RBI",
+      "leverage ratio",
+      "operational risk"
+    ],
+    "section": "RBI",
+    "score": 5.31,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-16T15:27:08.893561+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
     "model": "groq:qwen/qwen3.8-27b"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-16T15:27:20.262501+05:30",
+    "action": "new",
+    "title": "Common Equity Tier 1 (CET1)",
+    "url": "https://www.iccbiznews.com/p/cet1-capital-adequacy-ratio-banks.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
