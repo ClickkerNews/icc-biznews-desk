@@ -260,7 +260,8 @@
     ],
     "time": "2026-11-16T03:25:01.710400+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
-    "model": "gemini-flash-latest"
+    "model": "gemini-flash-latest",
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -269,5 +270,40 @@
     "title": "Financial Incident Reporting Exchange Template (FIRE)",
     "url": "https://www.iccbiznews.com/p/fire-reporting-template-sebi.html",
     "category": "Fintech & Cyber"
+  },
+  {
+    "kind": "story",
+    "topic": "Money Market Operations as on November 15, 2026",
+    "title": "Money Market Operations on 15 Nov 2026: RBI Absorbs Rs 1,37,219 crore Liquidity",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "9203874658923525677",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9203874658923525677",
+    "labels": [
+      "banking",
+      "liquidity management",
+      "money market"
+    ],
+    "section": "banking",
+    "score": 7.41,
+    "outlets": [
+      "GN:Traders Union",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-16T13:58:10.220259+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@37edd9e32f5f094853d585db708ce5caaa8d33db/2026/11/rbi-money-market-liquidity-november-2026-161358.jpg",
+    "model": "groq:qwen/qwen3.8-27b"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-16T13:58:19.197388+05:30",
+    "action": "draft",
+    "title": "Marginal Standing Facility (MSF)",
+    "url": "https://www.iccbiznews.com/",
+    "page_id": "522277409219821445",
+    "category": "Regulators"
   }
 ]
