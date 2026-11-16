@@ -39,7 +39,6 @@ NEWS_FEEDS = {
     "BusinessLine Money & Banking": "https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss",
     "BusinessLine Markets": "https://www.thehindubusinessline.com/markets/feeder/default.rss",
     "Moneycontrol Business": "https://www.moneycontrol.com/rss/business.xml",
-    "Financial Express Banking": "https://www.financialexpress.com/about/banking-finance/feed/",
     "NDTV Profit": "https://feeds.feedburner.com/ndtvprofit-latest",
 }
 
@@ -67,7 +66,14 @@ BFSI_TERMS = {
     "kotak": 1, "lic": 2, "pension": 2, "pfrda": 3, "ibc": 3, "nclt": 2, "rbi governor": 3,
 }
 NEGATIVE_TERMS = ["cricket", "bollywood", "movie", "film", "celebrity", "horoscope", "football",
-                  "election rally", "murder", "crime", "weather"]
+                  "election rally", "murder", "crime", "weather",
+                  # routine RBI/SEBI notices that are not news for readers
+                  "money market operations", "uapa", "sanctions list", "auction result", "auction of",
+                  "treasury bills", "t-bills", "weekly statistical supplement", "reserve money for the week",
+                  "lending and deposit rates of scheduled", "cut-off", "underwriting auction", "state government securities",
+                  "variable rate repo", "variable rate reverse repo", "vrr auction", "vrrr auction",
+                  "certificates of registration", "directions under section 35a", "foreign exchange turnover",
+                  "sovereign gold bond scheme - premature redemption price"]
 
 HTTP_HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "

@@ -76,8 +76,8 @@ def own_queries(google):
 
 
 def collect(google):
-    return {"trends": trends_business(), "autocomplete": autocomplete(), "reddit": reddit_hot(),
-            "queries": own_queries(google)}
+    # Google Trends (India) is mostly cricket and regional news, and Reddit blocks GitHub; both are skipped.
+    return {"trends": [], "autocomplete": autocomplete(), "reddit": [], "queries": own_queries(google)}
 
 
 GENERIC = {"bank", "banks", "india", "indian", "rate", "rates", "loan", "loans", "news", "today", "2026", "2025",
@@ -96,7 +96,7 @@ def demand_score(text, sig):
             hits.append("trend:" + term)
     ac = [s for s in sig.get("autocomplete", []) if len((set(s.split()) - GENERIC) & words) >= 2]
     if ac:
-        score += min(1.0, 0.25 * len(ac))
+        score += min(2.0, 0.5 * len(ac))
         hits.append("search:" + ac[0])
     rd = [p for p in sig.get("reddit", []) if len(set(re.findall(r"[a-z0-9]{4,}", p["title"])) & words) >= 2]
     if rd:
@@ -104,6 +104,6 @@ def demand_score(text, sig):
         hits.append("reddit")
     q = [s for s in sig.get("queries", []) if len((set(s.split()) - GENERIC) & words) >= 2]
     if q:
-        score += 0.5
+        score += min(1.5, 0.5 * len(q))
         hits.append("our-searchers:" + q[0])
     return score, hits

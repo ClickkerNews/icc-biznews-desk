@@ -1,6 +1,8 @@
 """Blogger and Search Console API calls (OAuth refresh token from GitHub Secrets)."""
 import urllib.parse
 
+import time
+
 import requests
 
 from . import config
@@ -9,9 +11,13 @@ from .util import log, need_env
 _token = None
 
 
-def token():
-    global _token
-    if _token:
+_token_time = 0
+
+
+def token(force=False):
+    global _token, _token_time
+    import time
+    if _token and not force and time.time() - _token_time < 45 * 60:  # Google tokens last 60 minutes
         return _token
     r = requests.post("https://oauth2.googleapis.com/token", timeout=30, data={
         "client_id": need_env("GOOGLE_CLIENT_ID"), "client_secret": need_env("GOOGLE_CLIENT_SECRET"),
@@ -20,6 +26,7 @@ def token():
         log(f"Google sign-in failed: {r.text[:300]}")
         r.raise_for_status()
     _token = r.json()["access_token"]
+    _token_time = time.time()
     return _token
 
 
@@ -192,8 +199,12 @@ def search_analytics(days, dimensions, limit=1000, start=None, end=None):
 
 def inspect_full(url):
     """Read-only URL Inspection (Google allows 2,000 a day per property)."""
-    r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=_h(),
-                      json={"inspectionUrl": url, "siteUrl": config.SC_PROPERTY}, timeout=30)
+    for attempt in range(2):
+        r = requests.post("https://searchconsole.googleapis.com/v1/urlInspection/index:inspect", headers=_h(),
+                          json={"inspectionUrl": url, "siteUrl": config.SC_PROPERTY}, timeout=30)
+        if r.status_code != 401:
+            break
+        token(force=True)
     if r.status_code == 429:
         raise RuntimeError("inspection quota reached")
     r.raise_for_status()

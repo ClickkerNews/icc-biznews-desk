@@ -32,7 +32,7 @@ INSPECTED = f"{DIR}/inspected.json"
 DONE = f"{DIR}/done.json"
 STATUS = f"{DIR}/status.json"
 INSPECT_PER_DAY = 1900
-LIMITS = {"remove": 300, "merge": 100, "fix": 20, "rewrite": 4}
+LIMITS = {"remove": 300, "merge": 100, "fix": 40, "rewrite": 4}
 OWN_IMAGE_HOSTS = ("blogger.googleusercontent.com", "bp.blogspot.com", "blogspot.com", "iccbiznews.com",
                    "cdn.jsdelivr.net/gh/clickkernews", "googleusercontent.com")
 KNOWN_BACKLINKS = {  # from Search Console > Links (14 Nov 2026)
@@ -76,20 +76,29 @@ def audit():
     inspected = load_json(INSPECTED, {})
     todo = [p for p in posts if _path(p["url"]) not in inspected and sc.get(_path(p["url"]), {}).get("impressions", 0) == 0]
     log(f"to inspect: {len(todo)} (already {len(inspected)})")
-    n = 0
-    for p in todo:
-        if n >= INSPECT_PER_DAY:
+    from concurrent.futures import ThreadPoolExecutor
+    started, n = time.time(), 0
+    batch = todo[:INSPECT_PER_DAY]
+    for i in range(0, len(batch), 60):  # 60 at a time, 6 in parallel: about 6x faster, well under 600/minute
+        if time.time() - started > 55 * 60:
+            log("time budget for inspections used up; the rest continue tomorrow")
             break
-        try:
-            inspected[_path(p["url"])] = google.inspect_full(p["url"])
-        except Exception as e:
-            log(f"inspection stopped: {e}")
-            break
-        n += 1
-        if n % 100 == 0:
-            save_json(INSPECTED, inspected)
+        chunk = batch[i:i + 60]
+        with ThreadPoolExecutor(6) as ex:
+            results = list(ex.map(lambda p: _safe_inspect(p["url"]), chunk))
+        stop = False
+        for p, res in zip(chunk, results):
+            if isinstance(res, Exception):
+                log(f"inspection stopped: {res}")
+                stop = True
+                continue
+            inspected[_path(p["url"])] = res
+            n += 1
+        save_json(INSPECTED, inspected)
+        if n and n % 300 < 60:
             log(f"inspected {n}")
-        time.sleep(0.12)  # stay well under 600 per minute
+        if stop:
+            break
     save_json(INSPECTED, inspected)
     remaining = len([p for p in posts if _path(p["url"]) not in inspected
                      and sc.get(_path(p["url"]), {}).get("impressions", 0) == 0])
@@ -110,6 +119,13 @@ def audit():
     else:
         log(f"audit progress: {remaining} posts still to inspect; counts so far {counts}")
     return rows
+
+
+def _safe_inspect(url):
+    try:
+        return google.inspect_full(url)
+    except Exception as e:
+        return e
 
 
 def classify(posts, sc, inspected):
@@ -151,6 +167,8 @@ def classify(posts, sc, inspected):
             r["reason"] = "brings search traffic or links" if valuable else "indexed and on-topic"
             if r["foreign_images"]:
                 r["reason"] += f"; replace {r['foreign_images']} image(s) taken from other websites"
+        elif r["coverage"] == "not checked yet":
+            r["action"], r["reason"] = "pending", "Google check not done yet; decided after the next audit run"
         elif r["relevance"] >= 6 and not TIME_BOUND.search(r["title"]) and r["words"] >= 150:
             r["action"], r["reason"] = "rewrite", "evergreen BFSI topic, not indexed: rewrite at the same URL"
         else:
@@ -233,13 +251,31 @@ def audit_email(rows, counts):
 # ---------------- cleanup ----------------
 REWRITE = """Rewrite this old ICC BizNews article as an evergreen explainer for Indian BFSI readers.
 Use ONLY facts in the OLD ARTICLE. Where facts are time-bound, say "as of {date}". Original wording only.
-Return JSON {{"html": "the article body as simple HTML: <p>, <h2>, <ul><li>, <strong>; 400-700 words; end with
-<h2>Frequently asked questions</h2> and 3 Q&As", "description": "120-150 characters"}}
+Return JSON {{"synopsis": "2 sentences summing up the article",
+"html": "the article body as simple HTML: <p>, <h2>, <ul><li>, <strong>; 400-700 words; NO FAQ here",
+"faq": [{{"q": "question", "a": "answer"}}, {{"q": "", "a": ""}}, {{"q": "", "a": ""}}],
+"description": "120-150 characters"}}
 
 OLD ARTICLE (published {date})
 TITLE: {title}
 {text}
 """
+
+
+def _house_layout(body, synopsis, faq, footer):
+    """Same look as new stories: synopsis box, spaced paragraphs, FAQ cards."""
+    from .builder import S_SYN, S_FAQ, S_SMALL, clean, style_html
+    parts = []
+    if synopsis:
+        parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(synopsis)}</p>')
+    parts.append(body)
+    faq = [f for f in (faq or []) if f.get("q") and f.get("a")]
+    if faq:
+        parts.append("<h2>Frequently asked questions</h2>")
+        parts += [f'<div style="{S_FAQ}"><strong>{clean(f["q"])}</strong><div style="margin-top:6px">'
+                  f'{clean(f["a"])}</div></div>' for f in faq]
+    parts.append(f'<p style="{S_SMALL}"><em>{footer}</em></p>')
+    return style_html("\n".join(parts))
 
 
 def fix_images(post):
@@ -288,11 +324,16 @@ def cleanup():
             elif act == "fix":
                 post = google.get_post(r["post_id"])
                 html, n = fix_images(post)
-                labels = list(post.get("labels", []) or [])
-                sec = section_of(post.get("title", "") + " " + " ".join(labels))
-                if sec in config.SECTION_LABELS and sec not in labels:
-                    labels.append(sec)
-                if n or labels != (post.get("labels") or []):
+                from .builder import style_html
+                from .main import fix_labels
+                html = style_html(html)  # paragraph and heading spacing, like new stories
+                old = list(post.get("labels", []) or [])
+                have = [l for l in old if l in config.SECTION_LABELS]
+                sec = have[0] if have else section_of(post.get("title", "") + " " + " ".join(old))
+                labels = fix_labels([l for l in old if l != "Top Story"], sec)  # one homepage section only
+                if "Top Story" in old:
+                    labels.append("Top Story")
+                if html != post.get("content") or labels != old:
                     google.update_post(r["post_id"], content=html, labels=labels)
                 log_lines.append(f"- fixed: [{r['title']}]({r['url']}) ({n} image(s) replaced)")
             elif act == "rewrite":
@@ -302,8 +343,9 @@ def cleanup():
                 body = out.get("html", "")
                 if len(_text(body).split()) < 300:
                     raise RuntimeError("rewrite too short")
-                body += (f'<p style="font-size:13px;color:#64748b"><em>Originally published {r["published"]}; '
-                         f'updated {now_ist():%d %B %Y} by the ICC BizNews Desk.</em></p>')
+                body = _house_layout(body, out.get("synopsis"), out.get("faq"),
+                                     f'Originally published {r["published"]}; updated {now_ist():%d %B %Y} '
+                                     f'by the ICC BizNews Desk.')
                 html, _ = fix_images({"content": body, "title": post["title"], "id": post["id"],
                                       "labels": post.get("labels")})
                 google.update_post(r["post_id"], content=html)

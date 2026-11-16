@@ -65,7 +65,7 @@ def _call(model, prompt, key):
 
     def post():
         return requests.post(url, params={"key": key, "alt": "sse"}, json=body, stream=True,
-                             timeout=(20, 120))  # 120 s of silence = give up; slow but steady is fine
+                             timeout=(20, 60))  # 60 s of silence = give up
     r = post()
     if r.status_code == 400 and "thinking" in r.text.lower():  # model does not accept a thinking budget
         gen.pop("thinkingConfig")
@@ -168,12 +168,19 @@ _gemini_down = False  # once Gemini has failed in a run, later calls go straight
 _good_model = None    # the Gemini model that worked last in this run is tried first
 
 
-def ask_json(prompt, short_prompt=None, budget=300):
-    """Ask Gemini (free) for a JSON answer; fall back to Groq (free) if Google is busy."""
+def ask_json(prompt, short_prompt=None, budget=150):
+    """Ask Groq (free, fast) for a JSON answer; fall back to Gemini (free) if Groq fails."""
     global _gemini_down, _good_model
-    key = need_env("GEMINI_API_KEY")
     last = None
-    if not _gemini_down:
+    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    if groq_key:
+        try:
+            return _groq(short_prompt or prompt, groq_key)
+        except Exception as e:
+            last = e
+            log(f"groq failed, trying Gemini: {e}")
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if key and not _gemini_down:
         models = []
         for m in ([_good_model] if _good_model else []) + config.GEMINI_MODELS + ["gemini-flash-latest"] + \
                 available_models(key):
@@ -200,11 +207,7 @@ def ask_json(prompt, short_prompt=None, budget=300):
                         break  # retired or out of free quota: try the next model straight away
                     time.sleep(10)
         _gemini_down = True
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
-    if groq_key:
-        log("using the Groq backup")
-        return _groq(short_prompt or prompt, groq_key)
-    raise RuntimeError(f"Gemini failed: {last}")
+    raise RuntimeError(f"both writers failed: {last}")
 
 
 def _sources_text(sources, limit=None):
