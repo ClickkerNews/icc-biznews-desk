@@ -256,7 +256,7 @@
     "time": "2026-11-16T03:25:01.710400+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
     "model": "gemini-flash-latest",
-    "index": "URL is unknown to Google",
+    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
     "tidy": 1
   },
   {
@@ -328,7 +328,7 @@
     "time": "2026-11-16T14:15:35.374222+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
     "tidy": 1
   },
   {
@@ -354,7 +354,9 @@
     "signals": [],
     "time": "2026-11-16T15:27:08.893561+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
-    "model": "groq:qwen/qwen3.8-27b"
+    "model": "groq:qwen/qwen3.8-27b",
+    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
+    "tidy": 1
   },
   {
     "kind": "glossary",
@@ -363,5 +365,36 @@
     "title": "Common Equity Tier 1 (CET1)",
     "url": "https://www.iccbiznews.com/p/cet1-capital-adequacy-ratio-banks.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi panel to review IPO, FPO and QIP rules, rationalise disclosure norms",
+    "title": "SEBI panel to review IPO, FPO and QIP rules to simplify capital raising",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-panel-ipo-fpo-qip-review.html",
+    "post_id": "3786284899701832729",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3786284899701832729",
+    "labels": [
+      "Indian stock market",
+      "SME listings",
+      "capital markets"
+    ],
+    "section": "Indian stock market",
+    "score": 15.69,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:CNBC TV18",
+      "GN:LinkedIn",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi grade a eligibility"
+    ],
+    "time": "2026-11-16T18:52:55.240036+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
+    "model": "groq:openai/gpt-oss-120b"
   }
 ]
