@@ -39,6 +39,9 @@ jobs:
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLEANUP_APPROVED: ${{ vars.CLEANUP_APPROVED }}
         run: python -m desk.audit
