@@ -132,8 +132,6 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8051816451226233916",
     "labels": [
       "fintech",
-      "RBI",
-      "Regulatory Compliance",
       "MobiKwik",
       "PPI",
       "Top Story"
@@ -151,7 +149,8 @@
     "time": "2026-11-15T04:02:50.008419+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@301803fd640295976080338a6afbdeb4fbc87aaa/2026/11/rbi-imposes-penalty-one-mobikwik-systems-150402.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "Discovered - currently not indexed"
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
   },
   {
     "kind": "glossary",
@@ -170,9 +169,7 @@
     "post_id": "9084655436974575980",
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9084655436974575980",
     "labels": [
-      "banking",
       "RBI",
-      "Regulatory Compliance",
       "HDFC Bank",
       "Top Story"
     ],
@@ -191,7 +188,8 @@
     "time": "2026-11-15T13:28:46.678845+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
     "model": "gemini-flash-latest",
-    "index": "Discovered - currently not indexed"
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
   },
   {
     "kind": "story",
@@ -202,9 +200,7 @@
     "post_id": "4076113699069850195",
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4076113699069850195",
     "labels": [
-      "Regulatory Compliance",
       "Indian stock market",
-      "fintech",
       "cybersecurity",
       "quantum computing"
     ],
@@ -226,7 +222,8 @@
     "time": "2026-11-15T22:05:07.876578+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26826811c090e6a933f017db6a61af85252d2a36/2026/11/sebi-ai-guidelines-capital-markets-2026-152205.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "Discovered - currently not indexed"
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
   },
   {
     "kind": "story",
@@ -237,9 +234,7 @@
     "post_id": "3498221423871139987",
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3498221423871139987",
     "labels": [
-      "Regulatory Compliance",
       "Indian stock market",
-      "fintech",
       "SEBI",
       "Top Story"
     ],
@@ -261,7 +256,8 @@
     "time": "2026-11-16T03:25:01.710400+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
     "model": "gemini-flash-latest",
-    "index": "Discovered - currently not indexed"
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
   },
   {
     "kind": "glossary",
@@ -305,5 +301,32 @@
     "url": "https://www.iccbiznews.com/",
     "page_id": "522277409219821445",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Domestic Money Transfer) Directions, 2026",
+    "title": "RBI 2026 DMT Directions cap cash payouts at ₹10,000 per transaction",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-domestic-money-transfer-directions.html",
+    "post_id": "4302876349410745631",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4302876349410745631",
+    "labels": [
+      "fintech",
+      "payment systems",
+      "financial inclusion",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 10.0,
+    "outlets": [
+      "GN:Adda247",
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-16T14:15:35.374222+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
+    "model": "groq:qwen/qwen3.8-27b"
   }
 ]
