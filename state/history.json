@@ -376,8 +376,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3786284899701832729",
     "labels": [
       "Indian stock market",
-      "SME listings",
-      "capital markets"
+      "capital markets",
+      "SME listings"
     ],
     "section": "Indian stock market",
     "score": 15.69,
@@ -395,6 +395,36 @@
     ],
     "time": "2026-11-16T18:52:55.240036+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
+    "tidy": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI reiterates listing mandate for Tata Sons, seeks compliance with norms",
+    "title": "RBI reiterates listing mandate for Tata Sons, cites Rs 2.01 trillion assets",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-tata-sons-listing-mandate.html",
+    "post_id": "2097378159094417252",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2097378159094417252",
+    "labels": [
+      "NBFC",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 12.85,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:The Indian Express"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-17T01:12:24.499997+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb237a3b5ac43e3a6e79a53e0c0018d1ff3b15a7/2026/11/rbi-tata-sons-listing-mandate-170112.jpg",
     "model": "groq:openai/gpt-oss-120b"
   }
 ]
