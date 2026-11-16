@@ -1,5 +1,10 @@
-"""Post the run report as a GitHub Issue (GitHub emails it and pushes it to the GitHub mobile app)."""
+"""Send every report by email (Gmail) and also keep a copy as a GitHub Issue."""
+import html as H
 import os
+import re
+import smtplib
+from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
 
 import requests
 
@@ -7,7 +12,48 @@ from . import config
 from .util import log
 
 
+def _md_to_html(md):
+    out = []
+    for line in md.splitlines():
+        t = H.escape(line)
+        t = re.sub(r"!\[[^\]]*\]\(([^)]+)\)", r'<img src="\1" style="max-width:560px;width:100%;border-radius:6px">', t)
+        t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
+        t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+        if t.startswith("### "):
+            t = f"<h3>{t[4:]}</h3>"
+        elif t.startswith("## "):
+            t = f"<h2>{t[3:]}</h2>"
+        elif t.startswith("- "):
+            t = f"&bull; {t[2:]}<br>"
+        elif t.strip():
+            t += "<br>"
+        out.append(t)
+    return '<div style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6">' + "\n".join(out) + "</div>"
+
+
+def email(title, body):
+    user, pw = os.getenv("GMAIL_USER", ""), os.getenv("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if not user or not pw:
+        log("email not set up (GMAIL_USER / GMAIL_APP_PASSWORD secrets missing)")
+        return False
+    to = os.getenv("REPORT_TO", "") or user
+    msg = MIMEMultipart("alternative")
+    msg["Subject"], msg["From"], msg["To"] = f"[ICC BizNews] {title}", f"ICC BizNews Desk <{user}>", to
+    msg.attach(MIMEText(body, "plain", "utf-8"))
+    msg.attach(MIMEText(_md_to_html(body), "html", "utf-8"))
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
+            s.login(user, pw)
+            s.sendmail(user, [a.strip() for a in to.split(",") if a.strip()], msg.as_string())
+        log("report emailed")
+        return True
+    except Exception as e:
+        log(f"email failed: {e}")
+        return False
+
+
 def issue(title, body, labels):
+    email(title, body)
     token = os.getenv("GITHUB_TOKEN", "")
     if not token:
         log("no GITHUB_TOKEN; report below\n" + body)
@@ -65,12 +111,14 @@ def story_report(entry, story, sources, image, problems, index_lines, gl=None):
 
 
 def daily_summary(history):
+    from datetime import timedelta
     from .util import now_ist
-    d = f"{now_ist():%Y-%m-%d}"
+    day = now_ist() - timedelta(hours=5)  # a late-starting 22:55 run (after midnight) still reports the right day
+    d = f"{day:%Y-%m-%d}"
     todays = [h for h in history if h.get("time", "").startswith(d)]
     stories = [h for h in todays if h.get("kind", "story") == "story"]
     gls = [h for h in todays if h.get("kind") == "glossary"]
-    lines = [f"## ICC BizNews Desk: {now_ist():%A %d %B %Y}", "",
+    lines = [f"## ICC BizNews Desk: {day:%A %d %B %Y}", "",
              f"**{len(stories)} stories** and **{len(gls)} glossary updates** today.", "", "### Stories"]
     for h in stories:
         lines.append(f"- [{h['title']}]({h.get('url') or h.get('edit_url')}) ({h.get('section')}, "
@@ -80,7 +128,7 @@ def daily_summary(history):
     idx = [h for h in history[-15:] if h.get("index")]
     if idx:
         lines += ["", "### Google indexing (recent stories)"] + [f"- {h['title']}: {h['index']}" for h in idx]
-    issue(f"Daily summary {now_ist():%d %b %Y}: {len(stories)} stories", "\n".join(lines), ["desk-summary"])
+    issue(f"Daily summary {day:%d %b %Y}: {len(stories)} stories", "\n".join(lines), ["desk-summary"])
 
 
 def weekly_search_report(google):

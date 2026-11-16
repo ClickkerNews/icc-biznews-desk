@@ -1,5 +1,8 @@
 """Find a real photo, crop it so faces stay in frame, add ICC BizNews branding, host it on GitHub."""
 import base64
+import hashlib
+import json
+import random
 import io
 import os
 import re
@@ -18,6 +21,27 @@ GOLD = (176, 138, 62)
 GOLD_ON_DARK = (201, 165, 92)
 IVORY = (247, 244, 238)
 FONT_DIR = os.getenv("FONT_DIR", "fonts")
+USED_FILE = "state/photos_used.json"
+
+
+def _photo_key(url):
+    return re.sub(r"[?&].*$", "", url or "")
+
+
+def _used():
+    try:
+        with open(USED_FILE) as f:
+            return set(json.load(f))
+    except Exception:
+        return set()
+
+
+def _remember(url):
+    used = _used()
+    used.add(_photo_key(url))
+    os.makedirs(os.path.dirname(USED_FILE), exist_ok=True)
+    with open(USED_FILE, "w") as f:
+        json.dump(sorted(used), f)
 
 
 # ---------- search ----------
@@ -27,7 +51,7 @@ def search_unsplash(query):
         return []
     try:
         r = requests.get("https://api.unsplash.com/search/photos", timeout=20,
-                         params={"query": query, "orientation": "landscape", "per_page": 10,
+                         params={"query": query, "orientation": "landscape", "per_page": 30,
                                  "content_filter": "high"},
                          headers={"Authorization": f"Client-ID {key}", "Accept-Version": "v1"})
         r.raise_for_status()
@@ -53,7 +77,7 @@ def search_pixabay(query):
     try:
         r = requests.get("https://pixabay.com/api/", timeout=20,
                          params={"key": key, "q": query, "image_type": "photo", "orientation": "horizontal",
-                                 "min_width": 1600, "safesearch": "true", "per_page": 10})
+                                 "min_width": 1600, "safesearch": "true", "per_page": 30})
         r.raise_for_status()
         return [{"url": h.get("largeImageURL"), "by": h.get("user", "Pixabay"), "credit_url": h.get("pageURL"),
                  "site": "Pixabay", "site_url": "https://pixabay.com", "desc": h.get("tags", "")}
@@ -109,9 +133,13 @@ def find_photo(queries):
         c = clean_query(q or "")
         if len(c.split()) >= 1 and c not in qs:
             qs.append(c)
+    used = _used()
     for q in qs:
         for finder in (search_unsplash, search_pixabay, search_wikimedia):
-            for cand in [c for c in finder(q) if not branded(c)][:4]:
+            cands = [c for c in finder(q) if not branded(c) and _photo_key(c["url"]) not in used]
+            top, rest = cands[:8], cands[8:]
+            random.shuffle(top)  # vary the pick so generic searches don't return the same photo every time
+            for cand in (top + rest)[:6]:
                 try:
                     r = requests.get(cand["url"], timeout=40, headers=config.HTTP_HEADERS)
                     r.raise_for_status()
@@ -180,7 +208,7 @@ def _font(name, size, fallback_bold=False):
         return ImageFont.load_default()
 
 
-def brand(img, credit):
+def brand(img):
     img = smart_crop(img).convert("RGBA")
     grad = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gd = ImageDraw.Draw(grad)
@@ -202,8 +230,6 @@ def brand(img, credit):
         d.rectangle([lx + x * sc, ly + y * sc, lx + (x + w) * sc, ly + (y + h) * sc], fill=GOLD_ON_DARK)
     wordmark = _font(["PlayfairDisplay.ttf"], 25, True)
     d.text((lx + 48, ly + 20), "ICC BizNews", font=wordmark, fill=IVORY, anchor="lm")
-    small = _font(["Inter.ttf"], 15)
-    d.text((W - 32, ly + 20), credit, font=small, fill=IVORY + (230,), anchor="rm")
     out = io.BytesIO()
     q = 86
     while True:
@@ -242,19 +268,52 @@ def host(jpeg_bytes, path):
     return url
 
 
-def fallback_card(section):
-    """Branded navy card used only when no suitable photo exists (no headline text, as agreed)."""
-    img = Image.new("RGB", (W, H), NAVY)
+PALETTES = [((11, 31, 58), (201, 165, 92)), ((14, 59, 67), (214, 178, 102)), ((74, 21, 36), (222, 186, 120)),
+            ((33, 41, 54), (126, 176, 214)), ((20, 52, 38), (205, 180, 110)), ((44, 30, 70), (212, 172, 98))]
+SECTION_NAMES = {"RBI": "RBI & Policy", "NBFC": "NBFC", "fintech": "Fintech", "insurance": "Insurance",
+                 "IRDAI": "Insurance", "Indian stock market": "Markets", "Indian economy": "Economy",
+                 "mutual funds": "Mutual Funds", "banking": "Banking", "Regulatory Compliance": "Regulation"}
+
+
+def fallback_card(section, slug=""):
+    """Branded card when no suitable photo exists. Colours and pattern change with every story, so cards don't repeat."""
+    seed = int(hashlib.md5((slug or section).encode()).hexdigest(), 16)
+    rnd = random.Random(seed)
+    bg, accent = PALETTES[seed % len(PALETTES)]
+    img = Image.new("RGB", (W, H), bg)
     d = ImageDraw.Draw(img, "RGBA")
-    for r in range(120, 700, 70):  # faint gold arcs off the right edge
-        d.ellipse([W - r, H / 2 - r, W + r, H / 2 + r], outline=GOLD + (36,), width=3)
-    kicker = _font(["Inter.ttf"], 22)
-    d.rectangle([64, 230, 108, 233], fill=GOLD_ON_DARK)
-    d.text((64, 250), section.upper(), font=kicker, fill=GOLD_ON_DARK)
-    big = _font(["PlayfairDisplay.ttf"], 64, True)
-    d.text((64, 290), "ICC BizNews", font=big, fill=IVORY)
-    small = _font(["Inter.ttf"], 26)
-    d.text((64, 380), "Banking  \u00b7  NBFC  \u00b7  Fintech  \u00b7  Insurance", font=small, fill=(200, 209, 222))
+    style = (seed // 7) % 4
+    if style == 0:      # rising bars, like a chart
+        x = 620
+        for i in range(9):
+            h = rnd.randint(80, 420)
+            d.rectangle([x, H - 60 - h, x + 44, H - 60], fill=accent + (40 + i * 6,))
+            x += 62
+    elif style == 1:    # arcs off the right edge
+        cx, cy = W + rnd.randint(-80, 80), rnd.randint(150, 480)
+        for r in range(100, 760, rnd.choice([50, 60, 70])):
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=accent + (40,), width=3)
+    elif style == 2:    # diagonal lines
+        step = rnd.choice([28, 36, 44])
+        for x in range(500, W + H, step):
+            d.line([(x, 0), (x - H, H)], fill=accent + (34,), width=2)
+    else:               # dot grid with a line chart
+        for gx in range(640, W - 30, 34):
+            for gy in range(60, H - 60, 34):
+                d.ellipse([gx - 2, gy - 2, gx + 2, gy + 2], fill=accent + (50,))
+        pts, y = [], rnd.randint(380, 480)
+        for gx in range(640, W - 30, 68):
+            y = max(90, min(H - 90, y + rnd.randint(-90, 60)))
+            pts.append((gx, y))
+        d.line(pts, fill=accent + (200,), width=5)
+    kicker = _font(["Inter.ttf"], 24)
+    d.rectangle([64, 226, 112, 230], fill=accent)
+    d.text((64, 246), SECTION_NAMES.get(section, section).upper(), font=kicker, fill=accent)
+    big = _font(["PlayfairDisplay.ttf"], 66, True)
+    d.text((64, 286), "ICC BizNews", font=big, fill=IVORY)
+    small = _font(["Inter.ttf"], 24)
+    d.text((64, 380), "Banking  \u00b7  NBFC  \u00b7  Fintech  \u00b7  Insurance", font=small, fill=IVORY + (190,))
+    d.rectangle([0, H - 6, W, H], fill=accent)
     return img
 
 
@@ -262,7 +321,7 @@ def make_image(queries, slug, ym, section="banking"):
     img, cand = find_photo(queries)
     if img is None:
         log("no suitable photo: using the branded fallback card")
-        card = fallback_card(section)
+        card = fallback_card(section, slug)
         out = io.BytesIO()
         card.save(out, "JPEG", quality=88, optimize=True)
         url = host(out.getvalue(), f"{ym}/{slug}.jpg")
@@ -271,8 +330,10 @@ def make_image(queries, slug, ym, section="banking"):
     credit = f"Photo: {cand['by']} / {cand['site']}"
     if len(credit) > 60:
         credit = credit[:57] + "..."
-    data = brand(img, credit)
+    data = brand(img)
     url = host(data, f"{ym}/{slug}.jpg")
+    if url:
+        _remember(cand["url"])
     cand["hosted_url"] = url
     cand["credit_text"] = credit
     cand["bytes"] = len(data)

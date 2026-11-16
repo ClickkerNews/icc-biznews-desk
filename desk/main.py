@@ -1,5 +1,6 @@
 """ICC BizNews Desk: find the BFSI story people are searching for, write it, fix it, illustrate it,
 publish it, add a glossary explainer, tell Google, and email a report."""
+import re
 import sys
 import traceback
 
@@ -19,17 +20,55 @@ SERIOUS = ("numbers not found", "too close to source", "story too short", "fewer
 
 
 def fix_labels(labels, section):
+    """Exactly ONE homepage section label per story, so a story never shows in two homepage blocks."""
     sec = {l.lower(): l for l in config.SECTION_LABELS}
+    main_label = section if section in config.SECTION_LABELS else None
     out = []
     for l in labels or []:
-        l = sec.get((l or "").strip().lower(), (l or "").strip())
+        l = (l or "").strip()
+        if l.lower() in sec:
+            main_label = main_label or sec[l.lower()]
+            continue  # other section labels are dropped
         if l and l not in out and len(l) <= 40:
             out.append(l)
-    if section in config.SECTION_LABELS and section not in out:
-        out.insert(0, section)
-    if not any(l in config.SECTION_LABELS for l in out):
-        out.insert(0, "banking")
-    return out[:6]
+    return [main_label or "banking"] + out[:4]
+
+
+SLOTS = [(6, 55), (10, 55), (14, 55), (18, 55), (22, 55)]
+
+
+def stories_needed(stories_hist):
+    """Normally 1 per run; if GitHub skipped or delayed a run today, catch up (at most 2 in one run)."""
+    now = now_ist()
+    due = sum(1 for h, m in SLOTS if (now.hour, now.minute) >= (h, m - 10))
+    done = len(today(stories_hist, lambda e: e.get("status") == "live"))
+    return max(config.STORIES_PER_RUN, min(2, due - done))
+
+
+def tidy_published(history):
+    """One-time touch-up of stories already live: spacing, one section label, no empty photo credit."""
+    from .builder import style_html
+    changed = 0
+    for h in history:
+        if h.get("kind", "story") != "story" or h.get("status") != "live" or h.get("tidy") or not h.get("post_id"):
+            continue
+        try:
+            post = google.get_post(h["post_id"])
+            html = post.get("content", "")
+            html = re.sub(r'<p style="font-size:12px;color:#64748b;text-align:right;margin-top:4px">Photo: '
+                          r'<a href="">ICC BizNews</a> / <a href="">ICC BizNews</a></p>', "", html)
+            html = style_html(html)
+            labels = fix_labels([l for l in post.get("labels", []) if l != "Top Story"], h.get("section"))
+            if "Top Story" in post.get("labels", []):
+                labels.append("Top Story")
+            google.update_post(h["post_id"], content=html, labels=labels)
+            h["tidy"] = 1
+            h["labels"] = labels
+            changed += 1
+        except Exception as e:
+            log(f"tidy failed for {h.get('title')}: {e}")
+    if changed:
+        log(f"tidied {changed} published stories")
 
 
 def today(entries, key=None):
@@ -93,9 +132,14 @@ def run():
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
     topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
+    if not draft_mode:
+        tidy_published(history)
+        save_json(config.STATE_FILE, history)
+    target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
+    log(f"stories to publish this run: {target}")
     published = 0
-    for topic in topics[:8]:
-        if published >= config.STORIES_PER_RUN:
+    for topic in topics[:10]:
+        if published >= target:
             break
         try:
             made = make_story(topic, posts)
@@ -150,7 +194,7 @@ def run():
                      "No topic produced a story that passed the checks after automatic fixing. "
                      "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
     now = now_ist()
-    if now.hour >= 22 and not draft_mode:
+    if (now.hour >= 22 or now.hour < 4) and not draft_mode:  # the 22:55 run, even when GitHub starts it late
         report.daily_summary(history)
     if now.weekday() == 0 and now.hour < 9 and not draft_mode:
         report.weekly_search_report(google)

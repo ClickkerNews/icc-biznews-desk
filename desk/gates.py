@@ -3,6 +3,13 @@ import re
 
 from .util import tokens, jaccard
 
+# Everyday news words: sharing only these does not make two stories the same.
+COMMON = set("""a an the of to in on for and or with by at from as is are was were be its it this that after over amid
+into new says said will may india indian rs crore lakh per cent percent rbi sebi irdai npci pfrda bank banks banking
+penalty imposes imposed fine fined cancels licence license norms rules guidelines directions circular framework
+issues issued announces launches plans q1 q2 q3 q4 fy26 fy27 2025 2026 profit net rises falls jumps drops share shares
+stock stocks market markets loan loans rate rates cut hike policy finance financial ltd limited results
+quarter q1fy27 q2fy27 company firm""".split())
 YEARS = re.compile(r"^(19|20)\d\d$")
 
 
@@ -73,7 +80,10 @@ def check(story, sources, recent_titles, image_ok):
     # 3. duplicate of our own recent posts
     tt = set(tokens(title))
     for rt in recent_titles:
-        if jaccard(tt, set(tokens(rt))) >= 0.5:
+        rr = set(tokens(rt))
+        j = jaccard(tt, rr)
+        special = (tt & rr) - COMMON  # shared words that name the actual subject (e.g. "ai", "capital")
+        if j >= 0.7 or (j >= 0.25 and len(special) >= 2):
             problems.append(f"looks like an existing post: {rt}")
             break
 

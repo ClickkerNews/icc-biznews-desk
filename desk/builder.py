@@ -70,21 +70,43 @@ def related(title, labels, posts, k=3):
     return [p for _, p in scored[:k]]
 
 
+# Inline styles: the theme gives post text no spacing, so every block carries its own.
+S_P = "margin:0 0 1.15em;line-height:1.75"
+S_H2 = "margin:1.8em 0 .7em;font-size:1.4em;line-height:1.3;font-weight:700"
+S_UL = "margin:0 0 1.2em 1.4em;padding:0;line-height:1.7"
+S_LI = "margin:0 0 .5em"
+S_SYN = ("margin:0 0 1.4em;padding:14px 18px;background:#f5f1e8;border-left:4px solid #b08a3e;"
+         "line-height:1.7")
+S_FAQ = "margin:0 0 1.1em;padding:12px 16px;background:#f7f8fa;border-radius:6px;line-height:1.7"
+S_SMALL = "margin:1.6em 0 0;font-size:13px;line-height:1.6;color:#64748b"
+
+
+def style_html(html):
+    """Give unstyled blocks the house spacing (also used to tidy posts already published)."""
+    html = re.sub(r"<p>", f'<p style="{S_P}">', html)
+    html = re.sub(r"<h2>", f'<h2 style="{S_H2}">', html)
+    html = re.sub(r"<ul>", f'<ul style="{S_UL}">', html)
+    html = re.sub(r"<li>", f'<li style="{S_LI}">', html)
+    return html
+
+
 def build_html(story, sources, image, terms, rel_posts, date_str):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
     if image and image.get("hosted_url"):
-        credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
-                       f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
-                       f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
-        if image.get("licence"):
-            credit_link += f" ({H.escape(image['licence'])})"
         parts.append(
-            f'<div class="separator" style="clear:both;text-align:center"><img src="{image["hosted_url"]}" '
+            f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px"><img src="{image["hosted_url"]}" '
             f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
-            f'style="max-width:100%;height:auto"></div>'
-            f'<p style="font-size:12px;color:#64748b;text-align:right;margin-top:4px">Photo: {credit_link}</p>')
-    parts.append(f'<p><strong>Synopsis:</strong> {clean(story.get("synopsis"))}</p>')
+            f'style="max-width:100%;height:auto"></div>')
+        if not image.get("fallback"):  # one credit line only (the photo itself carries no credit text)
+            credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
+                           f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
+                           f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
+            if image.get("licence"):
+                credit_link += f" ({H.escape(image['licence'])})"
+            parts.append(f'<p style="margin:0 0 1.4em;font-size:12px;color:#64748b;text-align:right">'
+                         f'Photo: {credit_link}</p>')
+    parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(story.get("synopsis"))}</p>')
 
     paras = [clean(story.get("lead"))]
     body = []
@@ -111,14 +133,15 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
     if story.get("faq"):
         parts.append("<h2>Frequently asked questions</h2>")
         for f in story["faq"]:
-            parts.append(f"<p><strong>{clean(f.get('q'))}</strong><br>{clean(f.get('a'))}</p>")
+            parts.append(f'<div style="{S_FAQ}"><strong>{clean(f.get("q"))}</strong>'
+                         f'<div style="margin-top:6px">{clean(f.get("a"))}</div></div>')
     if rel_posts:
         links = " &middot; ".join(f'<a href="{p["url"]}">{H.escape(p["title"])}</a>' for p in rel_posts)
-        parts.append(f"<p><strong>Read also:</strong> {links}</p>")
+        parts.append(f'<p style="margin:1.6em 0 1em;line-height:1.7"><strong>Read also:</strong> {links}</p>')
     src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
                     f'{H.escape(s["outlet"])}</a>' for s in sources)
-    parts.append(f'<p style="font-size:13px;color:#64748b"><em>Sources: {src}. Written by the ICC BizNews Desk '
+    parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. Written by the ICC BizNews Desk '
                  f'on {date_str}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
                  f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
                  f'information only and is not investment advice.</em></p>')
-    return "\n".join(parts)
+    return style_html("\n".join(parts))
