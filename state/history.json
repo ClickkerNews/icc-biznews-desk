@@ -328,7 +328,7 @@
     "time": "2026-11-16T14:15:35.374222+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -355,7 +355,7 @@
     "time": "2026-11-16T15:27:08.893561+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -396,7 +396,7 @@
     "time": "2026-11-16T18:52:55.240036+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -425,6 +425,63 @@
     "signals": [],
     "time": "2026-11-17T01:12:24.499997+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb237a3b5ac43e3a6e79a53e0c0018d1ff3b15a7/2026/11/rbi-tata-sons-listing-mandate-170112.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI seeks review of last month’s SC judgment in YES Bank AT-1 bonds case",
+    "title": "RBI seeks review of SC ruling on YES Bank ₹8,415 cr AT‑1 bonds",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-review-yes-bank-at1-bonds.html",
+    "post_id": "4905336687093724893",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4905336687093724893",
+    "labels": [
+      "RBI",
+      "YES Bank",
+      "AT-1 bonds",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 8.5,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:India Infoline",
+      "GN:The New Indian Express"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-17T14:50:02.561122+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
     "model": "groq:openai/gpt-oss-120b"
+  },
+  {
+    "kind": "story",
+    "topic": "NPS KYC rules eased for NRI seafarers: Check new address proof norms",
+    "title": "NPS KYC Update: Seafarers Allowed CDC Not Older Than 6 Months",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/nps-kyc-seafarers-address-proof.html",
+    "post_id": "7100753981152062603",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7100753981152062603",
+    "labels": [
+      "insurance",
+      "NPS",
+      "seafarers",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 6.38,
+    "outlets": [
+      "Business Standard Finance",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-17T14:50:32.837980+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
+    "model": "groq:openai/gpt-oss-20b"
   }
 ]
