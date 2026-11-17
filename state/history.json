@@ -355,7 +355,7 @@
     "time": "2026-11-16T15:27:08.893561+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -396,7 +396,7 @@
     "time": "2026-11-16T18:52:55.240036+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -439,8 +439,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4905336687093724893",
     "labels": [
       "RBI",
-      "YES Bank",
       "AT-1 bonds",
+      "YES Bank",
       "Top Story"
     ],
     "section": "RBI",
@@ -455,7 +455,9 @@
     "signals": [],
     "time": "2026-11-17T14:50:02.561122+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
-    "model": "groq:openai/gpt-oss-120b"
+    "model": "groq:openai/gpt-oss-120b",
+    "index": "URL is unknown to Google",
+    "tidy": 1
   },
   {
     "kind": "story",
@@ -482,6 +484,43 @@
     "signals": [],
     "time": "2026-11-17T14:50:32.837980+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
-    "model": "groq:openai/gpt-oss-20b"
+    "model": "groq:openai/gpt-oss-20b",
+    "index": "URL is unknown to Google",
+    "tidy": 1
+  },
+  {
+    "kind": "story",
+    "topic": "FGLOC to seek RBI recognition as SRO for gold loan NBFCs",
+    "title": "FGLOC pushes RBI for SRO status to organise ₹5‑6 lakh crore gold‑loan NBFC sector",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/fgloc-rbi-sro-gold-loan-nbfc.html",
+    "post_id": "6924717815942996894",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6924717815942996894",
+    "labels": [
+      "NBFC",
+      "gold loan",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 11.42,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:Rediff MoneyWiz"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-18T00:10:35.955763+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
+    "model": "groq:qwen/qwen3.8-27b"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-18T00:10:45.145296+05:30",
+    "action": "new",
+    "title": "Self-Regulatory Organisation (SRO)",
+    "url": "https://www.iccbiznews.com/p/self-regulatory-organisation-sro-rbi.html",
+    "category": "Regulators"
   }
 ]
