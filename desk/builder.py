@@ -79,6 +79,7 @@ S_SYN = ("margin:0 0 1.4em;padding:14px 18px;background:#f5f1e8;border-left:4px 
          "line-height:1.7")
 S_FAQ = "margin:0 0 1.1em;padding:12px 16px;background:#f7f8fa;border-radius:6px;line-height:1.7"
 S_SMALL = "margin:1.6em 0 0;font-size:13px;line-height:1.6;color:#64748b"
+S_CREDIT = "margin:.5em 0 0;font-size:12px;line-height:1.6;color:#64748b"
 
 
 def style_html(html):
@@ -93,19 +94,19 @@ def style_html(html):
 def build_html(story, sources, image, terms, rel_posts, date_str):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
+    credit_line = ""
     if image and image.get("hosted_url"):
         parts.append(
             f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px"><img src="{image["hosted_url"]}" '
             f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
             f'style="max-width:100%;height:auto"></div>')
-        if not image.get("fallback"):  # one credit line only (the photo itself carries no credit text)
+        if not image.get("fallback"):  # credit goes at the END, so the synopsis is the post's first text (SEO)
             credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
                            f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
                            f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
             if image.get("licence"):
                 credit_link += f" ({H.escape(image['licence'])})"
-            parts.append(f'<p style="margin:0 0 1.4em;font-size:12px;color:#64748b;text-align:right">'
-                         f'Photo: {credit_link}</p>')
+            credit_line = f'<p style="{S_CREDIT}">Cover photo: {credit_link}</p>'
     parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(story.get("synopsis"))}</p>')
 
     paras = [clean(story.get("lead"))]
@@ -144,4 +145,6 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
                  f'on {date_str}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
                  f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
                  f'information only and is not investment advice.</em></p>')
+    if credit_line:
+        parts.append(credit_line)
     return style_html("\n".join(parts))
