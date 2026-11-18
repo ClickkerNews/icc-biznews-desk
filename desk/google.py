@@ -154,6 +154,12 @@ def update_post(post_id, **fields):
     return r.json()
 
 
+def republish_post(post_id):
+    r = requests.post(f"{BLOG}/posts/{post_id}/publish", headers=_h(), timeout=30)
+    r.raise_for_status()
+    return r.json()
+
+
 def revert_post(post_id):
     r = requests.post(f"{BLOG}/posts/{post_id}/revert", headers=_h(), timeout=30)
     r.raise_for_status()
