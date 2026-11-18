@@ -291,7 +291,7 @@ def _house_layout(body, synopsis, faq, footer):
         parts.append(m.group(1))
         body = body[m.end():]
     if synopsis:
-        parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(synopsis)}</p>')
+        parts.append(f'<p style="{S_SYN}">{clean(synopsis)}</p>')
     parts.append(body)
     faq = [f for f in (faq or []) if f.get("q") and f.get("a")]
     if faq:
