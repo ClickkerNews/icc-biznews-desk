@@ -97,6 +97,29 @@ def repair_cleanup_damage(history):
             log(f"repair failed for {h.get('title')}: {e}")
 
 
+CREDIT_TOP = re.compile(r'<p style="[^"]*text-align:\s*right[^"]*">\s*Photo:\s*(.*?)</p>', re.S)
+
+
+def move_credits(history):
+    """One-time: move the photo credit from under the photo to the end of the post (synopsis first, for SEO)."""
+    from .builder import S_CREDIT
+    for h in history:
+        pid = str(h.get("post_id") or "")
+        if h.get("kind", "story") != "story" or h.get("status") != "live" or not pid or h.get("credit_moved"):
+            continue
+        try:
+            html = google.get_post(pid).get("content", "")
+            m = CREDIT_TOP.search(html)
+            if m:
+                html = html[:m.start()] + html[m.end():]
+                html = html.rstrip() + f'\n<p style="{S_CREDIT}">Cover photo: {m.group(1).strip()}</p>'
+                google.update_post(pid, content=html)
+                log(f"credit moved to the end: {h.get('title')}")
+            h["credit_moved"] = 1
+        except Exception as e:
+            log(f"credit move failed for {h.get('title')}: {e}")
+
+
 def tidy_published(history):
     """One-time touch-up of stories already live: spacing, one section label, no empty photo credit."""
     from .builder import style_html
@@ -187,6 +210,7 @@ def run():
     if not draft_mode:
         repair_cleanup_damage(history)
         tidy_published(history)
+        move_credits(history)
         save_json(config.STATE_FILE, history)
     target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
     log(f"stories to publish this run: {target}")
