@@ -150,7 +150,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@301803fd640295976080338a6afbdeb4fbc87aaa/2026/11/rbi-imposes-penalty-one-mobikwik-systems-150402.jpg",
     "model": "groq:openai/gpt-oss-120b",
     "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -190,7 +191,8 @@
     "model": "gemini-flash-latest",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "repaired": 1
+    "repaired": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -225,7 +227,8 @@
     "model": "groq:qwen/qwen3.8-27b",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "repaired": 1
+    "repaired": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -331,7 +334,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
     "model": "groq:qwen/qwen3.8-27b",
     "index": "URL is unknown to Google",
-    "tidy": 1
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -359,7 +363,8 @@
     "model": "groq:qwen/qwen3.8-27b",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "repaired": 1
+    "repaired": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -401,7 +406,8 @@
     "model": "groq:openai/gpt-oss-120b",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "repaired": 1
+    "repaired": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -432,7 +438,8 @@
     "model": "groq:openai/gpt-oss-120b",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "repaired": 1
+    "repaired": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -461,8 +468,9 @@
     "time": "2026-11-17T14:50:02.561122+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "URL is unknown to Google",
-    "tidy": 1
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -490,8 +498,9 @@
     "time": "2026-11-17T14:50:32.837980+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
     "model": "groq:openai/gpt-oss-20b",
-    "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -519,8 +528,9 @@
     "time": "2026-11-18T00:10:35.955763+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -559,8 +569,9 @@
     "time": "2026-11-18T14:09:58.374921+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@519a4f8efdfb593efabb8d603a752d2e87b007d0/2026/11/sebi-margin-trading-facility-proposals-181409.jpg",
     "model": "groq:openai/gpt-oss-20b",
-    "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -573,8 +584,8 @@
     "labels": [
       "banking",
       "ICICI Bank",
-      "Prevention of Corruption Act",
-      "NPA"
+      "NPA",
+      "Prevention of Corruption Act"
     ],
     "section": "banking",
     "score": 8.65,
@@ -592,7 +603,10 @@
     "image_by": "Letian Zhang",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@clippit?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -601,5 +615,66 @@
     "title": "Non-Performing Asset (NPA)",
     "url": "https://www.iccbiznews.com/p/non-performing-asset-npa-definition.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Kotak MF, BlackRock, others buy stake worth Rs 1,905 cr in Groww",
+    "title": "Groww stake sale: Kotak MF, BlackRock lead Rs 1,905 crore buy",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/groww-stake-sale-institutional-buy.html",
+    "post_id": "8204510506702221862",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8204510506702221862",
+    "labels": [
+      "mutual funds",
+      "Bengaluru"
+    ],
+    "section": "mutual funds",
+    "score": 9.96,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-11-18T23:29:39.901812+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dedcb9d26bea9899cab7131e7de2ca071d219997/2026/11/groww-stake-sale-institutional-buy-182329.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Maxim Hopman",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@nampoh?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI warns Yes Bank AT1 bond write-off reversal could undermine rescue rules",
+    "title": "RBI warns Yes Bank AT1 write-off reversal undermines rescue rules",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-yes-bank-at1-bonds-write.html",
+    "post_id": "807858681328759929",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/807858681328759929",
+    "labels": [
+      "RBI",
+      "Yes Bank"
+    ],
+    "section": "RBI",
+    "score": 9.57,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-18T23:29:50.721973+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e845d28fc66a805a8944eba41acc2769661891a9/2026/11/rbi-yes-bank-at1-bonds-write-182329.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Markus Spiske",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@markusspiske?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
   }
 ]
