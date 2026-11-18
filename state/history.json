@@ -189,7 +189,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
     "model": "gemini-flash-latest",
     "index": "URL is unknown to Google",
-    "tidy": 1
+    "tidy": 1,
+    "repaired": 1
   },
   {
     "kind": "story",
@@ -223,7 +224,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26826811c090e6a933f017db6a61af85252d2a36/2026/11/sebi-ai-guidelines-capital-markets-2026-152205.jpg",
     "model": "groq:qwen/qwen3.8-27b",
     "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "tidy": 1,
+    "repaired": 1
   },
   {
     "kind": "story",
@@ -356,7 +358,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
     "model": "groq:qwen/qwen3.8-27b",
     "index": "URL is unknown to Google",
-    "tidy": 1
+    "tidy": 1,
+    "repaired": 1
   },
   {
     "kind": "glossary",
@@ -396,8 +399,9 @@
     "time": "2026-11-16T18:52:55.240036+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "Discovered - currently not indexed",
-    "tidy": 1
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "repaired": 1
   },
   {
     "kind": "story",
@@ -427,7 +431,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb237a3b5ac43e3a6e79a53e0c0018d1ff3b15a7/2026/11/rbi-tata-sons-listing-mandate-170112.jpg",
     "model": "groq:openai/gpt-oss-120b",
     "index": "URL is unknown to Google",
-    "tidy": 1
+    "tidy": 1,
+    "repaired": 1
   },
   {
     "kind": "story",
@@ -456,7 +461,7 @@
     "time": "2026-11-17T14:50:02.561122+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -514,7 +519,7 @@
     "time": "2026-11-18T00:10:35.955763+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -553,6 +558,48 @@
     ],
     "time": "2026-11-18T14:09:58.374921+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@519a4f8efdfb593efabb8d603a752d2e87b007d0/2026/11/sebi-margin-trading-facility-proposals-181409.jpg",
-    "model": "groq:openai/gpt-oss-20b"
+    "model": "groq:openai/gpt-oss-20b",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Bombay HC quashes ICICI Bank’s sanction to prosecute ex-CEO Chanda Kochhar in Videocon loan case: What the court said",
+    "title": "Bombay HC quashes ICICI Bank sanction on Rs 3,250 crore Videocon loan case",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/bombay-hc-icici-sanction-videocon-loan.html",
+    "post_id": "3074804321352557145",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3074804321352557145",
+    "labels": [
+      "banking",
+      "ICICI Bank",
+      "Prevention of Corruption Act",
+      "NPA"
+    ],
+    "section": "banking",
+    "score": 8.65,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "Livemint Companies"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-18T18:26:17.874278+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@235e44e59b3f40c1bb3e35997afa33769518adba/2026/11/bombay-hc-icici-sanction-videocon-loan-181826.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Letian Zhang",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@clippit?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-18T18:26:34.904982+05:30",
+    "action": "new",
+    "title": "Non-Performing Asset (NPA)",
+    "url": "https://www.iccbiznews.com/p/non-performing-asset-npa-definition.html",
+    "category": "Banking & Lending"
   }
 ]
