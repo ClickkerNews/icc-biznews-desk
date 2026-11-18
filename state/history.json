@@ -355,7 +355,7 @@
     "time": "2026-11-16T15:27:08.893561+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f49ab528837f0ad35745b906802f0053845a65b8/2026/11/rbi-amendment-leverage-ratio-2026-161527.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -396,7 +396,7 @@
     "time": "2026-11-16T18:52:55.240036+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -426,7 +426,7 @@
     "time": "2026-11-17T01:12:24.499997+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb237a3b5ac43e3a6e79a53e0c0018d1ff3b15a7/2026/11/rbi-tata-sons-listing-mandate-170112.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1
   },
   {
@@ -456,7 +456,7 @@
     "time": "2026-11-17T14:50:02.561122+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -485,7 +485,7 @@
     "time": "2026-11-17T14:50:32.837980+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
     "model": "groq:openai/gpt-oss-20b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1
   },
   {
@@ -513,7 +513,9 @@
     "signals": [],
     "time": "2026-11-18T00:10:35.955763+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
-    "model": "groq:qwen/qwen3.8-27b"
+    "model": "groq:qwen/qwen3.8-27b",
+    "index": "URL is unknown to Google",
+    "tidy": 1
   },
   {
     "kind": "glossary",
@@ -522,5 +524,35 @@
     "title": "Self-Regulatory Organisation (SRO)",
     "url": "https://www.iccbiznews.com/p/self-regulatory-organisation-sro-rbi.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI eyes proposals to strengthen margin trading facility: Pandey",
+    "title": "SEBI reviews margin trading proposals as NSE eyes 23.5‑hour trading",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-margin-trading-facility-proposals.html",
+    "post_id": "6690082910712004299",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6690082910712004299",
+    "labels": [
+      "Indian stock market",
+      "margin trading",
+      "NSE",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 9.03,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:Reuters"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi chairman"
+    ],
+    "time": "2026-11-18T14:09:58.374921+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@519a4f8efdfb593efabb8d603a752d2e87b007d0/2026/11/sebi-margin-trading-facility-proposals-181409.jpg",
+    "model": "groq:openai/gpt-oss-20b"
   }
 ]
