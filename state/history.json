@@ -498,7 +498,7 @@
     "time": "2026-11-17T14:50:32.837980+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
     "model": "groq:openai/gpt-oss-20b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -528,7 +528,7 @@
     "time": "2026-11-18T00:10:35.955763+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -569,7 +569,7 @@
     "time": "2026-11-18T14:09:58.374921+05:30",
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@519a4f8efdfb593efabb8d603a752d2e87b007d0/2026/11/sebi-margin-trading-facility-proposals-181409.jpg",
     "model": "groq:openai/gpt-oss-20b",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -604,7 +604,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@clippit?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -645,7 +645,10 @@
     "image_by": "Maxim Hopman",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@nampoh?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -675,6 +678,41 @@
     "image_by": "Markus Spiske",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@markusspiske?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Assetz IPO gets SEBI nod; Bengaluru realty developer reportedly plans to raise  ₹1,200 crore",
+    "title": "Assetz IPO gets SEBI nod, aims to raise Rs 1,200 crore in Bengaluru",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/assetz-ipo-sebi-nod-raise.html",
+    "post_id": "4482378483430090382",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4482378483430090382",
+    "labels": [
+      "Indian stock market",
+      "real estate",
+      "IPO"
+    ],
+    "section": "Indian stock market",
+    "score": 10.72,
+    "outlets": [
+      "Economic Times Markets",
+      "GN:ET Realty",
+      "GN:Moneycontrol.com",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-18T23:43:54.721250+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@148eede32c78218de9def6ae670d41ea59376e34/2026/11/assetz-ipo-sebi-nod-raise-182343.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Lalitha D",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@lallithad?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
   }
 ]
