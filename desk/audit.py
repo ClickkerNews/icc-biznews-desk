@@ -128,6 +128,22 @@ def _safe_inspect(url):
         return e
 
 
+PROTECT_DAYS = 120  # posts younger than this are never removed, merged or rewritten
+
+
+def protected_ids():
+    """Posts written by the desk robot are never touched by the archive cleanup."""
+    return {str(h.get("post_id")) for h in load_json(config.STATE_FILE, []) if h.get("post_id")}
+
+
+def _too_new(published):
+    try:
+        d = datetime.fromisoformat((published or "")[:10])
+        return (datetime.now() - d).days < PROTECT_DAYS
+    except ValueError:
+        return False
+
+
 def classify(posts, sc, inspected):
     rows = []
     for p in posts:
@@ -158,9 +174,12 @@ def classify(posts, sc, inspected):
             for r in group:
                 if r is not best:
                     r["duplicate_of"] = best["url"]
+    robot = protected_ids()
     for r in rows:
         valuable = r["clicks"] > 0 or r["impressions"] >= 10 or r["backlinks"]
-        if r["duplicate_of"] and not valuable:
+        if str(r["post_id"]) in robot or _too_new(r["published"]):
+            r["action"], r["reason"] = "keep", "new or desk-robot story: left as it is"
+        elif r["duplicate_of"] and not valuable:
             r["action"], r["reason"] = "merge", "duplicate story; redirect to the stronger version"
         elif valuable or (r["indexed"] == "yes" and r["relevance"] >= 3):
             r["action"] = "fix"
@@ -250,7 +269,8 @@ def audit_email(rows, counts):
 
 # ---------------- cleanup ----------------
 REWRITE = """Rewrite this old ICC BizNews article as an evergreen explainer for Indian BFSI readers.
-Use ONLY facts in the OLD ARTICLE. Where facts are time-bound, say "as of {date}". Original wording only.
+Use ONLY facts in the OLD ARTICLE. Where facts are time-bound, say "as of {date}" (write the date exactly like
+that, in words). Original wording only.
 Return JSON {{"synopsis": "2 sentences summing up the article",
 "html": "the article body as simple HTML: <p>, <h2>, <ul><li>, <strong>; 400-700 words; NO FAQ here",
 "faq": [{{"q": "question", "a": "answer"}}, {{"q": "", "a": ""}}, {{"q": "", "a": ""}}],
@@ -266,6 +286,10 @@ def _house_layout(body, synopsis, faq, footer):
     """Same look as new stories: synopsis box, spaced paragraphs, FAQ cards."""
     from .builder import S_SYN, S_FAQ, S_SMALL, clean, style_html
     parts = []
+    m = re.match(r'\s*(<div class="separator"[^>]*>\s*<img[^>]+>\s*</div>)', body)
+    if m:  # picture first, then the synopsis
+        parts.append(m.group(1))
+        body = body[m.end():]
     if synopsis:
         parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(synopsis)}</p>')
     parts.append(body)
@@ -309,6 +333,8 @@ def cleanup():
         log("no audit spreadsheet yet")
         return
     rows = list(csv.DictReader(open(CSV, encoding="utf-8")))
+    robot = protected_ids()
+    rows = [r for r in rows if str(r["post_id"]) not in robot and not _too_new(r.get("published"))]
     done = load_json(DONE, {})
     used = {k: 0 for k in LIMITS}
     redirects, log_lines = [], []
@@ -338,11 +364,16 @@ def cleanup():
                 log_lines.append(f"- fixed: [{r['title']}]({r['url']}) ({n} image(s) replaced)")
             elif act == "rewrite":
                 post = google.get_post(r["post_id"])
-                out = writer.ask_json(REWRITE.format(date=r["published"], title=post["title"],
+                pub_words = datetime.fromisoformat(r["published"][:10]).strftime("%d %B %Y").lstrip("0")
+                first_img = re.search(r"<img[^>]+>", post.get("content", ""))
+                out = writer.ask_json(REWRITE.format(date=pub_words, title=post["title"],
                                                      text=_text(post["content"])[:9000]), budget=180)
                 body = out.get("html", "")
                 if len(_text(body).split()) < 300:
                     raise RuntimeError("rewrite too short")
+                if first_img:  # keep the article's picture at the top
+                    body = (f'<div class="separator" style="clear:both;text-align:center;margin:0 0 1.2em">'
+                            f'{first_img.group(0)}</div>') + body
                 body = _house_layout(body, out.get("synopsis"), out.get("faq"),
                                      f'Originally published {r["published"]}; updated {now_ist():%d %B %Y} '
                                      f'by the ICC BizNews Desk.')
