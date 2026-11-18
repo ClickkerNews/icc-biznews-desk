@@ -28,20 +28,56 @@ def _photo_key(url):
     return re.sub(r"[?&].*$", "", url or "")
 
 
-def _used():
+def _ledger():
     try:
         with open(USED_FILE) as f:
-            return set(json.load(f))
+            d = json.load(f)
     except Exception:
-        return set()
+        d = {}
+    if isinstance(d, list):
+        d = {"photos": d}
+    d.setdefault("photos", [])
+    d.setdefault("people", [])
+    if not d.get("seeded"):  # first run: learn which photographers our recent posts already credit
+        try:
+            from . import google
+            r = requests.get(f"{google.BLOG}/posts", headers=google._h(), timeout=60,
+                             params={"maxResults": 60, "fetchBodies": "true", "status": "live",
+                                     "fields": "items(content)"})
+            for it in r.json().get("items", []):
+                for m in re.findall(r'href="(https://(?:unsplash\.com/@|pixabay\.com/users/)[^"?]+)',
+                                    it.get("content", "")):
+                    if m not in d["people"]:
+                        d["people"].append(m)
+            d["seeded"] = 1
+        except Exception as e:
+            log(f"photo ledger seeding failed: {e}")
+    return d
 
 
-def _remember(url):
-    used = _used()
-    used.add(_photo_key(url))
+def _save_ledger(d):
     os.makedirs(os.path.dirname(USED_FILE), exist_ok=True)
     with open(USED_FILE, "w") as f:
-        json.dump(sorted(used), f)
+        json.dump(d, f)
+
+
+def _person(cand):
+    return _photo_key(cand.get("credit_url") or "")
+
+
+def _used():
+    return set(_ledger()["photos"])
+
+
+def _remember(cand):
+    d = _ledger()
+    if _photo_key(cand["url"]) not in d["photos"]:
+        d["photos"].append(_photo_key(cand["url"]))
+    p = _person(cand)
+    if p and p not in d["people"]:
+        d["people"].append(p)
+    d["people"] = d["people"][-60:]  # a photographer can return after about 60 other photos
+    _save_ledger(d)
 
 
 # ---------- search ----------
@@ -133,10 +169,13 @@ def find_photo(queries):
         c = clean_query(q or "")
         if len(c.split()) >= 1 and c not in qs:
             qs.append(c)
-    used = _used()
+    led = _ledger()
+    _save_ledger(led)
+    used, people = set(led["photos"]), set(led["people"])
     for q in qs:
         for finder in (search_unsplash, search_pixabay, search_wikimedia):
-            cands = [c for c in finder(q) if not branded(c) and _photo_key(c["url"]) not in used]
+            cands = [c for c in finder(q) if not branded(c) and _photo_key(c["url"]) not in used
+                     and _person(c) not in people]  # no repeat photos, and no photographer used recently
             top, rest = cands[:8], cands[8:]
             random.shuffle(top)  # vary the pick so generic searches don't return the same photo every time
             for cand in (top + rest)[:6]:
@@ -333,7 +372,7 @@ def make_image(queries, slug, ym, section="banking"):
     data = brand(img)
     url = host(data, f"{ym}/{slug}.jpg")
     if url:
-        _remember(cand["url"])
+        _remember(cand)
     cand["hosted_url"] = url
     cand["credit_text"] = credit
     cand["bytes"] = len(data)
