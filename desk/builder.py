@@ -107,7 +107,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
             if image.get("licence"):
                 credit_link += f" ({H.escape(image['licence'])})"
             credit_line = f'<p style="{S_CREDIT}">Cover photo: {credit_link}</p>'
-    parts.append(f'<p style="{S_SYN}"><strong>Synopsis:</strong> {clean(story.get("synopsis"))}</p>')
+    parts.append(f'<p style="{S_SYN}">{clean(story.get("synopsis"))}</p>')
 
     paras = [clean(story.get("lead"))]
     body = []
