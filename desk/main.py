@@ -45,6 +45,58 @@ def stories_needed(stories_hist):
     return max(config.STORIES_PER_RUN, min(2, due - done))
 
 
+def _date_words(m):
+    from datetime import date
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3))).strftime("%d %B %Y").lstrip("0")
+    except ValueError:
+        return m.group(0)
+
+
+def repair_cleanup_damage(history):
+    """One-time repair: the archive cleanup of 18 Nov wrongly rewrote/removed some desk stories."""
+    from .builder import S_SMALL
+    from .topics import relevance
+    done = load_json("state/audit/done.json", {})
+    for h in history:
+        pid = str(h.get("post_id") or "")
+        d = done.get(pid)
+        if h.get("kind", "story") != "story" or h.get("status") != "live" or not d or h.get("repaired"):
+            continue
+        try:
+            act = d.get("action") if isinstance(d, dict) else d
+            if act in ("remove", "merge"):
+                if relevance(h.get("title", "")) > 0:  # routine notices (e.g. money market data) stay in drafts
+                    google.republish_post(pid)
+                    log(f"restored: {h.get('title')}")
+            elif act == "rewrite":
+                html = google.get_post(pid).get("content", "")
+                if "<img" not in html and h.get("image"):
+                    credit = ""
+                    if h.get("image_by"):
+                        credit = (f'<p style="margin:0 0 1.4em;font-size:12px;color:#64748b;text-align:right">Photo: '
+                                  f'<a href="{h.get("image_credit_url", "")}" rel="nofollow noopener" target="_blank">'
+                                  f'{h["image_by"]}</a> / <a href="{h.get("image_site_url", "")}" rel="nofollow noopener" '
+                                  f'target="_blank">{h.get("image_site", "")}</a></p>')
+                    html = (f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px">'
+                            f'<img src="{h["image"]}" alt="{h.get("title", "")}" width="1200" height="630" '
+                            f'style="max-width:100%;height:auto"></div>' + credit + html)
+                when = h.get("time", "")[:10]
+                when = re.sub(r"(20\d\d)-(\d\d)-(\d\d)", _date_words, when)
+                outlets = ", ".join(o.replace("GN:", "") for o in (h.get("outlets") or [])[:5])
+                footer = (f'<p style="{S_SMALL}"><em>Sources: {outlets}. Written by the ICC BizNews Desk on {when}. '
+                          f'Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
+                          f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
+                          f'information only and is not investment advice.</em></p>')
+                html = re.sub(r'<p style="[^"]*"><em>Originally published[^<]*</em></p>', footer, html)
+                html = re.sub(r"\b(20\d\d)-(\d\d)-(\d\d)\b", _date_words, html)
+                google.update_post(pid, content=html)
+                log(f"repaired: {h.get('title')}")
+            h["repaired"] = 1
+        except Exception as e:
+            log(f"repair failed for {h.get('title')}: {e}")
+
+
 def tidy_published(history):
     """One-time touch-up of stories already live: spacing, one section label, no empty photo credit."""
     from .builder import style_html
@@ -133,6 +185,7 @@ def run():
     topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
     if not draft_mode:
+        repair_cleanup_damage(history)
         tidy_published(history)
         save_json(config.STATE_FILE, history)
     target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
@@ -167,7 +220,10 @@ def run():
                  "labels": labels, "section": topic["section"], "score": topic["score"],
                  "outlets": topic["outlets"], "official": topic["official"], "trend": topic["trend"],
                  "signals": topic.get("signals", []), "time": now.isoformat(),
-                 "image": image and image.get("hosted_url"), "model": story.get("model")}
+                 "image": image and image.get("hosted_url"), "model": story.get("model"),
+                 "image_by": image and not image.get("fallback") and image.get("by"),
+                 "image_site": image and image.get("site"), "image_credit_url": image and image.get("credit_url"),
+                 "image_site_url": image and image.get("site_url")}
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")
