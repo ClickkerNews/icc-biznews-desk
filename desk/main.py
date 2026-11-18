@@ -120,6 +120,34 @@ def move_credits(history):
             log(f"credit move failed for {h.get('title')}: {e}")
 
 
+SYN_LABEL = re.compile(r"<strong>\s*Synopsis:\s*</strong>\s*", re.I)
+
+
+def drop_synopsis_label(history):
+    """One-time: remove the 'Synopsis:' label so previews and Google's description start with the summary itself."""
+    done = load_json("state/audit/done.json", {})
+    rewritten = [pid for pid, d in done.items() if isinstance(d, dict) and d.get("action") == "rewrite"]
+    flags = load_json("state/synopsis_label_removed.json", [])
+    ids = [str(h.get("post_id")) for h in history
+           if h.get("kind", "story") == "story" and h.get("status") == "live" and h.get("post_id")] + rewritten
+    changed = False
+    for pid in dict.fromkeys(ids):
+        if pid in flags:
+            continue
+        try:
+            html = google.get_post(pid).get("content", "")
+            new = SYN_LABEL.sub("", html, count=1)
+            if new != html:
+                google.update_post(pid, content=new)
+                log(f"synopsis label removed: {pid}")
+            flags.append(pid)
+            changed = True
+        except Exception as e:
+            log(f"synopsis label removal failed for {pid}: {e}")
+    if changed:
+        save_json("state/synopsis_label_removed.json", flags)
+
+
 def tidy_published(history):
     """One-time touch-up of stories already live: spacing, one section label, no empty photo credit."""
     from .builder import style_html
@@ -211,6 +239,7 @@ def run():
         repair_cleanup_damage(history)
         tidy_published(history)
         move_credits(history)
+        drop_synopsis_label(history)
         save_json(config.STATE_FILE, history)
     target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
     log(f"stories to publish this run: {target}")
