@@ -32,7 +32,7 @@ INSPECTED = f"{DIR}/inspected.json"
 DONE = f"{DIR}/done.json"
 STATUS = f"{DIR}/status.json"
 INSPECT_PER_DAY = 1900
-LIMITS = {"remove": 300, "merge": 100, "fix": 40, "rewrite": 4}
+LIMITS = {"remove": 1000, "merge": 100, "fix": 60, "rewrite": 15}
 OWN_IMAGE_HOSTS = ("blogger.googleusercontent.com", "bp.blogspot.com", "blogspot.com", "iccbiznews.com",
                    "cdn.jsdelivr.net/gh/clickkernews", "googleusercontent.com")
 KNOWN_BACKLINKS = {  # from Search Console > Links (14 Nov 2026)
@@ -381,6 +381,7 @@ def cleanup():
                                       "labels": post.get("labels")})
                 google.update_post(r["post_id"], content=html)
                 log_lines.append(f"- rewritten: [{r['title']}]({r['url']})")
+                time.sleep(25)  # stay inside the free AI writer's per-minute limit
             done[r["post_id"]] = {"action": act, "time": now_ist().isoformat()}
             used[act] += 1
         except Exception as e:
