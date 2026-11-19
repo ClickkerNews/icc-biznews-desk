@@ -728,8 +728,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2947494151965142743",
     "labels": [
       "fintech",
-      "UPI",
       "payment intermediaries",
+      "UPI",
       "Top Story"
     ],
     "section": "fintech",
@@ -751,7 +751,10 @@
     "image_by": "Ravi Sharma",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@ravinepz?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -771,8 +774,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1285295258166582208",
     "labels": [
       "fintech",
-      "UPI",
       "payment stocks",
+      "UPI",
       "Top Story"
     ],
     "section": "fintech",
@@ -791,7 +794,10 @@
     "image_by": "Swastik Arora",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@swastikarora?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -800,5 +806,75 @@
     "title": "Merchant fee",
     "url": "https://www.iccbiznews.com/p/merchant-fee.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Irdai to form working groups on real-time health claims tracking, metrics",
+    "title": "IRDAI to form two working groups in 10 days for real‑time health claims tracking",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irda-health-claims-working-groups.html",
+    "post_id": "4173393989911493432",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4173393989911493432",
+    "labels": [
+      "insurance",
+      "health insurance",
+      "grievance redress"
+    ],
+    "section": "insurance",
+    "score": 15.49,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Free Press Journal",
+      "GN:The Financial Express"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:irdai full form"
+    ],
+    "time": "2026-11-19T23:54:56.664154+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f54e184c23744169b1556666ef7342f5a445a431/2026/11/irda-health-claims-working-groups-192354.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Aman Chaturvedi",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@amanchaturvediii?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI will create two industry working groups within 10 days to enable real‑time health claim tracking and set standard performance metrics, boosting transparency."
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI to set up two industry working groups to improve health claim transparency",
+    "title": "IRDAI to form two working groups within 10 days to boost health claim transparency",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irda-health-claim-transparency-groups.html",
+    "post_id": "3652388269086509668",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3652388269086509668",
+    "labels": [
+      "insurance",
+      "health insurance",
+      "policy"
+    ],
+    "section": "insurance",
+    "score": 12.64,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Asia Insurance Post",
+      "GN:BusinessLine",
+      "GN:NewsBytes"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:irdai full form"
+    ],
+    "time": "2026-11-19T23:55:19.750018+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2f74795e241504ae6bcc6aabe6ceda2ca946329e/2026/11/irda-health-claim-transparency-groups-192355.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "rupixen",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons."
   }
 ]
