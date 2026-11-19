@@ -13,6 +13,11 @@ on:
       stories:
         description: "How many stories in this run"
         default: "1"
+      trigger:
+        description: "manual = you started it; timer = started by the Google timer (behaves like a scheduled run)"
+        default: "manual"
+        type: choice
+        options: [manual, timer]
 
 permissions:
   contents: write
@@ -55,10 +60,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          DESK_PAUSED: ${{ github.event_name == 'schedule' && vars.DESK_PAUSED || 'false' }}
-          DESK_START: ${{ github.event_name == 'schedule' && vars.DESK_START || '' }}
-          DESK_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || vars.DESK_MODE || 'publish' }}
-          STORIES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.stories || vars.STORIES_PER_RUN || '1' }}
+          DESK_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger || 'manual' }}
+          DESK_PAUSED: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_PAUSED || 'false' }}
+          DESK_START: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_START || '' }}
+          DESK_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger != 'timer' && inputs.mode || vars.DESK_MODE || 'publish' }}
+          STORIES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger != 'timer' && inputs.stories || vars.STORIES_PER_RUN || '1' }}
         run: python -m desk.main
       - name: Save history
         if: always()
