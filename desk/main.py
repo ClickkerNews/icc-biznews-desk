@@ -123,6 +123,8 @@ def move_credits(history):
             h["credit_moved"] = 1
         except Exception as e:
             log(f"credit move failed for {h.get('title')}: {e}")
+            if "404" in str(e):  # story deleted in Blogger: nothing to do
+                h["credit_moved"] = 1
 
 
 SYN_LABEL = re.compile(r"<strong>\s*Synopsis:\s*</strong>\s*", re.I)
@@ -149,6 +151,9 @@ def drop_synopsis_label(history):
             changed = True
         except Exception as e:
             log(f"synopsis label removal failed for {pid}: {e}")
+            if "404" in str(e):  # post deleted in Blogger: nothing to do
+                flags.append(pid)
+                changed = True
     if changed:
         save_json("state/synopsis_label_removed.json", flags)
 
