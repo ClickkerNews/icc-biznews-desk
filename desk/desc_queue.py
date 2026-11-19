@@ -84,7 +84,11 @@ def sync(history):
                 continue
             if str(h["post_id"]) in have:
                 continue
-            desc = h.get("description") or _from_post(h)
+            try:
+                desc = h.get("description") or _from_post(h)
+            except Exception as e:  # e.g. a story that was deleted in Blogger
+                log(f"descriptions list: skipped {h.get('title')}: {e}")
+                continue
             if desc:
                 items.append(item(h, desc))
                 have.add(str(h["post_id"]))
