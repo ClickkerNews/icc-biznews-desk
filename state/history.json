@@ -262,7 +262,8 @@
     "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9d2dde4a0584cfd1c73bf5bae1aa4fc711146b72/2026/11/sebi-ai-norms-capital-markets-pandey-160325.jpg",
     "model": "gemini-flash-latest",
     "index": "check failed (429 Client Error: Too Many Requests for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)",
-    "tidy": 1
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -714,7 +715,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@lallithad?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -795,7 +796,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@swastikarora?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -879,7 +880,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   }
