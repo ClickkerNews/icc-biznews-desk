@@ -276,7 +276,7 @@ def run():
                  "image": image and image.get("hosted_url"), "model": story.get("model"),
                  "image_by": image and not image.get("fallback") and image.get("by"),
                  "image_site": image and image.get("site"), "image_credit_url": image and image.get("credit_url"),
-                 "image_site_url": image and image.get("site_url")}
+                 "image_site_url": image and image.get("site_url"), "description": story.get("description")}
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")
@@ -304,6 +304,9 @@ def run():
 
     if published and not draft_mode:
         google.submit_sitemap()
+    if not draft_mode:
+        from . import desc_queue
+        desc_queue.sync(history)
     if published == 0:
         report.issue(f"Desk run {now_ist():%d %b %H:%M}: nothing published",
                      "No topic produced a story that passed the checks after automatic fixing. "
