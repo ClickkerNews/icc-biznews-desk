@@ -291,6 +291,12 @@ def run():
         except Exception as e:
             log(f"glossary step failed: {e}")
         body = report.story_report(entry, story, sources, image, [], index_lines, gl)
+        if not draft_mode:
+            try:
+                from . import social
+                body += "\n" + "\n".join(social.share(story, title, entry["url"]))
+            except Exception as e:
+                log(f"social sharing failed: {e}")
         report.issue(("Published: " if not draft_mode else "Test draft: ") + title, body,
                      ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
