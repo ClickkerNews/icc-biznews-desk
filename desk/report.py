@@ -13,8 +13,16 @@ from .util import log
 
 
 def _md_to_html(md):
-    out = []
+    out, pre = [], False
     for line in md.splitlines():
+        if line.strip().startswith("```"):
+            out.append("</pre>" if pre else '<pre style="white-space:pre-wrap;background:#f5f5f5;padding:10px;'
+                                             'border-radius:6px;font-size:13px">')
+            pre = not pre
+            continue
+        if pre:
+            out.append(H.escape(line))
+            continue
         t = H.escape(line)
         t = re.sub(r"!\[[^\]]*\]\(([^)]+)\)", r'<img src="\1" style="max-width:560px;width:100%;border-radius:6px">', t)
         t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', t)
@@ -128,6 +136,11 @@ def daily_summary(history):
     idx = [h for h in history[-15:] if h.get("index")]
     if idx:
         lines += ["", "### Google indexing (recent stories)"] + [f"- {h['title']}: {h['index']}" for h in idx]
+    try:
+        from .social import whatsapp_digest
+        lines += whatsapp_digest([h for h in stories if h.get("status") == "live" and h.get("url")])
+    except Exception as e:
+        log(f"whatsapp digest failed: {e}")
     issue(f"Daily summary {day:%d %b %Y}: {len(stories)} stories", "\n".join(lines), ["desk-summary"])
 
 
