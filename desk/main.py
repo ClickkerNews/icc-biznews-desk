@@ -1,5 +1,6 @@
 """ICC BizNews Desk: find the BFSI story people are searching for, write it, fix it, illustrate it,
 publish it, add a glossary explainer, tell Google, and email a report."""
+import os
 import re
 import sys
 import traceback
@@ -38,11 +39,15 @@ SLOTS = [(6, 55), (10, 55), (14, 55), (18, 55), (22, 55)]
 
 
 def stories_needed(stories_hist):
-    """Normally 1 per run; if GitHub skipped or delayed a run today, catch up (at most 2 in one run)."""
+    """Timed runs (GitHub schedule or the Google timer) fill the slots that are due today: normally 1,
+    at most 2 to catch up, and 0 if another run already covered this slot. Manual runs publish what was asked."""
+    if os.getenv("DESK_TRIGGER", "manual") not in ("schedule", "timer"):
+        return config.STORIES_PER_RUN
     now = now_ist()
-    due = sum(1 for h, m in SLOTS if (now.hour, now.minute) >= (h, m - 10))
+    now_min = now.hour * 60 + now.minute
+    due = sum(1 for h, m in SLOTS if now_min >= h * 60 + m - 20)
     done = len(today(stories_hist, lambda e: e.get("status") == "live"))
-    return max(config.STORIES_PER_RUN, min(2, due - done))
+    return max(0, min(2, due - done))
 
 
 def _date_words(m):
@@ -307,7 +312,7 @@ def run():
     if not draft_mode:
         from . import desc_queue
         desc_queue.sync(history)
-    if published == 0:
+    if published == 0 and target > 0:
         report.issue(f"Desk run {now_ist():%d %b %H:%M}: nothing published",
                      "No topic produced a story that passed the checks after automatic fixing. "
                      "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
