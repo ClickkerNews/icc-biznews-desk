@@ -1,0 +1,96 @@
+"""List of Blogger 'Search description' texts for the ICC Description Filler Chrome extension.
+
+Blogger's API cannot set a post's Search description, so the robot writes the ready-made text to
+descriptions.json in the public media repo; the extension fills it in through the Blogger editor."""
+import base64
+import json
+import os
+import re
+
+import requests
+
+from . import config, google, writer
+from .util import log, now_ist
+
+PATH = "descriptions.json"
+API = f"https://api.github.com/repos/{config.MEDIA_REPO}/contents/{PATH}"
+
+SHORTEN = """Write a Google search description (meta description) for this ICC BizNews article.
+120-150 characters, one sentence, plain text, facts only from the text below, include the main subject.
+Return ONLY JSON: {{"description": ""}}
+
+TITLE: {title}
+TEXT: {text}"""
+
+
+def _headers():
+    return {"Authorization": f"Bearer {os.getenv('MEDIA_TOKEN', '')}", "Accept": "application/vnd.github+json"}
+
+
+def load():
+    r = requests.get(API, headers=_headers(), timeout=30, params={"ref": config.MEDIA_BRANCH})
+    if r.status_code == 404:
+        return [], None
+    r.raise_for_status()
+    j = r.json()
+    return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
+
+
+def save(items, sha):
+    body = {"message": "descriptions list update", "branch": config.MEDIA_BRANCH,
+            "content": base64.b64encode(json.dumps(items, ensure_ascii=False, indent=1).encode("utf-8")).decode()}
+    if sha:
+        body["sha"] = sha
+    r = requests.put(API, headers=_headers(), timeout=30, json=body)
+    r.raise_for_status()
+
+
+def clean(desc):
+    desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", desc or "")).strip()
+    if len(desc) > 150:
+        desc = desc[:147].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    return desc
+
+
+def item(h, desc):
+    return {"post_id": str(h["post_id"]), "title": h.get("title", ""), "url": h.get("url", ""),
+            "edit_url": f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{h['post_id']}",
+            "description": clean(desc), "added": now_ist().isoformat(timespec="minutes")}
+
+
+def _from_post(h):
+    """For older stories: build a description from the published synopsis."""
+    html = google.get_post(str(h["post_id"])).get("content", "")
+    m = re.search(r'<p style="[^"]*background:#f5f1e8[^"]*">(.*?)</p>', html, re.S)
+    text = re.sub(r"<[^>]+>", " ", m.group(1) if m else html)[:1500]
+    text = re.sub(r"^\s*Synopsis:\s*", "", text)
+    try:
+        out = writer.ask_json(SHORTEN.format(title=h.get("title", ""), text=text), budget=60)
+        return out.get("description") or text
+    except Exception:
+        return text
+
+
+def sync(history):
+    """Make sure every live robot story is on the list (new ones carry the writer's description)."""
+    if not os.getenv("MEDIA_TOKEN"):
+        return
+    try:
+        items, sha = load()
+        have = {i["post_id"] for i in items}
+        added = 0
+        for h in history:
+            if h.get("kind", "story") != "story" or h.get("status") != "live" or not h.get("post_id"):
+                continue
+            if str(h["post_id"]) in have:
+                continue
+            desc = h.get("description") or _from_post(h)
+            if desc:
+                items.append(item(h, desc))
+                have.add(str(h["post_id"]))
+                added += 1
+        if added:
+            save(items[-400:], sha)
+            log(f"descriptions list: {added} added")
+    except Exception as e:
+        log(f"descriptions list failed: {e}")
