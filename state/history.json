@@ -646,7 +646,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@nampoh?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -679,7 +679,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@markusspiske?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -693,8 +693,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4482378483430090382",
     "labels": [
       "Indian stock market",
-      "real estate",
-      "IPO"
+      "IPO",
+      "real estate"
     ],
     "section": "Indian stock market",
     "score": 10.72,
@@ -713,6 +713,92 @@
     "image_by": "Lalitha D",
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@lallithad?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Paytm, Pine Labs shares drop up to 7% amid concerns on UPI MDR delay",
+    "title": "Paytm slides 7% to ₹1,765.05 as RBI delays UPI merchant discount rollout",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/paytm-pine-labs-upi-mdr-delay.html",
+    "post_id": "2947494151965142743",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2947494151965142743",
+    "labels": [
+      "fintech",
+      "UPI",
+      "payment intermediaries",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 11.37,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Free Press Journal",
+      "GN:Moneycontrol.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:upi transaction charges"
+    ],
+    "time": "2026-11-19T14:24:40.342082+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@efaa802723738edc154e0975ab991f9985450033/2026/11/paytm-pine-labs-upi-mdr-delay-191424.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Ravi Sharma",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@ravinepz?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-19T14:24:51.054362+05:30",
+    "action": "new",
+    "title": "Merchant Discount Rate (MDR)",
+    "url": "https://www.iccbiznews.com/p/merchant-discount-rate-upi-mdr.html",
+    "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Paytm, Pine labs and other payment stocks fall as UPI fee rollout faces delay",
+    "title": "UPI fee delay pushes Paytm, Pine Labs shares down 6%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/upi-fee-delay-payment-stocks.html",
+    "post_id": "1285295258166582208",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1285295258166582208",
+    "labels": [
+      "fintech",
+      "UPI",
+      "payment stocks",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 7.42,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:NDTV Profit",
+      "GN:Unique Times Magazine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-19T14:25:05.381492+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@57b18ed7a424896b4b26d02503f37afafc04f74a/2026/11/upi-fee-delay-payment-stocks-191425.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Swastik Arora",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@swastikarora?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-19T14:25:23.311968+05:30",
+    "action": "new",
+    "title": "Merchant fee",
+    "url": "https://www.iccbiznews.com/p/merchant-fee.html",
+    "category": "Payments"
   }
 ]
