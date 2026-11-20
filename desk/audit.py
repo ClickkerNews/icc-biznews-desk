@@ -337,7 +337,7 @@ def cleanup():
     rows = [r for r in rows if str(r["post_id"]) not in robot and not _too_new(r.get("published"))]
     done = load_json(DONE, {})
     used = {k: 0 for k in LIMITS}
-    redirects, log_lines = [], []
+    redirects, log_lines, new_desc = [], [], []
     for r in rows:
         act = (r.get("action") or "").strip().lower()
         if act not in LIMITS or r["post_id"] in done or used[act] >= LIMITS[act]:
@@ -379,7 +379,17 @@ def cleanup():
                                      f'by the ICC BizNews Desk.')
                 html, _ = fix_images({"content": body, "title": post["title"], "id": post["id"],
                                       "labels": post.get("labels")})
-                google.update_post(r["post_id"], content=html)
+                from .main import fix_labels
+                old = list(post.get("labels", []) or [])
+                have = [l for l in old if l in config.SECTION_LABELS]
+                sec = have[0] if have else section_of(post.get("title", "") + " " + " ".join(old))
+                labels = fix_labels([l for l in old if l != "Top Story"], sec)  # one homepage section only
+                if "Top Story" in old:
+                    labels.append("Top Story")
+                google.update_post(r["post_id"], content=html, labels=labels)
+                if len((out.get("description") or "").strip()) >= 60:
+                    new_desc.append(({"post_id": r["post_id"], "title": post["title"], "url": r["url"]},
+                                     out["description"]))
                 log_lines.append(f"- rewritten: [{r['title']}]({r['url']})")
                 time.sleep(25)  # stay inside the free AI writer's per-minute limit
             done[r["post_id"]] = {"action": act, "time": now_ist().isoformat()}
@@ -389,6 +399,16 @@ def cleanup():
         if sum(used.values()) % 25 == 0:
             save_json(DONE, done)
     save_json(DONE, done)
+    if new_desc:  # hand the writer's search descriptions straight to the Chrome extension's list
+        try:
+            from . import desc_queue
+            items, sha = desc_queue.load()
+            have_ids = {i["post_id"] for i in items}
+            items += [desc_queue.item(h, d) for h, d in new_desc if str(h["post_id"]) not in have_ids]
+            desc_queue.save(items[-3000:], sha)
+            log(f"descriptions list: {len(new_desc)} rewritten posts added")
+        except Exception as e:
+            log(f"descriptions list update failed: {e}")
     left = {k: sum(1 for r in rows if (r.get("action") or "").lower() == k and r["post_id"] not in done) for k in LIMITS}
     if sum(used.values()):
         google.submit_sitemap()
