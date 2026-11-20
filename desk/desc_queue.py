@@ -71,6 +71,34 @@ def _from_post(h):
         return text
 
 
+def _archive(items, have):
+    """Older posts we are keeping (traffic first): a few per run, as set by DESC_ARCHIVE_PER_RUN."""
+    import csv
+    import time
+    n = int(os.getenv("DESC_ARCHIVE_PER_RUN") or "20")  # unset = 20 a run (about 100 a day)
+    path, done_path = "state/audit/audit.csv", "state/audit/done.json"
+    if n <= 0 or not os.path.exists(path):
+        return 0
+    done = json.load(open(done_path)) if os.path.exists(done_path) else {}
+    rows = [r for r in csv.DictReader(open(path, encoding="utf-8"))
+            if str(r.get("post_id")) not in have and (r.get("action") == "fix" or
+                                                     (r.get("action") == "rewrite" and r.get("post_id") in done))]
+    rows.sort(key=lambda r: (-int(r.get("clicks") or 0), -int(r.get("impressions") or 0)))
+    added = 0
+    for r in rows[:n]:
+        try:
+            h = {"post_id": r["post_id"], "title": r.get("title", ""), "url": r.get("url", "")}
+            desc = _from_post(h)
+            if desc and len(desc) >= 60:
+                items.append(item(h, desc))
+                have.add(str(r["post_id"]))
+                added += 1
+            time.sleep(3)
+        except Exception as e:
+            log(f"descriptions list: archive post skipped ({r.get('title')}): {e}")
+    return added
+
+
 def sync(history):
     """Make sure every live robot story is on the list (new ones carry the writer's description)."""
     if not os.getenv("MEDIA_TOKEN"):
@@ -93,8 +121,9 @@ def sync(history):
                 items.append(item(h, desc))
                 have.add(str(h["post_id"]))
                 added += 1
+        added += _archive(items, have)
         if added:
-            save(items[-400:], sha)
+            save(items[-3000:], sha)
             log(f"descriptions list: {added} added")
     except Exception as e:
         log(f"descriptions list failed: {e}")
