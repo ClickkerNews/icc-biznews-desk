@@ -59,6 +59,7 @@ jobs:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+          DESC_ARCHIVE_PER_RUN: ${{ vars.DESC_ARCHIVE_PER_RUN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           DESK_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger || 'manual' }}
           DESK_PAUSED: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_PAUSED || 'false' }}
