@@ -842,7 +842,7 @@
     "image_credit_url": "https://unsplash.com/@amanchaturvediii?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two industry working groups within 10 days to enable real‑time health claim tracking and set standard performance metrics, boosting transparency.",
-    "index": "URL is unknown to Google",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -880,7 +880,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons.",
-    "index": "URL is unknown to Google",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -920,7 +920,7 @@
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -965,7 +965,7 @@
     "image_credit_url": "https://unsplash.com/@suicide_chewbacca?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027.",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1043,6 +1043,43 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance."
+    "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI proposes scrapping additional disclosure framework for foreign investors",
+    "title": "SEBI proposes scrapping Rs 50,000 crore disclosure rule for foreign investors",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-foreign-investors-disclosure.html",
+    "post_id": "4397166465758854160",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4397166465758854160",
+    "labels": [
+      "Indian stock market",
+      "Foreign Portfolio Investors",
+      "Capital markets"
+    ],
+    "section": "Indian stock market",
+    "score": 9.06,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sip calculator with step up"
+    ],
+    "time": "2026-11-20T22:50:39.777564+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f03978661b3054153b1c37d0ddd665f11d77731/2026/11/sebi-foreign-investors-disclosure-framework-202250.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Guthrie Kuckes",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@sombradelviento?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI proposes to scrap the Rs 50,000 crore additional disclosure rule for foreign investors amid Rs 5.61 lakh crore outflows, inviting comments by Dec 11."
   }
 ]
