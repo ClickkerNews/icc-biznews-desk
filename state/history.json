@@ -796,7 +796,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@swastikarora?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -842,7 +842,7 @@
     "image_credit_url": "https://unsplash.com/@amanchaturvediii?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two industry working groups within 10 days to enable real‑time health claim tracking and set standard performance metrics, boosting transparency.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -880,7 +880,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons.",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -942,9 +942,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7001259572788167813",
     "labels": [
       "fintech",
-      "IPO",
+      "Bangalore",
       "digital payments",
-      "Bangalore"
+      "IPO"
     ],
     "section": "fintech",
     "score": 5.4,
@@ -964,7 +964,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@suicide_chewbacca?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027."
+    "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
