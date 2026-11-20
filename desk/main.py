@@ -311,6 +311,7 @@ def run():
                      ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
         published += 1
+        posts.insert(0, {"title": title, "url": entry["url"], "labels": labels})  # next story in this run can't repeat it
 
     if published and not draft_mode:
         google.submit_sitemap()
