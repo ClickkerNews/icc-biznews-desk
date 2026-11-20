@@ -680,7 +680,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@markusspiske?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -753,7 +753,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@ravinepz?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -883,5 +883,50 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI working on capacity-building network to train independent directors",
+    "title": "SEBI launches capacity‑building network for independent directors",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-capacity-building-independent.html",
+    "post_id": "3052534640289018432",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3052534640289018432",
+    "labels": [
+      "Indian stock market",
+      "Corporate Governance",
+      "Board Oversight",
+      "Sustainability Reporting",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.97,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi chairman"
+    ],
+    "time": "2026-11-20T06:50:47.035158+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@53e7d2c9a8fa76a205406d70ae322bca5482e314/2026/11/sebi-capacity-building-independent-directors-training-200650.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Christina @ wocintechchat.com M",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-20T06:50:58.028029+05:30",
+    "action": "new",
+    "title": "Cybersecurity",
+    "url": "https://www.iccbiznews.com/p/cybersecurity-bfsi.html",
+    "category": "Fintech & Cyber"
   }
 ]
