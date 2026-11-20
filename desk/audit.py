@@ -338,6 +338,31 @@ def cleanup():
     done = load_json(DONE, {})
     used = {k: 0 for k in LIMITS}
     redirects, log_lines, new_desc = [], [], []
+    tidied = 0
+    for pid, d in done.items():  # one-time: posts rewritten before rewrites tidied their labels
+        if d.get("action") != "rewrite" or d.get("labels_tidied"):
+            continue
+        try:
+            post = google.get_post(pid)
+            from .main import fix_labels
+            old = list(post.get("labels", []) or [])
+            have = [l for l in old if l in config.SECTION_LABELS]
+            sec = have[0] if have else section_of(post.get("title", "") + " " + " ".join(old))
+            labels = fix_labels([l for l in old if l != "Top Story"], sec)  # one homepage section only
+            if "Top Story" in old:
+                labels.append("Top Story")
+            if labels != old:
+                google.update_post(pid, labels=labels)
+                tidied += 1
+            d["labels_tidied"] = True
+        except requests.HTTPError as e:
+            if e.response is not None and e.response.status_code == 404:
+                d["labels_tidied"] = True  # post no longer exists
+            log(f"label tidy failed for {pid}: {e}")
+        except Exception as e:
+            log(f"label tidy failed for {pid}: {e}")
+    if tidied:
+        log_lines.append(f"- labels tidied on {tidied} earlier rewritten post(s)")
     for r in rows:
         act = (r.get("action") or "").strip().lower()
         if act not in LIMITS or r["post_id"] in done or used[act] >= LIMITS[act]:
@@ -393,6 +418,8 @@ def cleanup():
                 log_lines.append(f"- rewritten: [{r['title']}]({r['url']})")
                 time.sleep(25)  # stay inside the free AI writer's per-minute limit
             done[r["post_id"]] = {"action": act, "time": now_ist().isoformat()}
+            if act == "rewrite":
+                done[r["post_id"]]["labels_tidied"] = True
             used[act] += 1
         except Exception as e:
             log(f"{act} failed for {r['url']}: {e}")
