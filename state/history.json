@@ -842,7 +842,7 @@
     "image_credit_url": "https://unsplash.com/@amanchaturvediii?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two industry working groups within 10 days to enable real‑time health claim tracking and set standard performance metrics, boosting transparency.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -920,7 +920,7 @@
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -976,5 +976,40 @@
     "title": "Confidential Filing Route",
     "url": "https://www.iccbiznews.com/p/confidential-filing-route.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Irdai chief flags consumer data grab before insurance price discovery",
+    "title": "Insurance AI usage hits nearly 85% as IRDAI warns against data grab",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-data-grab-insurance-ai-policy.html",
+    "post_id": "4112049116904312068",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4112049116904312068",
+    "labels": [
+      "insurance",
+      "AI",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 16.84,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Magzter",
+      "GN:MediaNama"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:irdai chairman"
+    ],
+    "time": "2026-11-20T14:55:33.863287+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6604e28dbae7457ae73de12fba1afae50f53c529/2026/11/irdai-data-grab-insurance-ai-policy-201455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Raghavendra V. Konkathi",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@rangokonk?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI chairman Ajay Seth warns insurers against demanding personal data before premium quotes, noting AI use by nearly 85% of firms."
   }
 ]
