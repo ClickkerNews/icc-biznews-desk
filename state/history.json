@@ -796,7 +796,7 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@swastikarora?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -880,7 +880,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons.",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -894,8 +894,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3052534640289018432",
     "labels": [
       "Indian stock market",
-      "Corporate Governance",
       "Board Oversight",
+      "Corporate Governance",
       "Sustainability Reporting",
       "Top Story"
     ],
@@ -919,7 +919,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks."
+    "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -928,5 +931,47 @@
     "title": "Cybersecurity",
     "url": "https://www.iccbiznews.com/p/cybersecurity-bfsi.html",
     "category": "Fintech & Cyber"
+  },
+  {
+    "kind": "story",
+    "topic": "Tiger-backed Razorpay set to file for India IPO as early as next week",
+    "title": "Razorpay eyes $600 million IPO raise, could list by February 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/razorpay-ipo-tiger-backed-fintech-india.html",
+    "post_id": "7001259572788167813",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7001259572788167813",
+    "labels": [
+      "fintech",
+      "IPO",
+      "digital payments",
+      "Bangalore"
+    ],
+    "section": "fintech",
+    "score": 5.4,
+    "outlets": [
+      "Business Standard Markets",
+      "Economic Times Markets",
+      "GN:Business Standard",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-20T11:00:35.787745+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e723be3a46d3715068729a28b51ea01d9a7862e0/2026/11/razorpay-ipo-tiger-backed-fintech-india-201100.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Ashwini Chaudhary(Monty)",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@suicide_chewbacca?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-20T11:01:55.717047+05:30",
+    "action": "new",
+    "title": "Confidential Filing Route",
+    "url": "https://www.iccbiznews.com/p/confidential-filing-route.html",
+    "category": "Capital Markets & Investing"
   }
 ]
