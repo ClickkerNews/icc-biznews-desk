@@ -842,7 +842,7 @@
     "image_credit_url": "https://unsplash.com/@amanchaturvediii?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two industry working groups within 10 days to enable real‑time health claim tracking and set standard performance metrics, boosting transparency.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -880,7 +880,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI will create two working groups within 10 days to improve health insurance claim transparency and standardise rejection reasons.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -920,7 +920,7 @@
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
-    "index": "URL is unknown to Google",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1010,6 +1010,39 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@rangokonk?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IRDAI chairman Ajay Seth warns insurers against demanding personal data before premium quotes, noting AI use by nearly 85% of firms."
+    "description": "IRDAI chairman Ajay Seth warns insurers against demanding personal data before premium quotes, noting AI use by nearly 85% of firms.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI imposes monetary penalty on Fusion Finance Limited",
+    "title": "RBI penalises Fusion Finance with Rs 7.50 lakh fine for KYC breach",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-fusion-finance-penalty.html",
+    "post_id": "593248611281584127",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/593248611281584127",
+    "labels": [
+      "Indian economy",
+      "Fusion Finance"
+    ],
+    "section": "Indian economy",
+    "score": 9.04,
+    "outlets": [
+      "GN:Traders Union",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-20T18:50:43.765547+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@53959d7f2e63d104ddfac99bfc1a52c75e8f5f64/2026/11/rbi-fusion-finance-penalty-201850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Ishant Mishra",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance."
   }
 ]
