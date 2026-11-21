@@ -920,7 +920,7 @@
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1011,7 +1011,7 @@
     "image_credit_url": "https://unsplash.com/@rangokonk?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth warns insurers against demanding personal data before premium quotes, noting AI use by nearly 85% of firms.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1081,8 +1081,48 @@
     "image_credit_url": "https://unsplash.com/@sombradelviento?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI proposes to scrap the Rs 50,000 crore additional disclosure rule for foreign investors amid Rs 5.61 lakh crore outflows, inviting comments by Dec 11.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI slaps ₹2 cr penalty on Star Health & Allied Insurance",
+    "title": "IRDAI imposes Rs 2 crore penalty on Star Health for Covid claim refusals",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-star-health-penalty-insurance.html",
+    "post_id": "1654759364401923134",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1654759364401923134",
+    "labels": [
+      "insurance",
+      "health insurance",
+      "policyholders",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 21.41,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:CNBC TV18",
+      "GN:Lokmat Times",
+      "GN:Social News XYZ",
+      "GN:The Hindu",
+      "GN:The Tribune",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance regulatory and development authority"
+    ],
+    "time": "2026-11-21T06:50:03.721111+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a10d0694b2f1855d552d9874481da6f380baba07/2026/11/irdai-star-health-penalty-insurance-210650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Yash Bhagat",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@yashbhagat?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI levied a Rs 2 crore penalty on Star Health & Allied Insurance for denying Covid‑19 claims and breaching claim settlement rules."
   }
 ]
