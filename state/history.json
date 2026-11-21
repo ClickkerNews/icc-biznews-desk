@@ -1124,7 +1124,7 @@
     "image_credit_url": "https://unsplash.com/@yashbhagat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI levied a Rs 2 crore penalty on Star Health & Allied Insurance for denying Covid‑19 claims and breaching claim settlement rules.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1161,6 +1161,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@tinuroy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI clarifies that a ₹10 lakh per-remittance threshold applies to service trade reporting, exempting resident individuals from declaration duties."
+    "description": "RBI clarifies that a ₹10 lakh per-remittance threshold applies to service trade reporting, exempting resident individuals from declaration duties.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
