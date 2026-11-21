@@ -920,7 +920,7 @@
     "image_credit_url": "https://unsplash.com/@wocintechchat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI introduces a capacity‑building network to equip independent directors with continuous learning on cyber, data and AI risks.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1011,7 +1011,7 @@
     "image_credit_url": "https://unsplash.com/@rangokonk?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth warns insurers against demanding personal data before premium quotes, noting AI use by nearly 85% of firms.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1044,7 +1044,7 @@
     "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1081,7 +1081,7 @@
     "image_credit_url": "https://unsplash.com/@sombradelviento?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI proposes to scrap the Rs 50,000 crore additional disclosure rule for foreign investors amid Rs 5.61 lakh crore outflows, inviting comments by Dec 11.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1123,6 +1123,44 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@yashbhagat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IRDAI levied a Rs 2 crore penalty on Star Health & Allied Insurance for denying Covid‑19 claims and breaching claim settlement rules."
+    "description": "IRDAI levied a Rs 2 crore penalty on Star Health & Allied Insurance for denying Covid‑19 claims and breaching claim settlement rules.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI clarifies forex reporting rules for service imports, exports",
+    "title": "RBI clarifies forex reporting rules for service trade with ₹10 lakh threshold",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-forex-reporting-service-trade.html",
+    "post_id": "2243504727373060098",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2243504727373060098",
+    "labels": [
+      "Indian economy",
+      "service exports",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 16.56,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:Reuters",
+      "GN:cfo.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-21T10:59:46.453648+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@51b48aeb953c7853170d9fb35406fc1a62753dba/2026/11/rbi-forex-reporting-service-trade-threshold-211059.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Tina Roy",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@tinuroy?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI clarifies that a ₹10 lakh per-remittance threshold applies to service trade reporting, exempting resident individuals from declaration duties."
   }
 ]
