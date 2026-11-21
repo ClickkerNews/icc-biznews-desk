@@ -1199,7 +1199,7 @@
     "image_credit_url": "https://unsplash.com/@orenlbz?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IndusInd Bank has terminated former CEO Sumant Kathpalia and will claw back compensation linked to a $230 million derivative loss, signalling stricter governance.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1233,7 +1233,7 @@
     "image_credit_url": "https://unsplash.com/@getrodeo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Deputy Governor S.C. Murmu says sales targets, not branch decisions, drive mis‑selling as banks gear up for April 2027 reforms.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1244,5 +1244,47 @@
     "title": "Mis-selling",
     "url": "https://www.iccbiznews.com/p/mis-selling-financial-products-rbi.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Guv Sanjay Malhotra urges banks to step up small-business lending for greater economic gains",
+    "title": "RBI Governor urges banks to lend Rs 1,000 crore to small firms for greater impact",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-small-business-lending-rs-1000.html",
+    "post_id": "4336964971655946453",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4336964971655946453",
+    "labels": [
+      "RBI",
+      "financial inclusion",
+      "small business lending"
+    ],
+    "section": "RBI",
+    "score": 11.81,
+    "outlets": [
+      "Economic Times BFSI",
+      "GN:Moneycontrol.com",
+      "GN:NDTV Profit",
+      "GN:Rediff MoneyWiz",
+      "GN:ThePrint"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-21T22:49:52.019308+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@15a115425366a47d70d6ba6a4995c27a1cdc5fe7/2026/11/rbi-small-business-lending-rs-1000-212249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Dr Josiah Sarpong",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@josiah123?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI Governor Sanjay Malhotra urges banks to allocate Rs 1,000 crore to small businesses, citing a hundred‑fold impact over large loans."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-21T22:50:17.808541+05:30",
+    "action": "new",
+    "title": "Financial Inclusion",
+    "url": "https://www.iccbiznews.com/p/financial-inclusion-rbi-banking.html",
+    "category": "Policy & Institutions"
   }
 ]
