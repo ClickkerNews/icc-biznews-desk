@@ -1199,7 +1199,7 @@
     "image_credit_url": "https://unsplash.com/@orenlbz?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IndusInd Bank has terminated former CEO Sumant Kathpalia and will claw back compensation linked to a $230 million derivative loss, signalling stricter governance.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1233,7 +1233,7 @@
     "image_credit_url": "https://unsplash.com/@getrodeo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Deputy Governor S.C. Murmu says sales targets, not branch decisions, drive mis‑selling as banks gear up for April 2027 reforms.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1277,7 +1277,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@josiah123?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI Governor Sanjay Malhotra urges banks to allocate Rs 1,000 crore to small businesses, citing a hundred‑fold impact over large loans."
+    "description": "RBI Governor Sanjay Malhotra urges banks to allocate Rs 1,000 crore to small businesses, citing a hundred‑fold impact over large loans.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
