@@ -1044,7 +1044,7 @@
     "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1162,7 +1162,7 @@
     "image_credit_url": "https://unsplash.com/@tinuroy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI clarifies that a ₹10 lakh per-remittance threshold applies to service trade reporting, exempting resident individuals from declaration duties.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1232,7 +1232,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@getrodeo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI Deputy Governor S.C. Murmu says sales targets, not branch decisions, drive mis‑selling as banks gear up for April 2027 reforms."
+    "description": "RBI Deputy Governor S.C. Murmu says sales targets, not branch decisions, drive mis‑selling as banks gear up for April 2027 reforms.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
