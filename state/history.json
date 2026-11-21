@@ -965,7 +965,7 @@
     "image_credit_url": "https://unsplash.com/@suicide_chewbacca?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1044,7 +1044,7 @@
     "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1162,7 +1162,7 @@
     "image_credit_url": "https://unsplash.com/@tinuroy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI clarifies that a ₹10 lakh per-remittance threshold applies to service trade reporting, exempting resident individuals from declaration duties.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1176,8 +1176,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6444193239690314096",
     "labels": [
       "Indian stock market",
-      "IndusInd Bank",
-      "derivatives"
+      "derivatives",
+      "IndusInd Bank"
     ],
     "section": "Indian stock market",
     "score": 15.04,
@@ -1198,6 +1198,48 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@orenlbz?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IndusInd Bank has terminated former CEO Sumant Kathpalia and will claw back compensation linked to a $230 million derivative loss, signalling stricter governance."
+    "description": "IndusInd Bank has terminated former CEO Sumant Kathpalia and will claw back compensation linked to a $230 million derivative loss, signalling stricter governance.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Blame it on sales targets, not branch decisions: RBI Dy Governor Murmu explains how financial mis-selling starts",
+    "title": "RBI Deputy Governor warns sales targets fuel mis‑selling, 11th summit insight",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-mis-selling-sales-targets-reforms.html",
+    "post_id": "486279682425808775",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/486279682425808775",
+    "labels": [
+      "RBI",
+      "risk management"
+    ],
+    "section": "RBI",
+    "score": 6.05,
+    "outlets": [
+      "GN:Livemint",
+      "GN:Outlook Money",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-21T18:50:21.656839+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0538e6c438a493772150075a1657017fa76caeb3/2026/11/rbi-mis-selling-sales-targets-reforms-211850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Rodeo Project Management Software",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@getrodeo?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI Deputy Governor S.C. Murmu says sales targets, not branch decisions, drive mis‑selling as banks gear up for April 2027 reforms."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-21T18:50:32.335755+05:30",
+    "action": "new",
+    "title": "Mis-selling",
+    "url": "https://www.iccbiznews.com/p/mis-selling-financial-products-rbi.html",
+    "category": "Regulators"
   }
 ]
