@@ -965,7 +965,7 @@
     "image_credit_url": "https://unsplash.com/@suicide_chewbacca?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Razorpay plans to file for an IPO next week, aiming to raise up to $600 million. The Bengaluru-based fintech targets a listing by February 2027.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1044,7 +1044,7 @@
     "image_credit_url": "https://unsplash.com/@ishant_mishra54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI imposes a Rs 7.50 lakh monetary penalty on Fusion Finance Limited for failing KYC and internal ombudsman compliance.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1165,5 +1165,39 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IndusInd Bank Terminates Former CEO Sumant Kathpalia, Invokes Clawback From 2020",
+    "title": "IndusInd Bank terminates ex-CEO Sumant Kathpalia, seeks $230 million clawback",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/indusind-bank-kathpalia-termination.html",
+    "post_id": "6444193239690314096",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6444193239690314096",
+    "labels": [
+      "Indian stock market",
+      "IndusInd Bank",
+      "derivatives"
+    ],
+    "section": "Indian stock market",
+    "score": 15.04,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:ETLegalWorld.com",
+      "GN:www.marketscreener.com",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-21T14:55:17.814020+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b25b5c99f02d933199fa64c8166225c296603598/2026/11/indusind-bank-kathpalia-termination-clawback-211455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Oren Elbaz",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@orenlbz?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IndusInd Bank has terminated former CEO Sumant Kathpalia and will claw back compensation linked to a $230 million derivative loss, signalling stricter governance."
   }
 ]
