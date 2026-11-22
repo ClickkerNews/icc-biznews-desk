@@ -1278,7 +1278,7 @@
     "image_credit_url": "https://unsplash.com/@josiah123?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra urges banks to allocate Rs 1,000 crore to small businesses, citing a hundred‑fold impact over large loans.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1320,7 +1320,7 @@
     "image_credit_url": "https://unsplash.com/@kellysikkema?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Home loan rates as of Oct 23, 2026 show floating rates from 7.15% to 13.45% and fixed options up to 14%, covering banks and housing finance firms.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1361,7 +1361,7 @@
     "image_credit_url": "https://unsplash.com/@levimeirclancy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's 2026 Master Directions set cyber‑resilience standards for all non‑bank payment operators, with small firms given until 1 April 2028 to comply.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1406,7 +1406,7 @@
     "image_credit_url": "https://unsplash.com/@equalstock?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra opened a re‑KYC financial‑inclusion camp in Vaksai, Maharashtra on 21 Nov 2026, aiming to bring more people into banking.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1420,9 +1420,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/247465964424611703",
     "labels": [
       "Indian stock market",
-      "NSE",
       "BSE",
       "Market Infrastructure",
+      "NSE",
       "Top Story"
     ],
     "section": "Indian stock market",
@@ -1442,6 +1442,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@singhramneek54?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Sebi’s proposed 12‑year MD cap may end NSE chief Chauhan’s tenure, while allowing BSE head Ramamurthy to serve beyond the current age limit."
+    "description": "Sebi’s proposed 12‑year MD cap may end NSE chief Chauhan’s tenure, while allowing BSE head Ramamurthy to serve beyond the current age limit.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
