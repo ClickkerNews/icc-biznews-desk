@@ -1319,7 +1319,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@kellysikkema?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Home loan rates as of Oct 23, 2026 show floating rates from 7.15% to 13.45% and fixed options up to 14%, covering banks and housing finance firms."
+    "description": "Home loan rates as of Oct 23, 2026 show floating rates from 7.15% to 13.45% and fixed options up to 14%, covering banks and housing finance firms.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -1328,5 +1331,43 @@
     "title": "Floating Rate",
     "url": "https://www.iccbiznews.com/p/floating-rate-definition.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators",
+    "title": "RBI issues 2026 Master Directions on payment security for non‑bank operators",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/cyber-resilience-payment-operators-rbi.html",
+    "post_id": "6488453898173849104",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6488453898173849104",
+    "labels": [
+      "fintech",
+      "non-bank PSOs",
+      "payment systems"
+    ],
+    "section": "fintech",
+    "score": 3.62,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-22T10:59:43.274942+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@093649ca91bf4f4fe41312eb3390910c27d169fc/2026/11/cyber-resilience-payment-operators-rbi-221059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Levi Meir Clancy",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@levimeirclancy?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's 2026 Master Directions set cyber‑resilience standards for all non‑bank payment operators, with small firms given until 1 April 2028 to comply."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-22T10:59:57.222352+05:30",
+    "action": "new",
+    "title": "Cyber Resilience",
+    "url": "https://www.iccbiznews.com/p/cyber-resilience-bfsi.html",
+    "category": "Fintech & Cyber"
   }
 ]
