@@ -1289,5 +1289,44 @@
     "title": "Financial Inclusion",
     "url": "https://www.iccbiznews.com/p/financial-inclusion-rbi-banking.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "The Latest Home Loan Interest Rates: Oct 23, 2026",
+    "title": "Home loan floating rates hit 7.15% low, HDFC tops at 13.45% – Oct 23, 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/home-loan-rates-oct-2026.html",
+    "post_id": "3027197775685599877",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3027197775685599877",
+    "labels": [
+      "banking",
+      "home loans"
+    ],
+    "section": "banking",
+    "score": 5.28,
+    "outlets": [
+      "BusinessLine Money & Banking"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:home loan interest rate"
+    ],
+    "time": "2026-11-22T06:50:08.502448+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d0803ef7a8b0a5b61f4d5a5a732afd3e77814a26/2026/11/home-loan-rates-oct-2026-220650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Kelly Sikkema",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@kellysikkema?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Home loan rates as of Oct 23, 2026 show floating rates from 7.15% to 13.45% and fixed options up to 14%, covering banks and housing finance firms."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-22T06:50:19.920047+05:30",
+    "action": "new",
+    "title": "Floating Rate",
+    "url": "https://www.iccbiznews.com/p/floating-rate-definition.html",
+    "category": "Banking & Lending"
   }
 ]
