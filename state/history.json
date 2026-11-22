@@ -1372,5 +1372,39 @@
     "title": "Cyber Resilience",
     "url": "https://www.iccbiznews.com/p/cyber-resilience-bfsi.html",
     "category": "Fintech & Cyber"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Guv opens financial inclusion camp in Maharashtra, focuses on re-KYC",
+    "title": "RBI Guv launches re‑KYC financial inclusion camp in Maharashtra",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-financial-inclusion-re-kyc.html",
+    "post_id": "6039346798667000165",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6039346798667000165",
+    "labels": [
+      "RBI",
+      "financial inclusion",
+      "re‑KYC",
+      "Bank of Maharashtra",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 9.77,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Daijiworld"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-22T14:55:06.448356+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@095d859259cb5cd953af931263a9e10b1bf53d0d/2026/11/rbi-financial-inclusion-re-kyc-maharashtra-221455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "EqualStock",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@equalstock?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI Governor Sanjay Malhotra opened a re‑KYC financial‑inclusion camp in Vaksai, Maharashtra on 21 Nov 2026, aiming to bring more people into banking."
   }
 ]
