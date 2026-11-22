@@ -1360,7 +1360,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@levimeirclancy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's 2026 Master Directions set cyber‑resilience standards for all non‑bank payment operators, with small firms given until 1 April 2028 to comply."
+    "description": "RBI's 2026 Master Directions set cyber‑resilience standards for all non‑bank payment operators, with small firms given until 1 April 2028 to comply.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
