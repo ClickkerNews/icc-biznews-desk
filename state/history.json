@@ -1278,7 +1278,7 @@
     "image_credit_url": "https://unsplash.com/@josiah123?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra urges banks to allocate Rs 1,000 crore to small businesses, citing a hundred‑fold impact over large loans.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1446,5 +1446,75 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Rupee could rise to 91.50/$ on equity inflows: HDFC Bank's treasury head",
+    "title": "Rupee could hit 91.50 per dollar on fresh equity inflows, says HDFC Bank",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rupee-equity-inflows-hdfc-bank-outlook.html",
+    "post_id": "474917744454419596",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/474917744454419596",
+    "labels": [
+      "Indian economy",
+      "HDFC Bank",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 10.17,
+    "outlets": [
+      "Business Standard Finance",
+      "Economic Times Markets",
+      "GN:Business Standard"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-23T10:59:28.820356+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f03cdb172040680285a349c787a945445dadbb64/2026/11/rupee-equity-inflows-hdfc-bank-outlook-231059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Jason Leung",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@ninjason?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Rupee could climb to 91.50 per dollar as $12 bn of equity inflows and easing FX risk reserve boost sentiment, HDFC Bank's treasury head says."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-23T10:59:41.563941+05:30",
+    "action": "new",
+    "title": "Foreign Exchange Risk Reserve",
+    "url": "https://www.iccbiznews.com/p/foreign-exchange-risk-reserve-rbi.html",
+    "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "ICICI Prudential seeks $800 million as alternatives push grows",
+    "title": "ICICI Prudential plans $800m push into private credit",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/icici-prudential-private-credit.html",
+    "post_id": "1696622357859162951",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1696622357859162951",
+    "labels": [
+      "banking",
+      "insurance companies"
+    ],
+    "section": "banking",
+    "score": 5.31,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times BFSI"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-23T11:00:54.919558+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4b50ecf4cf359882fa4c2e126ddc35ad78f03aa0/2026/11/icici-prudential-private-credit-alternatives-231100.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": "Campaign Creators",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands."
   }
 ]
