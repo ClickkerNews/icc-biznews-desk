@@ -1406,7 +1406,7 @@
     "image_credit_url": "https://unsplash.com/@equalstock?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra opened a re‑KYC financial‑inclusion camp in Vaksai, Maharashtra on 21 Nov 2026, aiming to bring more people into banking.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1519,7 +1519,7 @@
     "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1557,7 +1557,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@inspiredimages?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI retains SBI, HDFC Bank and ICICI Bank as domestic systemically important banks, mandating extra capital buffers of 0.80%, 0.40% and 0.20% respectively."
+    "description": "RBI retains SBI, HDFC Bank and ICICI Bank as domestic systemically important banks, mandating extra capital buffers of 0.80%, 0.40% and 0.20% respectively.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -1598,6 +1601,48 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market."
+    "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI forms expert panel on distribution reforms",
+    "title": "IRDAI expert panel to review 2.18 lakh responses on distribution reforms",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irda-distribution-reforms-panel.html",
+    "post_id": "7560695011104768314",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7560695011104768314",
+    "labels": [
+      "insurance",
+      "distribution reforms",
+      "policyholders"
+    ],
+    "section": "insurance",
+    "score": 23.93,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Asia Insurance Post",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:CNBC TV18",
+      "GN:Moneycontrol.com",
+      "GN:The Hindu"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance commission"
+    ],
+    "time": "2026-11-23T22:49:47.429779+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a2db3898c66f5ec49ffea5de7a25c0ee4dc071f9/2026/11/irda-distribution-reforms-panel-232249.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Thorium",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@232_038t?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI formed a six-member panel to analyze 2.18 lakh responses on distribution reforms, with a final report scheduled for submission by December 31, 2026."
   }
 ]
