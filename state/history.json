@@ -1519,7 +1519,7 @@
     "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1558,7 +1558,7 @@
     "image_credit_url": "https://unsplash.com/@inspiredimages?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI retains SBI, HDFC Bank and ICICI Bank as domestic systemically important banks, mandating extra capital buffers of 0.80%, 0.40% and 0.20% respectively.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1643,6 +1643,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@232_038t?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IRDAI formed a six-member panel to analyze 2.18 lakh responses on distribution reforms, with a final report scheduled for submission by December 31, 2026."
+    "description": "IRDAI formed a six-member panel to analyze 2.18 lakh responses on distribution reforms, with a final report scheduled for submission by December 31, 2026.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
