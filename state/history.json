@@ -1406,7 +1406,7 @@
     "image_credit_url": "https://unsplash.com/@equalstock?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra opened a re‑KYC financial‑inclusion camp in Vaksai, Maharashtra on 21 Nov 2026, aiming to bring more people into banking.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1519,8 +1519,85 @@
     "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI retains SBI, HDFC Bank, ICICI Bank as systemically important banks",
+    "title": "RBI retains SBI, HDFC Bank, ICICI Bank as systemically important banks",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-retain-sbi-hdfc-icici-banks.html",
+    "post_id": "2503500009733259876",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2503500009733259876",
+    "labels": [
+      "RBI",
+      "D‑SIB",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 26.62,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Rediff MoneyWiz",
+      "GN:The Economic Times",
+      "GN:Traders Union",
+      "GN:Upstox",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-23T18:50:05.195299+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@72f57ca322cefd9402f15c7d9cc50e71471d1fea/2026/11/rbi-retain-sbi-hdfc-icici-banks-231850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Anthony",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@inspiredimages?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI retains SBI, HDFC Bank and ICICI Bank as domestic systemically important banks, mandating extra capital buffers of 0.80%, 0.40% and 0.20% respectively."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-23T18:50:20.236036+05:30",
+    "action": "new",
+    "title": "Domestic Systemically Important Bank (D‑SIB)",
+    "url": "https://www.iccbiznews.com/p/domestic-systemically-important-bank.html",
+    "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI plans to tap broker apps to boost retail trading in government bonds",
+    "title": "RBI to tap broker apps for retail govt bond trading next year",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-broker-apps-retail-government-bonds.html",
+    "post_id": "8289788069341316719",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8289788069341316719",
+    "labels": [
+      "RBI",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 14.38,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:Elets BFSI",
+      "GN:Reuters"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-23T18:50:35.730432+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@44e509d6a774594213e5cc076700b18e18201ce9/2026/11/rbi-broker-apps-retail-government-bonds-231850.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Zoshua Colah",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market."
   }
 ]
