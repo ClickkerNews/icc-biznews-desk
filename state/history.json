@@ -1478,7 +1478,7 @@
     "image_credit_url": "https://unsplash.com/@ninjason?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Rupee could climb to 91.50 per dollar as $12 bn of equity inflows and easing FX risk reserve boost sentiment, HDFC Bank's treasury head says.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1647,5 +1647,38 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI looks to arm customers with a 'stop switch' for digital payments",
+    "title": "RBI proposes 'stop switch' to block digital payment fraud",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-stop-switch-digital-payments-fraud.html",
+    "post_id": "1849331242781768100",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1849331242781768100",
+    "labels": [
+      "fintech",
+      "UPI",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 13.3,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Elets BFSI",
+      "GN:Moneycontrol.com",
+      "GN:The 420.in"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-24T06:50:18.222620+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e866158a4939e4b96bbed97da9532232dad1cc06/2026/11/rbi-stop-switch-digital-payments-fraud-240650.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Clay Banks",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@claybanks?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms."
   }
 ]
