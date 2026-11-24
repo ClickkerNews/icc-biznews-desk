@@ -1519,7 +1519,7 @@
     "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1602,7 +1602,7 @@
     "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1680,7 +1680,7 @@
     "image_credit_url": "https://unsplash.com/@claybanks?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1716,6 +1716,52 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender."
+    "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI forms panel to review performance of insurance ombudsman system",
+    "title": "IRDAI panel to review insurance ombudsman performance – two‑year mandate",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-insurance-ombudsman-panel-review.html",
+    "post_id": "192115160350646015",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/192115160350646015",
+    "labels": [
+      "insurance",
+      "policyholders",
+      "consumer rights"
+    ],
+    "section": "insurance",
+    "score": 13.99,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Asia Insurance Post",
+      "GN:BusinessLine",
+      "GN:The Hindu"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance ombudsman"
+    ],
+    "time": "2026-11-24T14:55:16.465758+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3014faa6b4ba8f509a7fe34be42b4a854ec0b0b2/2026/11/irdai-insurance-ombudsman-panel-review-241455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "SUSHMITA NAG",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI has set up a five‑member panel with a two‑year tenure to review the performance of the insurance ombudsman system, announced on 24 November 2026."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-24T14:55:32.061987+05:30",
+    "action": "new",
+    "title": "Insurance Ombudsman",
+    "url": "https://www.iccbiznews.com/p/insurance-ombudsman-irdai-grievance.html",
+    "category": "Insurance"
   }
 ]
