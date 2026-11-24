@@ -1821,8 +1821,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6131386312204557705",
     "labels": [
       "Indian stock market",
-      "WhatsApp",
-      "Telegram"
+      "Telegram",
+      "WhatsApp"
     ],
     "section": "Indian stock market",
     "score": 11.69,
@@ -1844,6 +1844,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@phoenixprithivi?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI issued a warning on November 24, 2026, alerting investors to fraudsters impersonating registered intermediaries on social media platforms."
+    "description": "SEBI issued a warning on November 24, 2026, alerting investors to fraudsters impersonating registered intermediaries on social media platforms.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
