@@ -1602,7 +1602,7 @@
     "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1680,7 +1680,7 @@
     "image_credit_url": "https://unsplash.com/@claybanks?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1717,7 +1717,7 @@
     "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1798,7 +1798,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@jay_5?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's final Securitisation Transactions Amendment Directions 2026, issued on 23 November 2026, introduce a Rs 1 crore minimum ticket size effective 1 April 2027."
+    "description": "RBI's final Securitisation Transactions Amendment Directions 2026, issued on 23 November 2026, introduce a Rs 1 crore minimum ticket size effective 1 April 2027.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -1807,5 +1810,40 @@
     "title": "Dematerialised (DEMAT)",
     "url": "https://www.iccbiznews.com/p/dematerialised-securitisation-notes-rbi.html",
     "category": "Bonds & Structured Finance"
+  },
+  {
+    "kind": "story",
+    "topic": "Beware! Fraudsters impersonating as Sebi-registered intermediaries: How can investors avoid traps - Experts explain",
+    "title": "SEBI warns investors of fraudsters posing as registered intermediaries",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-fraud-intermediaries-warning.html",
+    "post_id": "6131386312204557705",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6131386312204557705",
+    "labels": [
+      "Indian stock market",
+      "WhatsApp",
+      "Telegram"
+    ],
+    "section": "Indian stock market",
+    "score": 11.69,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:Moneylife",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi registered research analyst"
+    ],
+    "time": "2026-11-24T22:49:48.378130+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@df2247b2ec02ca67438c0f1f9f5edf1155e2ff36/2026/11/sebi-fraud-intermediaries-warning-242249.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Prithivi Rajan",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@phoenixprithivi?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI issued a warning on November 24, 2026, alerting investors to fraudsters impersonating registered intermediaries on social media platforms."
   }
 ]
