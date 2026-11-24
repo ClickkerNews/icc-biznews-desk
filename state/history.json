@@ -1680,7 +1680,7 @@
     "image_credit_url": "https://unsplash.com/@claybanks?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1717,7 +1717,7 @@
     "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1766,5 +1766,46 @@
     "title": "Insurance Ombudsman",
     "url": "https://www.iccbiznews.com/p/insurance-ombudsman-irdai-grievance.html",
     "category": "Insurance"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank (Securitisation Transactions) Amendment Directions, 2026",
+    "title": "RBI Securitisation Amendment 2026 Sets Rs 1 Crore Ticket Size from April 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-securitisation-amendment-2026.html",
+    "post_id": "7454920710765380279",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7454920710765380279",
+    "labels": [
+      "RBI",
+      "financial institutions"
+    ],
+    "section": "RBI",
+    "score": 26.93,
+    "outlets": [
+      "GN:TaxGuru",
+      "RBI notifications",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:lic housing finance"
+    ],
+    "time": "2026-11-24T18:50:23.748245+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1feb2e1b967bd27d4f309833120d8f5f54982ea7/2026/11/rbi-securitisation-amendment-2026-directions-241850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Jayanth Muppaneni",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@jay_5?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's final Securitisation Transactions Amendment Directions 2026, issued on 23 November 2026, introduce a Rs 1 crore minimum ticket size effective 1 April 2027."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-24T18:50:41.439766+05:30",
+    "action": "new",
+    "title": "Dematerialised (DEMAT)",
+    "url": "https://www.iccbiznews.com/p/dematerialised-securitisation-notes-rbi.html",
+    "category": "Bonds & Structured Finance"
   }
 ]
