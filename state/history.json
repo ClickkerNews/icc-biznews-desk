@@ -1731,8 +1731,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/192115160350646015",
     "labels": [
       "insurance",
-      "policyholders",
-      "consumer rights"
+      "consumer rights",
+      "policyholders"
     ],
     "section": "insurance",
     "score": 13.99,
@@ -1754,7 +1754,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IRDAI has set up a five‑member panel with a two‑year tenure to review the performance of the insurance ombudsman system, announced on 24 November 2026."
+    "description": "IRDAI has set up a five‑member panel with a two‑year tenure to review the performance of the insurance ombudsman system, announced on 24 November 2026.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
