@@ -1478,7 +1478,7 @@
     "image_credit_url": "https://unsplash.com/@ninjason?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Rupee could climb to 91.50 per dollar as $12 bn of equity inflows and easing FX risk reserve boost sentiment, HDFC Bank's treasury head says.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1519,7 +1519,7 @@
     "image_credit_url": "https://unsplash.com/@campaign_creators?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ICICI Prudential Asset Management Co. is targeting up to $800 million for private credit strategies as investor interest expands.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1602,7 +1602,7 @@
     "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI plans to allow online brokerages to offer retail investors access to trade government securities next year, broadening the sovereign debt market.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1679,6 +1679,43 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@claybanks?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms."
+    "description": "RBI proposes a 'stop switch' and customer-set limits to curb digital fraud, seeking comments by December 14 on the new draft norms.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI gives approval to SBI MF to acquire up to 9.99% of South Indian Bank’s paid-up share capital",
+    "title": "RBI approval lets SBI MF buy up to 9.99% of South Indian Bank",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-sbi-mf-south-indian-bank.html",
+    "post_id": "5825347544106780286",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5825347544106780286",
+    "labels": [
+      "mutual funds",
+      "South Indian Bank",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 34.36,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Kalkine India",
+      "GN:scanx.trade"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-11-24T10:59:58.580412+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@42b9171c12f2790e38c14e38c8e325f0e49627d1/2026/11/rbi-sbi-mf-south-indian-bank-241059.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Mufid Majnun",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender."
   }
 ]
