@@ -1755,7 +1755,7 @@
     "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI has set up a five‑member panel with a two‑year tenure to review the performance of the insurance ombudsman system, announced on 24 November 2026.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1848,5 +1848,39 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Governor urges NBFCs to strengthen cyber defences, responsible lending",
+    "title": "RBI Governor urges NBFCs to strengthen cyber defences, responsible lending",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-nbfc-cyber-defences-responsible.html",
+    "post_id": "7229748949665493117",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7229748949665493117",
+    "labels": [
+      "NBFC",
+      "cybersecurity",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 11.56,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Magzter",
+      "GN:Rediff.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card customer care number"
+    ],
+    "time": "2026-11-25T06:50:21.170052+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@529d9b5c5fbdfb495cf98beb08bbbe789b25806d/2026/11/rbi-nbfc-cyber-defences-responsible-lending-250650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Shantanu Kumar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@theshantanukr?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI Governor Sanjay Malhotra urges NBFCs to tighten cyber defences and adopt responsible, sustainable lending practices."
   }
 ]
