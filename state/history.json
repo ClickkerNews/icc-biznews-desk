@@ -1717,7 +1717,7 @@
     "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1882,7 +1882,7 @@
     "image_credit_url": "https://unsplash.com/@theshantanukr?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra urges NBFCs to tighten cyber defences and adopt responsible, sustainable lending practices.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1914,6 +1914,50 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@dileeshg?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "India's pension funds are channeling 50% of fresh inflows into government bonds as equity exposure nears the 25% cap, supporting the debt market."
+    "description": "India's pension funds are channeling 50% of fresh inflows into government bonds as equity exposure nears the 25% cap, supporting the debt market.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Premature redemption under Sovereign Gold Bond (SGB) Scheme - Redemption Price for premature redemption of SGB 2021-22 Series I due on November 25, 2026",
+    "title": "SGB 2021-22 Series I premature redemption price fixed at Rs 12,612/unit",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sovereign-gold-bond-premature.html",
+    "post_id": "8728418085352583561",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8728418085352583561",
+    "labels": [
+      "banking",
+      "gold bonds",
+      "Top Story"
+    ],
+    "section": "banking",
+    "score": 18.8,
+    "outlets": [
+      "GN:News On AIR",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:gold loan interest rate"
+    ],
+    "time": "2026-11-25T14:55:28.427774+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@70cd49d9718049267fbba340295d905ec9d93b68/2026/11/sovereign-gold-bond-premature-redemption-price-251455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "anik das",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@anik01993?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI sets the premature redemption price for SGB 2021-22 Series I at Rs 12,612 per unit for redemption on 25 November 2026."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-25T14:55:40.775038+05:30",
+    "action": "new",
+    "title": "Sovereign Gold Bond (SGB)",
+    "url": "https://www.iccbiznews.com/p/sovereign-gold-bond-sgb.html",
+    "category": "Bonds & Structured Finance"
   }
 ]
