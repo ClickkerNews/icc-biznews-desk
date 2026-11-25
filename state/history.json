@@ -1799,7 +1799,7 @@
     "image_credit_url": "https://unsplash.com/@jay_5?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's final Securitisation Transactions Amendment Directions 2026, issued on 23 November 2026, introduce a Rs 1 crore minimum ticket size effective 1 April 2027.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1845,7 +1845,7 @@
     "image_credit_url": "https://unsplash.com/@phoenixprithivi?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI issued a warning on November 24, 2026, alerting investors to fraudsters impersonating registered intermediaries on social media platforms.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1915,7 +1915,7 @@
     "image_credit_url": "https://unsplash.com/@dileeshg?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "India's pension funds are channeling 50% of fresh inflows into government bonds as equity exposure nears the 25% cap, supporting the debt market.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1962,5 +1962,40 @@
     "title": "Sovereign Gold Bond (SGB)",
     "url": "https://www.iccbiznews.com/p/sovereign-gold-bond-sgb.html",
     "category": "Bonds & Structured Finance"
+  },
+  {
+    "kind": "story",
+    "topic": "Strong economic growth, supportive policies to sustain NBFC credit demand: Fitch",
+    "title": "Fitch projects 6.9% GDP growth to sustain NBFC credit demand",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/fitch-nbfc-credit-demand-india.html",
+    "post_id": "4943657452087851075",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4943657452087851075",
+    "labels": [
+      "NBFC",
+      "financial outlook"
+    ],
+    "section": "NBFC",
+    "score": 30.85,
+    "outlets": [
+      "Economic Times BFSI",
+      "GN:Business Standard",
+      "GN:Mid-Day",
+      "GN:The Economic Times",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:nbfc companies"
+    ],
+    "time": "2026-11-25T18:50:07.234751+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5b31e2a4e300084f91eaa4bf10f8428c8170798d/2026/11/fitch-nbfc-credit-demand-india-251850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "aneet singh",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@aneet_singh?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand."
   }
 ]
