@@ -1996,6 +1996,51 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@aneet_singh?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand."
+    "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI remains net buyer of dollars for fourth straight month, purchases $6.94 billion in September",
+    "title": "RBI net buyer of dollars for fourth month, buys $6.94 bn in September",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-net-buyer-dollars-september.html",
+    "post_id": "4100377004010830274",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4100377004010830274",
+    "labels": [
+      "Indian economy",
+      "forex",
+      "currency markets"
+    ],
+    "section": "Indian economy",
+    "score": 13.21,
+    "outlets": [
+      "BusinessLine Markets",
+      "BusinessLine Money & Banking",
+      "Economic Times Markets",
+      "GN:Business Standard",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-25T22:49:43.939512+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a8dee13a020d5892b9b79aaba43b7b813d6a9873/2026/11/rbi-net-buyer-dollars-september-252249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Ayaneshu Bhardwaj",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@ayaneshu?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-25T22:49:59.701277+05:30",
+    "action": "new",
+    "title": "Forward Dollar Sales",
+    "url": "https://www.iccbiznews.com/p/forward-dollar-sales-rbi-fx.html",
+    "category": "Regulators"
   }
 ]
