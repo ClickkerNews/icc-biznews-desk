@@ -1717,7 +1717,7 @@
     "image_credit_url": "https://unsplash.com/@mufidpwt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI approves SBI Mutual Fund to acquire up to 9.99% of South Indian Bank’s paid‑up share capital, expanding its stake in the Kerala‑based lender.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1755,7 +1755,7 @@
     "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI has set up a five‑member panel with a two‑year tenure to review the performance of the insurance ombudsman system, announced on 24 November 2026.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -1881,6 +1881,39 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@theshantanukr?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI Governor Sanjay Malhotra urges NBFCs to tighten cyber defences and adopt responsible, sustainable lending practices."
+    "description": "RBI Governor Sanjay Malhotra urges NBFCs to tighten cyber defences and adopt responsible, sustainable lending practices.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "India's pension funds pivot to govt bonds as equity exposure nears cap",
+    "title": "India's pension funds shift 50% of new money to govt bonds as equity cap looms",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/india-pension-funds-bonds-equity-shift.html",
+    "post_id": "825962894590749535",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/825962894590749535",
+    "labels": [
+      "Indian stock market"
+    ],
+    "section": "Indian stock market",
+    "score": 4.5,
+    "outlets": [
+      "Business Standard Markets",
+      "Economic Times Markets",
+      "GN:Business Standard"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-25T10:59:38.358757+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8d394260576178f64318164e605c3213af5bcf3b/2026/11/india-pension-funds-bonds-equity-shift-251059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Dileesh Kumar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@dileeshg?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "India's pension funds are channeling 50% of fresh inflows into government bonds as equity exposure nears the 25% cap, supporting the debt market."
   }
 ]
