@@ -1997,7 +1997,7 @@
     "image_credit_url": "https://unsplash.com/@aneet_singh?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2011,8 +2011,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4100377004010830274",
     "labels": [
       "Indian economy",
-      "forex",
-      "currency markets"
+      "currency markets",
+      "forex"
     ],
     "section": "Indian economy",
     "score": 13.21,
@@ -2033,7 +2033,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@ayaneshu?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar."
+    "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
