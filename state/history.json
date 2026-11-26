@@ -1997,7 +1997,7 @@
     "image_credit_url": "https://unsplash.com/@aneet_singh?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2034,7 +2034,7 @@
     "image_credit_url": "https://unsplash.com/@ayaneshu?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2126,6 +2126,48 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@format_?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI retains BSE 200 and Nifty CPSE on the Significant Indices list despite missing the Rs 20,000 crore AUM threshold in the Jan‑June 2026 review."
+    "description": "SEBI retains BSE 200 and Nifty CPSE on the Significant Indices list despite missing the Rs 20,000 crore AUM threshold in the Jan‑June 2026 review.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Indian bonds tumble as Brent tops $95 per barrel, RBI flags food inflation risks",
+    "title": "Indian bonds sink to 7.2125% as Brent passes $95, RBI cites food price risks",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/indian-bonds-brent-oil-inflation-rbi.html",
+    "post_id": "2329582423989015793",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2329582423989015793",
+    "labels": [
+      "Indian economy",
+      "food inflation"
+    ],
+    "section": "Indian economy",
+    "score": 11.3,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-26T14:55:39.498633+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ed66d89a0641c051d52a851dfcad3820995e5413/2026/11/indian-bonds-brent-oil-inflation-rbi-261455.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Rock Staar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@rockstaar_?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Indian bond yields rose to 7.2125% on the 2036 issue as Brent crude exceeded $95, while the RBI highlighted persistent food inflation pressures."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-26T14:55:55.563833+05:30",
+    "action": "new",
+    "title": "Current Account Deficit (CAD)",
+    "url": "https://www.iccbiznews.com/p/current-account-deficit-india.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
