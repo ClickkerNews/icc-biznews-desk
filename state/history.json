@@ -2034,7 +2034,7 @@
     "image_credit_url": "https://unsplash.com/@ayaneshu?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2082,7 +2082,7 @@
     "image_credit_url": "https://unsplash.com/@singhrupinder?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2161,7 +2161,7 @@
     "image_credit_url": "https://unsplash.com/@rockstaar_?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Indian bond yields rose to 7.2125% on the 2036 issue as Brent crude exceeded $95, while the RBI highlighted persistent food inflation pressures.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2172,5 +2172,38 @@
     "title": "Current Account Deficit (CAD)",
     "url": "https://www.iccbiznews.com/p/current-account-deficit-india.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "Opening multiple demat or mutual fund accounts? SEBI simplifies KYC norms: 8 key changes for investors from 24 December",
+    "title": "SEBI's 8 KYC changes ease opening multiple demat and mutual fund accounts",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-kyc-demat-mutual-fund-changes.html",
+    "post_id": "8653612568121240089",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8653612568121240089",
+    "labels": [
+      "mutual funds",
+      "KYC"
+    ],
+    "section": "mutual funds",
+    "score": 14.57,
+    "outlets": [
+      "GN:Kotak Neo",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-11-26T18:50:00.426410+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@76f3ecaf4090188d90337e244c95b70374382de4/2026/11/sebi-kyc-demat-mutual-fund-changes-261850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Anik Mandal",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@anikmandal98?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI's eight new KYC reforms, effective 24 Dec, let investors open demat or mutual fund accounts with fewer documents and faster verification."
   }
 ]
