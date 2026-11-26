@@ -2056,8 +2056,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5540970484666911383",
     "labels": [
       "fintech",
-      "UPI",
       "digital payments",
+      "UPI",
       "Walmart",
       "Top Story"
     ],
@@ -2081,7 +2081,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@singhrupinder?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27."
+    "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -2090,5 +2093,39 @@
     "title": "Secondary Offer for Sale (OFS)",
     "url": "https://www.iccbiznews.com/p/secondary-offer-sale.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI retains BSE 200, Nifty CPSE in Significant Indices list despite threshold miss",
+    "title": "SEBI retains BSE 200 and Nifty CPSE despite missing Rs 20,000 cr AUM threshold",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-bse200-nifty-cpse-significant.html",
+    "post_id": "8570277393098275917",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8570277393098275917",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 11.47,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:TaxGuru"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi pacl refund status check"
+    ],
+    "time": "2026-11-26T10:59:34.336325+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5cce69cba33ad3f5682af76433b2219dd10b65ab/2026/11/sebi-bse200-nifty-cpse-significant-indices-261059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Daniel",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@format_?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI retains BSE 200 and Nifty CPSE on the Significant Indices list despite missing the Rs 20,000 crore AUM threshold in the Jan‑June 2026 review."
   }
 ]
