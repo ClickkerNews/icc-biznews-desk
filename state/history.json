@@ -2082,7 +2082,7 @@
     "image_credit_url": "https://unsplash.com/@singhrupinder?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2205,7 +2205,7 @@
     "image_credit_url": "https://unsplash.com/@anikmandal98?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI's eight new KYC reforms, effective 24 Dec, let investors open demat or mutual fund accounts with fewer documents and faster verification.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2242,6 +2242,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@maxim_klimashin?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery."
+    "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
