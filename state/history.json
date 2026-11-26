@@ -1997,7 +1997,7 @@
     "image_credit_url": "https://unsplash.com/@aneet_singh?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Fitch projects India's FY27 GDP growth at 6.9% and says strong growth plus supportive policies will sustain NBFC credit demand.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2045,5 +2045,50 @@
     "title": "Forward Dollar Sales",
     "url": "https://www.iccbiznews.com/p/forward-dollar-sales-rbi-fx.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "PhonePe revives IPO plans, eyes $12-15 billion valuation; filing likely in a fortnight",
+    "title": "PhonePe IPO revives, eyes $12‑15 billion valuation in FY27",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/phonepe-ipo-valuation-revives.html",
+    "post_id": "5540970484666911383",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5540970484666911383",
+    "labels": [
+      "fintech",
+      "UPI",
+      "digital payments",
+      "Walmart",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 16.17,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BigGo Finance",
+      "GN:BusinessLine",
+      "GN:India Today",
+      "GN:The Financial Express",
+      "GN:theopenpress.in"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-26T06:50:08.217149+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b2b44881633072c598130043bb43e833c79c3056/2026/11/phonepe-ipo-valuation-revives-260650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Rupinder Singh",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@singhrupinder?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-26T06:50:24.127951+05:30",
+    "action": "new",
+    "title": "Secondary Offer for Sale (OFS)",
+    "url": "https://www.iccbiznews.com/p/secondary-offer-sale.html",
+    "category": "Capital Markets & Investing"
   }
 ]
