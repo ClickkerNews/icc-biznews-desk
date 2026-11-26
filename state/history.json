@@ -2034,7 +2034,7 @@
     "image_credit_url": "https://unsplash.com/@ayaneshu?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI bought a net $6.94 bn of dollars in September, its fourth consecutive month as net buying, while the rupee edged up to 92.23 per dollar.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2161,7 +2161,7 @@
     "image_credit_url": "https://unsplash.com/@rockstaar_?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Indian bond yields rose to 7.2125% on the 2036 issue as Brent crude exceeded $95, while the RBI highlighted persistent food inflation pressures.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2204,6 +2204,44 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@anikmandal98?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI's eight new KYC reforms, effective 24 Dec, let investors open demat or mutual fund accounts with fewer documents and faster verification."
+    "description": "SEBI's eight new KYC reforms, effective 24 Dec, let investors open demat or mutual fund accounts with fewer documents and faster verification.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "NSE secures RBI approval for corporate bond index futures",
+    "title": "NSE secures RBI approval for corporate bond index futures on 26 Nov 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/nse-rbi-corporate-bond-futures.html",
+    "post_id": "6553616659194083923",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6553616659194083923",
+    "labels": [
+      "RBI",
+      "fixed income",
+      "NSE"
+    ],
+    "section": "RBI",
+    "score": 16.01,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card interest rate"
+    ],
+    "time": "2026-11-26T22:49:27.483430+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1b0186b2359099feacc629896346e8fc93dbe03c/2026/11/nse-rbi-corporate-bond-futures-262249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Maxim Klimashin",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@maxim_klimashin?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery."
   }
 ]
