@@ -2243,7 +2243,7 @@
     "image_credit_url": "https://unsplash.com/@maxim_klimashin?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2296,8 +2296,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8383594538994564616",
     "labels": [
       "Indian economy",
-      "Forex",
       "Crude oil",
+      "Forex",
       "Top Story"
     ],
     "section": "Indian economy",
@@ -2317,7 +2317,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@pflores?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "The rupee fell 24 paise to 92.62 against the US dollar on Friday, pressured by rising crude oil prices and subdued domestic equity sentiment."
+    "description": "The rupee fell 24 paise to 92.62 against the US dollar on Friday, pressured by rising crude oil prices and subdued domestic equity sentiment.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -2326,5 +2329,40 @@
     "title": "Interbank Foreign Exchange Market (IFEM)",
     "url": "https://www.iccbiznews.com/p/interbank-forex-market.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Axis MF launches Nifty LargeMidcap 250 Index Fund: NFO dates, key details",
+    "title": "Axis MF launches Nifty LargeMidcap 250 Index Fund – NFO opens Nov 27",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/axis-mf-nifty-largemidcap-250-fund.html",
+    "post_id": "2246647057486769394",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2246647057486769394",
+    "labels": [
+      "mutual funds",
+      "large-cap",
+      "mid-cap",
+      "passive funds"
+    ],
+    "section": "mutual funds",
+    "score": 17.8,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:SMEStreet"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-11-27T14:55:49.127261+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@428bccd4083b3b5dd86aeae26f7a40c8c94be5d8/2026/11/axis-mf-nifty-largemidcap-250-fund-271455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "James Yarema",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@jamesyarema?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Axis Mutual Fund’s new Nifty LargeMidcap 250 Index Fund opens for subscription Nov 27–Dec 11, 2026, with a ₹100 minimum and a 50‑50 large‑mid cap split."
   }
 ]
