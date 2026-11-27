@@ -2318,7 +2318,7 @@
     "image_credit_url": "https://unsplash.com/@pflores?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The rupee fell 24 paise to 92.62 against the US dollar on Friday, pressured by rising crude oil prices and subdued domestic equity sentiment.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2363,6 +2363,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@jamesyarema?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Axis Mutual Fund’s new Nifty LargeMidcap 250 Index Fund opens for subscription Nov 27–Dec 11, 2026, with a ₹100 minimum and a 50‑50 large‑mid cap split."
+    "description": "Axis Mutual Fund’s new Nifty LargeMidcap 250 Index Fund opens for subscription Nov 27–Dec 11, 2026, with a ₹100 minimum and a 50‑50 large‑mid cap split.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
