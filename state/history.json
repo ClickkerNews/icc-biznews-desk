@@ -2399,7 +2399,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@precondo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "The RBI has reduced the minimum daily cash reserve ratio to 90% from 99%, effective Dec 1, 2026, as banking liquidity turns deficit."
+    "description": "The RBI has reduced the minimum daily cash reserve ratio to 90% from 99%, effective Dec 1, 2026, as banking liquidity turns deficit.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -2408,5 +2411,42 @@
     "title": "Cash Reserve Ratio (CRR)",
     "url": "https://www.iccbiznews.com/p/cash-reserve-ratio-crr.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI restores 90% daily CRR requirement for banks as liquidity tightens",
+    "title": "RBI restores 90% daily CRR, freeing Rs 50,000 crore as liquidity tightens",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-crr-90-percent-liquidity-deficit.html",
+    "post_id": "503170904398566008",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/503170904398566008",
+    "labels": [
+      "Indian economy",
+      "liquidity"
+    ],
+    "section": "Indian economy",
+    "score": 28.63,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:DD News",
+      "GN:LinkedIn",
+      "GN:News On AIR",
+      "GN:The Hindu",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-27T22:49:41.624515+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@cb8f45afb74a083c02685c4b7bad21fe5911b7b4/2026/11/rbi-crr-90-percent-liquidity-deficit-272249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Surya Prakash",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten."
   }
 ]
