@@ -2367,5 +2367,46 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI cuts CRR maintenance requirement for banks back to 90% from Dec 1",
+    "title": "RBI cuts cash reserve ratio to 90% from Dec 1, easing banks' liquidity",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-crr-cut-december-2026.html",
+    "post_id": "8292753891442734735",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8292753891442734735",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 20.89,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "GN:DD News",
+      "GN:LinkedIn",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-27T18:50:18.295850+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5bc94c2cb705c0b23500a765f7ff154b02f392d3/2026/11/rbi-crr-cut-december-2026-271850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Precondo CA",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@precondo?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "The RBI has reduced the minimum daily cash reserve ratio to 90% from 99%, effective Dec 1, 2026, as banking liquidity turns deficit."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-27T18:50:33.696688+05:30",
+    "action": "new",
+    "title": "Cash Reserve Ratio (CRR)",
+    "url": "https://www.iccbiznews.com/p/cash-reserve-ratio-crr.html",
+    "category": "Banking & Lending"
   }
 ]
