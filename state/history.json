@@ -2127,7 +2127,7 @@
     "image_credit_url": "https://unsplash.com/@format_?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI retains BSE 200 and Nifty CPSE on the Significant Indices list despite missing the Rs 20,000 crore AUM threshold in the Jan‑June 2026 review.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2257,8 +2257,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2237699021163053817",
     "labels": [
       "NBFC",
-      "Finnable",
       "Bharat Value Fund",
+      "Finnable",
       "Top Story"
     ],
     "section": "NBFC",
@@ -2281,6 +2281,50 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@anniespratt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Bharat Value Fund invests Rs 150 crore in Finnable’s Rs 405 crore Series C round, boosting the NBFC’s lending capacity and supporting growth."
+    "description": "Bharat Value Fund invests Rs 150 crore in Finnable’s Rs 405 crore Series C round, boosting the NBFC’s lending capacity and supporting growth.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Rupee plunges 24 paise to 92.62 against US dollar during early trade",
+    "title": "Rupee falls 24 paise to 92.62 as oil prices and equity jitters weigh",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rupee-falls-92-62-us-dollar.html",
+    "post_id": "8383594538994564616",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8383594538994564616",
+    "labels": [
+      "Indian economy",
+      "Forex",
+      "Crude oil",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 8.04,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-27T11:00:07.843717+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7a44dbb5b552e7acd36e13cd216891aeb21beab4/2026/11/rupee-falls-92-62-us-dollar-271100.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Phillip Flores",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@pflores?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "The rupee fell 24 paise to 92.62 against the US dollar on Friday, pressured by rising crude oil prices and subdued domestic equity sentiment."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-27T11:00:21.981537+05:30",
+    "action": "new",
+    "title": "Interbank Foreign Exchange Market (IFEM)",
+    "url": "https://www.iccbiznews.com/p/interbank-forex-market.html",
+    "category": "Capital Markets & Investing"
   }
 ]
