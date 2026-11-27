@@ -2243,8 +2243,44 @@
     "image_credit_url": "https://unsplash.com/@maxim_klimashin?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Bharat Value Fund invests ₹150 crore in Finnable’s ₹405-crore Series C round",
+    "title": "Bharat Value Fund pumps Rs 150 crore into Finnable’s Rs 405 crore Series C",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/bharat-value-fund-finnable-series-c.html",
+    "post_id": "2237699021163053817",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2237699021163053817",
+    "labels": [
+      "NBFC",
+      "Finnable",
+      "Bharat Value Fund",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 9.16,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BW Disrupt",
+      "GN:BusinessLine",
+      "GN:Rediff MoneyWiz"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund investment"
+    ],
+    "time": "2026-11-27T06:50:23.819534+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@80824b02f3c6cb5f2e0b6aaed6d4251f4c9b4bde/2026/11/bharat-value-fund-finnable-series-c-270650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Annie Spratt",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@anniespratt?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Bharat Value Fund invests Rs 150 crore in Finnable’s Rs 405 crore Series C round, boosting the NBFC’s lending capacity and supporting growth."
   }
 ]
