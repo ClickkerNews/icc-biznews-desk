@@ -2448,8 +2448,50 @@
     "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI consolidates 25 card payment circulars into one framework; what debit and credit card users should know",
+    "title": "RBI merges 25 card payment circulars into a single 2026 framework",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-card-payment-framework-2026.html",
+    "post_id": "459484675022093997",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/459484675022093997",
+    "labels": [
+      "fintech",
+      "MDR",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 16.32,
+    "outlets": [
+      "GN:Inc42",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card apply"
+    ],
+    "time": "2026-11-28T06:50:12.308592+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@fdca99e7fc356423b1c8a1f84a077048da7c4c5d/2026/11/rbi-card-payment-framework-2026-280650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "ADITYA PRAKASH",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@insideshehar?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI’s 27 November 2026 directions combine 25 circulars, keeping ₹5,000 contactless limit and setting MDR caps of 0.40%‑0.90% for merchants."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-28T06:50:30.721677+05:30",
+    "action": "new",
+    "title": "Merchant Discount Rate (MDR)",
+    "url": "https://www.iccbiznews.com/p/merchant-discount-rate-mdr.html",
+    "category": "Payments"
   }
 ]
