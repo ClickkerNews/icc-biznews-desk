@@ -2448,7 +2448,7 @@
     "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2485,7 +2485,7 @@
     "image_credit_url": "https://unsplash.com/@insideshehar?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI’s 27 November 2026 directions combine 25 circulars, keeping ₹5,000 contactless limit and setting MDR caps of 0.40%‑0.90% for merchants.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2530,7 +2530,7 @@
     "image_credit_url": "https://unsplash.com/@gyanoba?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ADB has approved a $75 million loan to Veritas Finance, earmarking at least 30% for women MSME borrowers and mobilising $55 million in parallel financing.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2574,6 +2574,43 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress."
+    "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Nifty snaps four-week winning streak as crude nears $97, rupee weakens",
+    "title": "Nifty slips to 25,607.20 as Brent nears $97‑98 and rupee slides toward 93",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/nifty-crude-rupee-market-decline.html",
+    "post_id": "1185677674239404174",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1185677674239404174",
+    "labels": [
+      "Indian stock market",
+      "crude oil",
+      "foreign institutional investors"
+    ],
+    "section": "Indian stock market",
+    "score": 9.69,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:FlipItMoney",
+      "GN:HDFC Sky",
+      "GN:LinkedIn",
+      "GN:Moneycontrol.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-28T18:50:22.257548+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26329b01b2805a0780b209a6850a53b808afafad/2026/11/nifty-crude-rupee-market-decline-281850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Tötös Ádám",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar."
   }
 ]
