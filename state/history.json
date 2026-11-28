@@ -2448,7 +2448,7 @@
     "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2530,7 +2530,7 @@
     "image_credit_url": "https://unsplash.com/@gyanoba?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "ADB has approved a $75 million loan to Veritas Finance, earmarking at least 30% for women MSME borrowers and mobilising $55 million in parallel financing.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2575,7 +2575,7 @@
     "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2611,6 +2611,42 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar."
+    "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI issues ATM cash withdrawal rules: Banks must alert you about monthly free transactions used; 6 key points to know",
+    "title": "RBI ATM cash withdrawal rules: 5 free transactions and ₹23 fee cap",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-atm-cash-withdrawal-rules.html",
+    "post_id": "1477377265787702661",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1477377265787702661",
+    "labels": [
+      "RBI",
+      "ATM"
+    ],
+    "section": "RBI",
+    "score": 8.26,
+    "outlets": [
+      "GN:Kotak Neo",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:upi transaction charges"
+    ],
+    "time": "2026-11-28T22:49:38.314368+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@91374953567b0d6cfc6edd6236da881a0a0548ee/2026/11/rbi-atm-cash-withdrawal-rules-282249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "engin akyurt",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@enginakyurt?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal."
   }
 ]
