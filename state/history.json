@@ -2448,7 +2448,7 @@
     "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2541,5 +2541,39 @@
     "title": "External Commercial Borrowing (ECB)",
     "url": "https://www.iccbiznews.com/p/external-commercial-borrowing.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI steps up gold loan scrutiny as bullion rout signals borrower stress",
+    "title": "RBI steps up gold loan scrutiny as 30% price fall raises borrower stress",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-gold-loan-scrutiny-bullion-stress.html",
+    "post_id": "6940472366097671391",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6940472366097671391",
+    "labels": [
+      "NBFC",
+      "gold loans",
+      "shadow lenders"
+    ],
+    "section": "NBFC",
+    "score": 20.68,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Bloomberg.com",
+      "GN:Business Standard",
+      "GN:NDTV Profit",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-28T14:55:28.998253+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@710b7fc4af307959da65fca9d2645341c0631793/2026/11/rbi-gold-loan-scrutiny-bullion-stress-281455.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Gursimrat Ganda",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress."
   }
 ]
