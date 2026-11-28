@@ -2318,7 +2318,7 @@
     "image_credit_url": "https://unsplash.com/@pflores?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The rupee fell 24 paise to 92.62 against the US dollar on Friday, pressured by rising crude oil prices and subdued domestic equity sentiment.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2484,7 +2484,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@insideshehar?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI’s 27 November 2026 directions combine 25 circulars, keeping ₹5,000 contactless limit and setting MDR caps of 0.40%‑0.90% for merchants."
+    "description": "RBI’s 27 November 2026 directions combine 25 circulars, keeping ₹5,000 contactless limit and setting MDR caps of 0.40%‑0.90% for merchants.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -2493,5 +2496,47 @@
     "title": "Merchant Discount Rate (MDR)",
     "url": "https://www.iccbiznews.com/p/merchant-discount-rate-mdr.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "ADB lends $75 million to Veritas Finance for MSME credit",
+    "title": "ADB lends $75 million to Veritas Finance to boost MSME credit",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/adb-veritas-finance-msm-e-loan.html",
+    "post_id": "3083017382847124079",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3083017382847124079",
+    "labels": [
+      "banking",
+      "MSME",
+      "women entrepreneurs",
+      "Top Story"
+    ],
+    "section": "banking",
+    "score": 12.02,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:Adda247",
+      "GN:GK Today",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-28T10:59:52.772381+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@65fcccebc17c9bcd2ceeccaa59bc20480345cd3c/2026/11/adb-veritas-finance-msm-e-loan-281059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Gyan Shahane",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@gyanoba?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "ADB has approved a $75 million loan to Veritas Finance, earmarking at least 30% for women MSME borrowers and mobilising $55 million in parallel financing."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-28T11:00:21.863803+05:30",
+    "action": "new",
+    "title": "External Commercial Borrowing (ECB)",
+    "url": "https://www.iccbiznews.com/p/external-commercial-borrowing.html",
+    "category": "Capital Markets & Investing"
   }
 ]
