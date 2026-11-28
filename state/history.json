@@ -2485,7 +2485,7 @@
     "image_credit_url": "https://unsplash.com/@insideshehar?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI’s 27 November 2026 directions combine 25 circulars, keeping ₹5,000 contactless limit and setting MDR caps of 0.40%‑0.90% for merchants.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2575,7 +2575,7 @@
     "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2612,7 +2612,7 @@
     "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2647,6 +2647,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@enginakyurt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal."
+    "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
