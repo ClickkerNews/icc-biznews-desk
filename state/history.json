@@ -2529,7 +2529,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@gyanoba?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "ADB has approved a $75 million loan to Veritas Finance, earmarking at least 30% for women MSME borrowers and mobilising $55 million in parallel financing."
+    "description": "ADB has approved a $75 million loan to Veritas Finance, earmarking at least 30% for women MSME borrowers and mobilising $55 million in parallel financing.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
