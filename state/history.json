@@ -2730,5 +2730,34 @@
     "title": "Debit Hold",
     "url": "https://www.iccbiznews.com/p/debit-hold-rbi-kyc.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Thirty First Meeting of the Standing Advisory Committee (SAC) to Review the Flow of Credit to the MSME Sector in Kolkata on November 27, 2026",
+    "title": "MSME credit flow: 31st SAC meeting reviews Kolkata agenda",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/msme-credit-flow-rbi-sac-kolkata.html",
+    "post_id": "7043769333872456213",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7043769333872456213",
+    "labels": [
+      "RBI",
+      "MSME"
+    ],
+    "section": "RBI",
+    "score": 4.93,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-29T14:55:17.086517+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dfd5a2f81d36ad60d90bbf57d82edda23da79d8a/2026/11/msme-credit-flow-rbi-sac-kolkata-291455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Bhupathi Srinu",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@bhupathi_?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's 31st Standing Advisory Committee meeting in Kolkata examined credit flow to MSMEs, urging collateral‑free and digital lending."
   }
 ]
