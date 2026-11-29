@@ -2612,7 +2612,7 @@
     "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2793,6 +2793,50 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@purzlbaum?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SBI Research projects a 50 bps RBI rate hike in the December policy meeting, with a 70% chance of a neutral stance by FY28."
+    "description": "SBI Research projects a 50 bps RBI rate hike in the December policy meeting, with a 70% chance of a neutral stance by FY28.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Only RBI should set regulated UPI MDR ceiling, says IIT-Bombay study",
+    "title": "RBI should set UPI MDR ceiling after Rs 2,000 threshold, IIT‑Bombay study says",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-upi-mdr-ceiling-regulation.html",
+    "post_id": "1936958134300692667",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1936958134300692667",
+    "labels": [
+      "fintech",
+      "UPI"
+    ],
+    "section": "fintech",
+    "score": 20.4,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:ETV Bharat",
+      "GN:Rediff.com",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-29T22:49:45.095370+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5a724eb98481a876ed6cb3668fb5054fd40f5fc9/2026/11/rbi-upi-mdr-ceiling-regulation-292249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Anirudh",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@underroot?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IIT‑Bombay study recommends RBI set a regulated UPI MDR ceiling of up to 0.40% or Rs 300 for payments above Rs 2,000 after the September 2026 zero‑charge lift."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-29T22:50:03.358024+05:30",
+    "action": "new",
+    "title": "Unified Payments Interface (UPI)",
+    "url": "https://www.iccbiznews.com/p/unified-payments-interface-upi.html",
+    "category": "Payments"
   }
 ]
