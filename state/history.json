@@ -2575,7 +2575,7 @@
     "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2758,6 +2758,41 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@bhupathi_?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's 31st Standing Advisory Committee meeting in Kolkata examined credit flow to MSMEs, urging collateral‑free and digital lending."
+    "description": "RBI's 31st Standing Advisory Committee meeting in Kolkata examined credit flow to MSMEs, urging collateral‑free and digital lending.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI likely to raise rates by 50 bps in December policy: SBI Research",
+    "title": "SBI Research sees 50‑basis‑point RBI rate increase in Dec 2026 policy",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-rate-hike-december-sbi-research.html",
+    "post_id": "3570833796920036832",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3570833796920036832",
+    "labels": [
+      "Indian economy",
+      "monetary policy"
+    ],
+    "section": "Indian economy",
+    "score": 18.45,
+    "outlets": [
+      "Economic Times Markets",
+      "GN:ANI News",
+      "GN:Telangana Today",
+      "GN:tennews.in"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-29T18:50:09.867182+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6cf4f2fea64ced44b16daf381d9250a47fec0157/2026/11/rbi-rate-hike-december-sbi-research-291850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Claudio Schwarz",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@purzlbaum?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SBI Research projects a 50 bps RBI rate hike in the December policy meeting, with a 70% chance of a neutral stance by FY28."
   }
 ]
