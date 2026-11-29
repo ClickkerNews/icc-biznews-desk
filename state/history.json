@@ -2575,7 +2575,7 @@
     "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2612,7 +2612,7 @@
     "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2648,7 +2648,7 @@
     "image_credit_url": "https://unsplash.com/@enginakyurt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2662,8 +2662,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2276183784129245118",
     "labels": [
       "Indian economy",
-      "Fixed Income",
       "Bond Market",
+      "Fixed Income",
       "Top Story"
     ],
     "section": "Indian economy",
@@ -2684,6 +2684,48 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@americanaez225?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Equirus predicts a 25 bps RBI rate hike, keeping the bond market cautious with 10-yr G-Sec yields expected in the 7.18-7.42% range."
+    "description": "Equirus predicts a 25 bps RBI rate hike, keeping the bond market cautious with 10-yr G-Sec yields expected in the 7.18-7.42% range.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Payment Banks - Know Your Customer) Amendment Directions, 2026",
+    "title": "New RBI KYC rules for payment banks introduce ‘Debit Hold’ from July 1 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-payment-banks-kyc-amendment-2026.html",
+    "post_id": "8600219974776811576",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8600219974776811576",
+    "labels": [
+      "fintech",
+      "payment banks",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 13.71,
+    "outlets": [
+      "GN:TaxGuru",
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-29T10:59:40.401397+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a5f83ea4c7649a40db9d90d1ad707e42ca768a36/2026/11/rbi-payment-banks-kyc-amendment-2026-291059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Belle Maluf",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@bellemaluf?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's 2026 amendment to payment bank KYC rules, effective July 1 2027, adds a debit‑hold mechanism and defines highly suspicious accounts and transactions."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-29T10:59:50.877209+05:30",
+    "action": "new",
+    "title": "Debit Hold",
+    "url": "https://www.iccbiznews.com/p/debit-hold-rbi-kyc.html",
+    "category": "Regulators"
   }
 ]
