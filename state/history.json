@@ -2648,7 +2648,7 @@
     "image_credit_url": "https://unsplash.com/@enginakyurt?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2718,7 +2718,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@bellemaluf?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's 2026 amendment to payment bank KYC rules, effective July 1 2027, adds a debit‑hold mechanism and defines highly suspicious accounts and transactions."
+    "description": "RBI's 2026 amendment to payment bank KYC rules, effective July 1 2027, adds a debit‑hold mechanism and defines highly suspicious accounts and transactions.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
