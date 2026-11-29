@@ -2448,7 +2448,7 @@
     "image_credit_url": "https://unsplash.com/@surya1213?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI reinstates a 90% daily cash reserve ratio from Dec 1, releasing Rs 50,000 crore into banks as liquidity turns deficit and rates tighten.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2612,7 +2612,7 @@
     "image_credit_url": "https://unsplash.com/@toti1996?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The Nifty 50 closed at 25,607.20, ending a four‑week rally as Brent crude hovered at $97‑98 per barrel and the rupee slipped toward 93 against the dollar.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2651,5 +2651,39 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Bond market to stay cautious ahead of RBI policy: Equirus",
+    "title": "Bond market cautious ahead of RBI policy; 10-yr G-Sec yield seen at 7.18-7.42%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/bond-market-rbi-policy-equirus-yield.html",
+    "post_id": "2276183784129245118",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2276183784129245118",
+    "labels": [
+      "Indian economy",
+      "Fixed Income",
+      "Bond Market",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 6.81,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:BusinessLine",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-29T06:50:29.418701+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7ee3822d1c8c9c0d5a9afe3665284de7834edf9e/2026/11/bond-market-rbi-policy-equirus-yield-290650.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Arturo Añez",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@americanaez225?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Equirus predicts a 25 bps RBI rate hike, keeping the bond market cautious with 10-yr G-Sec yields expected in the 7.18-7.42% range."
   }
 ]
