@@ -2794,7 +2794,7 @@
     "image_credit_url": "https://unsplash.com/@purzlbaum?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SBI Research projects a 50 bps RBI rate hike in the December policy meeting, with a 70% chance of a neutral stance by FY28.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2873,7 +2873,7 @@
     "image_credit_url": "https://unsplash.com/@yora_dreams?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Foreign investors record ₹1.54 lakh crore inflow in November as RBI's Dec 4 policy decision and crude oil prices shape market sentiment.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2895,8 +2895,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4254159768262551676",
     "labels": [
       "insurance",
-      "life insurance",
       "health insurance",
+      "life insurance",
       "Top Story"
     ],
     "section": "insurance",
@@ -2918,6 +2918,51 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand."
+    "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI unlikely to roll back insurance distribution reforms, may soften commission norms: Emkay Report",
+    "title": "IRDAI unlikely to reverse insurance reforms, may lift commission to 10%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-insurance-distribution-commission.html",
+    "post_id": "5268495836706605711",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5268495836706605711",
+    "labels": [
+      "insurance"
+    ],
+    "section": "insurance",
+    "score": 15.96,
+    "outlets": [
+      "Economic Times BFSI",
+      "GN:Asia Insurance Post",
+      "GN:Devdiscourse",
+      "GN:The Economic Times",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance commission"
+    ],
+    "time": "2026-11-30T14:55:29.368515+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c2767eeba3c8ef9f38008858f801ce404a7b7f29/2026/11/irdai-insurance-distribution-commission-emkay-301455.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Dimitri Karastelev",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@dkfra19?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI is set to keep its insurance distribution reforms while possibly raising small‑ticket commission rates to 10%, according to Emkay Research."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-30T14:55:44.820803+05:30",
+    "action": "new",
+    "title": "Commission",
+    "url": "https://www.iccbiznews.com/p/insurance-commission-irdai-reforms.html",
+    "category": "Insurance"
   }
 ]
