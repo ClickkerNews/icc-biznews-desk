@@ -2830,7 +2830,7 @@
     "image_credit_url": "https://unsplash.com/@underroot?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IIT‑Bombay study recommends RBI set a regulated UPI MDR ceiling of up to 0.40% or Rs 300 for payments above Rs 2,000 after the September 2026 zero‑charge lift.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2841,5 +2841,45 @@
     "title": "Unified Payments Interface (UPI)",
     "url": "https://www.iccbiznews.com/p/unified-payments-interface-upi.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Foreign investors, crude oil, RBI policy likely to drive market this week",
+    "title": "Foreign investors pour ₹1.54 lakh crore, RBI policy in focus",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/foreign-investors-rbi-policy-crude-oil.html",
+    "post_id": "3003153796079978280",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3003153796079978280",
+    "labels": [
+      "Indian stock market",
+      "foreign investors",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.68,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-30T06:50:04.172760+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4d5db1eacceec9cf64a804910a3b1baab3975750/2026/11/foreign-investors-rbi-policy-crude-oil-300650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Aniyora J",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@yora_dreams?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Foreign investors record ₹1.54 lakh crore inflow in November as RBI's Dec 4 policy decision and crude oil prices shape market sentiment."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-11-30T06:50:25.709646+05:30",
+    "action": "new",
+    "title": "Monetary Policy Committee (MPC)",
+    "url": "https://www.iccbiznews.com/p/monetary-policy-committee-rbi.html",
+    "category": "Regulators"
   }
 ]
