@@ -2873,7 +2873,7 @@
     "image_credit_url": "https://unsplash.com/@yora_dreams?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Foreign investors record ₹1.54 lakh crore inflow in November as RBI's Dec 4 policy decision and crude oil prices shape market sentiment.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2919,7 +2919,7 @@
     "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2956,7 +2956,7 @@
     "image_credit_url": "https://unsplash.com/@dkfra19?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI is set to keep its insurance distribution reforms while possibly raising small‑ticket commission rates to 10%, according to Emkay Research.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2997,6 +2997,46 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@abduzeedo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Sensex opened at 83,979.03 and Nifty at 25,785.70 on Monday as global markets rebounded, with RBI rate decision looming."
+    "description": "Sensex opened at 83,979.03 and Nifty at 25,785.70 on Monday as global markets rebounded, with RBI rate decision looming.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI defers Emirates NBD India branch merger with RBL Bank to April 2027",
+    "title": "RBI pushes back Emirates NBD‑RBL Bank India branch merger to April 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-emirates-nbd-rbl-bank-merger.html",
+    "post_id": "107793691805845281",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/107793691805845281",
+    "labels": [
+      "RBI",
+      "foreign investment",
+      "RBL Bank"
+    ],
+    "section": "RBI",
+    "score": 19.54,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:CNBC TV18",
+      "GN:LinkedIn",
+      "GN:TradingView",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:rbi grade b exam date 2027"
+    ],
+    "time": "2026-11-30T22:49:45.517043+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9b6c6f1579231e9f8e06de856a2a5cef2e491aa9/2026/11/rbi-emirates-nbd-rbl-bank-merger-302249.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Fayaz Ahmed Sunny",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@fayazahmedsunny?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI pushes Emirates NBD‑RBL Bank branch merger to 1 April 2027, granting a four‑month extension while keeping the October 2026 approval intact."
   }
 ]
