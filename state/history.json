@@ -2719,7 +2719,7 @@
     "image_credit_url": "https://unsplash.com/@bellemaluf?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's 2026 amendment to payment bank KYC rules, effective July 1 2027, adds a debit‑hold mechanism and defines highly suspicious accounts and transactions.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2872,7 +2872,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@yora_dreams?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Foreign investors record ₹1.54 lakh crore inflow in November as RBI's Dec 4 policy decision and crude oil prices shape market sentiment."
+    "description": "Foreign investors record ₹1.54 lakh crore inflow in November as RBI's Dec 4 policy decision and crude oil prices shape market sentiment.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -2881,5 +2884,40 @@
     "title": "Monetary Policy Committee (MPC)",
     "url": "https://www.iccbiznews.com/p/monetary-policy-committee-rbi.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Insurance must expand at 1.5-2x GDP growth rate: Irdai chairman Ajay Seth",
+    "title": "Insurance growth must hit 1.5‑2 × GDP: IRDAI chief Ajay Seth warns",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/insurance-growth-gdp-irda.html",
+    "post_id": "4254159768262551676",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4254159768262551676",
+    "labels": [
+      "insurance",
+      "life insurance",
+      "health insurance",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 13.04,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Magzter"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:irdai chairman"
+    ],
+    "time": "2026-11-30T10:59:34.307850+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e2bcdcf2232bec11c5b82b6ea20db525f81fa5f6/2026/11/insurance-growth-gdp-irda-301059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Andrew Schultz",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand."
   }
 ]
