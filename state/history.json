@@ -2919,7 +2919,7 @@
     "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2956,7 +2956,7 @@
     "image_credit_url": "https://unsplash.com/@dkfra19?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI is set to keep its insurance distribution reforms while possibly raising small‑ticket commission rates to 10%, according to Emkay Research.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -2967,5 +2967,36 @@
     "title": "Commission",
     "url": "https://www.iccbiznews.com/p/insurance-commission-irdai-reforms.html",
     "category": "Insurance"
+  },
+  {
+    "kind": "story",
+    "topic": "Sensex, Nifty open higher on global rebound",
+    "title": "Sensex, Nifty open higher on global rebound as markets rally",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/11/sensex-nifty-open-higher-global-rebound.html",
+    "post_id": "9088605098265592228",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9088605098265592228",
+    "labels": [
+      "Indian stock market",
+      "finance"
+    ],
+    "section": "Indian stock market",
+    "score": 7.5,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:DD News"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-11-30T18:53:34.949637+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@669004f0564efc2baf2224da1b9b232a903a4ccf/2026/11/sensex-nifty-open-higher-global-rebound-301853.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Fabio Sasso",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@abduzeedo?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Sensex opened at 83,979.03 and Nifty at 25,785.70 on Monday as global markets rebounded, with RBI rate decision looming."
   }
 ]
