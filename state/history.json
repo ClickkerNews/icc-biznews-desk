@@ -3077,5 +3077,38 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Nifty, Sensex open lower as profit-booking follows November rally",
+    "title": "Nifty slips below 26,000 as profit‑booking follows strong November rally",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/nifty-sensex-profit-booking-november.html",
+    "post_id": "5323349411951997257",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5323349411951997257",
+    "labels": [
+      "Indian stock market",
+      "institutional investors",
+      "sector moves",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 12.01,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:PSU Watch"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-01T10:59:35.636782+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9ed2d783661b8f9287dd8ea9fe14722562470f8b/2026/12/nifty-sensex-profit-booking-november-rally-011059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Adam Śmigielski",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@smigielski?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Nifty opened at 25,975.60 and Sensex at 84,579.72 on Tuesday as profit‑booking hit after a 13.4% November rally, with RBI policy in focus."
   }
 ]
