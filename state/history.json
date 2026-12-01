@@ -3038,7 +3038,7 @@
     "image_credit_url": "https://unsplash.com/@fayazahmedsunny?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI pushes Emirates NBD‑RBL Bank branch merger to 1 April 2027, granting a four‑month extension while keeping the October 2026 approval intact.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3109,6 +3109,43 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@smigielski?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Nifty opened at 25,975.60 and Sensex at 84,579.72 on Tuesday as profit‑booking hit after a 13.4% November rally, with RBI policy in focus."
+    "description": "Nifty opened at 25,975.60 and Sensex at 84,579.72 on Tuesday as profit‑booking hit after a 13.4% November rally, with RBI policy in focus.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI asks state-run refiners to source half of dollar needs from state banks",
+    "title": "RBI directs state refiners to source 50% of dollar needs via state banks",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-state-banks-dollar-sourcing-refiners.html",
+    "post_id": "3270470194895042156",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3270470194895042156",
+    "labels": [
+      "Indian economy",
+      "oil refiners",
+      "foreign exchange"
+    ],
+    "section": "Indian economy",
+    "score": 16.51,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:Business Standard",
+      "GN:Reuters",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-01T14:55:42.336087+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c29d44b02d7f98b72839cb8aab51a7e6e29d420e/2026/12/rbi-state-banks-dollar-sourcing-refiners-011455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Nadeem Choudhary",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@hyper_nawab?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "The RBI has instructed state-run oil refiners to obtain 50% of their US dollar requirements through state banks, shifting away from a dedicated supply window."
   }
 ]
