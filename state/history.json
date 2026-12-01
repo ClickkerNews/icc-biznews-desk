@@ -2919,7 +2919,7 @@
     "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3124,8 +3124,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3270470194895042156",
     "labels": [
       "Indian economy",
-      "oil refiners",
-      "foreign exchange"
+      "foreign exchange",
+      "oil refiners"
     ],
     "section": "Indian economy",
     "score": 16.51,
@@ -3146,6 +3146,48 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@hyper_nawab?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "The RBI has instructed state-run oil refiners to obtain 50% of their US dollar requirements through state banks, shifting away from a dedicated supply window."
+    "description": "The RBI has instructed state-run oil refiners to obtain 50% of their US dollar requirements through state banks, shifting away from a dedicated supply window.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Gold loan NBFC shares fall as early signs of stress emerge in portfolios",
+    "title": "Gold loan NBFC shares fall 4.8% as early delinquencies hit 1.9%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/gold-loan-nbfc-shares-stress.html",
+    "post_id": "3627731645118617275",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3627731645118617275",
+    "labels": [
+      "NBFC",
+      "gold loans"
+    ],
+    "section": "NBFC",
+    "score": 11.9,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:FlipItMoney"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-01T18:50:33.654665+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@304c87990c2895216fe0d869e688b54262dddb1b/2026/12/gold-loan-nbfc-shares-stress-011850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Shruti Singh",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@halyzia?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Gold loan NBFC shares fell up to 4.8% on Monday as early‑stage delinquencies in sub‑₹1 lakh loans rose to 1.9%, prompting fresh RBI scrutiny."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-01T18:50:56.527287+05:30",
+    "action": "new",
+    "title": "Early‑Stage Delinquency",
+    "url": "https://www.iccbiznews.com/p/early-stage-delinquency.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
