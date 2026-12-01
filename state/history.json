@@ -3073,6 +3073,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@dibakar16roy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI expands term money market access to corporates, AIFIs, NBFCs and HFCs, setting a 200% net owned fund borrowing cap for NBFCs."
+    "description": "RBI expands term money market access to corporates, AIFIs, NBFCs and HFCs, setting a 200% net owned fund borrowing cap for NBFCs.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
