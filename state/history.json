@@ -3253,7 +3253,7 @@
     "image_credit_url": "https://unsplash.com/@palak_pitroda?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3410,6 +3410,44 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@davidvives?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience."
+    "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI clarifies norms for dual directorships on AMC and sponsor group company boards",
+    "title": "SEBI clarifies dual board norms, fifty‑per‑cent independence rule upheld",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-dual-directorship-norms-amc-sponsor.html",
+    "post_id": "4269082432811153873",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4269082432811153873",
+    "labels": [
+      "mutual funds",
+      "Asset Management",
+      "SEBI"
+    ],
+    "section": "mutual funds",
+    "score": 31.06,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:BusinessLine",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-02T22:50:10.960046+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@36b018d536233f459d7c3fe8023acce1ef4c121e/2026/12/sebi-dual-directorship-norms-amc-sponsor-022250.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Kishor kumar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@kixor_ind?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met."
   }
 ]
