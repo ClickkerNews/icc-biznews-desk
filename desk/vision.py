@@ -120,7 +120,10 @@ def _groq(data, headline, key):
                              headers={"Authorization": f"Bearer {key}"})
             r.raise_for_status()
             ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
-            _groq_ids = [i for i in ids if re.search(r"vision|scout|maverick|llava", i, re.I)]
+            # named vision models first (Groq's docs list them), then anything whose name suggests vision
+            named = [m.strip() for m in os.getenv("GROQ_VISION_MODELS", "qwen/qwen3.8-27b").split(",") if m.strip()]
+            _groq_ids = [m for m in named if m in ids] + \
+                [i for i in ids if re.search(r"vision|scout|maverick|llava|qwen.*vl|-vl\b", i, re.I) and i not in named]
             log(f"vision: groq vision models: {_groq_ids}")
         except Exception as e:
             log(f"vision: groq model list failed: {e}")
@@ -131,15 +134,19 @@ def _groq(data, headline, key):
             if wait:
                 time.sleep(wait)
             _used += 1
+            payload = {"model": model, "temperature": 0.1, "max_tokens": 1200,
+                       "response_format": {"type": "json_object"},
+                       "reasoning_format": "hidden",  # reasoning models: return only the answer
+                       "messages": [{"role": "user", "content": [
+                           {"type": "text", "text": PROMPT.format(headline=headline)},
+                           {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{data}"}}]}]}
             try:
                 r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
-                                  headers={"Authorization": f"Bearer {key}"},
-                                  json={"model": model, "temperature": 0.1, "max_tokens": 400,
-                                        "response_format": {"type": "json_object"},
-                                        "messages": [{"role": "user", "content": [
-                                            {"type": "text", "text": PROMPT.format(headline=headline)},
-                                            {"type": "image_url",
-                                             "image_url": {"url": f"data:image/jpeg;base64,{data}"}}]}]})
+                                  headers={"Authorization": f"Bearer {key}"}, json=payload)
+                if r.status_code == 400 and "reasoning" in r.text.lower():  # model has no reasoning switch
+                    payload.pop("reasoning_format")
+                    r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
+                                      headers={"Authorization": f"Bearer {key}"}, json=payload)
             except Exception as e:
                 log(f"vision groq {model}: {e}")
                 continue
