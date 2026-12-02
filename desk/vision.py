@@ -1,7 +1,9 @@
-"""Look at a cover photo with Gemini (free tier) and say whether it suits an Indian BFSI news story."""
+"""Look at a cover photo with a free vision model and say whether it suits an Indian BFSI news story.
+Order: Gemini (free tier, several models, waits out "503 busy" errors), then Groq's free vision models."""
 import base64
 import io
 import os
+import re
 import time
 
 import requests
@@ -28,9 +30,10 @@ coins, calculator, phones without a brand, Indian city or people.
 
 Return ONLY JSON: {{"ok": true, "seen": "what the photo shows, one short line", "problems": ["short reason"]}}"""
 
-_disabled = False
+_dead = set()          # providers/models that failed hard in this run
+_gem_models = None
 _used = 0
-MAX_CALLS = int(os.getenv("VISION_MAX_CALLS", "120"))
+MAX_CALLS = int(os.getenv("VISION_MAX_CALLS", "300"))
 
 
 def _jpeg(img_or_bytes):
@@ -44,47 +47,127 @@ def _jpeg(img_or_bytes):
     return base64.b64encode(out.getvalue()).decode()
 
 
+def _norm(out):
+    out["ok"] = bool(out.get("ok"))
+    out["problems"] = [] if out["ok"] else [p for p in out.get("problems") or [] if p]
+    return out
+
+
+def _gemini_models(key):
+    """Older stable flash models first: the newest ones are the busiest on the free tier."""
+    global _gem_models
+    if _gem_models is None:
+        try:
+            r = requests.get("https://generativelanguage.googleapis.com/v1beta/models", params={"key": key,
+                             "pageSize": 200}, timeout=30)
+            r.raise_for_status()
+            names = [m["name"].split("/")[-1] for m in r.json().get("models", [])
+                     if "generateContent" in m.get("supportedGenerationMethods", [])]
+        except Exception as e:
+            log(f"vision: gemini model list failed: {e}")
+            names = []
+        bad = ("image", "tts", "live", "audio", "embedding", "exp", "learnlm", "gemma", "nano", "preview")
+        flash = [n for n in names if "flash" in n and not any(b in n for b in bad)]
+
+        def ver(n):
+            v = re.findall(r"(\d+(?:\.\d+)?)", n)
+            return float(v[0]) if v else 0.0
+        flash.sort(key=lambda n: (ver(n), "lite" in n))  # oldest first, full before lite
+        _gem_models = flash + ["gemini-flash-latest", "gemini-flash-lite-latest"]
+        log(f"vision: gemini models to try: {_gem_models[:8]}")
+    return [m for m in _gem_models if m not in _dead]
+
+
+def _gemini(data, headline, key):
+    global _used
+    body = {"contents": [{"role": "user", "parts": [
+        {"text": PROMPT.format(headline=headline)},
+        {"inline_data": {"mime_type": "image/jpeg", "data": data}}]}],
+        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json", "maxOutputTokens": 400}}
+    for model in _gemini_models(key)[:6]:
+        for wait in (0, 8, 25):  # 503 = busy, 429 = per-minute limit: wait and retry the same model
+            if wait:
+                time.sleep(wait)
+            _used += 1
+            try:
+                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                                  params={"key": key}, json=body, timeout=60)
+            except Exception as e:
+                log(f"vision {model}: {e}")
+                continue
+            if r.status_code in (503, 500, 429):
+                log(f"vision {model}: busy ({r.status_code})")
+                continue
+            if r.status_code in (400, 403, 404):
+                _dead.add(model)
+                break
+            try:
+                parts = r.json()["candidates"][0]["content"]["parts"]
+                return _norm(writer.parse_json("".join(p.get("text", "") for p in parts if not p.get("thought"))))
+            except Exception as e:
+                log(f"vision {model}: unreadable answer ({e})")
+                break
+    return None
+
+
+def _groq(data, headline, key):
+    """Groq's free multimodal models (names change; pick any that says vision / scout / maverick)."""
+    global _used
+    try:
+        r = requests.get("https://api.groq.com/openai/v1/models", timeout=20,
+                         headers={"Authorization": f"Bearer {key}"})
+        r.raise_for_status()
+        ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+    except Exception as e:
+        log(f"vision: groq model list failed: {e}")
+        return None
+    models = [i for i in ids if re.search(r"vision|scout|maverick|llava", i, re.I) and i not in _dead]
+    for model in models[:3]:
+        for wait in (0, 10):
+            if wait:
+                time.sleep(wait)
+            _used += 1
+            try:
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=60,
+                                  headers={"Authorization": f"Bearer {key}"},
+                                  json={"model": model, "temperature": 0.1, "max_tokens": 400,
+                                        "response_format": {"type": "json_object"},
+                                        "messages": [{"role": "user", "content": [
+                                            {"type": "text", "text": PROMPT.format(headline=headline)},
+                                            {"type": "image_url",
+                                             "image_url": {"url": f"data:image/jpeg;base64,{data}"}}]}]})
+            except Exception as e:
+                log(f"vision groq {model}: {e}")
+                continue
+            if r.status_code in (429, 500, 503):
+                continue
+            if r.status_code >= 300:
+                log(f"vision groq {model}: {r.status_code} {r.text[:150]}")
+                _dead.add(model)
+                break
+            try:
+                return _norm(writer.parse_json(r.json()["choices"][0]["message"]["content"]))
+            except Exception as e:
+                log(f"vision groq {model}: unreadable answer ({e})")
+                break
+    return None
+
+
 def check(img_or_bytes, headline):
-    """{'ok': bool, 'seen': str, 'problems': [...]}, or None when the check could not run (never blocks)."""
-    global _disabled, _used
-    key = os.getenv("GEMINI_API_KEY", "").strip()
-    if not key or _disabled or _used >= MAX_CALLS:
+    """{'ok': bool, 'seen': str, 'problems': [...]}, or None when no model could answer (never blocks)."""
+    if _used >= MAX_CALLS:
         return None
     try:
         data = _jpeg(img_or_bytes)
     except Exception as e:
         log(f"vision: cannot read image ({e})")
         return None
-    models = []
-    for m in ["gemini-flash-latest"] + writer.available_models(key)[:3]:
-        if m not in models:
-            models.append(m)
-    body = {"contents": [{"role": "user", "parts": [
-        {"text": PROMPT.format(headline=headline)},
-        {"inline_data": {"mime_type": "image/jpeg", "data": data}}]}],
-        "generationConfig": {"temperature": 0.1, "responseMimeType": "application/json", "maxOutputTokens": 400}}
-    for model in models:
-        for attempt in range(2):
-            try:
-                _used += 1
-                r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-                                  params={"key": key}, json=body, timeout=60)
-                if r.status_code == 429:
-                    time.sleep(20)
-                    continue
-                if r.status_code == 404:
-                    break
-                r.raise_for_status()
-                parts = r.json()["candidates"][0]["content"]["parts"]
-                out = writer.parse_json("".join(p.get("text", "") for p in parts if not p.get("thought")))
-                out["ok"] = bool(out.get("ok"))
-                out["problems"] = [p for p in out.get("problems") or [] if p]
-                if out["ok"]:
-                    out["problems"] = []
-                return out
-            except Exception as e:
-                log(f"vision {model} failed: {e}")
-                time.sleep(3)
-    log("vision check unavailable this run")
-    _disabled = True
-    return None
+    gkey, qkey = os.getenv("GEMINI_API_KEY", "").strip(), os.getenv("GROQ_API_KEY", "").strip()
+    out = _gemini(data, headline, gkey) if gkey else None
+    if out is None and qkey:
+        out = _groq(data, headline, qkey)
+        if out is not None:
+            out["by"] = "groq"
+    if out is None:
+        log("vision check: no model answered for this photo")
+    return out

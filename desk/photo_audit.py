@@ -41,6 +41,7 @@ def _first_img(content):
 def audit(history, results):
     todo = [h for h in _stories(history) if str(h["post_id"]) not in results]
     log(f"photo audit: {len(todo)} stories to check ({len(results)} already checked)")
+    misses = 0
     for h in todo:
         pid = str(h["post_id"])
         if h.get("image_site") == "ICC BizNews":  # branded card: nothing to judge
@@ -61,8 +62,14 @@ def audit(history, results):
             log(f"audit failed for {pid}: {e}")
             continue
         if v is None:
-            log("vision check not available: stopping, the rest continue next run")
-            break
+            misses += 1
+            if misses >= 3:
+                log("no vision model answered 3 times in a row: stopping, the rest continue next run")
+                break
+            log("no vision model answered: waiting a minute, then the next story")
+            time.sleep(60)
+            continue
+        misses = 0
         results[pid] = {"title": post.get("title") or h["title"], "url": h.get("url"), "ok": v["ok"],
                         "seen": v.get("seen", ""), "problems": v["problems"], "src": src,
                         "checked": now_ist().isoformat()}
