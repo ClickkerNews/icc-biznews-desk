@@ -3038,7 +3038,7 @@
     "image_credit_url": "https://unsplash.com/@fayazahmedsunny?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI pushes Emirates NBD‑RBL Bank branch merger to 1 April 2027, granting a four‑month extension while keeping the October 2026 approval intact.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3074,7 +3074,7 @@
     "image_credit_url": "https://unsplash.com/@dibakar16roy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI expands term money market access to corporates, AIFIs, NBFCs and HFCs, setting a 200% net owned fund borrowing cap for NBFCs.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3181,7 +3181,7 @@
     "image_credit_url": "https://unsplash.com/@halyzia?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Gold loan NBFC shares fell up to 4.8% on Monday as early‑stage delinquencies in sub‑₹1 lakh loans rose to 1.9%, prompting fresh RBI scrutiny.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3229,5 +3229,40 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi engaging govt, PSUs to promote Reits, InvITs for asset monetisation",
+    "title": "REITs and InvITs target Rs 10.5 lakh crore AUM as SEBI courts govt, PSUs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/reits-invits-sebi-asset-monetisation.html",
+    "post_id": "7526484553615193867",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7526484553615193867",
+    "labels": [
+      "Indian stock market",
+      "Infrastructure",
+      "Investment trusts",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 9.19,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:The Times of India",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi chairman"
+    ],
+    "time": "2026-12-02T06:50:16.642066+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f410b9b43ac5e8abbfb6c89aa71eb303469b4cae/2026/12/reits-invits-sebi-asset-monetisation-020650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Wegrow Infraventures Private Limited",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@wegrowinfraventures?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling."
   }
 ]
