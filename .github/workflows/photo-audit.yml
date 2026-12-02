@@ -1,0 +1,58 @@
+name: Photo audit
+
+# Started by hand. Checks the cover photo of every robot story with Gemini and emails a report.
+# Photos are only replaced when the repository variable PHOTO_FIX_APPROVED is "true".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: desk          # never at the same time as a story run (both write history.json)
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Brand fonts
+        run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/PlayfairDisplay.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" || true
+          curl -sfL -o fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" || true
+      - name: Check photos (and fix them when approved)
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PHOTO_FIX_APPROVED: ${{ vars.PHOTO_FIX_APPROVED }}
+        run: python -m desk.photo_audit
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "icc-desk-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/photo_audit || true
+          for f in state/history.json state/photos_used.json; do [ -f "$f" ] && git add "$f"; done; true
+          git diff --cached --quiet && exit 0
+          git commit -m "photo audit $(date -u +%F-%H%M)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
