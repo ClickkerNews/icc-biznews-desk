@@ -75,7 +75,7 @@ def audit(history, results):
                         "checked": now_ist().isoformat()}
         log(f"{'OK ' if v['ok'] else 'BAD'} {h['title'][:60]} | {v.get('seen', '')}")
         save_json(RESULTS, results)
-        time.sleep(4)  # free tier: a few requests a minute
+        time.sleep(2)  # stay well inside the free per-minute limits
     save_json(RESULTS, results)
 
 

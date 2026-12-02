@@ -1,5 +1,5 @@
 """Look at a cover photo with a free vision model and say whether it suits an Indian BFSI news story.
-Order: Gemini (free tier, several models, waits out "503 busy" errors), then Groq's free vision models."""
+Order: Groq's free vision models first (fast, generous limits), then free Gemini as the backup."""
 import base64
 import io
 import os
@@ -32,6 +32,7 @@ Return ONLY JSON: {{"ok": true, "seen": "what the photo shows, one short line", 
 
 _dead = set()          # providers/models that failed hard in this run
 _gem_models = None
+_groq_ids = None
 _used = 0
 MAX_CALLS = int(os.getenv("VISION_MAX_CALLS", "300"))
 
@@ -112,16 +113,19 @@ def _gemini(data, headline, key):
 
 def _groq(data, headline, key):
     """Groq's free multimodal models (names change; pick any that says vision / scout / maverick)."""
-    global _used
-    try:
-        r = requests.get("https://api.groq.com/openai/v1/models", timeout=20,
-                         headers={"Authorization": f"Bearer {key}"})
-        r.raise_for_status()
-        ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
-    except Exception as e:
-        log(f"vision: groq model list failed: {e}")
-        return None
-    models = [i for i in ids if re.search(r"vision|scout|maverick|llava", i, re.I) and i not in _dead]
+    global _used, _groq_ids
+    if _groq_ids is None:
+        try:
+            r = requests.get("https://api.groq.com/openai/v1/models", timeout=20,
+                             headers={"Authorization": f"Bearer {key}"})
+            r.raise_for_status()
+            ids = [m["id"] for m in r.json().get("data", []) if m.get("active", True)]
+            _groq_ids = [i for i in ids if re.search(r"vision|scout|maverick|llava", i, re.I)]
+            log(f"vision: groq vision models: {_groq_ids}")
+        except Exception as e:
+            log(f"vision: groq model list failed: {e}")
+            _groq_ids = []
+    models = [i for i in _groq_ids if i not in _dead]
     for model in models[:3]:
         for wait in (0, 10):
             if wait:
@@ -163,11 +167,13 @@ def check(img_or_bytes, headline):
         log(f"vision: cannot read image ({e})")
         return None
     gkey, qkey = os.getenv("GEMINI_API_KEY", "").strip(), os.getenv("GROQ_API_KEY", "").strip()
-    out = _gemini(data, headline, gkey) if gkey else None
-    if out is None and qkey:
-        out = _groq(data, headline, qkey)
+    out = _groq(data, headline, qkey) if qkey else None
+    if out is not None:
+        out["by"] = "groq"
+    elif gkey:
+        out = _gemini(data, headline, gkey)
         if out is not None:
-            out["by"] = "groq"
+            out["by"] = "gemini"
     if out is None:
         log("vision check: no model answered for this photo")
     return out
