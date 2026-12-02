@@ -133,6 +133,122 @@ def calculator_box(story):
     return ""
 
 
+S_EX = ("margin:0 0 1.4em;padding:14px 18px;background:#f7f4ee;border:1px solid #e5e0d5;border-radius:8px;"
+        "line-height:1.7")
+
+LOAN_WORDS = r"\b(repo rate|policy rate|rate (hike|cut)s?|monetary policy|MPC|lending rates?|home loans?|housing loans?|MCLR|EBLR|EMIs?)\b"
+DEPOSIT_WORDS = r"\b(fixed deposits?|term deposits?|deposit rates?|FD rates?|savings rates?)\b"
+UP = r"(hike|hikes|hiked|raise|raises|raised|increase|increases|increased|rise|rises|rose|up)"
+DOWN = r"(cut|cuts|lower|lowers|lowered|reduce|reduces|reduced|fall|falls|fell|down|trim|trims|trimmed)"
+
+
+def _emi(p, annual, months):
+    r = annual / 1200
+    f = (1 + r) ** months
+    return p * r * f / (f - 1)
+
+
+def _months(p, annual, emi):
+    import math
+    r = annual / 1200
+    x = 1 - p * r / emi
+    return None if x <= 0 else -math.log(x) / math.log(1 + r)
+
+
+def _inr(x):
+    """Indian digit grouping: 1234567 -> 12,34,567."""
+    s = str(int(round(x)))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return ",".join(groups + [tail])
+
+
+def _lakh(x):
+    return f"{x / 1e5:.2f}".rstrip("0").rstrip(".") + " lakh"
+
+
+def rate_change(text):
+    """The rate move the story talks about, in basis points (25, 50...), and its direction (+1 / -1 / 0)."""
+    m = re.search(r"(\d{1,3}(?:\.\d+)?)\s*(?:-|–|to)?\s*(?:\d{1,3}\s*)?(bps|basis[- ]points?)", text, re.I)
+    if m:
+        bps = float(m.group(1))
+    else:
+        m = re.search(r"\b(0\.\d{1,2}|1(?:\.\d{1,2})?)\s*(?:percentage points?|%\s*points?|pp)\b", text, re.I)
+        if not m:
+            return None, 0
+        bps = float(m.group(1)) * 100
+    if not 5 <= bps <= 200:
+        return None, 0
+    if re.search(r"(NIM|margins?|yields?|spreads?|stocks?|shares?|index|Nifty|Sensex)\W+(\w+\W+){0,3}$",
+                 text[max(0, m.start() - 40): m.start()], re.I):
+        return None, 0  # a move in margins, yields or markets, not a rate change
+    window = text[max(0, m.start() - 60): m.end() + 60]
+    if not re.search(r"rate|repo|MCLR|EBLR", window, re.I):
+        return None, 0  # a move in something else (margins, yields...), not a rate change
+    up, down = re.search(UP, window, re.I), re.search(DOWN, window, re.I)
+    direction = 1 if up and not down else -1 if down and not up else 0
+    return bps, direction
+
+
+def worked_example(story):
+    """A small rupee example computed here (not by the AI), for rate, loan and deposit stories."""
+    text = story_plain(story)
+    loan, dep = re.search(LOAN_WORDS, text, re.I), re.search(DEPOSIT_WORDS, text, re.I)
+    if not (loan or dep):
+        return ""
+    bps, direction = rate_change(text)
+    if bps is None:
+        bps, direction = 25.0, 0  # no clear figure: show the usual RBI step, without a direction
+    pct = bps / 100
+    pct_s = f"{pct:.2f}".rstrip("0").rstrip(".")
+    items = []
+    if loan:
+        base, P, n = 8.0, 5_000_000, 240
+        e0 = _emi(P, base, n)
+        sign = -1 if direction < 0 else 1
+        e1 = _emi(P, base + sign * pct, n)
+        d = abs(round(e1) - round(e0))
+        if direction == 0:
+            items.append(f"On a <strong>₹50 lakh, 20-year home loan at 8%</strong> (EMI ₹{_inr(e0)}), every "
+                         f"{pct_s} percentage point change in the rate moves the EMI by about "
+                         f"<strong>₹{_inr(d)} a month</strong>.")
+        else:
+            items.append(f"On a <strong>₹50 lakh, 20-year home loan at 8%</strong>, a {pct_s} percentage point "
+                         f"{'rise' if sign > 0 else 'cut'} in the rate would take the EMI from ₹{_inr(e0)} to "
+                         f"<strong>₹{_inr(e1)}</strong>, about ₹{_inr(d)} {'more' if sign > 0 else 'less'} a month.")
+        m = _months(P, base + sign * pct, e0)
+        if m is not None and direction != 0:
+            dm = round(m - n)
+            extra = abs(e0 * m - e0 * n)
+            if dm:
+                items.append(f"If the lender keeps the EMI the same and changes the tenure instead, the loan would run "
+                             f"about <strong>{abs(dm)} months {'longer' if dm > 0 else 'shorter'}</strong> and total "
+                             f"interest would {'rise' if dm > 0 else 'fall'} by roughly ₹{_lakh(extra)}.")
+    if dep:
+        yearly = 500_000 * pct / 100
+        if direction == 0:
+            items.append(f"On a <strong>₹5 lakh fixed deposit</strong>, every {pct_s} percentage point change in "
+                         f"the rate changes the interest by about <strong>₹{_inr(yearly)} a year</strong>, before tax.")
+        else:
+            items.append(f"On a <strong>₹5 lakh fixed deposit</strong>, a {pct_s} percentage point "
+                         f"{'higher' if direction > 0 else 'lower'} rate would mean about <strong>₹{_inr(yearly)} "
+                         f"{'more' if direction > 0 else 'less'} interest a year</strong>, before tax.")
+    if not items:
+        return ""
+    lis = "".join(f'<li style="{S_LI}">{i}</li>' for i in items)
+    return (f'<div style="{S_EX}"><strong>Worked example</strong>'
+            f'<ul style="margin:.6em 0 .4em 1.2em;padding:0">{lis}</ul>'
+            f'<span style="font-size:13px;color:#64748b">Illustration by the ICC BizNews Desk using round '
+            f'numbers; your loan or deposit terms may differ.</span></div>')
+
+
 def build_html(story, sources, image, terms, rel_posts, date_str):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
@@ -173,6 +289,11 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
     if story.get("what_it_means"):
         parts.append("<h2>What it means for you</h2>")
         parts.append(f"<p>{clean(story['what_it_means'])}</p>")
+    ex = worked_example(story)
+    if ex:
+        if not story.get("what_it_means"):
+            parts.append("<h2>What it means for you</h2>")
+        parts.append(ex)
     calc = calculator_box(story)
     if calc:
         parts.append(calc)
