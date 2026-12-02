@@ -3226,7 +3226,7 @@
     "image_credit_url": "https://unsplash.com/@palak_pitroda?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3341,7 +3341,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3352,5 +3352,37 @@
     "title": "Capital Account (CA)",
     "url": "https://www.iccbiznews.com/p/capital-account-explainer.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "Shri Santosh Kumar Shukla takes charge as Executive Director, SEBI",
+    "title": "SEBI appoints Santosh Kumar Shukla as Director, heads Legal Affairs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/santosh-kumar-shukla-sebi-director.html",
+    "post_id": "1077799533814042018",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1077799533814042018",
+    "labels": [
+      "Indian stock market",
+      "SEBI"
+    ],
+    "section": "Indian stock market",
+    "score": 10.23,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:ETCFO.com",
+      "GN:https://hrtoday.in/",
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-02T18:50:11.177258+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0abe2897f463e72ee7ccddc97937be044a3f3b77/2026/12/santosh-kumar-shukla-sebi-director-appointment-021850.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "David Vives",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@davidvives?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience."
   }
 ]
