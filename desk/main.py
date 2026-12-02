@@ -271,7 +271,7 @@ def run():
         slug = slugify(slug_words, 6) or slugify(title, 6)
         now = now_ist()
         queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(topic["section"], "Mumbai skyline")]
-        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"])
+        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title)
         tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
         if not draft_mode and topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2:
             labels.append("Top Story")

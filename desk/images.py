@@ -174,7 +174,7 @@ def foreign(cand):
     return any(re.search(r"\b" + re.escape(w) + r"\b", text) for w in FOREIGN)
 
 
-def find_photo(queries):
+def find_photo(queries, title=""):
     qs = []
     for q in queries:
         c = clean_query(q or "")
@@ -186,6 +186,7 @@ def find_photo(queries):
     led = _ledger()
     _save_ledger(led)
     used, people = set(led["photos"]), set(led["people"])
+    rejected = 0
     for q in qs:
         for finder in (search_unsplash, search_pixabay, search_wikimedia):
             cands = [c for c in finder(q) if not branded(c) and not foreign(c) and _photo_key(c["url"]) not in used
@@ -199,6 +200,18 @@ def find_photo(queries):
                     img = Image.open(io.BytesIO(r.content)).convert("RGB")
                     if img.width < 1200 or img.height < 600:
                         continue
+                    if title:  # Gemini looks at the photo: wrong country, logos, unrelated subject
+                        from . import vision
+                        v = vision.check(img, title)
+                        if v and not v["ok"]:
+                            log(f"photo rejected by vision check: {v.get('seen')} - {'; '.join(v['problems'])}")
+                            used.add(_photo_key(cand["url"]))
+                            rejected += 1
+                            if rejected >= 6:
+                                log("6 photos rejected: using the branded card instead")
+                                return None, None
+                            continue
+                        cand["vision"] = v
                     if cand.get("download_location"):  # Unsplash API rule: register the download
                         try:
                             requests.get(cand["download_location"], timeout=10, headers={
@@ -370,8 +383,8 @@ def fallback_card(section, slug=""):
     return img
 
 
-def make_image(queries, slug, ym, section="banking"):
-    img, cand = find_photo(queries)
+def make_image(queries, slug, ym, section="banking", title=""):
+    img, cand = find_photo(queries, title)
     if img is None:
         log("no suitable photo: using the branded fallback card")
         card = fallback_card(section, slug)
