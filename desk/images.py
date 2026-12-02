@@ -99,7 +99,7 @@ def search_unsplash(query):
                         "credit_url": p["user"]["links"]["html"] + "?utm_source=icc_biznews&utm_medium=referral",
                         "site": "Unsplash", "site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
                         "download_location": p["links"].get("download_location"),
-                        "desc": (p.get("alt_description") or "")})
+                        "desc": " ".join(filter(None, [p.get("alt_description"), p.get("description"), " ".join(t.get("title", "") for t in (p.get("tags") or []) if isinstance(t, dict))]))})
         return out
     except Exception as e:
         log(f"unsplash failed: {e}")
@@ -163,18 +163,32 @@ def branded(cand):
     return any(re.search(r"\b" + re.escape(b) + r"\b", text) for b in config.BRAND_WORDS)
 
 
+FOREIGN = ["new york", "nyse", "wall street", "manhattan", "nasdaq", "american flag", "us flag",
+           "u.s. flag", "united states", "usa", "america", "london", "uk flag", "union jack", "frankfurt",
+           "tokyo", "hong kong", "chicago", "times square", "capitol", "white house", "federal reserve"]
+
+
+def foreign(cand):
+    """True when the photo's own description shows a foreign landmark or flag (wrong for Indian BFSI news)."""
+    text = (cand.get("desc") or "").lower()
+    return any(re.search(r"\b" + re.escape(w) + r"\b", text) for w in FOREIGN)
+
+
 def find_photo(queries):
     qs = []
     for q in queries:
         c = clean_query(q or "")
-        if len(c.split()) >= 1 and c not in qs:
-            qs.append(c)
+        if len(c.split()) >= 1:
+            # Indian context first, then the plain search
+            for v in ([c] if "india" in c else [c + " India", c]):
+                if v not in qs:
+                    qs.append(v)
     led = _ledger()
     _save_ledger(led)
     used, people = set(led["photos"]), set(led["people"])
     for q in qs:
         for finder in (search_unsplash, search_pixabay, search_wikimedia):
-            cands = [c for c in finder(q) if not branded(c) and _photo_key(c["url"]) not in used
+            cands = [c for c in finder(q) if not branded(c) and not foreign(c) and _photo_key(c["url"]) not in used
                      and _person(c) not in people]  # no repeat photos, and no photographer used recently
             top, rest = cands[:8], cands[8:]
             random.shuffle(top)  # vary the pick so generic searches don't return the same photo every time

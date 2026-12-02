@@ -24,6 +24,9 @@ STRICT RULES
 - Write numbers the way a newspaper does: "Rs 9 lakh" not "Rs 9.00 lakh", "6 November 2026" not
   "November 06, 2026".
 - Every number you use must appear in "facts" with the index of the source it came from.
+- Names, job titles and designations exactly as the source states them: "Executive Director" stays
+  "Executive Director" (never shortened to "Director"), "Deputy Governor" is not "Governor", "appointed"
+  is not "joined" for someone already in the organisation. Headlines and the description follow the same rule.
 
 SEO
 - Give 5 different headline options, 55-75 characters each, main keyword first, include the key number
@@ -35,7 +38,8 @@ SEO
 - image_queries: 3 short stock-photo searches (2-4 words each) for a GENERIC real photo that fits the
   story. NEVER name a company, bank, regulator or person in these searches (stock sites mislabel them).
   Good: "mobile payment India", "rupee notes", "bank branch India", "Mumbai skyline", "stock market screen",
-  "Indian family", "insurance documents", "smartphone wallet app". Most fitting first.
+  "Indian family", "insurance documents", "smartphone wallet app". Most fitting first. Prefer Indian
+  settings; never ask for foreign landmarks (Wall Street, New York Stock Exchange) or foreign flags.
 - image_alt: descriptive alt text with the keyword (max 125 characters).
 - glossary_terms: BFSI terms used in the story that deserve an explainer link (e.g. NPA, repo rate, CASA).
 

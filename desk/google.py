@@ -82,7 +82,10 @@ def publish_post(title, slug_words, html, labels, draft):
 def submit_sitemap():
     site = urllib.parse.quote(config.SC_PROPERTY, safe="")
     results = {}
-    for sm in [f"{config.SITE}/sitemap.xml", f"{config.SITE}/sitemap-pages.xml"]:
+    # The Atom feed lists only the newest posts, so Google re-reads it often and finds new stories sooner
+    # (Google accepts RSS/Atom feeds as sitemaps and recommends them alongside the XML sitemap).
+    for sm in [f"{config.SITE}/sitemap.xml", f"{config.SITE}/sitemap-pages.xml",
+               f"{config.SITE}/feeds/posts/default"]:
         url = f"https://www.googleapis.com/webmasters/v3/sites/{site}/sitemaps/{urllib.parse.quote(sm, safe='')}"
         try:
             r = requests.put(url, headers=_h(), timeout=30)
