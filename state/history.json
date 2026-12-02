@@ -3110,7 +3110,7 @@
     "image_credit_url": "https://unsplash.com/@smigielski?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Nifty opened at 25,975.60 and Sensex at 84,579.72 on Tuesday as profit‑booking hit after a 13.4% November rally, with RBI policy in focus.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3147,7 +3147,7 @@
     "image_credit_url": "https://unsplash.com/@hyper_nawab?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI has instructed state-run oil refiners to obtain 50% of their US dollar requirements through state banks, shifting away from a dedicated supply window.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3264,7 +3264,7 @@
     "image_credit_url": "https://unsplash.com/@wegrowinfraventures?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3278,8 +3278,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2359524901004638712",
     "labels": [
       "Indian economy",
-      "monetary policy",
       "inflation",
+      "monetary policy",
       "Top Story"
     ],
     "section": "Indian economy",
@@ -3299,7 +3299,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@wonderlane?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "In its 2‑4 Dec three‑day review, RBI’s MPC faces a split over a 25‑ or 50‑bps hike as Q2 FY27 growth reaches 7.9% and inflation rises to 6.09%."
+    "description": "In its 2‑4 Dec three‑day review, RBI’s MPC faces a split over a 25‑ or 50‑bps hike as Q2 FY27 growth reaches 7.9% and inflation rises to 6.09%.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -3308,5 +3311,43 @@
     "title": "Repo Rate",
     "url": "https://www.iccbiznews.com/p/rbi-repo-rate-definition.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Sources of Variation in India’s Foreign Exchange Reserves  during April-September 2026",
+    "title": "India’s FX reserves jump US$ 46.7 bn in Apr‑Sep 2026 on strong capital inflows",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-fx-reserves-2026-variation.html",
+    "post_id": "8615464008952448430",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8615464008952448430",
+    "labels": [
+      "fintech",
+      "capital flows"
+    ],
+    "section": "fintech",
+    "score": 7.86,
+    "outlets": [
+      "GN:Traders Union",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-02T13:37:20.713356+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@752acbb72a3e6a719e5e6119733653964cb71da9/2026/12/india-fx-reserves-2026-variation-021337.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "rupixen",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-02T13:37:36.400818+05:30",
+    "action": "new",
+    "title": "Capital Account (CA)",
+    "url": "https://www.iccbiznews.com/p/capital-account-explainer.html",
+    "category": "Policy & Institutions"
   }
 ]
