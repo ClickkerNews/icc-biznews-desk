@@ -3300,7 +3300,7 @@
     "image_credit_url": "https://unsplash.com/@wonderlane?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "In its 2‑4 Dec three‑day review, RBI’s MPC faces a split over a 25‑ or 50‑bps hike as Q2 FY27 growth reaches 7.9% and inflation rises to 6.09%.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3340,7 +3340,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge."
+    "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
