@@ -92,3 +92,70 @@ STATE_FILE = "state/history.json"
 GITHUB_REPO = os.getenv("GITHUB_REPOSITORY", "ClickkerNews/icc-biznews-desk")  # private: code, reports
 MEDIA_REPO = os.getenv("MEDIA_REPO", "ClickkerNews/iccbiznews-media")         # public: images only
 MEDIA_BRANCH = "main"
+
+# Reader-focused glossary terms, written one per run when the day's story offers no new term.
+# Each source's "text" is a short fact sheet checked by hand against that source; the AI may only use
+# numbers that appear in it. Re-check these when rules change (last checked 2 December 2026).
+CONSUMER_TERMS = [
+    {"term": "Credit Score (CIBIL Score)", "also": ["Credit Score", "CIBIL Score"],
+     "sources": [
+        {"outlet": "Reserve Bank of India", "official": True,
+         "title": "Frequency of reporting of credit information by credit institutions to credit information companies",
+         "url": "https://website.rbi.org.in/web/rbi/-/notifications/frequency-of-reporting-of-credit-information-by-credit-institutions-to-credit-information-companies",
+         "text": "RBI directed credit institutions to report credit information to credit information companies "
+                 "(credit bureaus) every fortnight, that is on the 15th and the last day of each month, with "
+                 "effect from 1 January 2025, instead of monthly. India has four credit information companies: "
+                 "TransUnion CIBIL, Experian, Equifax and CRIF High Mark. RBI rules require each credit "
+                 "information company to give every individual one free full credit report, including the "
+                 "credit score, once in a calendar year."},
+        {"outlet": "Business Standard", "official": False,
+         "title": "RBI shortens frequency of bank reports to credit information companies",
+         "url": "https://www.business-standard.com/finance/personal-finance/rbi-shortens-frequency-of-bank-reports-to-credit-information-companies-124080800668_1.html",
+         "text": "A credit score is a three-digit number worked out by a credit bureau from a person's repayment "
+                 "history; a higher score indicates lower credit risk. Faster reporting means repayments and new loans show up in a "
+                 "borrower's credit report sooner."}]},
+    {"term": "Health Insurance Waiting Period", "also": ["Waiting Period"],
+     "sources": [
+        {"outlet": "Business Today", "official": False,
+         "title": "IRDAI reduces pre-existing disease waiting period from 4 to 3 years",
+         "url": "https://www.businesstoday.in/personal-finance/insurance/story/irdai-reduces-pre-existing-disease-waiting-period-from-4-to-3-years-here-is-what-existing-policyholders-should-know-425325-2024-04-12",
+         "text": "IRDAI's April 2024 health insurance rules cut the maximum waiting period for pre-existing "
+                 "diseases from 4 years to 3 years. The moratorium period, after which an insurer cannot "
+                 "reject a claim for non-disclosure except for proven fraud, was cut from 8 years to 5 years "
+                 "of continuous coverage. The maximum waiting period for specified diseases was also set at "
+                 "3 years. Insurers can no longer refuse health cover only on the basis of age."}]},
+    {"term": "Gold Loan Loan-to-Value (LTV) Ratio", "also": ["Gold Loan LTV"],
+     "sources": [
+        {"outlet": "Business Standard", "official": False,
+         "title": "Gold loan LTV raised to 85 per cent for loans up to Rs 2.5 lakh: RBI",
+         "url": "https://www.business-standard.com/finance/news/gold-loan-ltv-raised-to-85-percent-up-to-rs-2-5-lakh-rbi-125060601173_1.html",
+         "text": "Under the RBI's 2025 directions on lending against gold and silver collateral, the maximum "
+                 "loan-to-value ratio is 85% for gold loans up to Rs 2.5 lakh, 80% for loans above Rs 2.5 lakh "
+                 "and up to Rs 5 lakh, and 75% for loans above Rs 5 lakh. The LTV is the loan amount as a "
+                 "share of the value of the gold pledged."},
+        {"outlet": "EY India", "official": False, "title": "RBI gold loan guidelines 2025: impact assessment",
+         "url": "https://ey.com/en_in/insights/strategy-transactions/rbi-gold-loan-guidelines-2025-impact-assessment-and-key-changes",
+         "text": "The directions apply to banks and NBFCs and set common rules on valuation of gold, LTV, "
+                 "repayment and return of pledged gold."}]},
+    {"term": "NRE and NRO Accounts", "also": ["NRE Account", "NRO Account"],
+     "sources": [
+        {"outlet": "Reserve Bank of India", "official": True,
+         "title": "FAQs: Accounts in India by Non-residents",
+         "url": "https://www.rbi.org.in/scripts/FAQView.aspx?Id=52",
+         "text": "Non-resident Indians can hold Non-Resident External (NRE) rupee accounts, funded from income "
+                 "earned abroad, and Non-Resident Ordinary (NRO) rupee accounts, used for income earned in "
+                 "India such as rent, dividends or pension. Balances in NRE accounts, principal and interest, "
+                 "are freely repatriable. Interest on NRE accounts is exempt from income tax in India, while "
+                 "interest on NRO accounts is taxable. Funds in NRO accounts can be repatriated up to USD 1 "
+                 "million per financial year, subject to payment of applicable taxes."}]},
+    {"term": "Free-Look Period", "also": ["Free Look Period"],
+     "sources": [
+        {"outlet": "Business Today", "official": False,
+         "title": "IRDAI issues guidelines on policyholders' protection rights for life and health plans",
+         "url": "https://www.businesstoday.in/personal-finance/insurance/story/insurance-policy-irdai-issues-guidelines-on-holders-protection-rights-for-life-health-plans-check-details-444666-2024-09-05",
+         "text": "Under IRDAI's 2024 rules on protection of policyholders' interests, the free-look period for "
+                 "life and health insurance policies is 30 days from receipt of the policy document, up from "
+                 "15 days earlier. During the free-look period a policyholder who does not agree with the terms "
+                 "can return the policy and get a refund of the premium, less proportionate risk premium for "
+                 "the period of cover, medical examination costs and stamp duty."}]},
+]

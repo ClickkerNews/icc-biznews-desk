@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime, timedelta
 
-from . import gates, google, writer
+from . import config, gates, google, writer
 from .util import log, slugify, now_ist, tokens
 
 HUB_PATH = "/p/bfsi-glossary.html"
@@ -245,67 +245,105 @@ def refresh_one(pages_full, sources, date_str):
 
 
 # ---------- main entry ----------
+def _publish_term(term, story_title, sources, story_url, post_id, pages, all_pages, idx, date_str, draft):
+    """Write, check and publish one explainer. Returns a report dict, or None if it was not good enough."""
+    fill = dict(term=term, story=story_title, categories=", ".join(CATEGORIES))
+    g = writer.ask_json(PROMPT.format(sources=writer._sources_text(sources), **fill),
+                        PROMPT.format(sources=writer._sources_text(sources, 3000), **fill), budget=180)
+    if not g.get("worth_it", True) or not g.get("title") or not g.get("definition"):
+        log(f"glossary: '{term}' not worth a page")
+        return None
+    if not is_new(g["title"], idx):
+        return None
+    for _ in range(2):  # fix unsupported numbers automatically
+        bad = _check_numbers(g, sources)
+        if not bad:
+            break
+        g = writer.ask_json(
+            "Remove or correct these numbers that are not in the SOURCES, keep everything else, return "
+            f"the same JSON.\nNUMBERS: {', '.join(bad)}\nJSON: {json.dumps(g, ensure_ascii=False)}\n"
+            f"SOURCES:\n{writer._sources_text(sources, 4000)}", budget=120)
+    if _check_numbers(g, sources):
+        log("glossary: numbers could not be verified, skipped")
+        return None
+    if _words(g) < 450:
+        log(f"glossary: '{g['title']}' too thin ({_words(g)} words), skipped")
+        return None
+    slug_words = " ".join(slugify(g.get("slug_words") or g["title"], 6).split("-"))
+    known = {}
+    for p in pages:
+        u = p.get("url", "").replace("https://www.iccbiznews.com", "").replace("http://www.iccbiznews.com", "")
+        t = p.get("title", "")
+        known[_norm(t)] = u
+        m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", t)
+        if m:
+            known[_norm(m.group(1))] = u
+            known[_norm(m.group(2))] = u
+    html = build_page(g, sources, story_url, story_title, date_str, known)
+    page = google.publish_page(g["title"], slug_words, html, draft=draft)
+    url = page.get("url", "")
+    if draft:
+        log(f"glossary page saved as draft (test mode): {g['title']}")
+        return {"action": "draft", "title": g["title"], "url": url, "page_id": page.get("id"),
+                "category": g.get("category")}
+    try:
+        add_to_hub(all_pages, g["title"], url, g.get("category") or "Banking & Lending")
+    except Exception as e:
+        log(f"hub update failed: {e}")
+    if post_id:
+        try:
+            link_story(post_id, g["title"], url)
+        except Exception as e:
+            log(f"story link failed: {e}")
+    log(f"glossary page published: {g['title']} -> {url}")
+    return {"action": "new", "title": g["title"], "url": url, "category": g.get("category")}
+
+
+def _queue_term(history, idx):
+    """Next consumer term from config.CONSUMER_TERMS that has no page yet and was not tried in the last 7 days."""
+    cutoff = now_ist() - timedelta(days=7)
+    recent = set()
+    for e in history:
+        if e.get("kind") == "glossary_try":
+            try:
+                if datetime.fromisoformat(e["time"]) > cutoff:
+                    recent.add(e.get("term"))
+            except Exception:
+                pass
+    for t in config.CONSUMER_TERMS:
+        if t["term"] in recent:
+            continue
+        if all(is_new(n, idx) for n in [t["term"]] + t.get("also", [])):
+            return t
+    return None
+
+
 def run(story, post, sources, history, new_today, draft=False):
     """Called after each published story. Returns a dict for the report, or None."""
     date_str = f"{now_ist():%d %B %Y}"
     all_pages = google.live_pages_full()
     pages = [p for p in all_pages if p.get("title", "").lower() not in SKIP_PAGES]
+    story_title = story["titles"][story.get("best_title_index", 0)]
     if new_today < 2:
         idx = existing_index(pages)
         terms = [t for t in (story.get("glossary_terms") or []) if t and is_new(t, idx)]
         log(f"glossary candidates: {terms}")
         for term in terms[:2]:
-            fill = dict(term=term, story=story["titles"][story.get("best_title_index", 0)],
-                        categories=", ".join(CATEGORIES))
-            g = writer.ask_json(PROMPT.format(sources=writer._sources_text(sources), **fill),
-                                PROMPT.format(sources=writer._sources_text(sources, 3000), **fill), budget=180)
-            if not g.get("worth_it", True) or not g.get("title") or not g.get("definition"):
-                log(f"glossary: '{term}' not worth a page")
-                continue
-            if not is_new(g["title"], idx):
-                continue
-            for _ in range(2):  # fix unsupported numbers automatically
-                bad = _check_numbers(g, sources)
-                if not bad:
-                    break
-                g = writer.ask_json(
-                    "Remove or correct these numbers that are not in the SOURCES, keep everything else, return "
-                    f"the same JSON.\nNUMBERS: {', '.join(bad)}\nJSON: {json.dumps(g, ensure_ascii=False)}\n"
-                    f"SOURCES:\n{writer._sources_text(sources, 4000)}", budget=120)
-            if _check_numbers(g, sources):
-                log("glossary: numbers could not be verified, skipped")
-                continue
-            if _words(g) < 450:
-                log(f"glossary: '{g['title']}' too thin ({_words(g)} words), skipped")
-                continue
-            slug_words = " ".join(slugify(g.get("slug_words") or g["title"], 6).split("-"))
-            known = {}
-            for p in pages:
-                u = p.get("url", "").replace("https://www.iccbiznews.com", "").replace("http://www.iccbiznews.com", "")
-                t = p.get("title", "")
-                known[_norm(t)] = u
-                m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", t)
-                if m:
-                    known[_norm(m.group(1))] = u
-                    known[_norm(m.group(2))] = u
-            html = build_page(g, sources, post.get("url"), story["titles"][story.get("best_title_index", 0)],
-                              date_str, known)
-            page = google.publish_page(g["title"], slug_words, html, draft=draft)
-            url = page.get("url", "")
-            if draft:
-                log(f"glossary page saved as draft (test mode): {g['title']}")
-                return {"action": "draft", "title": g["title"], "url": url, "page_id": page.get("id"),
-                        "category": g.get("category")}
-            try:
-                add_to_hub(all_pages, g["title"], url, g.get("category") or "Banking & Lending")
-            except Exception as e:
-                log(f"hub update failed: {e}")
-            try:
-                link_story(post["id"], g["title"], url)
-            except Exception as e:
-                log(f"story link failed: {e}")
-            log(f"glossary page published: {g['title']} -> {url}")
-            return {"action": "new", "title": g["title"], "url": url, "category": g.get("category")}
+            res = _publish_term(term, story_title, sources, post.get("url"), post.get("id"), pages, all_pages,
+                                idx, date_str, draft)
+            if res:
+                return res
+        # nothing from today's story: take the next reader-focused term from the queue (one try per run)
+        q = None if draft else _queue_term(history, idx)
+        if q:
+            history.append({"kind": "glossary_try", "term": q["term"], "time": now_ist().isoformat()})
+            fact_src = [{"outlet": x["outlet"], "title": x["title"], "url": x["url"],
+                         "official": x.get("official", False), "text": x["text"]} for x in q["sources"]]
+            log(f"glossary queue term: {q['term']}")
+            res = _publish_term(q["term"], "ICC BizNews reader guides", fact_src, None, None, pages, all_pages, idx, date_str,
+                                draft)
+            if res:
+                return res
     if draft:
         return None
     try:
