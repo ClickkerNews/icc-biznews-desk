@@ -3312,7 +3312,7 @@
     "image_credit_url": "https://unsplash.com/@priscilla_fraire?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:18:04.697517+05:30"
@@ -3349,7 +3349,7 @@
     "image_credit_url": "https://unsplash.com/@wonderlane?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "In its 2‑4 Dec three‑day review, RBI’s MPC faces a split over a 25‑ or 50‑bps hike as Q2 FY27 growth reaches 7.9% and inflation rises to 6.09%.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3433,7 +3433,7 @@
     "image_credit_url": "https://unsplash.com/@theshubhamdhage?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:18:54.822771+05:30"
@@ -3471,6 +3471,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@kixor_ind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met."
+    "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
