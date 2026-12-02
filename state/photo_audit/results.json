@@ -1,1 +1,658 @@
-{}
+{
+  "8051816451226233916": {
+    "title": "RBI Imposes Rs 9 Lakh Penalty on One Mobikwik Systems Limited",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-imposes-penalty-one-mobikwik-systems.html",
+    "ok": false,
+    "seen": "A hand holding a smartphone displaying a generic finance app interface with US dollar currency symbols and other app logos.",
+    "problems": [
+      "Uses US dollar currency symbol which is not related to the story about MobiKwik",
+      "Displays logos of other specific software products (Figma, Sketch App) that are not the story's subject"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@301803fd640295976080338a6afbdeb4fbc87aaa/2026/11/rbi-imposes-penalty-one-mobikwik-systems-150402.jpg",
+    "checked": "2026-12-02T19:42:19.986097+05:30"
+  },
+  "9084655436974575980": {
+    "title": "Bank holidays: SBI, HDFC Bank branches closed on 3 days between 16-22 Nov",
+    "url": "https://www.iccbiznews.com/2026/11/bank-holidays-rbi-sbi-hdfc-branch.html",
+    "ok": false,
+    "seen": "A nature scene featuring a pond surrounded by trees and overcast skies",
+    "problems": [
+      "a subject that clearly has nothing to do with the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@da9686ce9781d6614d3e78dc47f189c70deb93fd/2026/11/bank-holidays-rbi-sbi-hdfc-branch-151328.jpg",
+    "checked": "2026-12-02T19:44:18.836420+05:30"
+  },
+  "4076113699069850195": {
+    "title": "SEBI to unveil 2026 AI guidelines for Indian markets, protecting investors",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-ai-guidelines-capital-markets-2026.html",
+    "ok": true,
+    "seen": "financial stock market charts and trading screens",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26826811c090e6a933f017db6a61af85252d2a36/2026/11/sebi-ai-guidelines-capital-markets-2026-152205.jpg",
+    "checked": "2026-12-02T19:45:21.637515+05:30"
+  },
+  "4302876349410745631": {
+    "title": "RBI 2026 DMT Directions cap cash payouts at ₹10,000 per transaction",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-domestic-money-transfer-directions.html",
+    "ok": false,
+    "seen": "a man interacting with an Amul vending machine",
+    "problems": [
+      "visible logo or brand name of a specific company not related to the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0159a226c4f877756012a9028eed46a023839732/2026/11/rbi-domestic-money-transfer-directions-2026-161415.jpg",
+    "checked": "2026-12-02T19:46:10.091621+05:30"
+  },
+  "617751701877122378": {
+    "title": "Reserve Bank of India sets 4% leverage ratio for D‑SIBs in 2026 amendment",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-amendment-leverage-ratio-2026.html",
+    "ok": true,
+    "seen": "Close-up of Indian Rupee currency notes featuring the Reserve Bank of India text",
+    "problems": [],
+    "src": "https://images.unsplash.com/photo-1565371768838-2479eb537a78?w=1200&amp;h=630&amp;fit=crop&amp;crop=entropy&amp;q=80&amp;fm=jpg",
+    "checked": "2026-12-02T19:46:49.696976+05:30"
+  },
+  "3786284899701832729": {
+    "title": "SEBI panel to review IPO, FPO and QIP rules to simplify capital raising",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-panel-ipo-fpo-qip-review.html",
+    "ok": true,
+    "seen": "an Indian city square with a clock tower and a crowd of people",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@71c269a4445e5ac35e020d6525520659abfda5f4/2026/11/sebi-panel-ipo-fpo-qip-review-161852.jpg",
+    "checked": "2026-12-02T19:47:38.482458+05:30"
+  },
+  "2097378159094417252": {
+    "title": "RBI reiterates listing mandate for Tata Sons, cites Rs 2.01 trillion assets",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-tata-sons-listing-mandate.html",
+    "ok": true,
+    "seen": "A large golden Indian Rupee symbol sculpture surrounded by coin motifs",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb237a3b5ac43e3a6e79a53e0c0018d1ff3b15a7/2026/11/rbi-tata-sons-listing-mandate-170112.jpg",
+    "checked": "2026-12-02T19:48:21.006507+05:30"
+  },
+  "4905336687093724893": {
+    "title": "RBI seeks review of SC ruling on YES Bank ₹8,415 cr AT‑1 bonds",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-review-yes-bank-at1-bonds.html",
+    "ok": true,
+    "seen": "black and white shot of an Indian commercial building with communication towers on the roof",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@04376342a9829fea51c609ae0ea8ae7e14ea9cea/2026/11/rbi-review-yes-bank-at1-bonds-171450.jpg",
+    "checked": "2026-12-02T19:49:00.648915+05:30"
+  },
+  "7100753981152062603": {
+    "title": "NPS KYC Update: Seafarers Allowed CDC Not Older Than 6 Months",
+    "url": "https://www.iccbiznews.com/2026/11/nps-kyc-seafarers-address-proof.html",
+    "ok": true,
+    "seen": "seafarers on a ship deck",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f95503d74ffa7193bad612d3cbefd3d386c97e1/2026/11/nps-kyc-seafarers-address-proof-171450.jpg",
+    "checked": "2026-12-02T19:49:41.892088+05:30"
+  },
+  "6924717815942996894": {
+    "title": "FGLOC pushes RBI for SRO status to organise ₹5‑6 lakh crore gold‑loan NBFC sector",
+    "url": "https://www.iccbiznews.com/2026/11/fgloc-rbi-sro-gold-loan-nbfc.html",
+    "ok": true,
+    "seen": "A person trying on a gold ring with a tray of packaged gold rings nearby",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14cd89c6925349c39f94b98a6f118ade63b9b37/2026/11/fgloc-rbi-sro-gold-loan-nbfc-180010.jpg",
+    "checked": "2026-12-02T19:50:21.243133+05:30"
+  },
+  "8204510506702221862": {
+    "title": "Groww stake sale: Kotak MF, BlackRock lead Rs 1,905 crore buy",
+    "url": "https://www.iccbiznews.com/2026/11/groww-stake-sale-institutional-buy.html",
+    "ok": true,
+    "seen": "stock market candlestick chart with moving averages",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dedcb9d26bea9899cab7131e7de2ca071d219997/2026/11/groww-stake-sale-institutional-buy-182329.jpg",
+    "checked": "2026-12-02T20:01:03.585674+05:30"
+  },
+  "807858681328759929": {
+    "title": "RBI warns Yes Bank AT1 write-off reversal undermines rescue rules",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-yes-bank-at1-bonds-write.html",
+    "ok": false,
+    "seen": "financial charts and text in German with a visible brand name LiveRamp",
+    "problems": [
+      "visible brand name of a specific company not related to the story",
+      "foreign language text (German)",
+      "foreign company branding"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e845d28fc66a805a8944eba41acc2769661891a9/2026/11/rbi-yes-bank-at1-bonds-write-182329.jpg",
+    "checked": "2026-12-02T20:01:42.529018+05:30"
+  },
+  "4482378483430090382": {
+    "title": "Assetz IPO gets SEBI nod, aims to raise Rs 1,200 crore in Bengaluru",
+    "url": "https://www.iccbiznews.com/2026/11/assetz-ipo-sebi-nod-raise.html",
+    "ok": false,
+    "seen": "an image showing a mostly empty sky with a tiny dot",
+    "problems": [
+      "photo is mostly empty"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@148eede32c78218de9def6ae670d41ea59376e34/2026/11/assetz-ipo-sebi-nod-raise-182343.jpg",
+    "checked": "2026-12-02T20:02:24.479432+05:30"
+  },
+  "2947494151965142743": {
+    "title": "Paytm slides 7% to ₹1,765.05 as RBI delays UPI merchant discount rollout",
+    "url": "https://www.iccbiznews.com/2026/11/paytm-pine-labs-upi-mdr-delay.html",
+    "ok": true,
+    "seen": "A person standing in front of closed shop shutters",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@efaa802723738edc154e0975ab991f9985450033/2026/11/paytm-pine-labs-upi-mdr-delay-191424.jpg",
+    "checked": "2026-12-02T20:03:13.200963+05:30"
+  },
+  "1285295258166582208": {
+    "title": "UPI fee delay pushes Paytm, Pine Labs shares down 6%",
+    "url": "https://www.iccbiznews.com/2026/11/upi-fee-delay-payment-stocks.html",
+    "ok": true,
+    "seen": "hands exchanging Indian currency notes",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@57b18ed7a424896b4b26d02503f37afafc04f74a/2026/11/upi-fee-delay-payment-stocks-191425.jpg",
+    "checked": "2026-12-02T20:03:54.131854+05:30"
+  },
+  "4173393989911493432": {
+    "title": "IRDAI to form two working groups in 10 days for real‑time health claims tracking",
+    "url": "https://www.iccbiznews.com/2026/11/irda-health-claims-working-groups.html",
+    "ok": true,
+    "seen": "an Indian ambulance and person outside a hospital",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f54e184c23744169b1556666ef7342f5a445a431/2026/11/irda-health-claims-working-groups-192354.jpg",
+    "checked": "2026-12-02T20:04:34.383784+05:30"
+  },
+  "3652388269086509668": {
+    "title": "IRDAI to form two working groups within 10 days to boost health claim transparency",
+    "url": "https://www.iccbiznews.com/2026/11/irda-health-claim-transparency-groups.html",
+    "ok": true,
+    "seen": "close-up of Indian Rupee currency notes showing Reserve Bank of India text",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2f74795e241504ae6bcc6aabe6ceda2ca946329e/2026/11/irda-health-claim-transparency-groups-192355.jpg",
+    "checked": "2026-12-02T20:05:13.220957+05:30"
+  },
+  "3052534640289018432": {
+    "title": "SEBI launches capacity‑building network for independent directors",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-capacity-building-independent.html",
+    "ok": true,
+    "seen": "A group of people in a corporate conference room attending a presentation or training session",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@53e7d2c9a8fa76a205406d70ae322bca5482e314/2026/11/sebi-capacity-building-independent-directors-training-200650.jpg",
+    "checked": "2026-12-02T20:06:51.677746+05:30"
+  },
+  "7001259572788167813": {
+    "title": "Razorpay eyes $600 million IPO raise, could list by February 2027",
+    "url": "https://www.iccbiznews.com/2026/11/razorpay-ipo-tiger-backed-fintech-india.html",
+    "ok": true,
+    "seen": "Indian family outdoors with a phone",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e723be3a46d3715068729a28b51ea01d9a7862e0/2026/11/razorpay-ipo-tiger-backed-fintech-india-201100.jpg",
+    "checked": "2026-12-02T20:07:32.077620+05:30"
+  },
+  "4112049116904312068": {
+    "title": "Insurance AI usage hits nearly 85% as IRDAI warns against data grab",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-data-grab-insurance-ai-policy.html",
+    "ok": true,
+    "seen": "Close up of an Indian 100 rupee note",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6604e28dbae7457ae73de12fba1afae50f53c529/2026/11/irdai-data-grab-insurance-ai-policy-201455.jpg",
+    "checked": "2026-12-02T20:08:11.104497+05:30"
+  },
+  "593248611281584127": {
+    "title": "RBI penalises Fusion Finance with Rs 7.50 lakh fine for KYC breach",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-fusion-finance-penalty.html",
+    "ok": true,
+    "seen": "close-up of an Indian ten rupee banknote showing the promise text and lion capital emblem",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@53959d7f2e63d104ddfac99bfc1a52c75e8f5f64/2026/11/rbi-fusion-finance-penalty-201850.jpg",
+    "checked": "2026-12-02T20:08:51.662002+05:30"
+  },
+  "4397166465758854160": {
+    "title": "SEBI proposes scrapping Rs 50,000 crore disclosure rule for foreign investors",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-foreign-investors-disclosure.html",
+    "ok": false,
+    "seen": "an Indian street scene with a cow and blurry motion of a cyclist",
+    "problems": [
+      "subject clearly has nothing to do with the story about SEBI disclosure rules"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4f03978661b3054153b1c37d0ddd665f11d77731/2026/11/sebi-foreign-investors-disclosure-framework-202250.jpg",
+    "checked": "2026-12-02T20:09:31.745004+05:30"
+  },
+  "1654759364401923134": {
+    "title": "IRDAI imposes Rs 2 crore penalty on Star Health for Covid claim refusals",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-star-health-penalty-insurance.html",
+    "ok": false,
+    "seen": "an Indian street scene with traffic under metro or flyover bridges",
+    "problems": [
+      "subject clearly has nothing to do with insurance penalty or IRDAI"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a10d0694b2f1855d552d9874481da6f380baba07/2026/11/irdai-star-health-penalty-insurance-210650.jpg",
+    "checked": "2026-12-02T20:10:10.730030+05:30"
+  },
+  "2243504727373060098": {
+    "title": "RBI clarifies forex reporting rules for service trade with ₹10 lakh threshold",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-forex-reporting-service-trade.html",
+    "ok": true,
+    "seen": "A modern corporate office interior with desks and chairs",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@51b48aeb953c7853170d9fb35406fc1a62753dba/2026/11/rbi-forex-reporting-service-trade-threshold-211059.jpg",
+    "checked": "2026-12-02T20:10:50.199398+05:30"
+  },
+  "6444193239690314096": {
+    "title": "IndusInd Bank terminates ex-CEO Sumant Kathpalia, seeks $230 million clawback",
+    "url": "https://www.iccbiznews.com/2026/11/indusind-bank-kathpalia-termination.html",
+    "ok": false,
+    "seen": "A stock ticker board showing US market data with a visible Bank of America logo in the background",
+    "problems": [
+      "Visible logo of a foreign bank (Bank of America) not related to the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b25b5c99f02d933199fa64c8166225c296603598/2026/11/indusind-bank-kathpalia-termination-clawback-211455.jpg",
+    "checked": "2026-12-02T20:11:29.141550+05:30"
+  },
+  "486279682425808775": {
+    "title": "RBI Deputy Governor warns sales targets fuel mis‑selling, 11th summit insight",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-mis-selling-sales-targets-reforms.html",
+    "ok": true,
+    "seen": "A business meeting in a modern glass conference room",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0538e6c438a493772150075a1657017fa76caeb3/2026/11/rbi-mis-selling-sales-targets-reforms-211850.jpg",
+    "checked": "2026-12-02T20:12:11.846133+05:30"
+  },
+  "4336964971655946453": {
+    "title": "RBI Governor urges banks to lend Rs 1,000 crore to small firms for greater impact",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-small-business-lending-rs-1000.html",
+    "ok": false,
+    "seen": "A group of African youths sitting together outdoors",
+    "problems": [
+      "Foreign setting/people not relevant to an Indian banking story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@15a115425366a47d70d6ba6a4995c27a1cdc5fe7/2026/11/rbi-small-business-lending-rs-1000-212249.jpg",
+    "checked": "2026-12-02T20:12:50.904929+05:30"
+  },
+  "3027197775685599877": {
+    "title": "Home loan floating rates hit 7.15% low, HDFC tops at 13.45% – Oct 23, 2026",
+    "url": "https://www.iccbiznews.com/2026/11/home-loan-rates-oct-2026.html",
+    "ok": false,
+    "seen": "US tax withholding and estimated tax forms with coffee on a desk",
+    "problems": [
+      "Features US tax documents which are foreign elements unrelated to an Indian home loan story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d0803ef7a8b0a5b61f4d5a5a732afd3e77814a26/2026/11/home-loan-rates-oct-2026-220650.jpg",
+    "checked": "2026-12-02T20:13:29.891073+05:30"
+  },
+  "6488453898173849104": {
+    "title": "RBI issues 2026 Master Directions on payment security for non‑bank operators",
+    "url": "https://www.iccbiznews.com/2026/11/cyber-resilience-payment-operators-rbi.html",
+    "ok": true,
+    "seen": "Indian national flag waving",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@093649ca91bf4f4fe41312eb3390910c27d169fc/2026/11/cyber-resilience-payment-operators-rbi-221059.jpg",
+    "checked": "2026-12-02T20:14:10.163288+05:30"
+  },
+  "6039346798667000165": {
+    "title": "RBI Guv launches re‑KYC financial inclusion camp in Maharashtra",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-financial-inclusion-re-kyc.html",
+    "ok": true,
+    "seen": "A group of women sitting in an outdoor financial inclusion or awareness camp in a rural setting.",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@095d859259cb5cd953af931263a9e10b1bf53d0d/2026/11/rbi-financial-inclusion-re-kyc-maharashtra-221455.jpg",
+    "checked": "2026-12-02T20:14:49.712429+05:30"
+  },
+  "247465964424611703": {
+    "title": "Sebi’s 12‑year MD cap could reshuffle leadership at NSE and BSE",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-proposal-nse-bse-md-tenure.html",
+    "ok": false,
+    "seen": "A crowded Indian street scene with food stalls like Chaska Ram",
+    "problems": [
+      "a subject that clearly has nothing to do with the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7569c7ba3df7862fc039bdeedd1b90610d68e3ac/2026/11/sebi-proposal-nse-bse-md-tenure-221850.jpg",
+    "checked": "2026-12-02T20:15:29.261275+05:30"
+  },
+  "474917744454419596": {
+    "title": "Rupee could hit 91.50 per dollar on fresh equity inflows, says HDFC Bank",
+    "url": "https://www.iccbiznews.com/2026/11/rupee-equity-inflows-hdfc-bank-outlook.html",
+    "ok": true,
+    "seen": "A collection of various international currency notes including US dollars.",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f03cdb172040680285a349c787a945445dadbb64/2026/11/rupee-equity-inflows-hdfc-bank-outlook-231059.jpg",
+    "checked": "2026-12-02T20:16:10.581524+05:30"
+  },
+  "1696622357859162951": {
+    "title": "ICICI Prudential plans $800m push into private credit",
+    "url": "https://www.iccbiznews.com/2026/11/icici-prudential-private-credit.html",
+    "ok": true,
+    "seen": "A business meeting or corporate presentation in a conference room with employees around a table",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4b50ecf4cf359882fa4c2e126ddc35ad78f03aa0/2026/11/icici-prudential-private-credit-alternatives-231100.jpg",
+    "checked": "2026-12-02T20:16:49.418102+05:30"
+  },
+  "2503500009733259876": {
+    "title": "RBI retains SBI, HDFC Bank, ICICI Bank as systemically important banks",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-retain-sbi-hdfc-icici-banks.html",
+    "ok": false,
+    "seen": "British five pound banknotes showing Queen Elizabeth II and Big Ben",
+    "problems": [
+      "foreign currency notes (British pounds) not related to the headline about Indian banks"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@72f57ca322cefd9402f15c7d9cc50e71471d1fea/2026/11/rbi-retain-sbi-hdfc-icici-banks-231850.jpg",
+    "checked": "2026-12-02T20:17:28.339620+05:30"
+  },
+  "8289788069341316719": {
+    "title": "RBI to tap broker apps for retail govt bond trading next year",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-broker-apps-retail-government-bonds.html",
+    "ok": true,
+    "seen": "The Rashtrapati Bhavan in New Delhi under an overcast sky",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@44e509d6a774594213e5cc076700b18e18201ce9/2026/11/rbi-broker-apps-retail-government-bonds-231850.jpg",
+    "checked": "2026-12-02T20:18:07.093733+05:30"
+  },
+  "7560695011104768314": {
+    "title": "IRDAI expert panel to review 2.18 lakh responses on distribution reforms",
+    "url": "https://www.iccbiznews.com/2026/11/irda-distribution-reforms-panel.html",
+    "ok": true,
+    "seen": "An Indian 200 rupee note resting on top of a map of India",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a2db3898c66f5ec49ffea5de7a25c0ee4dc071f9/2026/11/irda-distribution-reforms-panel-232249.jpg",
+    "checked": "2026-12-02T20:18:46.380383+05:30"
+  },
+  "1849331242781768100": {
+    "title": "RBI proposes 'stop switch' to block digital payment fraud",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-stop-switch-digital-payments-fraud.html",
+    "ok": false,
+    "seen": "A person making a contactless mobile payment using Google Pay on a phone and a Square POS terminal",
+    "problems": [
+      "visible logo or brand name of a specific company (Google Pay and Square) that is not the story's subject"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e866158a4939e4b96bbed97da9532232dad1cc06/2026/11/rbi-stop-switch-digital-payments-fraud-240650.jpg",
+    "checked": "2026-12-02T20:19:25.623488+05:30"
+  },
+  "5825347544106780286": {
+    "title": "RBI approval lets SBI MF buy up to 9.99% of South Indian Bank",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-sbi-mf-south-indian-bank.html",
+    "ok": false,
+    "seen": "A stack of Indonesian Rupiah banknotes",
+    "problems": [
+      "foreign currency notes (Indonesian Rupiah) not related to headline about SBI MF and South Indian Bank"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@42b9171c12f2790e38c14e38c8e325f0e49627d1/2026/11/rbi-sbi-mf-south-indian-bank-241059.jpg",
+    "checked": "2026-12-02T20:20:04.226541+05:30"
+  },
+  "192115160350646015": {
+    "title": "IRDAI panel to review insurance ombudsman performance – two‑year mandate",
+    "url": "https://www.iccbiznews.com/2026/11/irdai-insurance-ombudsman-panel-review.html",
+    "ok": true,
+    "seen": "A woman holding a tablet outdoors near a waterfront with buildings and trees in the background",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3014faa6b4ba8f509a7fe34be42b4a854ec0b0b2/2026/11/irdai-insurance-ombudsman-panel-review-241455.jpg",
+    "checked": "2026-12-02T20:20:43.401643+05:30"
+  },
+  "7454920710765380279": {
+    "title": "RBI Securitisation Amendment 2026 Sets Rs 1 Crore Ticket Size from April 2027",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-securitisation-amendment-2026.html",
+    "ok": true,
+    "seen": "India Gate monument in New Delhi",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1feb2e1b967bd27d4f309833120d8f5f54982ea7/2026/11/rbi-securitisation-amendment-2026-directions-241850.jpg",
+    "checked": "2026-12-02T20:21:22.104238+05:30"
+  },
+  "6131386312204557705": {
+    "title": "SEBI warns investors of fraudsters posing as registered intermediaries",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-fraud-intermediaries-warning.html",
+    "ok": false,
+    "seen": "A phone displaying the Clubhouse app screen.",
+    "problems": [
+      "visible brand name and app screen of a specific company that is not the story's subject"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@df2247b2ec02ca67438c0f1f9f5edf1155e2ff36/2026/11/sebi-fraud-intermediaries-warning-242249.jpg",
+    "checked": "2026-12-02T20:22:01.690729+05:30"
+  },
+  "7229748949665493117": {
+    "title": "RBI Governor urges NBFCs to strengthen cyber defences, responsible lending",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-nbfc-cyber-defences-responsible.html",
+    "ok": false,
+    "seen": "A person playing a video game on a smartphone and laptop",
+    "problems": [
+      "visible logo or product brand of a specific game not related to the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@529d9b5c5fbdfb495cf98beb08bbbe789b25806d/2026/11/rbi-nbfc-cyber-defences-responsible-lending-250650.jpg",
+    "checked": "2026-12-02T20:22:40.196559+05:30"
+  },
+  "825962894590749535": {
+    "title": "India's pension funds shift 50% of new money to govt bonds as equity cap looms",
+    "url": "https://www.iccbiznews.com/2026/11/india-pension-funds-bonds-equity-shift.html",
+    "ok": true,
+    "seen": "A hand holding a fan of Indian 500 rupee banknotes",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8d394260576178f64318164e605c3213af5bcf3b/2026/11/india-pension-funds-bonds-equity-shift-251059.jpg",
+    "checked": "2026-12-02T20:23:19.839191+05:30"
+  },
+  "8728418085352583561": {
+    "title": "SGB 2021-22 Series I premature redemption price fixed at Rs 12,612/unit",
+    "url": "https://www.iccbiznews.com/2026/11/sovereign-gold-bond-premature.html",
+    "ok": true,
+    "seen": "A woman wearing traditional Indian gold jewelry and a saree",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@70cd49d9718049267fbba340295d905ec9d93b68/2026/11/sovereign-gold-bond-premature-redemption-price-251455.jpg",
+    "checked": "2026-12-02T20:23:58.325114+05:30"
+  },
+  "4943657452087851075": {
+    "title": "Fitch projects 6.9% GDP growth to sustain NBFC credit demand",
+    "url": "https://www.iccbiznews.com/2026/11/fitch-nbfc-credit-demand-india.html",
+    "ok": true,
+    "seen": "close-up of Indian 500 rupee banknotes",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5b31e2a4e300084f91eaa4bf10f8428c8170798d/2026/11/fitch-nbfc-credit-demand-india-251850.jpg",
+    "checked": "2026-12-02T20:24:37.099476+05:30"
+  },
+  "4100377004010830274": {
+    "title": "RBI net buyer of dollars for fourth month, buys $6.94 bn in September",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-net-buyer-dollars-september.html",
+    "ok": true,
+    "seen": "a person holding Indian rupee banknotes",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a8dee13a020d5892b9b79aaba43b7b813d6a9873/2026/11/rbi-net-buyer-dollars-september-252249.jpg",
+    "checked": "2026-12-02T20:25:16.102150+05:30"
+  },
+  "5540970484666911383": {
+    "title": "PhonePe IPO revives, eyes $12‑15 billion valuation in FY27",
+    "url": "https://www.iccbiznews.com/2026/11/phonepe-ipo-valuation-revives.html",
+    "ok": false,
+    "seen": "Two Indian men in turbans sitting in what appears to be a tractor or vehicle",
+    "problems": [
+      "subject that clearly has nothing to do with the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b2b44881633072c598130043bb43e833c79c3056/2026/11/phonepe-ipo-valuation-revives-260650.jpg",
+    "checked": "2026-12-02T20:25:54.880827+05:30"
+  },
+  "8570277393098275917": {
+    "title": "SEBI retains BSE 200 and Nifty CPSE despite missing Rs 20,000 cr AUM threshold",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-bse200-nifty-cpse-significant.html",
+    "ok": false,
+    "seen": "A trading screen showing financial data with prominent text in Italian",
+    "problems": [
+      "prominent text in a language other than English or an Indian language"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5cce69cba33ad3f5682af76433b2219dd10b65ab/2026/11/sebi-bse200-nifty-cpse-significant-indices-261059.jpg",
+    "checked": "2026-12-02T20:26:33.460511+05:30"
+  },
+  "2329582423989015793": {
+    "title": "Indian bonds sink to 7.2125% as Brent passes $95, RBI cites food price risks",
+    "url": "https://www.iccbiznews.com/2026/11/indian-bonds-brent-oil-inflation-rbi.html",
+    "ok": true,
+    "seen": "Fuel pump dispenser screen showing sale, liter, and price",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ed66d89a0641c051d52a851dfcad3820995e5413/2026/11/indian-bonds-brent-oil-inflation-rbi-261455.jpg",
+    "checked": "2026-12-02T20:27:12.668413+05:30"
+  },
+  "8653612568121240089": {
+    "title": "SEBI's 8 KYC changes ease opening multiple demat and mutual fund accounts",
+    "url": "https://www.iccbiznews.com/2026/11/sebi-kyc-demat-mutual-fund-changes.html",
+    "ok": true,
+    "seen": "A young man sitting on grass outdoors looking at his phone, with a stack of books nearby.",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@76f3ecaf4090188d90337e244c95b70374382de4/2026/11/sebi-kyc-demat-mutual-fund-changes-261850.jpg",
+    "checked": "2026-12-02T20:27:51.693413+05:30"
+  },
+  "6553616659194083923": {
+    "title": "NSE secures RBI approval for corporate bond index futures on 26 Nov 2026",
+    "url": "https://www.iccbiznews.com/2026/11/nse-rbi-corporate-bond-futures.html",
+    "ok": false,
+    "seen": "New York Stock Exchange building with US flags",
+    "problems": [
+      "foreign landmark and foreign flags for an Indian market story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1b0186b2359099feacc629896346e8fc93dbe03c/2026/11/nse-rbi-corporate-bond-futures-262249.jpg",
+    "checked": "2026-12-02T20:28:30.455091+05:30"
+  },
+  "2237699021163053817": {
+    "title": "Bharat Value Fund pumps Rs 150 crore into Finnable’s Rs 405 crore Series C",
+    "url": "https://www.iccbiznews.com/2026/11/bharat-value-fund-finnable-series-c.html",
+    "ok": true,
+    "seen": "A crowded Indian street scene with people and parked two-wheelers",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@80824b02f3c6cb5f2e0b6aaed6d4251f4c9b4bde/2026/11/bharat-value-fund-finnable-series-c-270650.jpg",
+    "checked": "2026-12-02T20:29:09.308937+05:30"
+  },
+  "8383594538994564616": {
+    "title": "Rupee falls 24 paise to 92.62 as oil prices and equity jitters weigh",
+    "url": "https://www.iccbiznews.com/2026/11/rupee-falls-92-62-us-dollar.html",
+    "ok": true,
+    "seen": "various foreign currency banknotes on a wooden table",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7a44dbb5b552e7acd36e13cd216891aeb21beab4/2026/11/rupee-falls-92-62-us-dollar-271100.jpg",
+    "checked": "2026-12-02T20:29:48.867042+05:30"
+  },
+  "2246647057486769394": {
+    "title": "Axis MF launches Nifty LargeMidcap 250 Index Fund – NFO opens Nov 27",
+    "url": "https://www.iccbiznews.com/2026/11/axis-mf-nifty-largemidcap-250-fund.html",
+    "ok": false,
+    "seen": "A COVID-19 dashboard showing global cases and statistics by country.",
+    "problems": [
+      "subject clearly has nothing to do with the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@428bccd4083b3b5dd86aeae26f7a40c8c94be5d8/2026/11/axis-mf-nifty-largemidcap-250-fund-271455.jpg",
+    "checked": "2026-12-02T20:30:28.099106+05:30"
+  },
+  "8292753891442734735": {
+    "title": "RBI cuts cash reserve ratio to 90% from Dec 1, easing banks' liquidity",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-crr-cut-december-2026.html",
+    "ok": false,
+    "seen": "A US 100 dollar bill on a white background",
+    "problems": [
+      "Foreign currency notes are not relevant to the headline about RBI cash reserve ratio"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5bc94c2cb705c0b23500a765f7ff154b02f392d3/2026/11/rbi-crr-cut-december-2026-271850.jpg",
+    "checked": "2026-12-02T20:31:07.220954+05:30"
+  },
+  "503170904398566008": {
+    "title": "RBI restores 90% daily CRR, freeing Rs 50,000 crore as liquidity tightens",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-crr-90-percent-liquidity-deficit.html",
+    "ok": true,
+    "seen": "Indian 100 rupee currency notes",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@cb8f45afb74a083c02685c4b7bad21fe5911b7b4/2026/11/rbi-crr-90-percent-liquidity-deficit-272249.jpg",
+    "checked": "2026-12-02T20:31:47.391235+05:30"
+  },
+  "459484675022093997": {
+    "title": "RBI merges 25 card payment circulars into a single 2026 framework",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-card-payment-framework-2026.html",
+    "ok": true,
+    "seen": "A hand reaching towards India Gate in New Delhi",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@fdca99e7fc356423b1c8a1f84a077048da7c4c5d/2026/11/rbi-card-payment-framework-2026-280650.jpg",
+    "checked": "2026-12-02T20:32:26.188897+05:30"
+  },
+  "3083017382847124079": {
+    "title": "ADB lends $75 million to Veritas Finance to boost MSME credit",
+    "url": "https://www.iccbiznews.com/2026/11/adb-veritas-finance-msm-e-loan.html",
+    "ok": true,
+    "seen": "An Indian woman sitting outside a rustic dwelling representing MSME credit beneficiaries",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@65fcccebc17c9bcd2ceeccaa59bc20480345cd3c/2026/11/adb-veritas-finance-msm-e-loan-281059.jpg",
+    "checked": "2026-12-02T20:33:05.585128+05:30"
+  },
+  "6940472366097671391": {
+    "title": "RBI steps up gold loan scrutiny as 30% price fall raises borrower stress",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-gold-loan-scrutiny-bullion-stress.html",
+    "ok": false,
+    "seen": "the Golden Temple in Amritsar",
+    "problems": [
+      "religious landmark unrelated to banking or gold loans"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@710b7fc4af307959da65fca9d2645341c0631793/2026/11/rbi-gold-loan-scrutiny-bullion-stress-281455.jpg",
+    "checked": "2026-12-02T20:33:44.515528+05:30"
+  },
+  "1185677674239404174": {
+    "title": "Nifty slips to 25,607.20 as Brent nears $97‑98 and rupee slides toward 93",
+    "url": "https://www.iccbiznews.com/2026/11/nifty-crude-rupee-market-decline.html",
+    "ok": true,
+    "seen": "stock market candlestick chart with trading data",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26329b01b2805a0780b209a6850a53b808afafad/2026/11/nifty-crude-rupee-market-decline-281850.jpg",
+    "checked": "2026-12-02T20:34:23.111168+05:30"
+  },
+  "1477377265787702661": {
+    "title": "RBI ATM cash withdrawal rules: 5 free transactions and ₹23 fee cap",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-atm-cash-withdrawal-rules.html",
+    "ok": false,
+    "seen": "A pile of US dollar bills against a white background",
+    "problems": [
+      "foreign currency notes for a domestic RBI ATM rules story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@91374953567b0d6cfc6edd6236da881a0a0548ee/2026/11/rbi-atm-cash-withdrawal-rules-282249.jpg",
+    "checked": "2026-12-02T20:35:02.077283+05:30"
+  },
+  "2276183784129245118": {
+    "title": "Bond market cautious ahead of RBI policy; 10-yr G-Sec yield seen at 7.18-7.42%",
+    "url": "https://www.iccbiznews.com/2026/11/bond-market-rbi-policy-equirus-yield.html",
+    "ok": true,
+    "seen": "A financial candlestick chart on a dark background.",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7ee3822d1c8c9c0d5a9afe3665284de7834edf9e/2026/11/bond-market-rbi-policy-equirus-yield-290650.jpg",
+    "checked": "2026-12-02T20:35:40.562043+05:30"
+  },
+  "8600219974776811576": {
+    "title": "New RBI KYC rules for payment banks introduce ‘Debit Hold’ from July 1 2027",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-payment-banks-kyc-amendment-2026.html",
+    "ok": false,
+    "seen": "Women in traditional Indian attire walking on a street in India",
+    "problems": [
+      "subject clearly has nothing to do with the story"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a5f83ea4c7649a40db9d90d1ad707e42ca768a36/2026/11/rbi-payment-banks-kyc-amendment-2026-291059.jpg",
+    "checked": "2026-12-02T20:36:21.358397+05:30"
+  },
+  "7043769333872456213": {
+    "title": "MSME credit flow: 31st SAC meeting reviews Kolkata agenda",
+    "url": "https://www.iccbiznews.com/2026/11/msme-credit-flow-rbi-sac-kolkata.html",
+    "ok": true,
+    "seen": "A queue of people wearing masks, representing credit or banking related meetings/beneficiaries",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dfd5a2f81d36ad60d90bbf57d82edda23da79d8a/2026/11/msme-credit-flow-rbi-sac-kolkata-291455.jpg",
+    "checked": "2026-12-02T20:37:00.004361+05:30"
+  },
+  "3570833796920036832": {
+    "title": "SBI Research sees 50‑basis‑point RBI rate increase in Dec 2026 policy",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-rate-hike-december-sbi-research.html",
+    "ok": false,
+    "seen": "fan of Swiss Franc banknotes",
+    "problems": [
+      "foreign currency notes (Swiss Francs) used for a story about RBI rate increase"
+    ],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6cf4f2fea64ced44b16daf381d9250a47fec0157/2026/11/rbi-rate-hike-december-sbi-research-291850.jpg",
+    "checked": "2026-12-02T20:37:38.753569+05:30"
+  },
+  "1936958134300692667": {
+    "title": "RBI should set UPI MDR ceiling after Rs 2,000 threshold, IIT‑Bombay study says",
+    "url": "https://www.iccbiznews.com/2026/11/rbi-upi-mdr-ceiling-regulation.html",
+    "ok": true,
+    "seen": "an Indian street market vendor",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5a724eb98481a876ed6cb3668fb5054fd40f5fc9/2026/11/rbi-upi-mdr-ceiling-regulation-292249.jpg",
+    "checked": "2026-12-02T20:38:18.379997+05:30"
+  },
+  "3003153796079978280": {
+    "title": "Foreign investors pour ₹1.54 lakh crore, RBI policy in focus",
+    "url": "https://www.iccbiznews.com/2026/11/foreign-investors-rbi-policy-crude-oil.html",
+    "ok": true,
+    "seen": "Indian flag waving against a bright sky with sunlight",
+    "problems": [],
+    "src": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4d5db1eacceec9cf64a804910a3b1baab3975750/2026/11/foreign-investors-rbi-policy-crude-oil-300650.jpg",
+    "checked": "2026-12-02T20:38:57.407903+05:30"
+  }
+}
