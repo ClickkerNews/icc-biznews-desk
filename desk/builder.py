@@ -91,6 +91,48 @@ def style_html(html):
     return html
 
 
+S_CALC = ("margin:0 0 1.4em;padding:14px 18px;background:#0b1f3a;color:#ffffff;border-radius:8px;"
+          "line-height:1.7")
+
+# (pattern, case-sensitive?, page slug, call to action) - first match wins, most specific first.
+CALCULATORS = [
+    (r"\b(repo rate|policy rate|rate (hike|cut)s?|monetary policy|MPC)\b", False,
+     "repo-rate-emi-impact-calculator", "Repo rate change? See how much your home loan EMI or tenure moves"),
+    (r"\b(prepay(ment)?|foreclos(e|ure)|part[- ]payment)\b", False,
+     "home-loan-prepayment-calculator", "Planning a prepayment? See how much interest you save"),
+    (r"\b(home loans?|housing loans?|mortgages?)\b", False,
+     "home-loan-emi-calculator", "Work out your home loan EMI and total interest"),
+    (r"\bEMIs?\b", True,
+     "home-loan-emi-calculator", "Work out your loan EMI and total interest"),
+    (r"\b(fixed deposits?|term deposits?|deposit rates?)\b|\bFDs?\b", False,
+     "fd-calculator", "See what your fixed deposit will earn"),
+    (r"\b(systematic investment plans?)\b|\bSIPs?\b", False,
+     "sip-calculator", "See what a monthly SIP could grow to"),
+    (r"\b(PPF|public provident fund|small savings)\b", False,
+     "ppf-calculator", "See your PPF maturity value at the current rate"),
+]
+
+
+def story_plain(story):
+    parts = [story.get("titles", [""])[story.get("best_title_index", 0)] if story.get("titles") else "",
+             story.get("synopsis", ""), story.get("lead", ""), story.get("what_it_means", "")]
+    for sec in story.get("sections", []):
+        parts.append(sec.get("heading", ""))
+        parts += sec.get("paragraphs", []) + sec.get("bullets", [])
+    return " ".join(p for p in parts if p)
+
+
+def calculator_box(story):
+    """One link to the most relevant iccbiznews.com calculator, or '' when the story is not about one."""
+    text = story_plain(story)
+    for pat, case, slug, cta in CALCULATORS:
+        if re.search(pat, text, 0 if case else re.I):
+            return (f'<p style="{S_CALC}"><strong style="color:#c9a55c">Calculator:</strong> '
+                    f'<a href="/p/{slug}.html" style="color:#ffffff;text-decoration:underline">{H.escape(cta)} &rarr;</a>'
+                    f' &nbsp;<a href="/p/calculators.html" style="color:#c8d1de;font-size:14px">All calculators</a></p>')
+    return ""
+
+
 def build_html(story, sources, image, terms, rel_posts, date_str):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
@@ -131,6 +173,9 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
     if story.get("what_it_means"):
         parts.append("<h2>What it means for you</h2>")
         parts.append(f"<p>{clean(story['what_it_means'])}</p>")
+    calc = calculator_box(story)
+    if calc:
+        parts.append(calc)
     if story.get("faq"):
         parts.append("<h2>Frequently asked questions</h2>")
         for f in story["faq"]:
