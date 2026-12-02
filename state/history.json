@@ -3038,7 +3038,7 @@
     "image_credit_url": "https://unsplash.com/@fayazahmedsunny?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI pushes Emirates NBD‑RBL Bank branch merger to 1 April 2027, granting a four‑month extension while keeping the October 2026 approval intact.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3147,7 +3147,7 @@
     "image_credit_url": "https://unsplash.com/@hyper_nawab?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI has instructed state-run oil refiners to obtain 50% of their US dollar requirements through state banks, shifting away from a dedicated supply window.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3181,7 +3181,7 @@
     "image_credit_url": "https://unsplash.com/@halyzia?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Gold loan NBFC shares fell up to 4.8% on Monday as early‑stage delinquencies in sub‑₹1 lakh loans rose to 1.9%, prompting fresh RBI scrutiny.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3263,6 +3263,50 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@wegrowinfraventures?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling."
+    "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI MPC begins three-day review amid divided calls for 25-50 bps rate hike",
+    "title": "RBI MPC starts three‑day review as economists split on 25‑50 bps rate hike",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-mpc-review-rate-hike.html",
+    "post_id": "2359524901004638712",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2359524901004638712",
+    "labels": [
+      "Indian economy",
+      "monetary policy",
+      "inflation",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 11.58,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:ChiniMandi",
+      "GN:DD India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-02T10:59:54.751100+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0df62e9cda9dbaa518de10830f63ccb8a9f3938b/2026/12/rbi-mpc-review-rate-hike-021059.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Wonderlane",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@wonderlane?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "In its 2‑4 Dec three‑day review, RBI’s MPC faces a split over a 25‑ or 50‑bps hike as Q2 FY27 growth reaches 7.9% and inflation rises to 6.09%."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-02T11:00:06.443348+05:30",
+    "action": "new",
+    "title": "Repo Rate",
+    "url": "https://www.iccbiznews.com/p/rbi-repo-rate-definition.html",
+    "category": "Banking & Lending"
   }
 ]
