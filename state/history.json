@@ -583,11 +583,16 @@
       "search:sebi chairman"
     ],
     "time": "2026-11-18T14:09:58.374921+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@519a4f8efdfb593efabb8d603a752d2e87b007d0/2026/11/sebi-margin-trading-facility-proposals-181409.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@07dda4674e714280e56d3846bdc0ce4990c141d1/2026/12/sebi-reviews-margin-trading-proposals-as-fix022303.jpg",
     "model": "groq:openai/gpt-oss-20b",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "image_by": "Prerna Rajkumar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@onegirls_journey?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "photo_fixed": "2026-12-02T23:03:21.446806+05:30"
   },
   {
     "kind": "story",
@@ -614,15 +619,16 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-18T18:26:17.874278+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@235e44e59b3f40c1bb3e35997afa33769518adba/2026/11/bombay-hc-icici-sanction-videocon-loan-181826.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@542512e55b546cfc1372812d5ce79eb8d4bbb002/2026/12/bombay-hc-quashes-icici-bank-sanction-fix022304.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Letian Zhang",
+    "image_by": "Jayanth Muppaneni",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@clippit?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@jay_5?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:04:15.957806+05:30"
   },
   {
     "kind": "glossary",
@@ -1902,16 +1908,17 @@
       "search:credit card customer care number"
     ],
     "time": "2026-11-25T06:50:21.170052+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@529d9b5c5fbdfb495cf98beb08bbbe789b25806d/2026/11/rbi-nbfc-cyber-defences-responsible-lending-250650.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4e8e433c8cf98e97aa7cce5a6fcfbf2aa695fc75/2026/12/rbi-governor-urges-nbfcs-strengthen-cyber-fix022253.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Shantanu Kumar",
+    "image_by": "Levi Meir Clancy",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@theshantanukr?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@levimeirclancy?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI Governor Sanjay Malhotra urges NBFCs to tighten cyber defences and adopt responsible, sustainable lending practices.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:53:24.369652+05:30"
   },
   {
     "kind": "story",
@@ -2102,16 +2109,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-26T06:50:08.217149+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b2b44881633072c598130043bb43e833c79c3056/2026/11/phonepe-ipo-valuation-revives-260650.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7773a6ab3d88267d1adc6238f39fa65ea9bc42a8/2026/12/phonepe-ipo-revives-eyes-12-15-fix022254.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Rupinder Singh",
-    "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@singhrupinder?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "image_by": null,
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
     "description": "PhonePe has revived its IPO plans, targeting a $12‑15 billion valuation and a ₹12,000 crore secondary offer in FY27.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:54:18.467418+05:30"
   },
   {
     "kind": "glossary",
@@ -2147,16 +2155,17 @@
       "search:sebi pacl refund status check"
     ],
     "time": "2026-11-26T10:59:34.336325+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5cce69cba33ad3f5682af76433b2219dd10b65ab/2026/11/sebi-bse200-nifty-cpse-significant-indices-261059.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c1f3c84104d02090008be4041f83b1694af4ff39/2026/12/sebi-retains-bse-200-nifty-cpse-fix022256.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Daniel",
+    "image_by": "MRS Chimpanzeee",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@format_?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@chimp_9608?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI retains BSE 200 and Nifty CPSE on the Significant Indices list despite missing the Rs 20,000 crore AUM threshold in the Jan‑June 2026 review.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:56:10.903089+05:30"
   },
   {
     "kind": "story",
@@ -2263,16 +2272,17 @@
       "search:credit card interest rate"
     ],
     "time": "2026-11-26T22:49:27.483430+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1b0186b2359099feacc629896346e8fc93dbe03c/2026/11/nse-rbi-corporate-bond-futures-262249.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@91483bc408ea5540578cbd4364fe00cf62c4800d/2026/12/nse-secures-rbi-approval-corporate-bond-fix022256.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Maxim Klimashin",
+    "image_by": "Zoshua Colah",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@maxim_klimashin?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "NSE obtains RBI approval on 26 Nov 2026 to launch corporate bond index futures, a new exchange‑traded tool for hedging and price discovery.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:56:18.387909+05:30"
   },
   {
     "kind": "story",
@@ -2384,16 +2394,17 @@
       "search:mutual fund calculator"
     ],
     "time": "2026-11-27T14:55:49.127261+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@428bccd4083b3b5dd86aeae26f7a40c8c94be5d8/2026/11/axis-mf-nifty-largemidcap-250-fund-271455.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e0ee3fd9c7c62752dd5e85264a970448d8fd13e8/2026/12/axis-mf-launches-nifty-largemidcap-250-fix022257.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "James Yarema",
+    "image_by": "Austin Hervias",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@jamesyarema?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@ahervias77?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Axis Mutual Fund’s new Nifty LargeMidcap 250 Index Fund opens for subscription Nov 27–Dec 11, 2026, with a ₹100 minimum and a 50‑50 large‑mid cap split.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:57:10.054550+05:30"
   },
   {
     "kind": "story",
@@ -2420,16 +2431,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-27T18:50:18.295850+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5bc94c2cb705c0b23500a765f7ff154b02f392d3/2026/11/rbi-crr-cut-december-2026-271850.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@35e3c619748391c242f4035c23f73b92e6482557/2026/12/rbi-cuts-cash-reserve-ratio-90-fix022258.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Precondo CA",
+    "image_by": "Thorium",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@precondo?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@232_038t?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "The RBI has reduced the minimum daily cash reserve ratio to 90% from 99%, effective Dec 1, 2026, as banking liquidity turns deficit.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:58:15.151339+05:30"
   },
   {
     "kind": "glossary",
@@ -2595,16 +2607,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-28T14:55:28.998253+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@710b7fc4af307959da65fca9d2645341c0631793/2026/11/rbi-gold-loan-scrutiny-bullion-stress-281455.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e484f6304b13501e94da78921ea1fc2424f6fc74/2026/12/rbi-steps-up-gold-loan-scrutiny-fix022258.jpg",
     "model": "groq:qwen/qwen3.8-27b",
-    "image_by": "Gursimrat Ganda",
+    "image_by": "Laurentiu Morariu",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@gurysimrat?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@travelphotographer?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI tightens oversight of India's $247 billion gold-loan sector as a 30% price drop threatens collateral values and increases borrower stress.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:58:31.376957+05:30"
   },
   {
     "kind": "story",
@@ -2668,16 +2681,17 @@
       "search:upi transaction charges"
     ],
     "time": "2026-11-28T22:49:38.314368+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@91374953567b0d6cfc6edd6236da881a0a0548ee/2026/11/rbi-atm-cash-withdrawal-rules-282249.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3a82526486c1fe5187a4c09429922b9a0b7b1584/2026/12/rbi-atm-cash-withdrawal-rules-5-fix022259.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "engin akyurt",
-    "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@enginakyurt?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "image_by": null,
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
     "description": "RBI's new ATM cash withdrawal directions, effective 27 Nov 2026, set a five‑transaction free limit and cap fees at ₹23 per extra withdrawal.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T22:59:22.975424+05:30"
   },
   {
     "kind": "story",
@@ -2739,16 +2753,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-29T10:59:40.401397+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a5f83ea4c7649a40db9d90d1ad707e42ca768a36/2026/11/rbi-payment-banks-kyc-amendment-2026-291059.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8c9d03ec5af645164924dcde312411fb8c154fc0/2026/12/new-rbi-kyc-rules-payment-banks-fix022301.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Belle Maluf",
-    "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@bellemaluf?utm_source=icc_biznews&utm_medium=referral",
-    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "image_by": null,
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
     "description": "RBI's 2026 amendment to payment bank KYC rules, effective July 1 2027, adds a debit‑hold mechanism and defines highly suspicious accounts and transactions.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:01:15.509388+05:30"
   },
   {
     "kind": "glossary",
@@ -2814,16 +2829,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-29T18:50:09.867182+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6cf4f2fea64ced44b16daf381d9250a47fec0157/2026/11/rbi-rate-hike-december-sbi-research-291850.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a2322c7db74fe7115bedddb2b4af23d760820258/2026/12/sbi-research-sees-50-basis-point-fix022303.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Claudio Schwarz",
+    "image_by": "Pooja Singh",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@purzlbaum?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@hello_itspooja?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SBI Research projects a 50 bps RBI rate hike in the December policy meeting, with a 70% chance of a neutral stance by FY28.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:03:14.796690+05:30"
   },
   {
     "kind": "story",
@@ -2939,16 +2955,17 @@
       "search:irdai chairman"
     ],
     "time": "2026-11-30T10:59:34.307850+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e2bcdcf2232bec11c5b82b6ea20db525f81fa5f6/2026/11/insurance-growth-gdp-irda-301059.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@07278569213f58621c91bf469499e45ffa67ab00/2026/12/insurance-growth-must-hit-1-5-fix022305.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Andrew Schultz",
+    "image_by": "ARTO SURAJ",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@beatthegrind?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@artosuraj?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "IRDAI chairman Ajay Seth says India's insurance sector must grow 1.5‑2 times GDP over the next decade‑plus, citing reforms and unmet demand.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:05:50.887458+05:30"
   },
   {
     "kind": "story",
@@ -3018,16 +3035,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-11-30T18:53:34.949637+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@669004f0564efc2baf2224da1b9b232a903a4ccf/2026/11/sensex-nifty-open-higher-global-rebound-301853.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7a8b02287f301de83a562d6a836806a6df6dc987/2026/12/sensex-nifty-open-higher-global-rebound-fix022306.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Fabio Sasso",
+    "image_by": "Joydeep Sensarma",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@abduzeedo?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@jsensarma?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Sensex opened at 83,979.03 and Nifty at 25,785.70 on Monday as global markets rebounded, with RBI rate decision looming.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:06:40.822584+05:30"
   },
   {
     "kind": "story",
@@ -3058,16 +3076,17 @@
       "search:rbi grade b exam date 2027"
     ],
     "time": "2026-11-30T22:49:45.517043+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9b6c6f1579231e9f8e06de856a2a5cef2e491aa9/2026/11/rbi-emirates-nbd-rbl-bank-merger-302249.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@058f02cf255a65234f7835106489bb5fa58e1bb9/2026/12/rbi-pushes-back-emirates-nbd-rbl-fix022307.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Fayaz Ahmed Sunny",
+    "image_by": "fotoweedio",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@fayazahmedsunny?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@fotoweedio?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI pushes Emirates NBD‑RBL Bank branch merger to 1 April 2027, granting a four‑month extension while keeping the October 2026 approval intact.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:07:31.434153+05:30"
   },
   {
     "kind": "story",
