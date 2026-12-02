@@ -2998,7 +2998,7 @@
     "image_credit_url": "https://unsplash.com/@abduzeedo?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Sensex opened at 83,979.03 and Nifty at 25,785.70 on Monday as global markets rebounded, with RBI rate decision looming.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3110,7 +3110,7 @@
     "image_credit_url": "https://unsplash.com/@smigielski?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Nifty opened at 25,975.60 and Sensex at 84,579.72 on Tuesday as profit‑booking hit after a 13.4% November rally, with RBI policy in focus.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3225,6 +3225,9 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@palak_pitroda?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country."
+    "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
