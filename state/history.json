@@ -3113,16 +3113,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-12-01T06:50:33.506656+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3a388f7a182b5c2e9ae7f09b267038eb6f00b877/2026/12/rbi-term-money-market-expansion-corporates-010650.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d5d5bb4f1a724ba27c3dd71908752a889a36886d/2026/12/rbi-expands-term-money-market-participation-fix022314.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Dibakar Roy",
+    "image_by": "Uday Sankar Yerramilli",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@dibakar16roy?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@usyerramilli?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI expands term money market access to corporates, AIFIs, NBFCs and HFCs, setting a 200% net owned fund borrowing cap for NBFCs.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:14:00.371496+05:30"
   },
   {
     "kind": "story",
@@ -3265,16 +3266,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-12-01T22:49:45.552549+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1714e211b1800933e0b9fe8753c283981b5758c7/2026/12/rbi-digital-payments-index-march-2026-012249.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@afc91bd84d75ca61659df4b674bbbc1d093442a8/2026/12/rbi-digital-payments-index-hits-536-fix022314.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Palak Pitroda",
+    "image_by": "SUSHMITA NAG",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@palak_pitroda?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country.",
     "index": "Discovered - currently not indexed",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:14:49.535081+05:30"
   },
   {
     "kind": "story",
@@ -3303,16 +3305,17 @@
       "search:sebi chairman"
     ],
     "time": "2026-12-02T06:50:16.642066+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f410b9b43ac5e8abbfb6c89aa71eb303469b4cae/2026/12/reits-invits-sebi-asset-monetisation-020650.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6aa7689057a2b5ed5c1de080ece7ca604a410371/2026/12/reits-invits-target-rs-10-5-fix022318.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "Wegrow Infraventures Private Limited",
+    "image_by": "Priscilla Fraire",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@wegrowinfraventures?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@priscilla_fraire?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:18:04.697517+05:30"
   },
   {
     "kind": "story",
@@ -3423,16 +3426,17 @@
     "trend": false,
     "signals": [],
     "time": "2026-12-02T18:50:11.177258+05:30",
-    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0abe2897f463e72ee7ccddc97937be044a3f3b77/2026/12/santosh-kumar-shukla-sebi-director-appointment-021850.jpg",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8e14e290e03e34b36bc0ef8cba79110473b2b995/2026/12/sebi-names-santosh-kumar-shukla-executive-fix022318.jpg",
     "model": "groq:openai/gpt-oss-120b",
-    "image_by": "David Vives",
+    "image_by": "Shubham Dhage",
     "image_site": "Unsplash",
-    "image_credit_url": "https://unsplash.com/@davidvives?utm_source=icc_biznews&utm_medium=referral",
+    "image_credit_url": "https://unsplash.com/@theshubhamdhage?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience.",
     "index": "URL is unknown to Google",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "photo_fixed": "2026-12-02T23:18:54.822771+05:30"
   },
   {
     "kind": "story",
