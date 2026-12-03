@@ -111,16 +111,19 @@ def _https(u):
     return (u or "").replace("http://", "https://")
 
 
-def ensure(history, refresh=False):
+def ensure(history, refresh=False, max_create=2):
     """Create missing pages; refresh their lists when asked (weekly). Never raises."""
     st = _state()
     pages = st.setdefault("pages", {})
     created = False
+    made = 0
     try:
         live = None
         for m in TEAM + [{"slug": "our-team", "name": "Our Team"}]:
             if m["slug"] in pages:
                 continue
+            if made >= max_create:  # Blogger caps page creation: the rest come in the next runs
+                break
             if live is None:
                 live = google.live_pages_full()
             found = next((p for p in live if p.get("title", "").strip().lower() == m["name"].lower()), None)
@@ -131,6 +134,7 @@ def ensure(history, refresh=False):
             p = google.publish_page(m["name"], m["name"].lower(), html, draft=False)
             pages[m["slug"]] = {"id": p["id"], "url": _https(p.get("url"))}
             created = True
+            made += 1
             log(f"team: created page {m['name']} -> {p.get('url')}")
             save_json(STATE, st)
         team_url = pages.get("our-team", {}).get("url", "")

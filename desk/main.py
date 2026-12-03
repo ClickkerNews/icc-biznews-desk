@@ -245,16 +245,17 @@ def run():
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
     topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
-    team.ensure(history, refresh=(now_ist().weekday() == 0 and now_ist().hour < 9 and not draft_mode))
     if not draft_mode:
-        repair_cleanup_damage(history)
-        tidy_published(history)
-        move_credits(history)
-        drop_synopsis_label(history)
+        for step in (repair_cleanup_damage, tidy_published, move_credits, drop_synopsis_label):
+            try:
+                step(history)
+            except Exception as e:  # housekeeping must never stop the day's story
+                log(f"{step.__name__} skipped: {e}")
         save_json(config.STATE_FILE, history)
     target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
     log(f"stories to publish this run: {target}")
     published = 0
+    blogger_full = False
     for topic in topics[:10]:
         if published >= target:
             break
@@ -280,7 +281,14 @@ def run():
         member = team.reviewer_for(topic["section"], labels)
         html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}",
                           reviewer_html=team.byline(member))
-        post = google.publish_post(title, slug_words, html, labels, draft_mode)
+        try:
+            post = google.publish_post(title, slug_words, html, labels, draft_mode)
+        except Exception as e:
+            if "429" in str(e):
+                log("Blogger's daily limit reached: stopping this run")
+                blogger_full = True
+                break
+            raise
         entry = {"kind": "story", "topic": topic["headline"], "title": title,
                  "status": "draft" if draft_mode else "live", "url": post.get("url"), "post_id": post.get("id"),
                  "edit_url": f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}",
@@ -327,12 +335,19 @@ def run():
         published += 1
         posts.insert(0, {"title": title, "url": entry["url"], "labels": labels})  # next story in this run can't repeat it
 
+    if blogger_full:
+        report.issue(f"Desk run {now_ist():%d %b %H:%M}: Blogger's daily limit reached",
+                     "Blogger refused to save new posts (\"Resource has been exhausted\"). This is Blogger's daily "
+                     "cap on creating and changing posts and pages, not a fault in the robot. It resets by itself; "
+                     "the next run will try again. Nothing needs doing.", ["desk-report"])
+    else:
+        team.ensure(history, refresh=(now_ist().weekday() == 0 and now_ist().hour < 9 and not draft_mode))
     if published and not draft_mode:
         google.submit_sitemap()
     if not draft_mode:
         from . import desc_queue
         desc_queue.sync(history)
-    if published == 0 and target > 0:
+    if published == 0 and target > 0 and not blogger_full:
         report.issue(f"Desk run {now_ist():%d %b %H:%M}: nothing published",
                      "No topic produced a story that passed the checks after automatic fixing. "
                      "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
