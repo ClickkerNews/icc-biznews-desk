@@ -36,6 +36,9 @@ jobs:
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
+          LIBRARY_REPEAT_DAYS: ${{ vars.LIBRARY_REPEAT_DAYS }}
+          STOCK_PHOTOS: ${{ vars.STOCK_PHOTOS }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
@@ -51,7 +54,7 @@ jobs:
           git config user.name "icc-desk-robot"
           git config user.email "actions@users.noreply.github.com"
           git add state/photo_audit || true
-          for f in state/history.json state/photos_used.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in state/history.json state/photos_used.json state/library_used.json desk/image_library.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "photo audit $(date -u +%F-%H%M)"
           git pull --rebase origin "${GITHUB_REF_NAME}"

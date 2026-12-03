@@ -61,6 +61,9 @@ jobs:
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
           DESC_ARCHIVE_PER_RUN: ${{ vars.DESC_ARCHIVE_PER_RUN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
+          LIBRARY_REPEAT_DAYS: ${{ vars.LIBRARY_REPEAT_DAYS }}
+          STOCK_PHOTOS: ${{ vars.STOCK_PHOTOS }}
           DESK_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger || 'manual' }}
           DESK_PAUSED: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_PAUSED || 'false' }}
           DESK_START: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_START || '' }}
@@ -72,7 +75,7 @@ jobs:
         run: |
           git config user.name "icc-desk-robot"
           git config user.email "actions@users.noreply.github.com"
-          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "desk history $(date -u +%F-%H%M)"
           git pull --rebase origin "${GITHUB_REF_NAME}"

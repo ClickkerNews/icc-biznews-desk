@@ -1,0 +1,63 @@
+name: Swap old covers
+
+# Started by hand. Replaces the stock photo or navy card on robot stories with an AI library image.
+# Without approval a run changes 5 posts (trial). With the repository variable COVER_SWAP_APPROVED set to
+# "true" it changes COVER_SWAP_LIMIT posts (default 20) per run. Every post is backed up first.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: desk          # never at the same time as a story run (both write history.json)
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Brand fonts
+        run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/PlayfairDisplay.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" || true
+          curl -sfL -o fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" || true
+      - name: Swap covers
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
+          LIBRARY_REPEAT_DAYS: ${{ vars.LIBRARY_REPEAT_DAYS }}
+          STOCK_PHOTOS: ${{ vars.STOCK_PHOTOS }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          COVER_SWAP_APPROVED: ${{ vars.COVER_SWAP_APPROVED }}
+          COVER_SWAP_LIMIT: ${{ vars.COVER_SWAP_LIMIT }}
+        run: python -m desk.cover_swap
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "icc-desk-robot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state/cover_swap || true
+          for f in state/history.json state/photos_used.json state/library_used.json desk/image_library.json; do [ -f "$f" ] && git add "$f"; done; true
+          git diff --cached --quiet && exit 0
+          git commit -m "cover swap $(date -u +%F-%H%M)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
