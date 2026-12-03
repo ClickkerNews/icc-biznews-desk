@@ -3390,7 +3390,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3510,7 +3510,10 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@rakeshmondal?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule."
+    "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -3519,5 +3522,46 @@
     "title": "Premature Withdrawal",
     "url": "https://www.iccbiznews.com/p/premature-withdrawal-nbfc.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "HSBC India rolls out Apple Pay for Visa and Mastercard credit card users",
+    "title": "HSBC India launches Apple Pay for 1.03 million Visa and Mastercard cardholders",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/hsbc-india-apple-pay-launch.html",
+    "post_id": "8741566176140561218",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8741566176140561218",
+    "labels": [
+      "fintech",
+      "digital payments",
+      "HSBC",
+      "Apple Pay",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 30.26,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:IBS Intelligence"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card apply"
+    ],
+    "time": "2026-12-03T10:59:43.021446+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8d7f1256be60f7531b9daa05b277591a886a4a04/2026/12/hsbc-india-apple-pay-launch-031059.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Ibrahim Rifath",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@ripey__?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service."
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Credit Score (CIBIL Score)",
+    "time": "2026-12-03T11:01:42.880134+05:30"
   }
 ]
