@@ -3472,7 +3472,7 @@
     "image_credit_url": "https://unsplash.com/@kixor_ind?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3511,7 +3511,7 @@
     "image_credit_url": "https://unsplash.com/@rakeshmondal?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3533,9 +3533,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8741566176140561218",
     "labels": [
       "fintech",
+      "Apple Pay",
       "digital payments",
       "HSBC",
-      "Apple Pay",
       "Top Story"
     ],
     "section": "fintech",
@@ -3557,11 +3557,55 @@
     "image_site": "Unsplash",
     "image_credit_url": "https://unsplash.com/@ripey__?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
-    "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service."
+    "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
     "term": "Credit Score (CIBIL Score)",
     "time": "2026-12-03T11:01:42.880134+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Advisory regarding Investment in Unregulated Products, including Foreign Securities",
+    "title": "SEBI warns investors on unregulated foreign securities advisory December 2 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-advisory-unregulated-foreign.html",
+    "post_id": "3056974919174855842",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3056974919174855842",
+    "labels": [
+      "Indian stock market",
+      "SEBI"
+    ],
+    "section": "Indian stock market",
+    "score": 12.92,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:Moneylife",
+      "GN:Outlook Money",
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-03T14:55:14.752783+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@704d86dce2ee4414bdd2c7d21c73c300261ab395/2026/12/sebi-advisory-unregulated-foreign-securities-031455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": false,
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-03T14:58:11.948705+05:30",
+    "action": "new",
+    "title": "Unregulated Products (URP)",
+    "url": "https://www.iccbiznews.com/p/unregulated-products-explainer.html",
+    "category": "Capital Markets & Investing"
   }
 ]
