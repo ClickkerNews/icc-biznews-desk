@@ -3511,7 +3511,7 @@
     "image_credit_url": "https://unsplash.com/@rakeshmondal?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3558,7 +3558,7 @@
     "image_credit_url": "https://unsplash.com/@ripey__?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3598,7 +3598,8 @@
     "image_site": "ICC BizNews",
     "image_credit_url": "",
     "image_site_url": "",
-    "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures."
+    "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures.",
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -3607,5 +3608,40 @@
     "title": "Unregulated Products (URP)",
     "url": "https://www.iccbiznews.com/p/unregulated-products-explainer.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Monetary Policy December 2026 Meeting: How does repo rate impact gold prices? Experts decode hike decision impact",
+    "title": "RBI repo rate hike to 5.50% may curb gold prices, experts say",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "2056274327274000327",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2056274327274000327",
+    "labels": [
+      "Indian economy",
+      "gold",
+      "investment"
+    ],
+    "section": "Indian economy",
+    "score": 23.41,
+    "outlets": [
+      "GN:Kotak Neo",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:rbi policy date"
+    ],
+    "time": "2026-12-03T18:00:23.733350+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbOr9fUPXW3thCDm5_ru-ejf7HlQSFGHJM5DVVQagtaA42z5ZSla8weARFtIX3X-XQvp_MeWRx4PeRSk7cmC8QINEVq8dJqAXAmeMzvd9w_G4VLhUed_o7eWoqnPdi7nfYnZ9DPHqc3BW_AUnMg6UJuwcH1hqKMAGamXeg6K0maJ870w7BAiHGTt9CmOY/s1200/rate-hike.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "The RBI’s October 2026 repo‑rate hike to 5.50% may curb gold by raising yields, strengthening the rupee and lowering import costs, analysts say.",
+    "image_library": "rate-hike"
   }
 ]
