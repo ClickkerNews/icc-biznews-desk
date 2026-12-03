@@ -10,9 +10,10 @@ import re
 import requests
 
 from . import config, google, writer
-from .util import log, now_ist
+from .util import log, now_ist, load_json, save_json
 
 PATH = "descriptions.json"
+DONE_FILE = "state/desc_done.json"  # posts that already have their own description: never queued again
 API = f"https://api.github.com/repos/{config.MEDIA_REPO}/contents/{PATH}"
 
 SHORTEN = """Write a Google search description (meta description) for this ICC BizNews article.
@@ -99,13 +100,69 @@ def _archive(items, have):
     return added
 
 
+DEFAULT_MARK = None
+
+
+def _live_description(url):
+    """The search description the live page carries now ('' if the page has none of its own)."""
+    global DEFAULT_MARK
+    if DEFAULT_MARK is None:
+        try:
+            home = requests.get(f"{config.SITE}/", timeout=20).text
+            m = re.search(r'<meta content=["\']([^"\']*)["\'] name=["\']description["\']', home) or \
+                re.search(r'<meta name=["\']description["\'] content=["\']([^"\']*)["\']', home)
+            DEFAULT_MARK = (m.group(1) if m else "").strip()
+        except Exception:
+            DEFAULT_MARK = ""
+    html = requests.get(url, timeout=20).text
+    m = re.search(r'<meta content=["\']([^"\']*)["\'] name=["\']description["\']', html) or \
+        re.search(r'<meta name=["\']description["\'] content=["\']([^"\']*)["\']', html)
+    d = (m.group(1) if m else "").strip()
+    return "" if not d or d == DEFAULT_MARK else d
+
+
+def prune(items, limit=None):
+    """Drop list entries whose post already has its own search description (filled earlier, or edited by
+    hand in Blogger), so the Description Filler can never overwrite a description someone changed."""
+    import time
+    cur_file = "state/desc_prune_cursor.json"
+    first = not os.path.exists(cur_file)
+    limit = limit or (len(items) if first else int(os.getenv("DESC_PRUNE_PER_RUN") or "60"))
+    # newest entries are always checked; older ones in turns (a moving window), so every entry is rechecked
+    start = load_json(cur_file, {"at": 0}).get("at", 0)
+    n = len(items)
+    newest = set(range(max(0, n - 15), n))
+    window = {(start + k) % n for k in range(min(limit, n))} if n else set()
+    to_check = newest | window
+    save_json(cur_file, {"at": (start + limit) % n if n else 0})
+    keep, dropped = [], []
+    for idx, it in reversed(list(enumerate(items))):
+        if idx not in to_check or not it.get("url"):
+            keep.append(it)
+            continue
+        try:
+            live = _live_description(it["url"])
+        except Exception:
+            keep.append(it)
+            continue
+        if live:
+            dropped.append(str(it.get("post_id")))
+            log(f"descriptions list: dropped (post already has a description) {it.get('title', '')[:60]}")
+        else:
+            keep.append(it)
+        time.sleep(0.5)
+    keep.reverse()
+    return keep, dropped
+
+
 def sync(history):
     """Make sure every live robot story is on the list (new ones carry the writer's description)."""
     if not os.getenv("MEDIA_TOKEN"):
         return
     try:
         items, sha = load()
-        have = {i["post_id"] for i in items}
+        done = set(load_json(DONE_FILE, []))
+        have = {i["post_id"] for i in items} | done
         added = 0
         for h in history:
             if h.get("kind", "story") != "story" or h.get("status") != "live" or not h.get("post_id"):
@@ -122,8 +179,11 @@ def sync(history):
                 have.add(str(h["post_id"]))
                 added += 1
         added += _archive(items, have)
-        if added:
+        items, dropped = prune(items)
+        if dropped:
+            save_json(DONE_FILE, sorted(done | set(dropped)))
+        if added or dropped:
             save(items[-3000:], sha)
-            log(f"descriptions list: {added} added")
+            log(f"descriptions list: {added} added, {len(dropped)} dropped")
     except Exception as e:
         log(f"descriptions list failed: {e}")
