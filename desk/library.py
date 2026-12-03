@@ -1,0 +1,190 @@
+"""ICC BizNews AI image library: cover images made in Google Flow, hosted on Blogger.
+
+The library is the unpublished Blogger post "AI image library - do not publish". Every image in it is a
+cover the robot may use; the file name is the image's topic (rate-hike.jpg, gold-loan.jpg ...). To add
+images, upload them to that draft and save it: the robot reads the draft at the start of every run.
+desk/image_library.json is a backup copy used when the draft cannot be read.
+"""
+import json
+import os
+import re
+from datetime import timedelta
+
+import requests
+
+from . import config
+from .util import log, load_json, save_json, now_ist, tokens
+
+BACKUP_FILE = os.path.join(os.path.dirname(__file__), "image_library.json")
+USED_FILE = "state/library_used.json"
+CREDIT = "AI illustration · ICC BizNews"
+
+# Extra search words for the first set, whose file names are general (banking-01 ...).
+HINTS = {
+    "banking": "bank branch banking deposits accounts", "economy": "economy gdp growth inflation fiscal",
+    "fintech": "fintech upi digital payments app wallet", "insurance": "insurance policy insurer irdai premium",
+    "leadership": "appointment ceo md chairman board director", "legal": "court order sebi penalty legal ruling",
+    "loans": "loan lending credit borrowers nbfc", "markets": "sensex nifty stock market shares investors",
+    "rbi-rates": "rbi repo rate monetary policy mpc interest rates", "results": "quarterly results profit earnings",
+    "savings": "savings deposits interest small savings",
+}
+
+_lib = None
+
+
+def _clean_url(src):
+    src = src.replace("http://", "https://")
+    return re.sub(r"/(s\d+(-[a-z]+)?|w\d+-h\d+(-[a-z0-9-]+)?)/([^/]+)$", r"/s1200/\4", src)
+
+
+def _from_draft():
+    from . import google
+    pid = config.LIBRARY_POST_ID
+    if not pid:
+        return {}
+    r = requests.get(f"{google.BLOG}/posts/{pid}", headers=google._h(), timeout=60,
+                     params={"view": "AUTHOR", "fields": "content,status"})
+    r.raise_for_status()
+    out = {}
+    for src in re.findall(r'<img[^>]*src="([^"]+)"', r.json().get("content", "")):
+        m = re.search(r"/([^/]+?)\.(?:jpe?g|png|webp)$", src, re.I)
+        if m:
+            out[m.group(1).lower()] = _clean_url(src)
+    return out
+
+
+def load():
+    """{name: url} for every usable library image."""
+    global _lib
+    if _lib is not None:
+        return _lib
+    lib = load_json(BACKUP_FILE, {})
+    try:
+        found = _from_draft()
+        log(f"image library: {len(found)} images in the Blogger draft")
+        lib.update(found)
+        if found and len(found) >= len(load_json(BACKUP_FILE, {})):
+            try:
+                save_json(BACKUP_FILE, dict(sorted(lib.items())))  # keep the backup copy up to date
+            except Exception:
+                pass
+    except Exception as e:
+        log(f"image library: could not read the Blogger draft ({e}); using the backup list")
+    skip = {s.strip().lower() for s in config.LIBRARY_SKIP if s.strip()}
+    _lib = {k: v for k, v in lib.items() if k not in skip}
+    log(f"image library: {len(_lib)} usable images")
+    return _lib
+
+
+def _words(name):
+    base = re.sub(r"-\d+$", "", name)
+    return f"{base.replace('-', ' ')} {HINTS.get(base, '')}".strip()
+
+
+# ---------- what was used when ----------
+def _uses():
+    return load_json(USED_FILE, {"uses": []}).get("uses", [])
+
+
+def recently_used(days=None):
+    days = config.LIBRARY_REPEAT_DAYS if days is None else days
+    since = (now_ist() - timedelta(days=days)).strftime("%Y-%m-%d")
+    return {u["name"] for u in _uses() if u.get("date", "") >= since}
+
+
+def ever_used():
+    return {u["name"] for u in _uses()}
+
+
+def remember(name, post_id=None, date=None):
+    d = load_json(USED_FILE, {"uses": []})
+    d.setdefault("uses", []).append({"name": name, "post": str(post_id or ""),
+                                     "date": date or now_ist().strftime("%Y-%m-%d")})
+    save_json(USED_FILE, d)
+
+
+# ---------- choosing ----------
+PICK_PROMPT = """You choose the cover image for a story on ICC BizNews, an Indian banking and finance news site.
+Each image is a desk still-life with one printed label; its name says what the label and scene show.
+
+Story headline: "{title}"
+Story summary: "{summary}"
+
+Images (name: what it shows):
+{names}
+
+Pick the 3 best images for this story, best first.
+- The label must match the story's main subject (a repo-rate decision -> rates images; a gold loan story ->
+  gold-loan; an insurance claims story -> claim images).
+- Never pick an image that contradicts the story: no "markets-up"/"sensex-up" for a fall, no "rate-hike"
+  for a cut or a pause, no "rupee-gains" when the rupee falls, no "loan-approved" for a rejection.
+- If nothing fits closely, pick a general image of the right sector (banking, insurance, markets ...).
+Return ONLY JSON: {{"picks": ["name", "name", "name"]}}"""
+
+
+def _ai_picks(title, summary, lib):
+    from . import writer
+    names = "\n".join(f"{n}: {_words(n)}" for n in sorted(lib))
+    out = writer.ask_json(PICK_PROMPT.format(title=title, summary=(summary or "")[:400], names=names), budget=60)
+    return [p.strip().lower() for p in out.get("picks", []) if isinstance(p, str) and p.strip().lower() in lib]
+
+
+def _word_picks(title, summary, lib):
+    """Backup when the AI is down: an image whose whole label appears in the headline ("gold loan" ->
+    gold-loan), longest label first; then general sector images whose topic words appear in the headline."""
+    tw = set(tokens(title))
+    full, general = [], []
+    for n in lib:
+        base = re.sub(r"-\d+$", "", n)
+        core = set(tokens(base.replace("-", " "))) - {"and", "vs", "2"}
+        if base in HINTS:
+            s = len(tw & set(tokens(HINTS[base])))
+            if s:
+                general.append((s, n))
+        elif core and core <= tw:
+            full.append((len(core), n))
+    full.sort(key=lambda x: -x[0])
+    general.sort(key=lambda x: -x[0])
+    return [n for _, n in full[:4]] + [n for _, n in general[:4]]
+
+
+def pick(title, summary="", avoid=(), section=""):
+    """Best library image for a story: {name, url} or None. Skips images used in the last N days and
+    anything in `avoid`; falls back to word matching when the AI is not available."""
+    lib = load()
+    if not lib:
+        return None
+    blocked = recently_used() | set(avoid)
+    picks = []
+    try:
+        picks = _ai_picks(title, summary, lib)
+        log(f"image library: AI picks {picks}")
+    except Exception as e:
+        log(f"image library: AI pick failed ({e}); matching words instead")
+    picks += [p for p in _word_picks(title, summary, lib) if p not in picks]
+    for p in picks:
+        if p not in blocked:
+            return {"name": p, "url": lib[p]}
+    # everything that fits was used recently: take the least recently used general image of the sector
+    base = {"insurance": "insurance", "IRDAI": "insurance", "fintech": "fintech", "Indian stock market": "markets",
+            "mutual funds": "markets", "Indian economy": "economy", "RBI": "rbi-rates", "NBFC": "loans"}.get(
+        section, "banking")
+    general = [n for n in lib if re.sub(r"-\d+$", "", n) == base and n not in set(avoid)]
+    pool = general or [n for n in lib if n not in set(avoid)]
+    if not pool:
+        return None
+    last = {}
+    for u in _uses():
+        last[u["name"]] = max(last.get(u["name"], ""), u.get("date", ""))
+    p = min(pool, key=lambda n: last.get(n, ""))
+    return {"name": p, "url": lib[p]}
+
+
+def image_for(title, summary="", section="", avoid=()):
+    """The image dict make_image() returns, for a library image."""
+    p = pick(title, summary, avoid, section)
+    if not p:
+        return None
+    return {"hosted_url": p["url"], "library": p["name"], "by": "AI illustration", "site": "ICC BizNews",
+            "credit_url": "", "site_url": "", "fallback": False, "query": f"library: {p['name']}",
+            "credit_text": CREDIT, "licence": ""}

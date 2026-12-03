@@ -20,6 +20,19 @@ PAUSED = os.getenv("DESK_PAUSED", "false").strip().lower() == "true"
 GEMINI_MODELS = [m for m in os.getenv(
     "GEMINI_MODELS", "").split(",") if m.strip()]  # empty = pick the newest free flash model automatically
 
+# ---------- cover images ----------
+# The AI image library is the unpublished Blogger post "AI image library - do not publish" (this id).
+LIBRARY_POST_ID = os.getenv("LIBRARY_POST_ID", "2218800863100612555").strip()
+# Images in the draft that must never be used (file names without .jpg). Add more with commas in the
+# repository variable LIBRARY_SKIP, e.g. "markets-04,legal-02".
+LIBRARY_SKIP = ["stock-picks", "nifty-down-2", "stake-sale"] + \
+    [s for s in os.getenv("LIBRARY_SKIP", "").split(",") if s.strip()]
+# The same library image is not used again for this many days.
+LIBRARY_REPEAT_DAYS = int(os.getenv("LIBRARY_REPEAT_DAYS") or "30")
+# Stock photos (Unsplash, Pixabay, Wikimedia) are off. Set the variable STOCK_PHOTOS to "true" to use them
+# again when no library image is available.
+STOCK_PHOTOS = os.getenv("STOCK_PHOTOS", "false").strip().lower() == "true"
+
 # Score a story must reach to also get the homepage "Top Story" label.
 TOP_STORY_MIN_SCORE = float(os.getenv("TOP_STORY_MIN_SCORE", "6"))
 

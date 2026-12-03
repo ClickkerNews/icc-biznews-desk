@@ -383,8 +383,20 @@ def fallback_card(section, slug=""):
     return img
 
 
-def make_image(queries, slug, ym, section="banking", title=""):
-    img, cand = find_photo(queries, title)
+def make_image(queries, slug, ym, section="banking", title="", summary="", avoid=()):
+    """Cover image: an AI library image first; stock photos only when STOCK_PHOTOS is on; the branded
+    card as the last resort."""
+    try:
+        from . import library
+        lib_img = library.image_for(title, summary, section, avoid)
+        if lib_img:
+            log(f"cover image from the library: {lib_img['library']}")
+            return lib_img
+    except Exception as e:
+        log(f"image library failed: {e}")
+    img, cand = (None, None)
+    if config.STOCK_PHOTOS:
+        img, cand = find_photo(queries, title)
     if img is None:
         log("no suitable photo: using the branded fallback card")
         card = fallback_card(section, slug)

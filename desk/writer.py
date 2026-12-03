@@ -43,6 +43,14 @@ SEO
 - image_alt: descriptive alt text with the keyword (max 125 characters).
 - glossary_terms: BFSI terms used in the story that deserve an explainer link (e.g. NPA, repo rate, CASA).
 
+READER EXTRAS
+- key_points: 3-4 short bullet points (max 20 words each) a busy reader needs; numbers only from the sources.
+- image_caption: one line (max 110 characters) about the story's subject, for under the cover picture. The
+  picture is a general illustration, so do not describe it; say what the story is about. No numbers.
+- comparison_table: ONLY when the sources give comparable figures side by side (rates of several banks,
+  forecasts by several economists or brokerages, this year vs last year, old rule vs new rule). Otherwise
+  null. Max 6 rows and 4 columns; every number copied exactly from the sources; first column names the item.
+
 Return ONLY JSON in exactly this shape:
 {{"titles": ["", "", "", "", ""], "best_title_index": 0, "description": "", "slug_words": "",
   "labels": [""], "synopsis": "2 sentences with the key number",
@@ -52,7 +60,9 @@ Return ONLY JSON in exactly this shape:
   "faq": [{{"q": "", "a": ""}}, {{"q": "", "a": ""}}, {{"q": "", "a": ""}}],
   "facts": [{{"figure": "exact number as written in the story, e.g. 21% or Rs 7,632 crore",
               "claim": "what the number refers to", "source_index": 0}}],
-  "image_queries": ["", "", ""], "image_alt": "", "glossary_terms": [""]}}
+  "image_queries": ["", "", ""], "image_alt": "", "glossary_terms": [""],
+  "key_points": ["", "", ""], "image_caption": "",
+  "comparison_table": null or {{"title": "", "columns": ["", ""], "rows": [["", ""]]}}}}
 Use 3-5 sections. Bullets may be an empty list. You may use <strong> inside text for key figures.
 
 SOURCES
@@ -241,6 +251,7 @@ RULES
 - Headline options: 55-75 characters. Description: 120-150 characters, one sentence.
 - If the story is too short or has fewer than 3 sections: expand it to 450-700 words with at least 3 sections,
   using ONLY further facts, context and background found in the SOURCES (never invent anything).
+- key_points follow the same number rule as the story.
 - Keep everything else unchanged.
 
 DRAFT

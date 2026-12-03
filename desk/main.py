@@ -271,11 +271,12 @@ def run():
         slug = slugify(slug_words, 6) or slugify(title, 6)
         now = now_ist()
         queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(topic["section"], "Mumbai skyline")]
-        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title)
+        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title,
+                                  summary=story.get("synopsis", ""))
         tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
         if not draft_mode and topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2:
             labels.append("Top Story")
-        html = build_html(story, sources, image, terms, related(title, labels, posts), f"{now:%d %B %Y}")
+        html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}")
         post = google.publish_post(title, slug_words, html, labels, draft_mode)
         entry = {"kind": "story", "topic": topic["headline"], "title": title,
                  "status": "draft" if draft_mode else "live", "url": post.get("url"), "post_id": post.get("id"),
@@ -287,6 +288,11 @@ def run():
                  "image_by": image and not image.get("fallback") and image.get("by"),
                  "image_site": image and image.get("site"), "image_credit_url": image and image.get("credit_url"),
                  "image_site_url": image and image.get("site_url"), "description": story.get("description")}
+        if image and image.get("library"):
+            entry["image_library"] = image["library"]
+            if not draft_mode:
+                from . import library
+                library.remember(image["library"], post.get("id"))
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")

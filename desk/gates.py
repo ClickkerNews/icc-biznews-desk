@@ -46,7 +46,32 @@ def story_text(story):
         parts += sec.get("paragraphs", []) + sec.get("bullets", [])
     for f in story.get("faq", []):
         parts += [f.get("a", "")]
+    parts += [k for k in (story.get("key_points") or []) if isinstance(k, str)]
+    parts.append(story.get("image_caption") or "")
     return "\n".join(p for p in parts if p)
+
+
+def table_ok(table, sources):
+    """A comparison table is shown only if every number in it appears in a source."""
+    if not isinstance(table, dict):
+        return False
+    cols, rows = table.get("columns") or [], table.get("rows") or []
+    if not (2 <= len(cols) <= 4 and 2 <= len(rows) <= 6):
+        return False
+    if any(not isinstance(r, list) or len(r) != len(cols) for r in rows):
+        return False
+    src = _source_numbers(sources)
+    cells = " ".join(str(c) for r in rows for c in r) + " " + " ".join(str(c) for c in cols)
+    nums = re.findall(r"\d[\d,]*(?:\.\d+)?", re.sub(r"<[^>]+>", " ", cells))
+    if not nums:
+        return False  # a table without figures adds nothing
+    for n in nums:
+        n = n.replace(",", "").rstrip(".")
+        if YEARS.match(n):
+            continue
+        if n not in src and n.rstrip("0").rstrip(".") not in src:
+            return False
+    return True
 
 
 def check(story, sources, recent_titles, image_ok):

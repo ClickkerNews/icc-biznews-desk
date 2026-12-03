@@ -26,7 +26,7 @@ or flags. Examples: "rupee notes", "bank branch India", "Mumbai skyline", "stock
 Headline: "{title}"
 Return ONLY JSON: {{"queries": ["", "", ""]}}"""
 
-CREDIT_RE = re.compile(r'<p style="[^"]*">Cover photo:.*?</p>', re.S)
+CREDIT_RE = re.compile(r'<p style="[^"]*">Cover (?:photo|image):.*?</p>', re.S)
 
 
 def _stories(history):
@@ -96,6 +96,23 @@ def fix_one(pid, res, history):
     now = now_ist()
     slug = slugify(title, 6) + f"-fix{now:%d%H%M}"
     img = images.make_image(q, slug, f"{now:%Y/%m}", section, title)
+    if img and img.get("library"):
+        from . import library
+        from .builder import S_CREDIT, LIBRARY_CREDIT
+        os.makedirs(f"{DIR}/backup", exist_ok=True)
+        with open(f"{DIR}/backup/{pid}.html", "w", encoding="utf-8") as f:
+            f.write(content)
+        new = content.replace(old_src, img["hosted_url"], 1)
+        line = f'<p style="{S_CREDIT}">{LIBRARY_CREDIT}</p>'
+        new = CREDIT_RE.sub(line, new, count=1) if CREDIT_RE.search(new) else new.rstrip() + "\n" + line
+        google.update_post(pid, content=new)
+        library.remember(img["library"], pid)
+        if entry:
+            entry.update({"image": img["hosted_url"], "image_by": None, "image_site": "ICC BizNews",
+                          "image_library": img["library"], "image_credit_url": "", "image_site_url": "",
+                          "photo_fixed": now.isoformat()})
+        res.update({"fixed": now.isoformat(), "new_src": img["hosted_url"], "new_credit": f"library: {img['library']}"})
+        return None
     if not img or not img.get("hosted_url"):
         return "could not host a new image"
     os.makedirs(f"{DIR}/backup", exist_ok=True)

@@ -249,23 +249,74 @@ def worked_example(story):
             f'numbers; your loan or deposit terms may differ.</span></div>')
 
 
+S_DEK = "margin:0 0 1.1em;font-size:1.12em;line-height:1.6;font-style:italic;color:#334155"
+S_CAP = "margin:0 0 1.3em;font-size:13px;line-height:1.5;color:#64748b"
+S_KEY = ("margin:0 0 1.4em;padding:12px 18px;background:#f5f1e8;border-left:4px solid #b08a3e;"
+         "border-radius:0 6px 6px 0;line-height:1.7")
+S_ALSO = ("margin:0 0 1.3em;padding:10px 14px;border-top:1px solid #e5e0d5;border-bottom:1px solid #e5e0d5;"
+          "line-height:1.5")
+S_TABLE_WRAP = "margin:0 0 1.4em;overflow-x:auto"
+S_TABLE = "border-collapse:collapse;width:100%;font-size:15px;line-height:1.5"
+S_TH = "background:#0b1f3a;color:#ffffff;text-align:left;padding:8px 10px;border:1px solid #0b1f3a"
+S_TD = "padding:8px 10px;border:1px solid #e5e0d5"
+LIBRARY_CREDIT = "Cover image: AI illustration \u00b7 ICC BizNews"
+
+
+def key_points_box(story):
+    pts = [clean(p) for p in (story.get("key_points") or []) if isinstance(p, str) and p.strip()][:4]
+    if len(pts) < 2:
+        return ""
+    lis = "".join(f'<li style="{S_LI}">{p}</li>' for p in pts)
+    return (f'<details open style="{S_KEY}"><summary style="cursor:pointer;font-weight:700">Key points</summary>'
+            f'<ul style="margin:.6em 0 .2em 1.2em;padding:0">{lis}</ul></details>')
+
+
+def also_read(post):
+    return (f'<p style="{S_ALSO}"><strong style="color:#b08a3e">Also read:</strong> '
+            f'<a href="{post["url"]}">{H.escape(post["title"])}</a></p>')
+
+
+def comparison_table(story, sources):
+    from .gates import table_ok
+    t = story.get("comparison_table")
+    if not t or not table_ok(t, sources):
+        return ""
+    head = "".join(f'<th style="{S_TH}">{clean(str(c))}</th>' for c in t["columns"])
+    rows = "".join("<tr>" + "".join(f'<td style="{S_TD}">{clean(str(c))}</td>' for c in r) + "</tr>"
+                   for r in t["rows"])
+    title = f'<p style="margin:0 0 .5em;font-weight:700">{clean(t.get("title") or "")}</p>' if t.get("title") else ""
+    return (f'<div style="{S_TABLE_WRAP}">{title}<table style="{S_TABLE}"><thead><tr>{head}</tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
 def build_html(story, sources, image, terms, rel_posts, date_str):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
     credit_line = ""
+    # 1. the summary sits right under the headline (and stays the post's first text, for search and previews)
+    parts.append(f'<p style="{S_DEK}">{clean(story.get("synopsis"))}</p>')
     if image and image.get("hosted_url"):
         parts.append(
             f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px"><img src="{image["hosted_url"]}" '
             f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
             f'style="max-width:100%;height:auto"></div>')
-        if not image.get("fallback"):  # credit goes at the END, so the synopsis is the post's first text (SEO)
-            credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
-                           f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
-                           f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
-            if image.get("licence"):
-                credit_link += f" ({H.escape(image['licence'])})"
-            credit_line = f'<p style="{S_CREDIT}">Cover photo: {credit_link}</p>'
-    parts.append(f'<p style="{S_SYN}">{clean(story.get("synopsis"))}</p>')
+        cap = clean(story.get("image_caption") or "")
+        if image.get("library"):
+            parts.append(f'<p style="{S_CAP}">{cap + " " if cap else ""}<em>(AI illustration)</em></p>')
+            credit_line = f'<p style="{S_CREDIT}">{LIBRARY_CREDIT}</p>'
+        else:
+            if cap:
+                parts.append(f'<p style="{S_CAP}">{cap}</p>')
+            if not image.get("fallback"):  # stock photo credit goes at the END of the post
+                credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
+                               f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
+                               f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')
+                if image.get("licence"):
+                    credit_link += f" ({H.escape(image['licence'])})"
+                credit_line = f'<p style="{S_CREDIT}">Cover photo: {credit_link}</p>'
+    kp = key_points_box(story)
+    if kp:
+        parts.append(kp)
 
     paras = [clean(story.get("lead"))]
     body = []
@@ -279,13 +330,38 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
     flat = paras + [x[1] for x in body if x[0] == "p"]
     linked = iter(link_terms(flat, terms))
     parts.append(f"<p>{next(linked)}</p>")
+
+    rel = list(rel_posts or [])
+    n_sec = sum(1 for k, _ in body if k == "h2")
+    # "Also read" inside the story: after section 1, and after section 3 when the story is long enough
+    inline_after = {1: 0}
+    if n_sec >= 4:
+        inline_after[3] = 1
+    table = comparison_table(story, sources)
+    table_after = 2 if n_sec >= 3 else n_sec
+    used_rel = set()
+    sec_no = 0
+
+    def end_of_section(no):
+        if no in inline_after and inline_after[no] < len(rel):
+            i = inline_after[no]
+            parts.append(also_read(rel[i]))
+            used_rel.add(i)
+        if table and no == table_after:
+            parts.append(table)
+
     for kind, val in body:
         if kind == "h2":
+            if sec_no:
+                end_of_section(sec_no)
+            sec_no += 1
             parts.append(f"<h2>{val}</h2>")
         elif kind == "p":
             parts.append(f"<p>{next(linked)}</p>")
         else:
             parts.append("<ul>" + "".join(f"<li>{b}</li>" for b in val) + "</ul>")
+    if sec_no:
+        end_of_section(sec_no)
     if story.get("what_it_means"):
         parts.append("<h2>What it means for you</h2>")
         parts.append(f"<p>{clean(story['what_it_means'])}</p>")
@@ -302,8 +378,9 @@ def build_html(story, sources, image, terms, rel_posts, date_str):
         for f in story["faq"]:
             parts.append(f'<div style="{S_FAQ}"><strong>{clean(f.get("q"))}</strong>'
                          f'<div style="margin-top:6px">{clean(f.get("a"))}</div></div>')
-    if rel_posts:
-        links = " &middot; ".join(f'<a href="{p["url"]}">{H.escape(p["title"])}</a>' for p in rel_posts)
+    rest = [p for i, p in enumerate(rel) if i not in used_rel]
+    if rest:
+        links = " &middot; ".join(f'<a href="{p["url"]}">{H.escape(p["title"])}</a>' for p in rest)
         parts.append(f'<p style="margin:1.6em 0 1em;line-height:1.7"><strong>Read also:</strong> {links}</p>')
     src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
                     f'{H.escape(s["outlet"])}</a>' for s in sources)
