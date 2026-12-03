@@ -27,6 +27,11 @@ STRICT RULES
 - Names, job titles and designations exactly as the source states them: "Executive Director" stays
   "Executive Director" (never shortened to "Director"), "Deputy Governor" is not "Governor", "appointed"
   is not "joined" for someone already in the organisation. Headlines and the description follow the same rule.
+- Happened vs expected: if a decision, rate move, approval or launch has NOT happened yet (a meeting still
+  ahead, a forecast, a poll, a proposal), the headline, description and synopsis must say so with
+  "expected", "may", "likely", "could", "ahead of" or "proposes". Never write a forecast as a fact.
+- What is new today leads the headline. An older event (a hike last month, last year's figure) is background:
+  name it with its time ("after October's hike to 5.50%") and never put it in the headline as if it just happened.
 
 SEO
 - Give 5 different headline options, 55-75 characters each, main keyword first, include the key number

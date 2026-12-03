@@ -51,6 +51,30 @@ def story_text(story):
     return "\n".join(p for p in parts if p)
 
 
+DONE_VERBS = r"(hikes?|raises?|raised|cuts?|lowers?|slashe[sd]|approves?|approved|bans?|banned|launche[sd]|" \
+             r"announce[sd]|merge[sd]|increases?|reduces?|keeps?|holds?|retains?)"
+HEDGES = re.compile(r"\b(may|might|could|likely|expected|expects?|set to|poised|seen|ahead of|proposes?|"
+                    r"proposed|plans?|to consider|poll|forecasts?|eyes|weighs?|mulls?)\b", re.I)
+SRC_FUTURE = re.compile(r"\b(expected to|likely to|is set to|are set to|will announce|ahead of|poll|"
+                        r"forecast|economists expect|analysts expect|could|may)\b", re.I)
+
+
+def forecast_flags(story, sources):
+    """Warn (never block) when the headline states a move as done while the sources only expect it."""
+    title = story["titles"][story.get("best_title_index", 0)]
+    out = []
+    m = re.search(rf"\b{DONE_VERBS}\b", title, re.I)
+    if m and not HEDGES.search(title):
+        src = " ".join(s.get("text", "")[:6000] for s in sources)
+        root = m.group(1).lower()[:4]
+        near = [x for x in re.finditer(rf"\b{root}\w*", src, re.I)
+                if SRC_FUTURE.search(src[max(0, x.start() - 120): x.end() + 120])]
+        if near:
+            out.append(f'the headline says "{m.group(1)}" as if it has happened, but the sources talk about it '
+                       "as expected or upcoming. Check that the move has really been announced.")
+    return out
+
+
 def table_ok(table, sources):
     """A comparison table is shown only if every number in it appears in a source."""
     if not isinstance(table, dict):

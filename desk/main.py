@@ -5,7 +5,7 @@ import re
 import sys
 import traceback
 
-from . import config, gates, glossary, google, images, report
+from . import config, gates, glossary, google, images, report, team
 from .builder import build_html, glossary_map, related
 from .research import gather_sources
 from .topics import find_topics
@@ -245,6 +245,7 @@ def run():
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
     topics = find_topics(covered, google, recent_sections)
     index_lines = index_status(history)
+    team.ensure(history, refresh=(now_ist().weekday() == 0 and now_ist().hour < 9 and not draft_mode))
     if not draft_mode:
         repair_cleanup_damage(history)
         tidy_published(history)
@@ -276,7 +277,9 @@ def run():
         tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
         if not draft_mode and topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2:
             labels.append("Top Story")
-        html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}")
+        member = team.reviewer_for(topic["section"], labels)
+        html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}",
+                          reviewer_html=team.byline(member))
         post = google.publish_post(title, slug_words, html, labels, draft_mode)
         entry = {"kind": "story", "topic": topic["headline"], "title": title,
                  "status": "draft" if draft_mode else "live", "url": post.get("url"), "post_id": post.get("id"),
@@ -287,7 +290,8 @@ def run():
                  "image": image and image.get("hosted_url"), "model": story.get("model"),
                  "image_by": image and not image.get("fallback") and image.get("by"),
                  "image_site": image and image.get("site"), "image_credit_url": image and image.get("credit_url"),
-                 "image_site_url": image and image.get("site_url"), "description": story.get("description")}
+                 "image_site_url": image and image.get("site_url"), "description": story.get("description"),
+                 "reviewer": member["name"]}
         if image and image.get("library"):
             entry["image_library"] = image["library"]
             if not draft_mode:
@@ -307,13 +311,17 @@ def run():
         except Exception as e:
             log(f"glossary step failed: {e}")
         body = report.story_report(entry, story, sources, image, [], index_lines, gl)
+        warn = gates.forecast_flags(story, sources)
+        if warn:
+            body = "### Please check\n" + "\n".join(f"- {w}" for w in warn) + "\n\n" + body
+        body = f"**Reviewer:** {member['name']}, {member['title']}\n\n" + body
         if not draft_mode:
             try:
                 from . import social
                 body += "\n" + "\n".join(social.share(story, title, entry["url"]))
             except Exception as e:
                 log(f"social sharing failed: {e}")
-        report.issue(("Published: " if not draft_mode else "Test draft: ") + title, body,
+        report.issue(f"[{member['name']}] " + ("Published: " if not draft_mode else "Test draft: ") + title, body,
                      ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
         published += 1
