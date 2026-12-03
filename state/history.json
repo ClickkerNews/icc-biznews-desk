@@ -3273,7 +3273,7 @@
     "image_credit_url": "https://unsplash.com/@susnag?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI's Digital Payments Index rose to 536.85 in March 2026, an over 8% increase from a year earlier, reflecting deeper payment digitisation across the country.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:14:49.535081+05:30"
@@ -3312,7 +3312,7 @@
     "image_credit_url": "https://unsplash.com/@priscilla_fraire?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "SEBI is working with government and PSUs to promote REITs and InvITs, targeting a combined AUM of Rs 10.5 lakh crore and expanding capital recycling.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:18:04.697517+05:30"
@@ -3390,7 +3390,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3475,5 +3475,49 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI proposes up to 4% interest on premature NBFC deposit withdrawals",
+    "title": "RBI proposes up to 4% interest on premature NBFC deposit withdrawals",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-nbfc-premature-deposit-interest.html",
+    "post_id": "5868388107804960343",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5868388107804960343",
+    "labels": [
+      "NBFC",
+      "financial regulation",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 19.83,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:ETLegalWorld.com",
+      "GN:FlipItMoney",
+      "GN:Moneycontrol.com",
+      "GN:PSU Watch",
+      "GN:Rediff MoneyWiz"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-03T06:50:04.351061+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1157de13b9bb15adaad008e844ad373316bcfee0/2026/12/rbi-nbfc-premature-deposit-interest-030650.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Rakesh Mondal",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@rakeshmondal?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule."
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-03T06:54:14.069941+05:30",
+    "action": "new",
+    "title": "Premature Withdrawal",
+    "url": "https://www.iccbiznews.com/p/premature-withdrawal-nbfc.html",
+    "category": "Banking & Lending"
   }
 ]
