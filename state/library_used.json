@@ -1,0 +1,29 @@
+{
+  "uses": [
+    {
+      "name": "investor-alert",
+      "post": "3056974919174855842",
+      "date": "2026-12-03"
+    },
+    {
+      "name": "digital-payments",
+      "post": "8741566176140561218",
+      "date": "2026-12-03"
+    },
+    {
+      "name": "nbfc-deposits",
+      "post": "5868388107804960343",
+      "date": "2026-12-03"
+    },
+    {
+      "name": "independent-director",
+      "post": "4269082432811153873",
+      "date": "2026-12-02"
+    },
+    {
+      "name": "new-appointment",
+      "post": "1077799533814042018",
+      "date": "2026-12-02"
+    }
+  ]
+}
