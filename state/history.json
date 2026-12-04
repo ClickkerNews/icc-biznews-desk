@@ -3624,7 +3624,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "independent-director",
@@ -3714,7 +3714,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "digital-payments",
@@ -3876,7 +3876,7 @@
     "description": "RBI's amendment guidelines require SFBs to have Rs 1,000 crore net worth and Rs 50,000 crore assets for universal bank conversion.",
     "reviewer": "Manoj Kumar",
     "image_library": "small-finance-bank",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3915,7 +3915,7 @@
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
     "image_library": "legal-04",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3962,7 +3962,7 @@
     "description": "Razorpay files updated IPO draft with SEBI, proposing a Rs 2,700 crore fresh issue to fund technology and expansion.",
     "reviewer": "Zak Khan",
     "image_library": "funding",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4011,7 +4011,7 @@
     "image_library": "loans-01",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4432,8 +4432,7 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/837058835757678619",
     "labels": [
       "Regulatory Compliance",
-      "Regulatory Radar",
-      "RBI"
+      "Regulatory Radar"
     ],
     "section": "Regulatory Compliance",
     "score": 0,
@@ -4461,6 +4460,50 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64130",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118"
-    ]
+    ],
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Car loan EMI may rise after RBI rate hike: Check the lowest loan interest rates offered by major banks in December 2026",
+    "title": "Car loan EMI may rise after RBI hike: Lowest rates in Dec 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/car-loan-emi-rbi-rate-hike.html",
+    "post_id": "394549833650138402",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/394549833650138402",
+    "labels": [
+      "RBI",
+      "Car Loans",
+      "Personal Finance"
+    ],
+    "section": "RBI",
+    "score": 42.79,
+    "outlets": [
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:repo rate increase"
+    ],
+    "time": "2026-12-04T23:26:01.371202+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiQ16JyK-F72GKP1xos8qVWaqvMX3_C7YSNzXvKYOLs1ROtLjHrmjWOFSpJiBnocOAREUaA3-PsSpNCsg1ZHluvYt1x-NN3E9XObQWMnadvVIYKjB7QJ9MqotN9pb4y1OEkyjzoZju30yxPBaG6Ft_LLtfyn6hMtWsFEnGeP8LPGSiGASPNesErBDk9QY8/s1200/car-loan.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI raised repo rate to 6%. Check lowest car loan interest rates from UCO, Bank of Maharashtra and other major banks in December 2026.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/car-loan-emi-may-rise-after-rbi-rate-hike-check-the-lowest-loan-interest-rates-offered-by-major-banks-in-december-2026-11796398898955.html",
+      "https://www.livemint.com/money/personal-finance/rbi-repo-rate-hike-will-your-home-loan-emi-increase-check-lowest-expected-rates-of-top-10-lenders-11796389434086.html"
+    ],
+    "event": null,
+    "image_library": "car-loan"
   }
 ]
