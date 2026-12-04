@@ -18,6 +18,11 @@ on:
         default: "manual"
         type: choice
         options: [manual, timer, watch]
+      job:
+        description: "story = normal run; radar = write today's Regulatory Radar now; next-preview = test the next event preview"
+        default: "story"
+        type: choice
+        options: [story, radar, next-preview]
       topic_url:
         description: "Cover this: paste a link (RBI/SEBI release, filing or article) and the robot writes that story"
         default: ""
@@ -67,6 +72,7 @@ jobs:
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
           URGENT_PER_DAY: ${{ vars.URGENT_PER_DAY }}
           DESK_TOPIC_URL: ${{ inputs.topic_url }}
+          DESK_JOB: ${{ inputs.job }}
           DESK_TOPIC_TITLE: ${{ inputs.topic_title }}
           DESC_ARCHIVE_PER_RUN: ${{ vars.DESC_ARCHIVE_PER_RUN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
