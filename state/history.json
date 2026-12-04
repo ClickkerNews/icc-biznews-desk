@@ -3714,7 +3714,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "digital-payments",
@@ -3757,7 +3757,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "image_library": "investor-alert",
     "cover_swapped": "2026-12-03T18:35:52.765171+05:30",
     "tidy": 1,
@@ -3840,7 +3840,7 @@
     "image_site_url": "",
     "description": "Gold lenders request a six‑month RBI reprieve as gold prices slump 18%, risking pledged jewellery auctions.",
     "image_library": "gold-loan",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3876,7 +3876,7 @@
     "description": "RBI's amendment guidelines require SFBs to have Rs 1,000 crore net worth and Rs 50,000 crore assets for universal bank conversion.",
     "reviewer": "Manoj Kumar",
     "image_library": "small-finance-bank",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4151,5 +4151,51 @@
       "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms"
     ],
     "image_library": "rate-hike"
+  },
+  {
+    "kind": "story",
+    "radar": true,
+    "topic": "Regulatory Radar",
+    "title": "Regulatory Radar, 4 Dec: RBI hikes repo rate, raises penal interest",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "695774187158164185",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/695774187158164185",
+    "labels": [
+      "Regulatory Compliance",
+      "Regulatory Radar",
+      "RBI"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 0,
+    "outlets": [
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-04T18:01:03.081371+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhtGNXY1iHnnS7mf_qpcED3mdWXr1AEDYLfW-XpJi1-egHVRhx2RbJ3lc9bAv6OzW388U3M_9xhQIyJZeQ5BUPVgRM8RFpGP_41DEf2RBkbLBHECLKSOi4eZmJod2OuaDnu0I4SVy7SsgoTr1MfNXykn5YgGbdr1VvIa0v5ovgnnxOC0szJVtpBIIPI7Wk/s1200/rbi-rates-04.jpg",
+    "image_library": "rbi-rates-04",
+    "model": "groq:qwen/qwen3.8-27b",
+    "description": "RBI hikes repo to 6%, lifts bank rate to 6.25%, and tightens Nirmal UCB controls while easing FERR for micro firms.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "radar",
+    "level": 2,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13777&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64126",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13774&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13772&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64128"
+    ]
   }
 ]
