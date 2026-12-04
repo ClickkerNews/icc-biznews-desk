@@ -3840,7 +3840,7 @@
     "image_site_url": "",
     "description": "Gold lenders request a six‑month RBI reprieve as gold prices slump 18%, risking pledged jewellery auctions.",
     "image_library": "gold-loan",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3961,7 +3961,10 @@
     "image_site_url": "",
     "description": "Razorpay files updated IPO draft with SEBI, proposing a Rs 2,700 crore fresh issue to fund technology and expansion.",
     "reviewer": "Zak Khan",
-    "image_library": "funding"
+    "image_library": "funding",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -3970,5 +3973,41 @@
     "title": "Fresh Issue",
     "url": "https://www.iccbiznews.com/p/fresh-issue-ipo-capital-raise.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI sees no systemic risk in gold loans, urges restraint on auctions",
+    "title": "Gold loan market at Rs 23.3 trillion, RBI sees no systemic threat",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-gold-loans-restraint-auctions.html",
+    "post_id": "3280060629826530023",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3280060629826530023",
+    "labels": [
+      "NBFC",
+      "gold loans"
+    ],
+    "section": "NBFC",
+    "score": 25.18,
+    "outlets": [
+      "Economic Times BFSI",
+      "GN:Business Standard",
+      "GN:Moneycontrol.com",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:gold loan auction"
+    ],
+    "time": "2026-12-04T14:55:17.136631+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh-P62mCnJthxKSgJvm3p_Tls28mqt0Y0mUsQ0VNW3spplROKeZoIKMrf6Jjnkkp6l-77nRhqprQuKsyIS0Zo6NDudUUNmPkLysDYl5Q_4rXkp35dbOaASaTX86Y9CSu8K8lpjVeegentc74-rO0kFRr8knUls5l-lFuHvu3Zezo7mLmVbAJFfLyhWFdhY/s1200/loans-01.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI says India's Rs 23.3 trillion gold loan market poses no systemic risk, but urges lenders to curb aggressive auctions as gold prices slide 18% September.",
+    "reviewer": "Dayanand Paithane",
+    "image_library": "loans-01"
   }
 ]
