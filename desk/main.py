@@ -370,9 +370,8 @@ def run():
                  "source_urls": [x.get("url") for x in sources][:6]}
         if image and image.get("library"):
             entry["image_library"] = image["library"]
-            if not draft_mode:
-                from . import library
-                library.remember(image["library"], post.get("id"))
+            from . import library
+            library.remember(image["library"], post.get("id"))  # drafts too: a draft may be published by hand
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")

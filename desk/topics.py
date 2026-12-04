@@ -58,9 +58,14 @@ LEVEL1 = re.compile(
     r"gst (rate|council)|union budget", re.I)
 
 
+MARKET_STORY = re.compile(r"\b(sensex|nifty|stocks?|shares?|ipos?|equit(y|ies)|market (close|wrap|highlights)|"
+                          r"closing bell|opening bell|rupee (ends|closes|opens))\b", re.I)
+
+
 def level_of(title, official=False):
-    """1 = cover now (big decision), 2 = official item worth a story, 3 = ordinary news."""
-    if LEVEL1.search(title or ""):
+    """1 = cover now (big decision), 2 = official item worth a story, 3 = ordinary news.
+    A market story that mentions a decision ("Sensex rises as RBI hikes repo rate") is not the decision itself."""
+    if LEVEL1.search(title or "") and (official or not MARKET_STORY.search(title or "")):
         return 1
     return 2 if official else 3
 
