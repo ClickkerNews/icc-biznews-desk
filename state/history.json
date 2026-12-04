@@ -3583,7 +3583,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:18:54.822771+05:30",
@@ -3624,7 +3624,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "independent-director",
@@ -3665,7 +3665,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "nbfc-deposits",
@@ -3714,7 +3714,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "digital-payments",
@@ -3876,7 +3876,7 @@
     "description": "RBI's amendment guidelines require SFBs to have Rs 1,000 crore net worth and Rs 50,000 crore assets for universal bank conversion.",
     "reviewer": "Manoj Kumar",
     "image_library": "small-finance-bank",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4010,7 +4010,8 @@
     "reviewer": "Dayanand Paithane",
     "image_library": "loans-01",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4372,7 +4373,9 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13777&Mode=0"
     ],
     "event": null,
-    "image_library": "rbi-rates-05"
+    "image_library": "rbi-rates-05",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -4414,6 +4417,50 @@
       "https://www.thehindubusinessline.com/markets/indian-bonds-seen-little-changed-as-market-divided-over-quantum-of-rbi-rate-hike/article71775718.ece"
     ],
     "event": null,
-    "image_library": "rbi-rates-06"
+    "image_library": "rbi-rates-06",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "radar": true,
+    "topic": "Regulatory Radar",
+    "title": "Regulatory Radar, 4 Dec: RBI hikes repo rate, opens single route for foreign debt",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/regulatory-radar-4-december-2026.html",
+    "post_id": "837058835757678619",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/837058835757678619",
+    "labels": [
+      "Regulatory Compliance",
+      "Regulatory Radar",
+      "RBI"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 0,
+    "outlets": [
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-04T21:22:27.590025+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimGU8Iv1U_QIlbQBDBz3obG8LmNvGnsUGJJ8vkrsCGvvI9wcy8N0Z6YsgKFWvfRerDOXsSgxz0aU5QfmQInqGkMs8PtBXMlFUb0E4DqhyphenhyphenHzcuJBNbT5C1egZJhaYiPkatuSKdkF5wtMHuOamHo1rfVi0OFMj1S4GghjNTMbquS74DPsbttAYXdpY-g5-Q/s1200/foreign-investment.jpg",
+    "image_library": "foreign-investment",
+    "model": "groq:openai/gpt-oss-120b",
+    "description": "RBI raises the policy repo rate to 6% and simplifies foreign investment in corporate bonds, while proposing a new bank bond framework.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "radar",
+    "level": 2,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13778&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64132",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64130",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118"
+    ]
   }
 ]
