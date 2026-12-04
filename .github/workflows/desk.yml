@@ -2,7 +2,7 @@ name: ICC BizNews Desk
 
 on:
   schedule:
-    - cron: "25 1,5,9,13,17 * * *"   # 06:55, 10:55, 14:55, 18:55, 22:55 IST
+    - cron: "30 1,3,5,7,9,11,13,15,17 * * *"   # 07:00, 09:00 ... 23:00 IST (every 2 hours)
   workflow_dispatch:
     inputs:
       mode:
@@ -14,10 +14,16 @@ on:
         description: "How many stories in this run"
         default: "1"
       trigger:
-        description: "manual = you started it; timer = started by the Google timer (behaves like a scheduled run)"
+        description: "manual = you started it; timer = Google timer (like a scheduled run); watch = official-source watcher; telegram = /cover from the ICC Desk group"
         default: "manual"
         type: choice
-        options: [manual, timer]
+        options: [manual, timer, watch, telegram]
+      topic_url:
+        description: "Cover this: paste a link (RBI/SEBI release, filing or article) and the robot writes that story"
+        default: ""
+      topic_title:
+        description: "Optional headline of that link"
+        default: ""
 
 permissions:
   contents: write
@@ -59,16 +65,20 @@ jobs:
           REPORT_TO: ${{ secrets.REPORT_TO }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+          TELEGRAM_DESK_CHAT: ${{ vars.TELEGRAM_DESK_CHAT }}
+          URGENT_PER_DAY: ${{ vars.URGENT_PER_DAY }}
+          DESK_TOPIC_URL: ${{ inputs.topic_url }}
+          DESK_TOPIC_TITLE: ${{ inputs.topic_title }}
           DESC_ARCHIVE_PER_RUN: ${{ vars.DESC_ARCHIVE_PER_RUN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
           LIBRARY_REPEAT_DAYS: ${{ vars.LIBRARY_REPEAT_DAYS }}
           STOCK_PHOTOS: ${{ vars.STOCK_PHOTOS }}
           DESK_TRIGGER: ${{ github.event_name == 'schedule' && 'schedule' || inputs.trigger || 'manual' }}
-          DESK_PAUSED: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_PAUSED || 'false' }}
+          DESK_PAUSED: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer' || inputs.trigger == 'watch' || inputs.trigger == 'telegram') && vars.DESK_PAUSED || 'false' }}
           DESK_START: ${{ (github.event_name == 'schedule' || inputs.trigger == 'timer') && vars.DESK_START || '' }}
-          DESK_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger != 'timer' && inputs.mode || vars.DESK_MODE || 'publish' }}
-          STORIES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger != 'timer' && inputs.stories || vars.STORIES_PER_RUN || '1' }}
+          DESK_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger == 'manual' && inputs.mode || vars.DESK_MODE || 'publish' }}
+          STORIES_PER_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.trigger == 'manual' && inputs.stories || vars.STORIES_PER_RUN || '1' }}
         run: python -m desk.main
       - name: Save history
         if: always()
