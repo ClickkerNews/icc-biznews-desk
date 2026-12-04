@@ -3540,7 +3540,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3624,7 +3624,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "independent-director",
@@ -3714,7 +3714,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "digital-payments",
@@ -3840,7 +3840,7 @@
     "image_site_url": "",
     "description": "Gold lenders request a six‑month RBI reprieve as gold prices slump 18%, risking pledged jewellery auctions.",
     "image_library": "gold-loan",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3915,7 +3915,7 @@
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
     "image_library": "legal-04",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4008,7 +4008,9 @@
     "image_site_url": "",
     "description": "RBI says India's Rs 23.3 trillion gold loan market poses no systemic risk, but urges lenders to curb aggressive auctions as gold prices slide 18% September.",
     "reviewer": "Dayanand Paithane",
-    "image_library": "loans-01"
+    "image_library": "loans-01",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -4044,6 +4046,109 @@
     "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
     "source_urls": [
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+    ],
+    "image_library": "rate-hike"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Hikes Repo Rate By 50 Bps: How Much More Will You Pay On Your Home Loan EMI?",
+    "title": "RBI hikes repo rate by 50 bps to 6%: impact on home loan EMIs explained",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-repo-rate-hike-home-loan.html",
+    "post_id": "6563713826450996710",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6563713826450996710",
+    "labels": [
+      "mutual funds",
+      "home loans",
+      "interest rates",
+      "policy",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 317.59,
+    "outlets": [
+      "BusinessLine Markets",
+      "BusinessLine Money & Banking",
+      "Economic Times Markets",
+      "GN:CNBC TV18",
+      "GN:Devdiscourse",
+      "GN:Livemint",
+      "GN:Moneycontrol.com",
+      "GN:Telegraph India",
+      "GN:The Economic Times",
+      "GN:Upstox",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "Livemint Markets",
+      "Livemint Money",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:rbi monetary policy"
+    ],
+    "time": "2026-12-04T17:22:32.571903+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgXZWGiyruJ9JdChiIA4LENGOQKGT11s9QuGXkl0X8zbnq1uwaQm0RnCcaqpll7B1YnJVV0x0XRlrWgalh_42PhQ0AhesjHlTm2ZP6_Amo3Y2Y8TlNvFqQ0mIhiCX8rdQSFV0YgfspEsuqStmQi70S8XUda2GZq8d-fEVuBDvJ_ivSXK9mpSaJhxh6VjxM/s1200/repo-rate.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI’s 50 bps repo rate hike to 6% will push home loan EMIs higher; learn what the change means for borrowers and lenders.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/city-union-bank-shares-crash-6-despite-bank-niftys-big-fly-after-rbi-repo-rate-hike-what-went-wrong-for-the-psu-bank-11796375008503.html",
+      "https://www.thehindubusinessline.com/money-and-banking/rbi-monetary-policy-committee-mpc-meeting-december-4-2026-live-updates/article71772767.ece",
+      "https://www.livemint.com/money/personal-finance/rbi-raises-repo-rate-by-50-bps-to-6-will-your-mutual-fund-portfolio-gain-or-lose-experts-decode-the-likely-impact-11796371919412.html",
+      "https://www.livemint.com/market/stock-market-news/rbis-50-bps-rate-hike-impact-will-fintech-lenders-face-higher-funding-costs-what-it-means-for-loan-platforms-brokers-11796373225842.html",
+      "https://www.thehindubusinessline.com/markets/banks-lift-markets-after-rbis-surprise-50-bps-rate-hike/article71776317.ece"
+    ],
+    "image_library": "repo-rate"
+  },
+  {
+    "kind": "story",
+    "topic": "Sensex today | Stock Market Highlights: Sensex ends 429 pts higher at 83,796; Nifty closes near 25,700 as RBI hikes repo rate; HCL Tech, Kotak Bank top gainers",
+    "title": "Sensex ends 429.57 pts higher at 83,796.94 as RBI hikes repo rate",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sensex-rbi-repo-hike-stock-market.html",
+    "post_id": "5308687340665858578",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5308687340665858578",
+    "labels": [
+      "Indian stock market",
+      "IT Stocks",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 69.42,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:repo rate hike"
+    ],
+    "time": "2026-12-04T17:23:01.689665+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbOr9fUPXW3thCDm5_ru-ejf7HlQSFGHJM5DVVQagtaA42z5ZSla8weARFtIX3X-XQvp_MeWRx4PeRSk7cmC8QINEVq8dJqAXAmeMzvd9w_G4VLhUed_o7eWoqnPdi7nfYnZ9DPHqc3BW_AUnMg6UJuwcH1hqKMAGamXeg6K0maJ870w7BAiHGTt9CmOY/s1200/rate-hike.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Sensex ends 429.57 points higher at 83,796.94 and Nifty near 25,698.90 as RBI hikes repo rate by 50 bps to 6%.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-highlights-4th-december-2026/article71773937.ece",
+      "https://www.livemint.com/market/stock-market-news/rbi-repo-rate-hike-tcs-wipro-hcl-tech-to-wipro-it-stocks-rise-up-to-4-which-one-to-buy-target-prices-stoploss-11796366666225.html",
+      "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms"
     ],
     "image_library": "rate-hike"
   }
