@@ -71,6 +71,42 @@ def is_preview(title):
     return bool(PREVIEW.search(title or "")) and not OUTCOME.search(title or "")
 
 
+REGULATORS = {"rbi", "sebi", "irdai", "npci", "pfrda", "ibbi", "nhb", "nabard", "mpc"}
+
+
+def _title_figures(title):
+    """Key figures in a headline, normalised (6.00% -> 6, Rs 2,700 crore -> 2700); years left out."""
+    out = set()
+    for n in re.findall(r"\d[\d,]*(?:\.\d+)?", title or ""):
+        n = n.replace(",", "")
+        if YEARS.match(n):
+            continue
+        try:
+            out.add(f"{float(n):g}")
+        except ValueError:
+            pass
+    return out
+
+
+def same_event(title, recent_titles):
+    """A recent post (the caller passes the last 3 days) about the same event: same regulator, a shared key
+    figure and a shared subject word. A preview never matches the outcome. Returns the matching title or None."""
+    tt = set(tokens(title))
+    regs = tt & REGULATORS
+    figs = _title_figures(title)
+    if not regs or not figs:
+        return None
+    for rt in recent_titles:
+        if is_preview(rt) != is_preview(title):
+            continue
+        rr = set(tokens(rt))
+        if not (regs & rr) or not (figs & _title_figures(rt)):
+            continue
+        if {w for w in (tt & rr) - COMMON - REGULATORS if not w[0].isdigit()}:
+            return rt
+    return None
+
+
 def forecast_flags(story, sources):
     """Warn (never block) when the headline states a move as done while the sources only expect it."""
     title = story["titles"][story.get("best_title_index", 0)]

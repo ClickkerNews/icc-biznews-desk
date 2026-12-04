@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import traceback
+from datetime import timedelta
 
 from . import config, gates, glossary, google, images, report, team
 from .builder import build_html, glossary_map, related
@@ -233,6 +234,13 @@ def make_story(topic, posts):
                  "news recap)"}
     story = write_story(topic, sources)
     recent = [p["title"] for p in posts[:80]]
+    since3 = (now_ist() - timedelta(days=3)).strftime("%Y-%m-%d")
+    recent3 = [p["title"] for p in posts if (p.get("published") or "")[:10] >= since3]
+    same = gates.same_event(story["titles"][story.get("best_title_index", 0)], recent3)
+    if same:
+        log(f"same event as a recent post ({same}), next topic")
+        topic["duplicate_of"] = same
+        return None
     for rnd in range(3):
         problems = gates.check(story, sources, recent, image_ok=True)
         if any(p.startswith("looks like an existing post") for p in problems):
@@ -313,7 +321,11 @@ def run():
             log(f"story failed: {e}")
             made = None
         if not made:
-            if urgent:
+            if urgent and topic.get("duplicate_of"):
+                social.desk("ICC Desk: already covered",
+                            f"The robot did not write this link because the site already has a story on the same "
+                            f"event: {topic['duplicate_of']}\n\nLink: {topic_url}")
+            elif urgent:
                 social.desk("ICC Desk: could not write the urgent story",
                             f"The robot could not write a story from this link (sources unreadable or checks failed). "
                             f"See the Actions log, or write it by hand.\n\nLink: {topic_url}")
