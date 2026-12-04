@@ -1,18 +1,17 @@
 /**
- * ICC BizNews Desk: official-source watcher, publishing timer and Telegram "/cover" (Google Apps Script).
+ * ICC BizNews Desk: official-source watcher and publishing timer (Google Apps Script).
  *
- * Runs free on Google's servers (no GitHub minutes). One trigger every 15 minutes does three jobs:
+ * Runs free on Google's servers (no GitHub minutes). One trigger every 15 minutes does two jobs:
  *   1. Watcher: checks RBI press releases, RBI notifications, SEBI and PIB (Finance). A Level 1 item (rate
- *      decision, penalty, licence action, new rules for customers ...) starts the robot at once (trigger=watch)
- *      and alerts the ICC Desk Telegram group. 07:00-23:00 every 15 minutes, hourly overnight.
+ *      decision, penalty, licence action, new rules for customers ...) starts the robot at once (trigger=watch).
+ *      07:00-23:00 every 15 minutes, hourly overnight. The robot emails the desk when the story is live.
  *   2. Timer: makes sure each publishing slot (07:00, 09:00 ... 23:00 IST) gets its run (trigger=timer),
  *      even when GitHub's own schedule is late. The robot itself skips a slot that is already filled.
- *   3. /cover <link> in the ICC Desk group starts the robot for that link (trigger=telegram).
+ * "Cover this" for any other link: GitHub > Actions > ICC BizNews Desk > Run workflow > paste it in topic_url.
  *
- * Setup (once): Project Settings > Script properties:
- *   GITHUB_TOKEN        fine-grained token with "Actions: read and write" on ClickkerNews/icc-biznews-desk
- *   TELEGRAM_BOT_TOKEN  the robot's Telegram bot token
- *   TELEGRAM_DESK_CHAT  the ICC Desk group's chat id (starts with -100...)
+ * Setup (once), signed in as the shared desk Google account:
+ *   Project Settings > Script properties: GITHUB_TOKEN = fine-grained token with "Actions: read and write"
+ *   on ClickkerNews/icc-biznews-desk. Optional DESK_EMAIL (default: this Google account's own inbox).
  * Then run install() once and allow the permissions it asks for.
  */
 
@@ -39,14 +38,13 @@ function install() {
   ScriptApp.newTrigger('tick').timeBased().everyMinutes(15).create();
   // first run: remember what is already published so old items do not fire
   seed_();
-  Logger.log('Installed. The watcher, timer and /cover now run every 15 minutes.');
+  Logger.log('Installed. The watcher and timer now run every 15 minutes.');
 }
 
 function tick() {
   var now = new Date();
   var ist = Utilities.formatDate(now, 'Asia/Kolkata', 'HH:mm');
   var hour = parseInt(ist.substr(0, 2), 10), minute = parseInt(ist.substr(3, 2), 10);
-  try { cover_(); } catch (e) { Logger.log('cover: ' + e); }
   try { timer_(ist); } catch (e) { Logger.log('timer: ' + e); }
   var night = hour >= 23 || hour < 7;
   if (!night || minute < 15) {
@@ -129,15 +127,17 @@ function watch_() {
       if (LEVEL3.test(it.title)) return;
       if (LEVEL1.test(it.title)) {
         if (urgentCount_() >= URGENT_PER_DAY) {
-          desk_('🟠 Level 1 from ' + s.name + ' (urgent limit reached, next scheduled run will consider it):\n' +
-                esc_(it.title) + '\n' + it.link);
+          desk_('ICC Desk: Level 1 item, urgent limit reached',
+                'Level 1 item from ' + s.name + '. Today\'s urgent limit is reached, so the next scheduled run ' +
+                'will consider it.\n\n' + it.title + '\n' + it.link);
           return;
         }
         var ok = dispatch_({mode: 'publish', stories: '1', trigger: 'watch', topic_url: it.link,
                             topic_title: it.title.substr(0, 250)});
         if (ok) bumpUrgent_();
-        desk_('🔴 <b>Level 1 from ' + s.name + '</b>: ' + esc_(it.title) + '\n' +
-              (ok ? 'The robot is writing it now.' : '⚠️ Could not start the robot.') + '\n' + it.link);
+        else desk_('ICC Desk: could not start the robot',
+                   'Level 1 item from ' + s.name + ', but GitHub refused the start (check GITHUB_TOKEN). ' +
+                   'Please cover it by hand or with Run workflow.\n\n' + it.title + '\n' + it.link);
       }
     });
   });
@@ -172,30 +172,6 @@ function timer_(ist) {
   });
 }
 
-// ---------- 3. /cover from Telegram ----------
-function cover_() {
-  var p = PropertiesService.getScriptProperties();
-  var token = p.getProperty('TELEGRAM_BOT_TOKEN'), chat = p.getProperty('TELEGRAM_DESK_CHAT');
-  if (!token || !chat) return;
-  var offset = parseInt(p.getProperty('TG_OFFSET') || '0', 10);
-  var res = UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates?timeout=0&offset=' + offset,
-                              {muteHttpExceptions: true});
-  var j = JSON.parse(res.getContentText());
-  if (!j.ok) return;
-  j.result.forEach(function (u) {
-    offset = Math.max(offset, u.update_id + 1);
-    var msg = u.message || u.channel_post;
-    if (!msg || String(msg.chat.id) !== String(chat) || !msg.text) return;
-    var m = msg.text.match(/^\/cover(?:@\w+)?\s+(https?:\/\/\S+)/i);
-    if (!m) return;
-    var who = (msg.from && (msg.from.first_name || msg.from.username)) || 'An editor';
-    var ok = dispatch_({mode: 'publish', stories: '1', trigger: 'telegram', topic_url: m[1], topic_title: ''});
-    desk_(ok ? '👍 ' + esc_(who) + ': the robot is writing this now. It will post the link here when live.\n' + m[1]
-             : '⚠️ Could not start the robot for: ' + m[1]);
-  });
-  p.setProperty('TG_OFFSET', String(offset));
-}
-
 // ---------- helpers ----------
 function dispatch_(inputs) {
   var token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
@@ -207,32 +183,11 @@ function dispatch_(inputs) {
   return res.getResponseCode() === 204;
 }
 
-function desk_(html) {
-  var p = PropertiesService.getScriptProperties();
-  var token = p.getProperty('TELEGRAM_BOT_TOKEN'), chat = p.getProperty('TELEGRAM_DESK_CHAT');
-  if (!token || !chat) return;
-  UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-    method: 'post', muteHttpExceptions: true, contentType: 'application/json',
-    payload: JSON.stringify({chat_id: chat, text: html, parse_mode: 'HTML',
-                             link_preview_options: {is_disabled: true}})});
-}
-
-function esc_(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-/** Setup helper: after adding the bot to the ICC Desk group and sending any message there, run this and copy the
- *  group's chat id from the log (View > Logs) into TELEGRAM_DESK_CHAT. */
-function findChatId() {
-  var token = PropertiesService.getScriptProperties().getProperty('TELEGRAM_BOT_TOKEN');
-  var j = JSON.parse(UrlFetchApp.fetch('https://api.telegram.org/bot' + token + '/getUpdates',
-                                       {muteHttpExceptions: true}).getContentText());
-  (j.result || []).forEach(function (u) {
-    var m = u.message || u.my_chat_member || u.channel_post;
-    if (m && m.chat) Logger.log(m.chat.title + ' -> ' + m.chat.id);
-  });
+function desk_(subject, body) {
+  var to = PropertiesService.getScriptProperties().getProperty('DESK_EMAIL') || Session.getEffectiveUser().getEmail();
+  if (to) MailApp.sendEmail(to, subject, body);
 }
 
 /** Test helpers: run by hand from the editor. */
 function testWatcherOnce() { watch_(); }
-function testDesk() { desk_('✅ ICC Desk watcher is connected.'); }
+function testDesk() { desk_('ICC Desk watcher is connected', 'This test email came from the ICC Desk watcher.'); }
