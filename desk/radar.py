@@ -15,7 +15,7 @@ MIN_ITEMS, MAX_ITEMS = 3, 8
 NOISE = re.compile(r"money market operations|auction|treasury bills?|t-bills?|weekly statistical|reserve money|"
                    r"cut-?off|underwriting|state government securities|variable rate (reverse )?repo|vrrr?\b|"
                    r"tender|recruitment|vacanc|walk-in|empanelment|lending rates of scheduled|"
-                   r"overall liquidity|floating rate bond|rate of interest on government|sovereign gold bond|government stock|g-sec|sovereign gold bond.*(price|redemption)|"
+                   r"overall liquidity|appeal no|filed by|informal guidance|\brti\b|floating rate bond|rate of interest on government|sovereign gold bond|government stock|g-sec|sovereign gold bond.*(price|redemption)|"
                    r"directions under section 35a.*(extend|extension)|minister|meeting with|visits?\b", re.I)
 
 PROMPT = """You are the regulation editor of ICC BizNews (iccbiznews.com), an Indian BFSI news site.
@@ -34,7 +34,7 @@ Also write:
 - synopsis: 2 sentences summing up the day
 - lead: one paragraph introducing the day's actions
 - key_points: 3 short bullets (max 18 words each)
-- image_caption: one line, max 100 characters, no numbers
+- image_caption: one line, max 100 characters, no numbers, no names of people (the picture shows no one)
 
 RULES: never invent numbers, names or dates; every number must be in that item's text; Indian English, "Rs",
 "crore"/"lakh"; no hype; not investment advice.

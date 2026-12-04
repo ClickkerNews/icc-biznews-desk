@@ -51,7 +51,8 @@ SEO
 READER EXTRAS
 - key_points: 3-4 short bullet points (max 20 words each) a busy reader needs; numbers only from the sources.
 - image_caption: one line (max 110 characters) about the story's subject, for under the cover picture. The
-  picture is a general illustration, so do not describe it; say what the story is about. No numbers.
+  picture is a general illustration, so do not describe it; say what the story is about. No numbers,
+  no names of people (the picture shows no one).
 - comparison_table: ONLY when the sources give comparable figures side by side (rates of several banks,
   forecasts by several economists or brokerages, this year vs last year, old rule vs new rule). Otherwise
   null. Max 6 rows and 4 columns; every number copied exactly from the sources; first column names the item.
