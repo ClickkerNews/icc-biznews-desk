@@ -4009,5 +4009,42 @@
     "description": "RBI says India's Rs 23.3 trillion gold loan market poses no systemic risk, but urges lenders to curb aggressive auctions as gold prices slide 18% September.",
     "reviewer": "Dayanand Paithane",
     "image_library": "loans-01"
+  },
+  {
+    "kind": "story",
+    "topic": "Press Releases | Official Website of Reserve Bank of India",
+    "title": "RBI raises repo rate to 6.00% in December 2026 policy meeting",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "7740229505920776035",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7740229505920776035",
+    "labels": [
+      "RBI",
+      "monetary policy"
+    ],
+    "section": "RBI",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-04T17:07:19.997592+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbOr9fUPXW3thCDm5_ru-ejf7HlQSFGHJM5DVVQagtaA42z5ZSla8weARFtIX3X-XQvp_MeWRx4PeRSk7cmC8QINEVq8dJqAXAmeMzvd9w_G4VLhUed_o7eWoqnPdi7nfYnZ9DPHqc3BW_AUnMg6UJuwcH1hqKMAGamXeg6K0maJ870w7BAiHGTt9CmOY/s1200/rate-hike.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI's December 2026 monetary policy decision raises the repo rate to 6.00%, reflecting tightening as CPI climbs to 6.1% in October.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "manual",
+    "level": 2,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+    ],
+    "image_library": "rate-hike"
   }
 ]
