@@ -45,8 +45,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLEANUP_APPROVED: ${{ vars.CLEANUP_APPROVED }}
           REWRITES_PER_NIGHT: ${{ vars.REWRITES_PER_NIGHT }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_DESK_CHAT: ${{ vars.TELEGRAM_DESK_CHAT }}
           LIBRARY_USED_FILE: state/library_used_archive.json
           LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
         run: python -m desk.audit
