@@ -108,7 +108,8 @@ def official_pages():
             # age in hours from 10:00 IST on the release day (RBI dates have no time)
             released = current.replace(hour=4, minute=30, tzinfo=timezone.utc)
             age = max(0.5, (now - released).total_seconds() / 3600)
-            out.append({"outlet": outlet, "title": title, "link": link, "summary": "", "age": age, "official": True})
+            out.append({"outlet": outlet, "title": title, "link": link, "summary": "", "age": age, "official": True,
+                        "page": True, "released": current.strftime("%Y-%m-%d")})
             if len(out) > 80:
                 break
     log(f"official pages: {len(out)} items")

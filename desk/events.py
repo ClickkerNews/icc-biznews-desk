@@ -82,7 +82,10 @@ def preview_topic(ev):
     headline = (f"PREVIEW: {ev['name']} is due on {words(d)}. Write a preview for readers: what economists, "
                 f"lenders and markets expect according to the SOURCES, the background (the last decision or "
                 f"figure, with its date) and what to watch. It has NOT happened yet: the headline, description "
-                f"and synopsis must say 'expected', 'likely' or 'ahead of'. Never state an outcome.")
+                f"and synopsis must say 'expected', 'likely' or 'ahead of'. Never state an outcome. The headline starts "
+                f"with the event and its date (e.g. 'Fed rate decision on 10 December: ...', 'RBI policy on "
+                f"5 February: ...'), not with a side figure. Say the date ({words(d)}); never 'this week' or "
+                f"'tomorrow'.")
     if ev.get("kind") == "fomc":
         headline += (" Write it for Indian readers: what the US decision could mean for the rupee, foreign "
                      "investor flows, Indian markets and the RBI, only as far as the SOURCES say.")

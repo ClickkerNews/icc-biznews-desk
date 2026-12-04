@@ -15,7 +15,7 @@ MIN_ITEMS, MAX_ITEMS = 3, 8
 NOISE = re.compile(r"money market operations|auction|treasury bills?|t-bills?|weekly statistical|reserve money|"
                    r"cut-?off|underwriting|state government securities|variable rate (reverse )?repo|vrrr?\b|"
                    r"tender|recruitment|vacanc|walk-in|empanelment|lending rates of scheduled|"
-                   r"overall liquidity|government stock|g-sec|sovereign gold bond.*(price|redemption)|"
+                   r"overall liquidity|floating rate bond|rate of interest on government|sovereign gold bond|government stock|g-sec|sovereign gold bond.*(price|redemption)|"
                    r"directions under section 35a.*(extend|extension)|minister|meeting with|visits?\b", re.I)
 
 PROMPT = """You are the regulation editor of ICC BizNews (iccbiznews.com), an Indian BFSI news site.
@@ -56,6 +56,8 @@ def _candidates():
     for i in sorted(collect_items(max_age=since_midnight), key=lambda x: x["age"]):
         if not i.get("official") or not i.get("link") or NOISE.search(i["title"]):
             continue
+        if i["outlet"].startswith("RBI") and i.get("released") != f"{now:%Y-%m-%d}":
+            continue  # RBI: only items dated today on RBI's own lists (its RSS re-dates older circulars)
         if i["outlet"].startswith("PIB") and relevance(i["title"]) <= 0:
             continue
         key = re.sub(r"[^a-z0-9]", "", i["title"].lower())[:60]
