@@ -3540,7 +3540,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3757,7 +3757,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "image_library": "investor-alert",
     "cover_swapped": "2026-12-03T18:35:52.765171+05:30",
     "tidy": 1,
@@ -3840,7 +3840,7 @@
     "image_site_url": "",
     "description": "Gold lenders request a six‑month RBI reprieve as gold prices slump 18%, risking pledged jewellery auctions.",
     "image_library": "gold-loan",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3915,7 +3915,7 @@
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
     "image_library": "legal-04",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4197,5 +4197,53 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773&Mode=0",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64128"
     ]
+  },
+  {
+    "kind": "story",
+    "topic": "PREVIEW: US Federal Reserve interest rate decision (FOMC meeting 8-9 December 2026) is due on Thursday, 10 December 2026. Write a preview for readers: what economists, lenders and markets expect according to the SOURCES, the background (the last decision or figure, with its date) and what to watch. It has NOT happened yet: the headline, description and synopsis must say 'expected', 'likely' or 'ahead of'. Never state an outcome. Write it for Indian readers: what the US decision could mean for the rupee, foreign investor flows, Indian markets and the RBI, only as far as the SOURCES say.",
+    "title": "US Fed rate outlook: nonfarm payrolls +90,000 may keep policy hawkish",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "8097426563214606496",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8097426563214606496",
+    "labels": [
+      "Indian economy",
+      "forex",
+      "US markets"
+    ],
+    "section": "Indian economy",
+    "score": 5.0,
+    "outlets": [
+      "Economic Times Markets",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-04T18:07:28.015346+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi4mB0iE6PncrS_Ky7YaZqzz_TDa86rTTnZ3XwFtzUL_FOckVAFk1QYIBiIcdvvygZqvnyXI_Vb-zZLQtnc4PesOYyRC9vE0YpvMrnvrndHXhKcQ4uiLTqDL4tmYaULGiTmo1hVImEMnShQGrYg9G3ViWNPKplpud9uhyphenhyphenEHz_Ezl_df3X_s73mTzNnXiiY/s1200/economy-02.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Economists anticipate US non‑farm payrolls to rise by about 90,000 jobs, a figure that could sustain a hawkish Fed stance ahead of its policy decision.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/commodities/gold-silver-rates-today-4-dec-2026-mcx-gold-falls-rs-3500-silver-crashes-rs-9000-ahead-of-us-fed-meeting-key-levels-11796376553816.html",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/outsized-rbi-rate-hike-helps-indian-rupee-hold-ground-in-face-of-firmer-dollar/articleshow/136449679.cms",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/dollar-heads-for-sixth-weekly-gain-as-bets-on-fed-tightening-grow/articleshow/136437930.cms",
+      "https://economictimes.indiatimes.com/markets/stocks/news/why-is-bitcoin-crashing-5-factors-that-sent-the-crypto-giant-into-a-tailspin/slideshow/136420070.cms",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-ends-choppy-day-flat-all-eyes-turn-to-rbi-policy-outcome/articleshow/136414073.cms"
+    ],
+    "event": {
+      "id": "fomc-2026-12",
+      "stage": "preview",
+      "kind": "fomc"
+    },
+    "image_library": "economy-02"
   }
 ]
