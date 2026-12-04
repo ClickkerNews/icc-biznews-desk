@@ -115,7 +115,18 @@ def official_pages():
     return out
 
 
-def collect_items():
+_ITEMS = None
+
+
+def collect_items(max_age=36):
+    """All feed items, fetched once per run (topic finding, events and the Regulatory Radar share them)."""
+    global _ITEMS
+    if _ITEMS is None:
+        _ITEMS = _collect_items()
+    return [i for i in _ITEMS if i["age"] <= max_age]
+
+
+def _collect_items():
     items = []
     for outlet, url in config.NEWS_FEEDS.items():
         for e in _fetch_feed(url).entries[:40]:
@@ -137,7 +148,7 @@ def collect_items():
             items.append({"outlet": "GN:" + src, "title": re.sub(r"\s+-\s+[^-]+$", "", e.get("title", "")),
                           "link": "", "summary": "", "age": _age_hours(e), "official": False, "gn": True})
     log(f"collected {len(items)} feed items")
-    return [i for i in items if i["title"] and i["age"] <= 36]
+    return [i for i in items if i["title"] and i["age"] <= 72]
 
 
 SECTION_RULES = [

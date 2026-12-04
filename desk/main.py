@@ -222,7 +222,9 @@ def index_status(history):
 
 def make_story(topic, posts):
     """Write, check and automatically fix one story. Returns (story, sources, image, problems) or None."""
-    sources = gather_sources(topic)
+    sources = list(topic.get("preset_sources") or [])
+    if topic.get("items"):
+        sources += gather_sources(topic)
     asked = bool(topic.get("source_url")) or topic.get("trigger") in ("watch", "cover")  # a link someone asked for
     if not sources or (len(sources) < 2 and not any(s["official"] for s in sources)
                        and len(topic.get("outlets", [])) < 3 and not asked):
@@ -236,13 +238,23 @@ def make_story(topic, posts):
     recent = [p["title"] for p in posts[:80]]
     since3 = (now_ist() - timedelta(days=3)).strftime("%Y-%m-%d")
     recent3 = [p["title"] for p in posts if (p.get("published") or "")[:10] >= since3]
+    stage = (topic.get("event") or {}).get("stage")
+    if stage:
+        recent3 = []  # each event stage is written once (checked in events.due); the outcome must not block it
     same = gates.same_event(story["titles"][story.get("best_title_index", 0)], recent3)
     if same:
         log(f"same event as a recent post ({same}), next topic")
         topic["duplicate_of"] = same
         return None
     for rnd in range(3):
-        problems = gates.check(story, sources, recent, image_ok=True)
+        problems = gates.check(story, sources, [] if stage else recent, image_ok=True)
+        if stage == "preview":
+            ok = [i for i, t in enumerate(story.get("titles", [])) if gates.is_preview(t)]
+            if ok and not gates.is_preview(story["titles"][story.get("best_title_index", 0)]):
+                story["best_title_index"] = ok[0]
+            elif not ok:
+                problems.append("this is a PREVIEW: the event has not happened yet. Every headline option, the "
+                                "description and the synopsis must say 'expected', 'likely' or 'ahead of'")
         if any(p.startswith("looks like an existing post") for p in problems):
             log("duplicate of an existing post, next topic")
             return None
@@ -295,11 +307,23 @@ def run():
     covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]
                                               if h.get("status") == "live"]  # test drafts don't block a topic
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
+    job = os.getenv("DESK_JOB", "story").strip() or "story"
     if urgent:
         topics = [topic_from_url(topic_url, os.getenv("DESK_TOPIC_TITLE", "").strip(), trigger)]
         index_lines = []
     else:
+        from . import events
         topics = find_topics(covered, google, recent_sections)
+        topics = events.boost(topics)
+        try:
+            ev_topics = events.due(stories_hist, force_next_preview=(job == "next-preview"))
+        except Exception as e:
+            log(f"event calendar skipped: {e}")
+            ev_topics = []
+        if job == "next-preview":
+            topics = ev_topics
+        else:
+            topics = ev_topics + topics
         index_lines = index_status(history)
     if not draft_mode and not urgent:
         for step in (repair_cleanup_damage, tidy_published, move_credits, drop_synopsis_label):
@@ -312,6 +336,37 @@ def run():
     log(f"stories to publish this run: {target}")
     published = 0
     blogger_full = False
+    if not urgent and target > 0 and job != "next-preview":
+        from . import radar
+        now_r = now_ist()
+        radar_due = job == "radar" or (trigger in ("schedule", "timer") and now_r.weekday() < 5
+                                         and now_r.hour >= 20 and not radar.done_today(stories_hist))
+        if radar_due:
+            try:
+                made_r = radar.build(stories_hist, posts, terms, draft_mode)
+            except Exception as e:
+                if "429" in str(e):
+                    blogger_full = True
+                log(f"regulatory radar failed: {e}")
+                made_r = None
+            if made_r:
+                entry, story, sources, member, image = made_r
+                history.append(entry)
+                save_json(config.STATE_FILE, history)
+                published += 1
+                body = (f"**Reviewer:** {member['name']}, {member['title']}  \n"
+                        f"**[Request indexing in Search Console]({request_link(entry['url'])})**\n\n"
+                        + report.story_report(entry, story, sources, image, [], index_lines, None))
+                if not draft_mode:
+                    try:
+                        body += "\n" + "\n".join(social.share(story, entry["title"], entry["url"]))
+                    except Exception as e:
+                        log(f"social skipped: {e}")
+                report.issue(f"[{member['name']}] " + ("Published: " if not draft_mode else "Test draft: ")
+                             + entry["title"], body, ["desk-report", "published" if not draft_mode else "test"])
+                posts.insert(0, {"title": entry["title"], "url": entry["url"], "labels": entry["labels"]})
+        if job == "radar":
+            target = published
     for topic in topics[:10]:
         if published >= target:
             break
@@ -367,7 +422,7 @@ def run():
                  "image_site_url": image and image.get("site_url"), "description": story.get("description"),
                  "reviewer": member["name"], "trigger": trigger if urgent else "slot",
                  "level": topic.get("level"), "source_url": topic.get("source_url"),
-                 "source_urls": [x.get("url") for x in sources][:6]}
+                 "source_urls": [x.get("url") for x in sources][:6], "event": topic.get("event")}
         if image and image.get("library"):
             entry["image_library"] = image["library"]
             from . import library
