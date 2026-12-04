@@ -3890,8 +3890,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2650033585990542470",
     "labels": [
       "Indian stock market",
-      "SEBI",
       "Market Infrastructure",
+      "SEBI",
       "Top Story"
     ],
     "section": "Indian stock market",
@@ -3914,7 +3914,10 @@
     "image_site_url": "",
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
-    "image_library": "legal-04"
+    "image_library": "legal-04",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
