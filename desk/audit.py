@@ -514,18 +514,15 @@ def cleanup():
     if redirects:
         lines += ["", "### Redirects to add (Blogger > Settings > Custom redirects, permanent)", "```",
                   *redirects, "```"]
-    lines += ["", *log_lines[:40]]
-    report.issue(f"Archive cleanup {now_ist():%d %b}: {sum(used.values())} posts processed", "\n".join(lines),
-                 ["audit", "cleanup"])
     if by_reviewer:
-        from . import social
-        import html as H
-        msg = [f"🌙 <b>{sum(len(v) for v in by_reviewer.values())} archive stories rewritten tonight</b>. "
-               f"Please check yours (headline, key number, picture). {left.get('rewrite', 0)} still to go."]
+        lines += ["", "### Please check tonight's rewrites (headline, key number, picture)"]
         for name, items in by_reviewer.items():
-            msg.append(f"\n<b>{H.escape(name)}</b>")
-            msg += [f'• <a href="{u}">{H.escape(t)}</a>' for t, u in items]
-        social.desk("\n".join(msg))
+            lines += ["", f"**{name}**"] + [f"- [{t}]({u})" for t, u in items]
+    lines += ["", *log_lines[:40]]
+    report.issue(f"Archive rewrites {now_ist():%d %b}: {sum(used.values())} done, reviewers inside",
+                 "\n".join(lines),
+                 ["audit", "cleanup"])
+
 
 
 def main():

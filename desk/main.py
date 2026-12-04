@@ -222,7 +222,7 @@ def index_status(history):
 def make_story(topic, posts):
     """Write, check and automatically fix one story. Returns (story, sources, image, problems) or None."""
     sources = gather_sources(topic)
-    asked = topic.get("trigger") in ("watch", "telegram", "cover")
+    asked = bool(topic.get("source_url")) or topic.get("trigger") in ("watch", "cover")  # a link someone asked for
     if not sources or (len(sources) < 2 and not any(s["official"] for s in sources)
                        and len(topic.get("outlets", [])) < 3 and not asked):
         log("not enough readable sources, next topic")
@@ -272,12 +272,14 @@ def run():
         done_before = [h for h in stories_hist if h.get("status") == "live" and
                        (topic_url == h.get("source_url") or topic_url in (h.get("source_urls") or []))]
         if done_before:
-            social.desk(f"Already covered: <a href=\"{done_before[-1].get('url')}\">{done_before[-1].get('title')}</a>")
+            social.desk("ICC Desk: link already covered",
+                        f"This link was already covered: [{done_before[-1].get('title')}]({done_before[-1].get('url')})"
+                        f"\n\nLink: {topic_url}")
             log("this link was already covered")
             return 0
         if trigger == "watch" and len(today(stories_hist, lambda e: e.get("trigger") == "watch")) >= config.URGENT_PER_DAY:
-            social.desk(f"Urgent limit ({config.URGENT_PER_DAY} a day) reached: the next scheduled run will "
-                        f"consider this item.\n{topic_url}")
+            social.desk(f"ICC Desk: urgent limit reached ({config.URGENT_PER_DAY} a day)",
+                        f"The next scheduled run will consider this item instead.\n\nLink: {topic_url}")
             log("urgent limit for today reached")
             return 0
     posts = google.recent_posts()
@@ -312,8 +314,9 @@ def run():
             made = None
         if not made:
             if urgent:
-                social.desk(f"⚠️ Could not write a story from this link (sources or checks failed). "
-                            f"See the Actions log.\n{topic_url}")
+                social.desk("ICC Desk: could not write the urgent story",
+                            f"The robot could not write a story from this link (sources unreadable or checks failed). "
+                            f"See the Actions log, or write it by hand.\n\nLink: {topic_url}")
             continue
         story, sources = made
         title = story["titles"][story.get("best_title_index", 0)].strip()
@@ -386,11 +389,10 @@ def run():
                 body += "\n" + "\n".join(social.share(story, title, entry["url"]))
             except Exception as e:
                 log(f"social sharing failed: {e}")
-        if not draft_mode:
-            tag = "🔴 Urgent" if urgent else "✅ Published"
-            social.desk(f"{tag}: <a href=\"{entry['url']}\">{title}</a>\nReviewer: {member['name']} "
-                        f"(please check within 30 minutes)\n<a href=\"{request_link(entry['url'])}\">Request indexing</a>")
-        report.issue(f"[{member['name']}] " + ("Published: " if not draft_mode else "Test draft: ") + title, body,
+        report.issue(("🔴 URGENT " if urgent and not draft_mode else "") + f"[{member['name']}] " +
+                     ("Published: " if not draft_mode else "Test draft: ") + title,
+                     (f"**Urgent story from the official-source watcher. {member['name']}, please review within 30 "
+                      f"minutes and request indexing.**\n\n" if urgent and not draft_mode else "") + body,
                      ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
         published += 1

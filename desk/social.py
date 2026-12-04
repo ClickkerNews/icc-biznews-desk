@@ -61,17 +61,12 @@ def telegram(text, title, url):
         return False
 
 
-def desk(html_text):
-    """Message to the editors' Telegram group (ICC Desk). Never raises."""
-    token, chat = os.getenv("TELEGRAM_BOT_TOKEN", "").strip(), os.getenv("TELEGRAM_DESK_CHAT", "").strip()
-    if not token or not chat:
-        log("desk alert not sent (TELEGRAM_DESK_CHAT variable not set)")
-        return False
+def desk(subject, body):
+    """Alert to the shared desk inbox (email). Never raises."""
     try:
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage", timeout=30, json={
-            "chat_id": chat, "text": html_text[:4000], "parse_mode": "HTML",
-            "link_preview_options": {"is_disabled": True}})
-        return bool(r.ok and r.json().get("ok"))
+        from . import report
+        report.email(subject, body)
+        return True
     except Exception as e:
         log(f"desk alert failed: {e}")
         return False
