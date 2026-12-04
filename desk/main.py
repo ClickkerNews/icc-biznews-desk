@@ -8,7 +8,7 @@ import traceback
 from . import config, gates, glossary, google, images, report, team
 from .builder import build_html, glossary_map, related
 from .research import gather_sources
-from .topics import find_topics
+from .topics import find_topics, topic_from_url
 from .util import log, load_json, save_json, now_ist, slugify
 from .writer import write_story, revise
 
@@ -35,7 +35,7 @@ def fix_labels(labels, section):
     return [main_label or "banking"] + out[:4]
 
 
-SLOTS = [(6, 55), (10, 55), (14, 55), (18, 55), (22, 55)]
+SLOTS = [(7, 0), (9, 0), (11, 0), (13, 0), (15, 0), (17, 0), (19, 0), (21, 0), (23, 0)]  # 9 stories a day
 
 
 def stories_needed(stories_hist):
@@ -189,22 +189,48 @@ def today(entries, key=None):
     return [e for e in entries if e.get("time", "").startswith(d) and (key is None or key(e))]
 
 
+def request_link(url):
+    """Search Console page for this URL, where an editor can press 'Request indexing'."""
+    import urllib.parse
+    return ("https://search.google.com/search-console/inspect?" +
+            urllib.parse.urlencode({"resource_id": config.SC_PROPERTY, "id": url}))
+
+
 def index_status(history):
-    lines = []
-    for h in history[-8:]:
-        if h.get("status") == "live" and h.get("url") and h.get("index") != "Submitted and indexed":
-            h["index"] = google.inspect(h["url"])
-            lines.append(f"- {h['title']}: {h['index']}")
+    """Stories published 6 hours to 3 days ago that Google has not indexed yet (max 10 checks a run)."""
+    from datetime import datetime, timedelta
+    lines, checked = [], 0
+    now = now_ist()
+    for h in reversed(history[-60:]):
+        if checked >= 10:
+            break
+        if h.get("status") != "live" or not h.get("url") or h.get("index") == "Submitted and indexed":
+            continue
+        try:
+            t = datetime.fromisoformat(h.get("time"))
+        except Exception:
+            continue
+        if not (timedelta(hours=6) <= now - t <= timedelta(days=3)):
+            continue
+        h["index"] = google.inspect(h["url"])
+        checked += 1
+        if h["index"] != "Submitted and indexed":
+            lines.append(f"- {h['title']}: {h['index']} - [Request indexing]({request_link(h['url'])})")
     return lines
 
 
 def make_story(topic, posts):
     """Write, check and automatically fix one story. Returns (story, sources, image, problems) or None."""
     sources = gather_sources(topic)
+    asked = topic.get("trigger") in ("watch", "telegram", "cover")
     if not sources or (len(sources) < 2 and not any(s["official"] for s in sources)
-                       and len(topic.get("outlets", [])) < 3):
+                       and len(topic.get("outlets", [])) < 3 and not asked):
         log("not enough readable sources, next topic")
         return None
+    if topic.get("crowded"):
+        topic = {**topic, "headline": topic["headline"] + " (many outlets have already reported this: write an "
+                 "explainer that adds what it means for readers, the background and the key numbers, not a plain "
+                 "news recap)"}
     story = write_story(topic, sources)
     recent = [p["title"] for p in posts[:80]]
     for rnd in range(3):
@@ -235,24 +261,44 @@ def run():
         if now_ist() < datetime.fromisoformat(config.START):
             log(f"scheduled start is {config.START}: nothing to do yet.")
             return 0
+    from . import social
     draft_mode = config.MODE != "publish"
     history = load_json(config.STATE_FILE, [])
     stories_hist = [h for h in history if h.get("kind", "story") == "story"]
+    trigger = os.getenv("DESK_TRIGGER", "manual")
+    topic_url = os.getenv("DESK_TOPIC_URL", "").strip()
+    urgent = bool(topic_url)
+    if urgent:
+        done_before = [h for h in stories_hist if h.get("status") == "live" and
+                       (topic_url == h.get("source_url") or topic_url in (h.get("source_urls") or []))]
+        if done_before:
+            social.desk(f"Already covered: <a href=\"{done_before[-1].get('url')}\">{done_before[-1].get('title')}</a>")
+            log("this link was already covered")
+            return 0
+        if trigger == "watch" and len(today(stories_hist, lambda e: e.get("trigger") == "watch")) >= config.URGENT_PER_DAY:
+            social.desk(f"Urgent limit ({config.URGENT_PER_DAY} a day) reached: the next scheduled run will "
+                        f"consider this item.\n{topic_url}")
+            log("urgent limit for today reached")
+            return 0
     posts = google.recent_posts()
     terms = glossary_map(google.live_pages())
     covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]
                                               if h.get("status") == "live"]  # test drafts don't block a topic
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
-    topics = find_topics(covered, google, recent_sections)
-    index_lines = index_status(history)
-    if not draft_mode:
+    if urgent:
+        topics = [topic_from_url(topic_url, os.getenv("DESK_TOPIC_TITLE", "").strip(), trigger)]
+        index_lines = []
+    else:
+        topics = find_topics(covered, google, recent_sections)
+        index_lines = index_status(history)
+    if not draft_mode and not urgent:
         for step in (repair_cleanup_damage, tidy_published, move_credits, drop_synopsis_label):
             try:
                 step(history)
             except Exception as e:  # housekeeping must never stop the day's story
                 log(f"{step.__name__} skipped: {e}")
         save_json(config.STATE_FILE, history)
-    target = stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN
+    target = 1 if urgent else (stories_needed(stories_hist) if not draft_mode else config.STORIES_PER_RUN)
     log(f"stories to publish this run: {target}")
     published = 0
     blogger_full = False
@@ -265,6 +311,9 @@ def run():
             log(f"story failed: {e}")
             made = None
         if not made:
+            if urgent:
+                social.desk(f"⚠️ Could not write a story from this link (sources or checks failed). "
+                            f"See the Actions log.\n{topic_url}")
             continue
         story, sources = made
         title = story["titles"][story.get("best_title_index", 0)].strip()
@@ -276,7 +325,9 @@ def run():
         image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title,
                                   summary=story.get("synopsis", ""))
         tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
-        if not draft_mode and topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2:
+        big = topic.get("level") == 1
+        if not draft_mode and ((topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2)
+                               or (big and len(tops_today) < 3)):
             labels.append("Top Story")
         member = team.reviewer_for(topic["section"], labels)
         html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}",
@@ -299,7 +350,9 @@ def run():
                  "image_by": image and not image.get("fallback") and image.get("by"),
                  "image_site": image and image.get("site"), "image_credit_url": image and image.get("credit_url"),
                  "image_site_url": image and image.get("site_url"), "description": story.get("description"),
-                 "reviewer": member["name"]}
+                 "reviewer": member["name"], "trigger": trigger if urgent else "slot",
+                 "level": topic.get("level"), "source_url": topic.get("source_url"),
+                 "source_urls": [x.get("url") for x in sources][:6]}
         if image and image.get("library"):
             entry["image_library"] = image["library"]
             if not draft_mode:
@@ -311,6 +364,8 @@ def run():
 
         gl = None
         try:
+            if urgent:
+                raise RuntimeError("skipped for an urgent story (fast mode)")
             new_today = len(today(history, lambda e: e.get("kind") == "glossary" and e.get("action") == "new"))
             gl = glossary.run(story, post, sources, history, new_today, draft=draft_mode)
             if gl:
@@ -322,13 +377,19 @@ def run():
         warn = gates.forecast_flags(story, sources)
         if warn:
             body = "### Please check\n" + "\n".join(f"- {w}" for w in warn) + "\n\n" + body
-        body = f"**Reviewer:** {member['name']}, {member['title']}\n\n" + body
+        body = (f"**Reviewer:** {member['name']}, {member['title']}  \n"
+                f"**[Request indexing in Search Console]({request_link(entry['url'])})** "
+                f"(open, then press 'Request indexing'; about 10 a day)\n\n" + body)
         if not draft_mode:
             try:
                 from . import social
                 body += "\n" + "\n".join(social.share(story, title, entry["url"]))
             except Exception as e:
                 log(f"social sharing failed: {e}")
+        if not draft_mode:
+            tag = "🔴 Urgent" if urgent else "✅ Published"
+            social.desk(f"{tag}: <a href=\"{entry['url']}\">{title}</a>\nReviewer: {member['name']} "
+                        f"(please check within 30 minutes)\n<a href=\"{request_link(entry['url'])}\">Request indexing</a>")
         report.issue(f"[{member['name']}] " + ("Published: " if not draft_mode else "Test draft: ") + title, body,
                      ["desk-report", "published" if not draft_mode else "test"])
         index_lines = []
@@ -340,7 +401,7 @@ def run():
                      "Blogger refused to save new posts (\"Resource has been exhausted\"). This is Blogger's daily "
                      "cap on creating and changing posts and pages, not a fault in the robot. It resets by itself; "
                      "the next run will try again. Nothing needs doing.", ["desk-report"])
-    else:
+    elif not urgent:
         team.ensure(history, refresh=(now_ist().weekday() == 0 and now_ist().hour < 9 and not draft_mode))
     if published and not draft_mode:
         google.submit_sitemap()
@@ -352,9 +413,9 @@ def run():
                      "No topic produced a story that passed the checks after automatic fixing. "
                      "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
     now = now_ist()
-    if (now.hour >= 22 or now.hour < 4) and not draft_mode:  # the 22:55 run, even when GitHub starts it late
+    if (now.hour >= 22 or now.hour < 4) and not draft_mode and not urgent:  # the 22:55 run, even when GitHub starts it late
         report.daily_summary(history)
-    if now.weekday() == 0 and now.hour < 9 and not draft_mode:
+    if now.weekday() == 0 and now.hour < 9 and not draft_mode and not urgent:
         report.weekly_search_report(google)
     save_json(config.STATE_FILE, history)
     return 0

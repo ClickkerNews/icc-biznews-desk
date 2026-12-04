@@ -16,7 +16,8 @@ from . import config
 from .util import log, load_json, save_json, now_ist, tokens
 
 BACKUP_FILE = os.path.join(os.path.dirname(__file__), "image_library.json")
-USED_FILE = "state/library_used.json"
+USED_FILE = os.getenv("LIBRARY_USED_FILE") or "state/library_used.json"
+ALL_USED_FILES = ["state/library_used.json", "state/library_used_archive.json"]  # robot stories + archive rewrites
 CREDIT = "AI illustration · ICC BizNews"
 
 # Extra search words for the first set, whose file names are general (banking-01 ...).
@@ -83,7 +84,10 @@ def _words(name):
 
 # ---------- what was used when ----------
 def _uses():
-    return load_json(USED_FILE, {"uses": []}).get("uses", [])
+    out = []
+    for f in ALL_USED_FILES:
+        out += load_json(f, {"uses": []}).get("uses", [])
+    return out
 
 
 def recently_used(days=None):

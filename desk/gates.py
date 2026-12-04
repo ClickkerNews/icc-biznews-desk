@@ -59,6 +59,18 @@ SRC_FUTURE = re.compile(r"\b(expected to|likely to|is set to|are set to|will ann
                         r"forecast|economists expect|analysts expect|could|may)\b", re.I)
 
 
+PREVIEW = re.compile(r"\b(expected|likely|may|might|could|ahead of|preview|what to expect|tomorrow|to decide|"
+                     r"set to|poised|will announce|will decide|awaits?)\b", re.I)
+OUTCOME = re.compile(r"\b(hikes|raises|raised|cuts|lowers|lowered|keeps|kept|holds|held|retains|retained|"
+                     r"announces|announced|approves|approved|bans|banned|imposes|imposed|cancels|cancelled|"
+                     r"slashes|slashed|penalises|penalised|fines|fined)\b", re.I)
+
+
+def is_preview(title):
+    """A story about something still to come (a preview), as opposed to the outcome."""
+    return bool(PREVIEW.search(title or "")) and not OUTCOME.search(title or "")
+
+
 def forecast_flags(story, sources):
     """Warn (never block) when the headline states a move as done while the sources only expect it."""
     title = story["titles"][story.get("best_title_index", 0)]
@@ -129,6 +141,8 @@ def check(story, sources, recent_titles, image_ok):
     # 3. duplicate of our own recent posts
     tt = set(tokens(title))
     for rt in recent_titles:
+        if is_preview(rt) != is_preview(title):
+            continue  # a preview never blocks the outcome (and the other way round)
         rr = set(tokens(rt))
         j = jaccard(tt, rr)
         special = (tt & rr) - COMMON  # shared words that name the actual subject (e.g. "ai", "capital")

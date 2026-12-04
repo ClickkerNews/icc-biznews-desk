@@ -55,10 +55,19 @@ def recent_posts(n=150):
 
 
 def live_pages():
-    r = requests.get(f"{BLOG}/pages", headers=_h(), timeout=30,
-                     params={"status": "live", "fetchBodies": "false", "fields": "items(title,url)"})
-    r.raise_for_status()
-    return r.json().get("items", [])
+    items, token = [], None
+    for _ in range(40):
+        params = {"status": "live", "fetchBodies": "false", "maxResults": 100, "fields": "items(title,url),nextPageToken"}
+        if token:
+            params["pageToken"] = token
+        r = requests.get(f"{BLOG}/pages", headers=_h(), timeout=30, params=params)
+        r.raise_for_status()
+        j = r.json()
+        items += j.get("items", [])
+        token = j.get("nextPageToken")
+        if not token:
+            break
+    return items
 
 
 def publish_post(title, slug_words, html, labels, draft):
@@ -110,10 +119,21 @@ def inspect(url):
 
 # ---------- pages (glossary explainers) ----------
 def live_pages_full():
-    r = requests.get(f"{BLOG}/pages", headers=_h(), timeout=60,
-                     params={"status": "live", "fetchBodies": "true", "fields": "items(id,title,url,content,updated)"})
-    r.raise_for_status()
-    return r.json().get("items", [])
+    """Every live page, following Blogger's page-by-page listing (the site has hundreds of glossary pages)."""
+    items, token = [], None
+    for _ in range(40):
+        params = {"status": "live", "fetchBodies": "true", "maxResults": 100,
+                  "fields": "items(id,title,url,content,updated),nextPageToken"}
+        if token:
+            params["pageToken"] = token
+        r = requests.get(f"{BLOG}/pages", headers=_h(), timeout=60, params=params)
+        r.raise_for_status()
+        j = r.json()
+        items += j.get("items", [])
+        token = j.get("nextPageToken")
+        if not token:
+            break
+    return items
 
 
 def get_page(page_id):

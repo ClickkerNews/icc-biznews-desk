@@ -20,6 +20,9 @@ PAUSED = os.getenv("DESK_PAUSED", "false").strip().lower() == "true"
 GEMINI_MODELS = [m for m in os.getenv(
     "GEMINI_MODELS", "").split(",") if m.strip()]  # empty = pick the newest free flash model automatically
 
+# Urgent stories started by the official-source watcher, per day (they count within the daily total).
+URGENT_PER_DAY = int(os.getenv("URGENT_PER_DAY") or "4")
+
 # ---------- cover images ----------
 # The AI image library is the unpublished Blogger post "AI image library - do not publish" (this id).
 LIBRARY_POST_ID = os.getenv("LIBRARY_POST_ID", "2218800863100612555").strip()
@@ -77,6 +80,9 @@ BFSI_TERMS = {
     "yield": 1, "q2": 1, "q3": 1, "q4": 1, "q1": 1, "profit": 1, "nii": 3, "nim": 3, "gst": 1,
     "microfinance": 3, "gold loan": 3, "home loan": 2, "hdfc": 1, "sbi": 2, "icici": 1, "axis": 1,
     "kotak": 1, "lic": 2, "pension": 2, "pfrda": 3, "ibc": 3, "nclt": 2, "rbi governor": 3,
+    "monetary policy": 3, "reserve bank": 3, "mpc": 3, "penalty": 2, "kyc": 2, "nbfcs": 3,
+    "co-operative bank": 2, "cooperative bank": 2, "small finance bank": 3, "payments bank": 3,
+    "payment bank": 3, "directions": 1, "circular": 1, "licence": 1, "license": 1, "crr": 3,
 }
 NEGATIVE_TERMS = ["cricket", "bollywood", "movie", "film", "celebrity", "horoscope", "football",
                   "election rally", "murder", "crime", "weather",

@@ -289,7 +289,7 @@ def comparison_table(story, sources):
             f'<tbody>{rows}</tbody></table></div>')
 
 
-def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=""):
+def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html="", footer_html=None):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
     credit_line = ""
@@ -382,12 +382,17 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     if rest:
         links = " &middot; ".join(f'<a href="{p["url"]}">{H.escape(p["title"])}</a>' for p in rest)
         parts.append(f'<p style="margin:1.6em 0 1em;line-height:1.7"><strong>Read also:</strong> {links}</p>')
-    src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
-                    f'{H.escape(s["outlet"])}</a>' for s in sources)
-    parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. Written by the ICC BizNews Desk '
-                 f'on {date_str}{" &middot; " + reviewer_html if reviewer_html else ""}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
-                 f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
-                 f'information only and is not investment advice.</em></p>')
+    if footer_html is not None:
+        parts.append(f'<p style="{S_SMALL}"><em>{footer_html} Read our <a href="/p/editorial-policy.html">editorial '
+                     f'policy</a> or <a href="/p/corrections-policy.html">report a correction</a>. This article is '
+                     f'for information only and is not investment advice.</em></p>')
+    else:
+        src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
+                        f'{H.escape(s["outlet"])}</a>' for s in sources)
+        parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. Written by the ICC BizNews Desk '
+                     f'on {date_str}{" &middot; " + reviewer_html if reviewer_html else ""}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
+                     f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
+                     f'information only and is not investment advice.</em></p>')
     if credit_line:
         parts.append(credit_line)
     return style_html("\n".join(parts))

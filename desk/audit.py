@@ -32,7 +32,7 @@ INSPECTED = f"{DIR}/inspected.json"
 DONE = f"{DIR}/done.json"
 STATUS = f"{DIR}/status.json"
 INSPECT_PER_DAY = 1900
-LIMITS = {"remove": 1000, "merge": 100, "fix": 60, "rewrite": 15}
+LIMITS = {"remove": 1000, "merge": 100, "fix": 60, "rewrite": int(os.getenv("REWRITES_PER_NIGHT") or "23")}
 OWN_IMAGE_HOSTS = ("blogger.googleusercontent.com", "bp.blogspot.com", "blogspot.com", "iccbiznews.com",
                    "cdn.jsdelivr.net/gh/clickkernews", "googleusercontent.com")
 KNOWN_BACKLINKS = {  # from Search Console > Links (14 Nov 2026)
@@ -282,6 +282,79 @@ TITLE: {title}
 """
 
 
+REWRITE2 = """Rewrite this old ICC BizNews article as an evergreen explainer for Indian BFSI readers.
+Use ONLY facts in the OLD ARTICLE. Never invent numbers, names or dates. Where facts are time-bound, say
+"as of {date}" (the date exactly like that, in words). Original wording only, plain English, no hype.
+Keep the same subject as the title; do not turn it into a different story.
+Return ONLY JSON:
+{{"synopsis": "2 sentences with the key number",
+  "lead": "first paragraph",
+  "sections": [{{"heading": "searchable question or clear topic", "paragraphs": [""], "bullets": [""]}}],
+  "what_it_means": "paragraph: what it means for borrowers, investors, lenders or policyholders",
+  "faq": [{{"q": "", "a": ""}}, {{"q": "", "a": ""}}, {{"q": "", "a": ""}}],
+  "key_points": ["", "", ""], "image_caption": "one line about the subject, no numbers",
+  "image_alt": "", "description": "120-150 characters"}}
+Use 3-5 sections and 400-700 words in total.
+
+OLD ARTICLE (published {date})
+TITLE: {title}
+{text}
+"""
+
+
+def _assign_reviewers(rows, n):
+    """Spread tonight's rewrites over the whole team: section editor first, then whoever has the fewest."""
+    from . import team
+    quota = -(-n // len(team.TEAM))  # ceiling
+    load, out = {m["slug"]: 0 for m in team.TEAM}, {}
+    for r in rows:
+        sec = section_of((r.get("title") or "") + " " + (r.get("labels") or ""))
+        m = team.reviewer_for(sec)
+        if load[m["slug"]] >= quota:
+            m = min(team.TEAM, key=lambda x: load[x["slug"]])
+        load[m["slug"]] += 1
+        out[r["post_id"]] = m
+    return out
+
+
+def _rewrite_new_layout(r, post, member, posts, terms):
+    """Rewrite one old post in the same layout as new robot stories, with a library cover."""
+    from . import gates, library, team
+    from .builder import build_html, related
+    from .main import fix_labels
+    old_text = _text(post["content"])[:9000]
+    pub = datetime.fromisoformat(r["published"][:10])
+    pub_words = pub.strftime("%d %B %Y").lstrip("0")
+    story = writer.ask_json(REWRITE2.format(date=pub_words, title=post["title"], text=old_text), budget=180)
+    story["titles"], story["best_title_index"] = [post["title"]], 0
+    src = [{"outlet": "original article", "title": post["title"], "url": r["url"], "text": old_text,
+            "official": False}]
+    problems = [p for p in gates.check(story, src, [], image_ok=True)
+                if p.startswith(("numbers not found", "story too short", "fewer than 3"))]
+    if problems:
+        story = writer.revise(story, problems, src)
+        story["titles"], story["best_title_index"] = [post["title"]], 0
+        problems = [p for p in gates.check(story, src, [], image_ok=True)
+                    if p.startswith(("numbers not found", "story too short", "fewer than 3"))]
+        if problems:
+            raise RuntimeError("; ".join(problems))
+    old = list(post.get("labels", []) or [])
+    have = [l for l in old if l in config.SECTION_LABELS]
+    sec = have[0] if have else section_of(post.get("title", "") + " " + " ".join(old))
+    labels = fix_labels([l for l in old if l != "Top Story"], sec)
+    if "Top Story" in old:
+        labels.append("Top Story")
+    img = library.image_for(post["title"], story.get("synopsis", ""), sec, avoid=library.ever_used())
+    footer = (f"Originally published {pub_words}; updated {now_ist():%d %B %Y} by the ICC BizNews Desk "
+              f"&middot; {team.byline(member)}.")
+    html = build_html(story, [], img, terms, related(post["title"], labels, posts, k=4),
+                      f"{now_ist():%d %B %Y}", footer_html=footer)
+    google.update_post(r["post_id"], content=html, labels=labels)
+    if img:
+        library.remember(img["library"], r["post_id"], date=r["published"][:10])
+    return story
+
+
 def _house_layout(body, synopsis, faq, footer):
     """Same look as new stories: synopsis box, spaced paragraphs, FAQ cards."""
     from .builder import S_SYN, S_FAQ, S_SMALL, clean, style_html
@@ -363,7 +436,20 @@ def cleanup():
             log(f"label tidy failed for {pid}: {e}")
     if tidied:
         log_lines.append(f"- labels tidied on {tidied} earlier rewritten post(s)")
+    from . import team
+    from .builder import glossary_map
+    todo_rw = [r for r in rows if (r.get("action") or "").strip().lower() == "rewrite" and r["post_id"] not in done]
+    reviewers = _assign_reviewers(todo_rw[:LIMITS["rewrite"] + 10], LIMITS["rewrite"])
+    by_reviewer = {}
+    try:
+        recent, terms = google.recent_posts(), glossary_map(google.live_pages())
+    except Exception as e:
+        log(f"related posts / glossary list unavailable: {e}")
+        recent, terms = [], {}
+    blogger_full = False
     for r in rows:
+        if blogger_full:
+            break
         act = (r.get("action") or "").strip().lower()
         if act not in LIMITS or r["post_id"] in done or used[act] >= LIMITS[act]:
             continue
@@ -389,33 +475,13 @@ def cleanup():
                 log_lines.append(f"- fixed: [{r['title']}]({r['url']}) ({n} image(s) replaced)")
             elif act == "rewrite":
                 post = google.get_post(r["post_id"])
-                pub_words = datetime.fromisoformat(r["published"][:10]).strftime("%d %B %Y").lstrip("0")
-                first_img = re.search(r"<img[^>]+>", post.get("content", ""))
-                out = writer.ask_json(REWRITE.format(date=pub_words, title=post["title"],
-                                                     text=_text(post["content"])[:9000]), budget=180)
-                body = out.get("html", "")
-                if len(_text(body).split()) < 300:
-                    raise RuntimeError("rewrite too short")
-                if first_img:  # keep the article's picture at the top
-                    body = (f'<div class="separator" style="clear:both;text-align:center;margin:0 0 1.2em">'
-                            f'{first_img.group(0)}</div>') + body
-                body = _house_layout(body, out.get("synopsis"), out.get("faq"),
-                                     f'Originally published {r["published"]}; updated {now_ist():%d %B %Y} '
-                                     f'by the ICC BizNews Desk.')
-                html, _ = fix_images({"content": body, "title": post["title"], "id": post["id"],
-                                      "labels": post.get("labels")})
-                from .main import fix_labels
-                old = list(post.get("labels", []) or [])
-                have = [l for l in old if l in config.SECTION_LABELS]
-                sec = have[0] if have else section_of(post.get("title", "") + " " + " ".join(old))
-                labels = fix_labels([l for l in old if l != "Top Story"], sec)  # one homepage section only
-                if "Top Story" in old:
-                    labels.append("Top Story")
-                google.update_post(r["post_id"], content=html, labels=labels)
-                if len((out.get("description") or "").strip()) >= 60:
+                member = reviewers.get(r["post_id"]) or team.reviewer_for(section_of(post.get("title", "")))
+                story = _rewrite_new_layout(r, post, member, recent, terms)
+                if len((story.get("description") or "").strip()) >= 60:
                     new_desc.append(({"post_id": r["post_id"], "title": post["title"], "url": r["url"]},
-                                     out["description"]))
-                log_lines.append(f"- rewritten: [{r['title']}]({r['url']})")
+                                     story["description"]))
+                log_lines.append(f"- rewritten: [{r['title']}]({r['url']}) (reviewer: {member['name']})")
+                by_reviewer.setdefault(member["name"], []).append((post["title"], r["url"]))
                 time.sleep(25)  # stay inside the free AI writer's per-minute limit
             done[r["post_id"]] = {"action": act, "time": now_ist().isoformat()}
             if act == "rewrite":
@@ -423,6 +489,9 @@ def cleanup():
             used[act] += 1
         except Exception as e:
             log(f"{act} failed for {r['url']}: {e}")
+            if "429" in str(e):
+                log("Blogger's daily limit reached: stopping for tonight")
+                blogger_full = True
         if sum(used.values()) % 25 == 0:
             save_json(DONE, done)
     save_json(DONE, done)
@@ -448,6 +517,15 @@ def cleanup():
     lines += ["", *log_lines[:40]]
     report.issue(f"Archive cleanup {now_ist():%d %b}: {sum(used.values())} posts processed", "\n".join(lines),
                  ["audit", "cleanup"])
+    if by_reviewer:
+        from . import social
+        import html as H
+        msg = [f"🌙 <b>{sum(len(v) for v in by_reviewer.values())} archive stories rewritten tonight</b>. "
+               f"Please check yours (headline, key number, picture). {left.get('rewrite', 0)} still to go."]
+        for name, items in by_reviewer.items():
+            msg.append(f"\n<b>{H.escape(name)}</b>")
+            msg += [f'• <a href="{u}">{H.escape(t)}</a>' for t, u in items]
+        social.desk("\n".join(msg))
 
 
 def main():
