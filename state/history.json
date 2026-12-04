@@ -3540,7 +3540,7 @@
     "image_credit_url": "https://unsplash.com/@rupixen?utm_source=icc_biznews&utm_medium=referral",
     "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
     "description": "RBI data shows India’s foreign exchange reserves grew by US$ 46.7 bn in April‑September 2026, driven by a US$ 92.2 bn capital account surge.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3583,7 +3583,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "Santosh Kumar Shukla joins SEBI as Director on Dec 1, 2026, bringing over 30 years of banking, insolvency and capital markets experience.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "photo_fixed": "2026-12-02T23:18:54.822771+05:30",
@@ -3624,7 +3624,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI says independent directors can sit on both AMC and sponsor group boards if the fifty‑per‑cent independence norm and other regulations are met.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "independent-director",
@@ -3665,7 +3665,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "nbfc-deposits",
@@ -3757,7 +3757,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "SEBI on December 2 2026 warned Indian investors about unregulated foreign securities, citing recent losses and urging stronger security measures.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "image_library": "investor-alert",
     "cover_swapped": "2026-12-03T18:35:52.765171+05:30",
     "tidy": 1,
@@ -3876,7 +3876,7 @@
     "description": "RBI's amendment guidelines require SFBs to have Rs 1,000 crore net worth and Rs 50,000 crore assets for universal bank conversion.",
     "reviewer": "Manoj Kumar",
     "image_library": "small-finance-bank",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3915,7 +3915,7 @@
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
     "image_library": "legal-04",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4106,7 +4106,9 @@
       "https://www.livemint.com/market/stock-market-news/rbis-50-bps-rate-hike-impact-will-fintech-lenders-face-higher-funding-costs-what-it-means-for-loan-platforms-brokers-11796373225842.html",
       "https://www.thehindubusinessline.com/markets/banks-lift-markets-after-rbis-surprise-50-bps-rate-hike/article71776317.ece"
     ],
-    "image_library": "repo-rate"
+    "image_library": "repo-rate",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -4118,8 +4120,7 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5308687340665858578",
     "labels": [
       "Indian stock market",
-      "IT Stocks",
-      "Top Story"
+      "IT Stocks"
     ],
     "section": "Indian stock market",
     "score": 69.42,
@@ -4150,7 +4151,9 @@
       "https://www.livemint.com/market/stock-market-news/rbi-repo-rate-hike-tcs-wipro-hcl-tech-to-wipro-it-stocks-rise-up-to-4-which-one-to-buy-target-prices-stoploss-11796366666225.html",
       "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-steel-tvs-motor-share-price-04-december-2026/liveblog/136437667.cms"
     ],
-    "image_library": "rate-hike"
+    "image_library": "rate-hike",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -4329,5 +4332,88 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64117"
     ]
+  },
+  {
+    "kind": "story",
+    "topic": "Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate",
+    "title": "Penal interest on CRR/SLR shortfall rises to 9.25% and 11.25% after Bank Rate hike",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-bank-rate-penal-interest-crs.html",
+    "post_id": "4049537341308708378",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4049537341308708378",
+    "labels": [
+      "RBI",
+      "CRR",
+      "SLR"
+    ],
+    "section": "RBI",
+    "score": 37.11,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:rbi monetary policy"
+    ],
+    "time": "2026-12-04T19:22:27.480798+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhKNADhQdGGVNKwWH3rzUWKOwYfye5H8Yzs9wgE0zn9qd07Zxo0G6lsknWJyWOF9vet-m7NhhBVUPHVGz2cwYsqAMHJc1CYZZqTyAVXNeYP6QvAdFnJeF6nhAgu8gn7tHTSGxVPzv3g41LkG9GlNQNXgll_0gxxqAUQCCgsqofm1MIkolNTHVCej8MEZiA/s1200/rbi-rates-05.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI lifts Bank Rate to 6.25%, raising penal interest on CRR and SLR shortfalls to 9.25% and 11.25% respectively.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13777&Mode=0"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-05"
+  },
+  {
+    "kind": "story",
+    "topic": "India bonds steady, shrug off outsized RBI rate hike",
+    "title": "India bonds steady post-RBI hike, 2036 yield at 7.3105%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-bonds-rbi-hike-yield.html",
+    "post_id": "1378885562946803790",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1378885562946803790",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 21.63,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:rbi monetary policy"
+    ],
+    "time": "2026-12-04T19:25:09.345574+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeq4phHMPlffkd4UTzJaW5ThBV_4PmsvWX2_M74gdftt1U62zCX58dDogC-9WXhgLz18xiSW9-0w2HBKE5umUB4hKQwV7ZlthmC-Gb2WurlrhLWSEcTvzC_wNJ_BJWY7uROOk7vZGLikJQOo8l8R2l5Xw0FJ8KCkFYjlzKuZ7IfA5weEFaEBTIXy1r1DA/s1200/rbi-rates-06.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Indian government bonds remained largely unchanged following the Reserve Bank of India's decision to raise its key repo rate by 50 basis points to 6%.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/bonds/india-bonds-steady-shrug-off-outsized-rbi-rate-hike/articleshow/136454823.cms",
+      "https://economictimes.indiatimes.com/markets/bonds/rbis-first-outsized-rate-hike-in-4-years-drags-indian-bonds-lower/articleshow/136442114.cms",
+      "https://www.thehindubusinessline.com/markets/indian-bonds-seen-little-changed-as-market-divided-over-quantum-of-rbi-rate-hike/article71775718.ece"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-06"
   }
 ]
