@@ -3840,7 +3840,7 @@
     "image_site_url": "",
     "description": "Gold lenders request a six‑month RBI reprieve as gold prices slump 18%, risking pledged jewellery auctions.",
     "image_library": "gold-loan",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -3875,6 +3875,53 @@
     "image_site_url": "",
     "description": "RBI's amendment guidelines require SFBs to have Rs 1,000 crore net worth and Rs 50,000 crore assets for universal bank conversion.",
     "reviewer": "Manoj Kumar",
-    "image_library": "small-finance-bank"
+    "image_library": "small-finance-bank",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Additional measures to strengthen Business Continuity Plan (BCP) and Disaster Recovery (DR) of Market Infrastructure Institutions (MIIs)",
+    "title": "SEBI mandates four‑hour DR drill for market infrastructure by March 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-bcp-dr-market-infrastructure.html",
+    "post_id": "2650033585990542470",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2650033585990542470",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Market Infrastructure",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 8.62,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-04T06:50:03.329303+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhg8siXwgIYsuw0GnczpUGsKPZfy07A6VB_0UqKhksKPFc1uAsdS7myXXNdG1_jHSihAzhkhs6DN7_ZZjzOf8NmzVcDfzuTF9r3WxhdcHK0upRfTfFIPHhBAp0YVBaE_ns9UuqLhlpXIV1545XRcWYm26pY4KnnPGM86GAljFk81GgfRCyWxIDVo5VFsmE/s1200/legal-04.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
+    "reviewer": "Rakesh Yelve",
+    "image_library": "legal-04"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-04T06:50:14.004435+05:30",
+    "action": "new",
+    "title": "Business Continuity Plan (BCP)",
+    "url": "https://www.iccbiznews.com/p/business-continuity-plan-bcp.html",
+    "category": "Fintech & Cyber"
   }
 ]
