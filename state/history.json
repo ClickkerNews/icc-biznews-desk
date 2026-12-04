@@ -3665,7 +3665,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "RBI proposes up to 4% interest for NBFC depositors who pull out funds between three and six months, easing the current zero‑interest rule.",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "nbfc-deposits",
@@ -3714,7 +3714,7 @@
     "image_credit_url": "",
     "image_site_url": "",
     "description": "HSBC India enables Apple Pay for Visa and Mastercard credit cards, serving 1.03 million holders. This launch makes it the second Indian bank to join the service.",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1,
     "image_library": "digital-payments",
@@ -4109,7 +4109,8 @@
     ],
     "image_library": "repo-rate",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4154,7 +4155,8 @@
     ],
     "image_library": "rate-hike",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4504,6 +4506,8 @@
       "https://www.livemint.com/money/personal-finance/rbi-repo-rate-hike-will-your-home-loan-emi-increase-check-lowest-expected-rates-of-top-10-lenders-11796389434086.html"
     ],
     "event": null,
-    "image_library": "car-loan"
+    "image_library": "car-loan",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
