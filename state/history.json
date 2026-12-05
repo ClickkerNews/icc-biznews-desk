@@ -4011,7 +4011,7 @@
     "image_library": "loans-01",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4110,7 +4110,7 @@
     "image_library": "repo-rate",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4156,7 +4156,7 @@
     "image_library": "rate-hike",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4792,6 +4792,45 @@
     "source_url": null,
     "source_urls": [
       "https://economictimes.indiatimes.com/markets/stocks/news/sebis-new-cas-rules-kick-in-december-7-heres-what-fampo-traders-should-know/slideshow/136471127.cms"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "El Niño, global inflation risks may push RBI to deliver two more rate hikes: Bank of Baroda Research",
+    "title": "RBI may hike rates twice more to 6.5% on El NiÃ±o, inflation risks: BoB",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rate-hikes-el-nino-inflation.html",
+    "post_id": "3285818644654581822",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3285818644654581822",
+    "labels": [
+      "Indian economy",
+      "Inflation"
+    ],
+    "section": "Indian economy",
+    "score": 10.71,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:Mathrubhumi English"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-05T17:23:06.690398+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@32480d6bf987915b143b03445bc98fd136142043/2026/12/rbi-rate-hikes-el-nino-inflation-051723.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": "AnshumanF",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:MonetaryMuseumRBIPlaque.JPG",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:MonetaryMuseumRBIPlaque.JPG",
+    "description": "Bank of Baroda Research expects the RBI to deliver two more rate hikes, raising the terminal repo rate to 6.25-6.5% due to El NiÃ±o and inflation.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/el-nino-global-inflation-risks-may-push-rbi-to-deliver-two-more-rate-hikes-bank-of-baroda-research/article71780401.ece"
     ],
     "event": null
   }
