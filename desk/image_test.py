@@ -20,8 +20,7 @@ from . import config, writer
 from .util import log, load_json, now_ist
 
 OUT = "review/image-test"
-MODELS = [("FLUX.1 schnell", "@cf/black-forest-labs/flux-1-schnell", "json"),
-          ("FLUX.2 klein 4B", "@cf/black-forest-labs/flux-2-klein-4b", "form")]
+MODELS = [("FLUX.2 klein 4B", "@cf/black-forest-labs/flux-2-klein-4b", "form")]
 
 # One look per story, rotating, so the covers do not all look alike.
 LOOKS = [
@@ -40,38 +39,36 @@ The picture is made by an image AI (FLUX). Write it like a photo editor briefing
 Story headline: "{title}"
 Story summary: "{desc}"
 Look for this picture: {look}
+Recent covers already used (do NOT repeat their main object or setting): {recent}
 
 How to write it:
-1. Pick ONE strong, literal visual idea that a reader understands in a second. Choose a REAL setting that
-   fits the story: a bank branch counter or shutter, a market or kirana shop, a factory floor, a port with
-   containers, farmland, a courtroom corridor, a trading floor, a home table, a city street, an office.
-2. Describe only what IS in the picture: the main subject first, then the setting, then camera and light
-   (follow the Look above). 45-75 words, one paragraph, plain words.
-3. Objects must be plain and unbranded: "an unbranded phone", "a plain white envelope", "plain coins".
-   Never mention banknotes, cards, logos, seals, emblems, flags, posters, screens with words, crypto coins.
-4. Text in the picture is optional. If it helps, allow AT MOST one short sign or nameplate, written exactly in
-   double quotes, using only an institution named in the headline (e.g. a brass nameplate that reads "SEBI").
-   No other words or numbers anywhere.
-5. People: only hands, or small figures seen from behind or far away. No faces.
-6. Stay strictly within the story's facts; do not suggest anything the headline does not say.
+1. Choose the SETTING from what the story is about (pick the closest, or something equally concrete):
+   - curbs, penalty or trouble at a bank: the bank branch seen from the street, a queue outside, a closed shutter
+   - deposits, savings, loans for people: a family at a home table, a bank branch counter, a shop owner
+   - rates, policy, liquidity, bonds, debt, FPI: a city financial district, a trading floor, a skyline at work
+   - markets, shares, IPOs: a trading floor, a street outside a stock exchange-like building, a busy office
+   - court cases, prosecution, regulator orders: a courtroom corridor, a court building with steps, case files
+   - deals, licences, mergers, company news: a modern company office, a boardroom, a handshake in an office
+   - payments, fintech, UPI: a busy market stall, a kirana shop, a commuter on a street
+   - farm, rural, MSME: farmland, a small workshop, a village market
+   - trade, exports, imports, oil: a container port, a cargo ship, a factory floor
+2. One clear main subject, then setting, then camera and light (follow the Look). 45-75 words, plain words.
+3. Describe only what IS in the picture. Objects plain and unbranded. Never mention banknotes, cards, logos,
+   seals, emblems, crests, flags, posters, screens with words, crypto coins.
+4. Envelopes and desk nameplates are overused: use them only if nothing else fits.
+5. Text is optional: at most one short sign, written exactly in double quotes, using only an institution named
+   in the headline (e.g. a building sign that reads "SEBI"). No other words or numbers anywhere.
+6. People: welcome as small figures, from behind or far away, or hands. No faces in close-up.
+7. Stay within the story's facts.
 
-Examples of good prompts:
-- Court action: "Editorial photograph, close-up of a wooden judge's gavel resting on a thick stack of legal
-  case files tied with red string on a dark desk, a brass nameplate in the background reads "SEBI", soft
-  window light from the left, shallow depth of field, 35mm lens, realistic."
-- Bank curbs: "Editorial photograph of the closed steel shutter of a small Indian co-operative bank branch on
-  a quiet street at dusk, a plain white paper notice taped to the shutter, an empty plastic chair outside,
-  warm street light, 35mm lens, realistic."
-- Trade data: "Wide aerial photograph of a busy Indian container port at sunrise, stacks of colourful shipping
-  containers and cranes, calm sea, crisp light, realistic."
-
-Return ONLY JSON: {{"prompt": "...", "text": "<the quoted words, or empty>", "idea": "<one short line>"}}"""
+Return ONLY JSON: {{"prompt": "...", "text": "<the quoted words, or empty>", "idea": "<one short line>",
+"object": "<main object or setting in 2-4 words>"}}"""
 
 BANNED = re.compile(r"banknote|currency note|rupee note|\bnotes?\b|₹|\bcards?\b|logo|emblem|seal|flag|poster|"
                     r"bitcoin|crypto|smartphone screen|screen (show|display)|newspaper|headline", re.I)
 
-CHECK = """Read this image carefully. List EVERY word, letter group or number visible anywhere in it, exactly as
-written (even if misspelt or partly hidden). Also say whether you see any logo, brand mark, emblem, crest or
+CHECK = """Read this image carefully. List EVERY word, letter group or number visible anywhere in it, in ANY
+language or script (English, Hindi/Devanagari, others), exactly as written, even if misspelt. Also say whether you see any logo, brand mark, emblem, crest or
 coat of arms, and whether any human face is clearly visible.
 Return ONLY JSON: {"words": ["..."], "logo": true/false, "face": true/false}"""
 
@@ -84,12 +81,13 @@ def _stories(n=5):
     return rows[:n]
 
 
-def _brief(title, desc, look):
+def _brief(title, desc, look, recent):
     b = {}
     for attempt in range(3):
         extra = "" if not attempt else ("\nYour last prompt mentioned something banned (notes, cards, logos, seals, "
                                         "screens with words, crypto). Write it again without it.")
-        b = writer.ask_json(PROMPT.format(title=title, desc=desc, look=look) + extra, budget=40)
+        b = writer.ask_json(PROMPT.format(title=title, desc=desc, look=look, recent=", ".join(recent) or "none")
+                            + extra, budget=40)
         if b.get("prompt") and not BANNED.search(b["prompt"]):
             return b
         log(f"brief rejected: {b.get('prompt', '')[:120]}")
@@ -149,7 +147,11 @@ def _verdict(check, allowed):
         return "not checked", "#888"
     words = [w for w in check.get("words", []) if str(w).strip()]
     ok_words = {w.lower() for w in re.findall(r"[A-Za-z0-9]+", allowed or "")}
-    bad = [w for w in words if any(t.lower() not in ok_words for t in re.findall(r"[A-Za-z0-9]+", str(w)))]
+    def fine(t):
+        t = t.lower()
+        return t in ok_words or any(len(t) >= 2 and o.startswith(t) for o in ok_words)  # "SEB" behind a gavel
+    bad = [w for w in words if not re.findall(r"[A-Za-z0-9]+", str(w))
+           or any(not fine(t) for t in re.findall(r"[A-Za-z0-9]+", str(w)))]
     probs = []
     if bad:
         probs.append("unexpected text: " + ", ".join(map(str, bad[:6])))
@@ -165,16 +167,23 @@ def main():
     for f in os.listdir(OUT):
         if f.endswith(".jpg"):
             os.remove(os.path.join(OUT, f))
-    sections, tally = [], {m[0]: 0 for m in MODELS}
+    sections, tally, recent = [], {m[0]: 0 for m in MODELS}, []
     for n, s in enumerate(_stories(), 1):
         title, desc = s.get("title", ""), s.get("description", "")
         look = LOOKS[(n - 1) % len(LOOKS)]
-        b = _brief(title, desc, look)
+        b = _brief(title, desc, look, recent)
+        recent.append(b.get("object", ""))
         figs = []
         for label, model_id, kind in MODELS:
-            name = f"{n:02d}-{'a' if kind == 'json' else 'b'}.jpg"
+            name = f"{n:02d}.jpg"
             try:
-                img, size = _generate(model_id, kind, b.get("prompt", title))
+                try:
+                    img, size = _generate(model_id, kind, b.get("prompt", title))
+                except RuntimeError as e:
+                    if "flagged" not in str(e):
+                        raise
+                    log("Cloudflare flagged the prompt; trying a plainer one")
+                    img, size = _generate(model_id, kind, re.sub(r'"[^"]*"', "", b.get("prompt", title)))
                 img.save(os.path.join(OUT, name), quality=88)
                 verdict, colour = _verdict(_read_text(img), b.get("text", ""))
                 tally[label] += verdict == "PASS"
@@ -190,11 +199,11 @@ def main():
                         f'<p>{H.escape(b.get("prompt", ""))}</p></details></section>')
     score = " · ".join(f"{k}: {v}/5 passed the text check" for k, v in tally.items())
     page = ("<!DOCTYPE html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
-            "<title>Image test 2</title><style>body{font-family:system-ui,sans-serif;max-width:1150px;margin:auto;"
-            "padding:16px;background:#f4f4f2}h2{font-size:17px}.pair{display:grid;grid-template-columns:1fr 1fr;"
+            "<title>Image test 3</title><style>body{font-family:system-ui,sans-serif;max-width:1150px;margin:auto;"
+            "padding:16px;background:#f4f4f2}h2{font-size:17px}.pair{display:grid;grid-template-columns:1fr;max-width:760px;"
             "gap:10px}img{width:100%;border-radius:6px}figure{margin:0}figcaption{font-size:13px}.idea{font-size:13px;"
             "color:#444}.err{color:#b00}section{background:#fff;padding:14px;border-radius:8px;margin:0 0 16px}</style>"
-            f"<h1>Cover image test 2, {now_ist():%d %b %Y %H:%M} IST</h1><p>{H.escape(score)}</p>" + "".join(sections))
+            f"<h1>Cover image test 3, {now_ist():%d %b %Y %H:%M} IST</h1><p>{H.escape(score)}</p>" + "".join(sections))
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     log(score)
