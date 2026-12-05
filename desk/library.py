@@ -31,6 +31,32 @@ HINTS = {
 }
 
 _lib = None
+CATALOG_FILE = os.path.join(os.path.dirname(__file__), "image_catalog.json")
+_cat = None
+
+
+def catalog():
+    global _cat
+    if _cat is None:
+        _cat = load_json(CATALOG_FILE, {}).get("images", {})
+    return _cat
+
+
+def describe(name):
+    """What the image shows, for choosing: its printed label and scene."""
+    c = catalog().get(name)
+    if c is None:
+        base = re.sub(r"-\d+$", "", name)
+        if base in HINTS:  # a general image we have not described: its label is unknown
+            return f"{base} image (printed text unknown)"
+        return f"label '{base.replace('-', ' ').upper()}'"
+    label = f"label '{c['label']}'" if c.get("label") else "no printed text"
+    return f"{label}; {c.get('shows', '')}".strip("; ")
+
+
+def _known_free(name):
+    """A fallback must be an image we have checked: no printed text and no direction."""
+    return bool(catalog().get(name, {}).get("neutral"))
 
 
 def _clean_url(src):
@@ -109,7 +135,7 @@ def remember(name, post_id=None, date=None):
 
 # ---------- choosing ----------
 PICK_PROMPT = """You choose the cover image for a story on ICC BizNews, an Indian banking and finance news site.
-Each image is a desk still-life with one printed label; its name says what the label and scene show.
+Each image is an AI still-life; most carry one printed label. The list says what is printed on it and what it shows.
 
 Story headline: "{title}"
 Story summary: "{summary}"
@@ -122,13 +148,15 @@ Pick the 3 best images for this story, best first.
   gold-loan; an insurance claims story -> claim images).
 - Never pick an image that contradicts the story: no "markets-up"/"sensex-up" for a fall, no "rate-hike"
   for a cut or a pause, no "rupee-gains" when the rupee falls, no "loan-approved" for a rejection.
-- If nothing fits closely, pick a general image of the right sector (banking, insurance, markets ...).
+- NEVER pick an image whose printed label names a different subject from the story (e.g. "IPO PROSPECTUS" for
+  a court case, "FRAUD ALERT" for a product launch). An image with no printed text is better than a wrong label.
+- If nothing fits closely, pick an image with "no printed text" whose scene suits the story's sector.
 Return ONLY JSON: {{"picks": ["name", "name", "name"]}}"""
 
 
 def _ai_picks(title, summary, lib):
     from . import writer
-    names = "\n".join(f"{n}: {_words(n)}" for n in sorted(lib))
+    names = "\n".join(f"{n}: {describe(n)}" for n in sorted(lib))
     out = writer.ask_json(PICK_PROMPT.format(title=title, summary=(summary or "")[:400], names=names), budget=60)
     return [p.strip().lower() for p in out.get("picks", []) if isinstance(p, str) and p.strip().lower() in lib]
 
@@ -141,10 +169,12 @@ def _word_picks(title, summary, lib):
     for n in lib:
         base = re.sub(r"-\d+$", "", n)
         core = set(tokens(base.replace("-", " "))) - {"and", "vs", "2"}
-        if base in HINTS:
-            s = len(tw & set(tokens(HINTS[base])))
+        if n in catalog() and not catalog()[n].get("label"):
+            s = len(tw & set(tokens(catalog()[n].get("shows", ""))))
             if s:
                 general.append((s, n))
+        elif base in HINTS and n not in catalog():
+            continue  # printed text unknown: never chosen by word matching
         elif core and core <= tw:
             full.append((len(core), n))
     full.sort(key=lambda x: -x[0])
@@ -158,7 +188,7 @@ def pick(title, summary="", avoid=(), section=""):
     lib = load()
     if not lib:
         return None
-    blocked = recently_used() | set(avoid)
+    blocked = recently_used() | set(avoid) | {n for n, c in catalog().items() if c.get("avoid")}
     picks = []
     try:
         picks = _ai_picks(title, summary, lib)
@@ -169,12 +199,14 @@ def pick(title, summary="", avoid=(), section=""):
     for p in picks:
         if p not in blocked:
             return {"name": p, "url": lib[p]}
-    # everything that fits was used recently: take the least recently used general image of the sector
+    # nothing that fits is free: take the least recently used checked image with no printed text and no
+    # direction, from the story's sector if possible (never a random labelled image)
     base = {"insurance": "insurance", "IRDAI": "insurance", "fintech": "fintech", "Indian stock market": "markets",
-            "mutual funds": "markets", "Indian economy": "economy", "RBI": "rbi-rates", "NBFC": "loans"}.get(
-        section, "banking")
-    general = [n for n in lib if re.sub(r"-\d+$", "", n) == base and n not in set(avoid)]
-    pool = general or [n for n in lib if n not in set(avoid)]
+            "mutual funds": "markets", "Indian economy": "economy", "RBI": "rbi-rates", "NBFC": "banking",
+            "Regulatory Compliance": "legal"}.get(section, "banking")
+    free = [n for n in lib if _known_free(n) and n not in set(avoid)]
+    general = [n for n in free if re.sub(r"-\d+$", "", n) == base]
+    pool = general or free
     if not pool:
         return None
     last = {}
