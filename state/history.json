@@ -4512,7 +4512,7 @@
     "image_library": "car-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4524,8 +4524,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1310618441984503246",
     "labels": [
       "NBFC",
-      "PhonePe",
       "Flipkart",
+      "PhonePe",
       "Top Story"
     ],
     "section": "NBFC",
@@ -4555,7 +4555,9 @@
       "https://www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html"
     ],
     "event": null,
-    "image_library": "licence"
+    "image_library": "licence",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
@@ -4569,5 +4571,55 @@
     "title": "Health Insurance Waiting Period",
     "url": "https://www.iccbiznews.com/p/health-insurance-waiting-period.html",
     "category": "Insurance"
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI initiates prosecution against Avadhut Sathe Trading Academy",
+    "title": "SEBI prosecutes Avadhut Sathe Trading Academy over ₹100 crore deposit order",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-avadhut-sathe-academy-prosecution.html",
+    "post_id": "3421756541379106915",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3421756541379106915",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 10.34,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:Moneylife",
+      "GN:The 420.in"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-05T09:22:47.704020+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjppyvFUfLrq6n8jJDdT0eK3TwZBhsdmxL0AFh9bPEopOtc7xTb-2ELk1TveO99P1myRip3KM9VW34dA-pNPVRrT4PuYIUu7n-XznwtHJG1UP-RsWoZXtnMyWZ0G2NDx28AqQYW2hvaq-xwgdSmQxBpfRXFugyr6HzrzjemqTH2Mk8vYyDEQOtQ5HhLKME/s1200/markets-05.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SEBI has launched criminal prosecution against Avadhut Sathe Trading Academy for not depositing the mandated ₹100 crore, risking jail and fine.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sebi-initiates-prosecution-against-avadhut-sathe-trading-academy/article71777184.ece"
+    ],
+    "event": null,
+    "image_library": "markets-05"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-05T09:23:23.979214+05:30",
+    "action": "new",
+    "title": "Special Court (SEBI)",
+    "url": "https://www.iccbiznews.com/p/special-court-sebi-criminal-prosecution.html",
+    "category": "Regulators"
   }
 ]
