@@ -4011,7 +4011,7 @@
     "image_library": "loans-01",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4110,7 +4110,7 @@
     "image_library": "repo-rate",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4512,7 +4512,7 @@
     "image_library": "car-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4612,7 +4612,9 @@
       "https://www.thehindubusinessline.com/markets/sebi-initiates-prosecution-against-avadhut-sathe-trading-academy/article71777184.ece"
     ],
     "event": null,
-    "image_library": "markets-05"
+    "image_library": "markets-05",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -4621,5 +4623,47 @@
     "title": "Special Court (SEBI)",
     "url": "https://www.iccbiznews.com/p/special-court-sebi-criminal-prosecution.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+    "title": "RBI removes 15% FPI limit on corporate debt in 2026 Directions",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-fpi-corporate-debt-single-access.html",
+    "post_id": "2430453124304897158",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2430453124304897158",
+    "labels": [
+      "RBI",
+      "FPI",
+      "Debt Markets"
+    ],
+    "section": "RBI",
+    "score": 14.27,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:rbi monetary policy"
+    ],
+    "time": "2026-12-05T11:22:40.979008+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIcw193eImI3RCXaemOQZSuOOrikRkYJ7cjSWjYTZtHHKmkIiQgdiNvNk_YexD72rFZWEfwW49k8kUG1rmcppzblPvTvLYZ_ESyCl74GUD_SjhwOHu38an3Vs1KyYkd7FKnLt64fi_RTok_Kjn9mheDN4m3mYb8mUvs0Tk1OAqUrQWlxskYaKsGINjrXY/s1200/rbi-rates-07.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI removes the 15% FPI investment limit and introduces a Single Access Route for corporate debt, allowing NRIs to invest without FPI registration.",
+    "reviewer": "Manoj Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13778&Mode=0"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-07"
   }
 ]
