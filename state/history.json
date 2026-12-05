@@ -4110,7 +4110,7 @@
     "image_library": "repo-rate",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4156,7 +4156,7 @@
     "image_library": "rate-hike",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4378,7 +4378,7 @@
     "image_library": "rbi-rates-05",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4558,7 +4558,7 @@
     "image_library": "licence",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -4616,7 +4616,7 @@
     "image_library": "markets-05",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -4668,7 +4668,8 @@
     "event": null,
     "image_library": "rbi-rates-07",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4805,7 +4806,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3285818644654581822",
     "labels": [
       "Indian economy",
-      "Inflation"
+      "inflation",
+      "Niño"
     ],
     "section": "Indian economy",
     "score": 10.71,
@@ -4832,6 +4834,8 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/money-and-banking/el-nino-global-inflation-risks-may-push-rbi-to-deliver-two-more-rate-hikes-bank-of-baroda-research/article71780401.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
