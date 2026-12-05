@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4750,6 +4750,8 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0"
     ],
     "event": null,
-    "image_library": "banking-06"
+    "image_library": "banking-06",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
