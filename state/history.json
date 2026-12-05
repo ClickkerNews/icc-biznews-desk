@@ -3915,7 +3915,7 @@
     "description": "SEBI orders market infrastructure institutions to conduct four‑hour disaster‑recovery drills on non‑working days, with compliance due by March 2027.",
     "reviewer": "Rakesh Yelve",
     "image_library": "legal-04",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -4110,7 +4110,7 @@
     "image_library": "repo-rate",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4557,7 +4557,8 @@
     "event": null,
     "image_library": "licence",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -4707,6 +4708,48 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64126"
     ],
     "event": null,
-    "image_library": "deposit-insurance"
+    "image_library": "deposit-insurance",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Standing Liquidity Facility for Primary Dealers",
+    "title": "Standing Liquidity Facility for Primary Dealers now at 6.00% repo rate",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/standing-liquidity-facility-primary.html",
+    "post_id": "5082355493139755977",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5082355493139755977",
+    "labels": [
+      "RBI",
+      "primary dealers"
+    ],
+    "section": "RBI",
+    "score": 11.51,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:repo rate increase"
+    ],
+    "time": "2026-12-05T15:15:16.007628+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhd-Zwbb8BHUL6Vm43Kmhf-e8sHweh2Jl54toKTrplwB6pO4ZF67ZEijAgMOS9XtMmGOvCqpubZxegVpatMZhAInAeGtFYrcsY33tdAp7GtmwYSwA0r9bOPGr4nuUqZ3S6pgQFMOIpjPbXAM7CnRTuzhyphenhyphen2fE_WmmqkV8OGTJp7oD-8K77wxKbafixJiKI8/s1200/banking-06.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI raises the repo rate for the Standing Liquidity Facility to 6.00% for primary dealers on Dec 4, 2026.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0"
+    ],
+    "event": null,
+    "image_library": "banking-06"
   }
 ]
