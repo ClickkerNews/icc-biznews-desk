@@ -4378,7 +4378,7 @@
     "image_library": "rbi-rates-05",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4558,7 +4558,7 @@
     "image_library": "licence",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -4616,7 +4616,7 @@
     "image_library": "markets-05",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -4669,7 +4669,7 @@
     "image_library": "rbi-rates-07",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4712,7 +4712,8 @@
     "event": null,
     "image_library": "deposit-insurance",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4754,7 +4755,8 @@
     "event": null,
     "image_library": "banking-06",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4837,5 +4839,43 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment",
+    "title": "RBI exempts MSMEs from FERR on forex derivatives",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-ferr-amendment-msme-forex.html",
+    "post_id": "5829641453072684274",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5829641453072684274",
+    "labels": [
+      "RBI",
+      "MSME"
+    ],
+    "section": "RBI",
+    "score": 7.93,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-05T21:27:02.465463+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@033ed7c41eaeebd9026f3c9b79d361f1bc0a75b1/2026/12/rbi-ferr-amendment-msme-forex-052127.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI amends FERR rules to exempt Micro and Small Enterprises from maintaining Foreign Exchange Risk Reserve on INR derivative contracts.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773&Mode=0"
+    ],
+    "event": null,
+    "image_library": "education-loan"
   }
 ]
