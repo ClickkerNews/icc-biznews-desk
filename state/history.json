@@ -4423,7 +4423,7 @@
     "image_library": "rbi-rates-06",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4558,7 +4558,7 @@
     "image_library": "licence",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -4838,7 +4838,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4923,6 +4924,8 @@
       "https://www.thehindubusinessline.com/money-and-banking/irdai-slaps-3-cr-penalty-on-cholamandalam-ms-general-insurance/article71778065.ece"
     ],
     "event": null,
-    "image_library": "insurance-04"
+    "image_library": "insurance-04",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
