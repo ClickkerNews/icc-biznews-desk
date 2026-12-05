@@ -4156,7 +4156,7 @@
     "image_library": "rate-hike",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4423,7 +4423,7 @@
     "image_library": "rbi-rates-06",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4669,7 +4669,7 @@
     "image_library": "rbi-rates-07",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4876,6 +4876,53 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773&Mode=0"
     ],
     "event": null,
-    "image_library": "education-loan"
+    "image_library": "education-loan",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI slaps ₹3-cr penalty on Cholamandalam MS General Insurance",
+    "title": "IRDAI imposes Rs 3 crore penalty on Cholamandalam MS General Insurance",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/irdai-penalty-cholamandalam-ms-general.html",
+    "post_id": "3659313216109559652",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3659313216109559652",
+    "labels": [
+      "insurance",
+      "Cholamandalam MS General Insurance",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 87.06,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Cafemutual",
+      "GN:TaxGuru",
+      "GN:The Hindu",
+      "GN:scanx.trade"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance regulatory and development authority"
+    ],
+    "time": "2026-12-05T23:23:12.479758+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@062c4ab913fcf41acc7e10260be1d428dc24d653/2026/12/irdai-penalty-cholamandalam-ms-general-insurance-052323.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "IRDAI has levied a Rs 3 crore fine on Cholamandalam MS General Insurance over breaches of commission, outsourcing, and governance rules.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/irdai-slaps-3-cr-penalty-on-cholamandalam-ms-general-insurance/article71778065.ece"
+    ],
+    "event": null,
+    "image_library": "insurance-04"
   }
 ]
