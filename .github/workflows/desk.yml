@@ -76,6 +76,9 @@ jobs:
           DESK_TOPIC_TITLE: ${{ inputs.topic_title }}
           DESC_ARCHIVE_PER_RUN: ${{ vars.DESC_ARCHIVE_PER_RUN }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          AI_COVERS_PER_DAY: ${{ vars.AI_COVERS_PER_DAY }}
           LIBRARY_SKIP: ${{ vars.LIBRARY_SKIP }}
           LIBRARY_REPEAT_DAYS: ${{ vars.LIBRARY_REPEAT_DAYS }}
           STOCK_PHOTOS: ${{ vars.STOCK_PHOTOS }}
@@ -90,7 +93,7 @@ jobs:
         run: |
           git config user.name "icc-desk-robot"
           git config user.email "actions@users.noreply.github.com"
-          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json state/cover_used.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "desk history $(date -u +%F-%H%M)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
