@@ -4011,7 +4011,7 @@
     "image_library": "loans-01",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4377,7 +4377,8 @@
     "event": null,
     "image_library": "rbi-rates-05",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4421,7 +4422,8 @@
     "event": null,
     "image_library": "rbi-rates-06",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4464,7 +4466,8 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64118"
     ],
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4508,6 +4511,63 @@
     "event": null,
     "image_library": "car-loan",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Flipkart moves to transfer NBFC licence to PhonePe; duo seek RBI nod",
+    "title": "Flipkart to transfer NBFC licence to PhonePe; RBI nod sought",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/flipkart-phonepe-nbfc-licence-rbi.html",
+    "post_id": "1310618441984503246",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1310618441984503246",
+    "labels": [
+      "NBFC",
+      "PhonePe",
+      "Flipkart",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 18.2,
+    "outlets": [
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:LinkedIn",
+      "Livemint Companies"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-05T07:22:32.882361+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjsBWP7kVng_yt1cCNpSUwSSkmLTohyphenhyphenRnNSWX2RTnsJnK5iVccZluh1rJYMs4-2mPFwYex_QhweE-lLH560NixhZ-h0th3SfTNudLZkta1nEFQDO_tds9bAs6UQdmBct9mEyT8hTVsA5w3-tGafaUt_AClHBnPkYlNFeF49-eNhn4O9SibfMxzpdJP4Qa8/s1200/licence.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Flipkart and PhonePe have jointly applied to the RBI to transfer the NBFC licence, aiding PhonePe's $12-15 billion IPO plans.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/companies/news/flipkart-moves-to-hand-nbfc-licence-to-phonepe-duo-seek-rbi-nod-11796387071640.html"
+    ],
+    "event": null,
+    "image_library": "licence"
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Health Insurance Waiting Period",
+    "time": "2026-12-05T07:23:41.494507+05:30"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-05T07:23:44.977798+05:30",
+    "action": "new",
+    "title": "Health Insurance Waiting Period",
+    "url": "https://www.iccbiznews.com/p/health-insurance-waiting-period.html",
+    "category": "Insurance"
   }
 ]
