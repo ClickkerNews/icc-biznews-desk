@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4615,7 +4615,8 @@
     "event": null,
     "image_library": "markets-05",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -4753,5 +4754,45 @@
     "image_library": "banking-06",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi's new CAS rules kick in December 7: Here's what F&amp;O traders should know",
+    "title": "Sebi New CAS Rules Effective 7 December: Key F&O Shifts",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "8343033459490683011",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8343033459490683011",
+    "labels": [
+      "Indian stock market",
+      "F&O"
+    ],
+    "section": "Indian stock market",
+    "score": 7.85,
+    "outlets": [
+      "Economic Times Markets",
+      "GN:Kotak Neo",
+      "GN:Moneycontrol.com",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-05T17:01:02.355309+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@793f8ce3456dd5f4039b3b8b1e6c6c85ab3776a2/2026/12/sebi-cas-rules-fno-settlement-december-051701.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": "Jimmy vikas",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg",
+    "description": "Sebi's revised Closing Auction Session norms take effect from 7 December, bringing VWAP settlement and shorter 10-minute auction windows.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/stocks/news/sebis-new-cas-rules-kick-in-december-7-heres-what-fampo-traders-should-know/slideshow/136471127.cms"
+    ],
+    "event": null
   }
 ]
