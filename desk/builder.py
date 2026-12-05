@@ -300,8 +300,8 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
             f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px"><img src="{image["hosted_url"]}" '
             f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
             f'style="max-width:100%;height:auto"></div>')
-        cap = clean(story.get("image_caption") or "")
-        if image.get("library"):
+        cap = clean(image.get("caption") or story.get("image_caption") or "")
+        if image.get("library") or image.get("ai"):
             parts.append(f'<p style="{S_CAP}">{cap + " " if cap else ""}<em>(AI illustration)</em></p>')
             credit_line = f'<p style="{S_CREDIT}">{LIBRARY_CREDIT}</p>'
         else:

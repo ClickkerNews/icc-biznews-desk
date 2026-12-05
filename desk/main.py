@@ -392,8 +392,16 @@ def run():
         slug = slugify(slug_words, 6) or slugify(title, 6)
         now = now_ist()
         queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(topic["section"], "Mumbai skyline")]
-        image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title,
-                                  summary=story.get("synopsis", ""))
+        image = None
+        try:
+            from . import cover
+            image = cover.make_cover(title, story.get("synopsis", ""), topic["section"], sources,
+                                     f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}")
+        except Exception as e:
+            log(f"cover step failed: {e}")
+        if not image:
+            image = images.make_image(queries, f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", topic["section"], title,
+                                      summary=story.get("synopsis", ""))
         tops_today = today(stories_hist, lambda e: "Top Story" in e.get("labels", []))
         big = topic.get("level") == 1
         if not draft_mode and ((topic["score"] >= config.TOP_STORY_MIN_SCORE and len(tops_today) < 2)

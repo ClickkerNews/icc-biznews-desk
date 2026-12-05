@@ -1,0 +1,478 @@
+"""Story covers, in this order (first that works):
+
+  1. PIB photo: the photo from the PIB release the story is based on (or a PIB release on the same event from
+     the last 2 days). Credit "Press Information Bureau (PIB)".
+  2. Wikimedia Commons photo of the story's main institution (RBI, SEBI, a bank ...): freely licensed real
+     photographs of buildings and places only, found through the institution's Wikipedia page. Not the same
+     institution's photo twice within a week. Credit: photographer / Wikimedia Commons (licence), adapted.
+  3. A new AI scene made for this story with FLUX.2 klein on Cloudflare Workers AI (free daily allowance,
+     Apache-2.0 model). No text in the scene; Gemini reads the image and rejects it if it sees any words,
+     logos or close-up faces. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
+  4. The AI image library (catalogue-aware pick).
+
+Every cover then gets the key-words label (2-4 words from the headline, e.g. "RBI CURBS · NAGAR SAHAKARI
+BANK") drawn by the robot in house fonts, so spelling is always right. The labelled image is hosted in the
+public media repository like other covers.
+"""
+import base64
+import io
+import json
+import os
+import re
+from datetime import timedelta
+
+import requests
+from PIL import Image, ImageDraw
+
+from . import config
+from .util import log, load_json, save_json, now_ist, tokens
+
+LEDGER = "state/cover_used.json"
+W, H = 1200, 630
+NAVY, GOLD, WHITE = (11, 31, 58), (201, 165, 92), (255, 255, 255)
+AI_PER_DAY = int(os.getenv("AI_COVERS_PER_DAY") or "20")
+UA = {"User-Agent": "ICCBizNewsDesk/1.0 (https://www.iccbiznews.com; manzinetworks@gmail.com)"}
+
+# Main institutions -> Wikipedia article. Order matters: the first match in the headline wins.
+INSTITUTIONS = [
+    (r"\bsebi\b", "Securities and Exchange Board of India", "SEBI"),
+    (r"\birdai\b", "Insurance Regulatory and Development Authority", "IRDAI"),
+    (r"\bnpci\b", "National Payments Corporation of India", "NPCI"),
+    (r"\bnabard\b", "National Bank for Agriculture and Rural Development", "NABARD"),
+    (r"\bsbi\b|state bank of india", "State Bank of India", "SBI"),
+    (r"\bhdfc bank\b", "HDFC Bank", "HDFC Bank"),
+    (r"\bicici bank\b", "ICICI Bank", "ICICI Bank"),
+    (r"\baxis bank\b", "Axis Bank", "Axis Bank"),
+    (r"\bkotak\b", "Kotak Mahindra Bank", "Kotak Mahindra Bank"),
+    (r"\bpunjab national bank\b|\bpnb\b", "Punjab National Bank", "Punjab National Bank"),
+    (r"\bbank of baroda\b", "Bank of Baroda", "Bank of Baroda"),
+    (r"\bcanara bank\b", "Canara Bank", "Canara Bank"),
+    (r"\bunion bank\b", "Union Bank of India", "Union Bank of India"),
+    (r"(?<!reserve )(?<!state )(?<!union )(?<!central )\bbank of india\b", "Bank of India", "Bank of India"),
+    (r"(?-i:\bIndian Bank\b)", "Indian Bank", "Indian Bank"),
+    (r"\bindusind\b", "IndusInd Bank", "IndusInd Bank"),
+    (r"\byes bank\b", "Yes Bank", "Yes Bank"),
+    (r"\bidbi\b", "IDBI Bank", "IDBI Bank"),
+    (r"\bfederal bank\b", "Federal Bank", "Federal Bank"),
+    (r"\blic\b|life insurance corporation", "Life Insurance Corporation", "LIC"),
+    (r"\bbse\b|bombay stock exchange", "Bombay Stock Exchange", "BSE"),
+    (r"\bnse\b|national stock exchange", "National Stock Exchange of India", "NSE"),
+    (r"\brbi\b|reserve bank", "Reserve Bank of India", "RBI"),
+]
+OK_LICENCES = ("cc0", "public domain", "pd-", "cc by 4.0", "cc by 3.0", "cc by 2.5", "cc by 2.0",
+               "cc by-sa 4.0", "cc by-sa 3.0", "cc by-sa 2.5", "cc by-sa 2.0")
+NOT_A_PHOTO = re.compile(r"logo|seal|emblem|signature|map|chart|graph|flag|icon|crest|coat[_ ]of|wordmark|symbol|"
+                         r"stamp|banknote|\bnote\b|coin|cheque|card|portrait|headshot|\.svg|\.png|\.gif|\.tif", re.I)
+SAFE_WORDS = {"exit", "open", "closed", "push", "pull", "entry"}
+
+
+# ---------- ledger ----------
+def _ledger():
+    return load_json(LEDGER, {"uses": []})
+
+
+def _used_since(days, kind=None, inst=None):
+    since = (now_ist() - timedelta(days=days)).isoformat()
+    return [u for u in _ledger()["uses"] if u.get("time", "") >= since and (kind is None or u.get("kind") == kind)
+            and (inst is None or u.get("inst") == inst)]
+
+
+def remember(kind, key, inst="", post_id=""):
+    d = _ledger()
+    d["uses"] = [u for u in d["uses"] if u.get("time", "") >= (now_ist() - timedelta(days=60)).isoformat()]
+    d["uses"].append({"kind": kind, "key": key, "inst": inst, "post": str(post_id or ""),
+                      "time": now_ist().isoformat()})
+    save_json(LEDGER, d)
+
+
+# ---------- helpers ----------
+def _fit(img):
+    """Fill 1200x630, keeping the upper-middle part (faces and building tops)."""
+    img = img.convert("RGB")
+    s = max(W / img.width, H / img.height)
+    img = img.resize((round(img.width * s), round(img.height * s)), Image.LANCZOS)
+    x0 = (img.width - W) // 2
+    y0 = int((img.height - H) * 0.35)
+    return img.crop((x0, y0, x0 + W, y0 + H))
+
+
+def _jpeg(img, limit=200_000):
+    out, q = io.BytesIO(), 88
+    while True:
+        out.seek(0)
+        out.truncate()
+        img.convert("RGB").save(out, "JPEG", quality=q, optimize=True, progressive=True)
+        if out.tell() <= limit or q <= 62:
+            return out.getvalue()
+        q -= 6
+
+
+def _get_image(url, min_w=800):
+    r = requests.get(url, headers=UA, timeout=40)
+    r.raise_for_status()
+    img = Image.open(io.BytesIO(r.content))
+    if img.width < min_w:
+        raise ValueError(f"too small ({img.width}px)")
+    return img
+
+
+def vision(img, question):
+    """Gemini (free tier) looks at an image. Returns a dict, {} when unavailable."""
+    key = os.getenv("GEMINI_API_KEY", "").strip()
+    if not key:
+        return {}
+    buf = io.BytesIO()
+    img.convert("RGB").resize((768, round(768 * img.height / img.width))).save(buf, "JPEG", quality=85)
+    body = {"contents": [{"parts": [{"text": question},
+                                    {"inline_data": {"mime_type": "image/jpeg",
+                                                     "data": base64.b64encode(buf.getvalue()).decode()}}]}],
+            "generationConfig": {"responseMimeType": "application/json"}}
+    for model in ["gemini-flash-latest", "gemini-2.5-flash", "gemini-flash-lite-latest"]:
+        try:
+            r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                              params={"key": key}, json=body, timeout=60)
+            if r.status_code == 200:
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        except Exception:
+            continue
+    return {}
+
+
+# ---------- the key-words label ----------
+def _font(size):
+    for f in ("Inter.ttf", "PlayfairDisplay.ttf"):
+        p = os.path.join(os.getenv("FONT_DIR", "fonts"), f)
+        if os.path.exists(p):
+            try:
+                from PIL import ImageFont
+                ft = ImageFont.truetype(p, size)
+                try:
+                    ft.set_variation_by_name("Bold")
+                except Exception:
+                    pass
+                return ft
+            except Exception:
+                pass
+    from PIL import ImageFont
+    try:
+        return ImageFont.truetype("DejaVuSans-Bold.ttf", size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def clean_label(label, title):
+    """Keep only words that are in the headline (so nothing is misspelt or invented). 'CR' allowed for crore."""
+    tw = {t.lower() for t in re.findall(r"[\w₹.,%]+", title or "")}
+    tw |= {w.strip(".,").lower() for w in tw}
+    parts = []
+    for part in re.split(r"\s*[·|•]\s*", label or ""):
+        words = [w for w in part.split() if w.strip(".,").lower() in tw
+                 or (w.lower() in ("cr", "cr.") and re.search(r"crore", title or "", re.I))]
+        if words:
+            parts.append(" ".join(words))
+    out = " · ".join(parts).upper()
+    return out if 2 <= len(out) <= 48 else ""
+
+
+def add_label(img, label):
+    """Navy strip, gold bar, white bold capitals, lower left (clear of the edges phones crop)."""
+    if not label:
+        return img
+    img = img.convert("RGBA")
+    size = 34
+    font = _font(size)
+    d0 = ImageDraw.Draw(img)
+    while d0.textlength(label, font=font) > W - 170 and size > 22:
+        size -= 2
+        font = _font(size)
+    tw = d0.textlength(label, font=font)
+    pad_x, pad_y, bar = 22, 14, 8
+    x, y = 48, H - 64 - size - 2 * pad_y
+    box = [x, y, x + bar + pad_x * 2 + tw, y + size + 2 * pad_y]
+    over = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    od = ImageDraw.Draw(over)
+    od.rounded_rectangle(box, radius=6, fill=NAVY + (225,))
+    od.rectangle([box[0], box[1], box[0] + bar, box[3]], fill=GOLD + (255,))
+    od.text((box[0] + bar + pad_x, box[1] + pad_y + size / 2), label, font=font, fill=WHITE + (255,), anchor="lm")
+    return Image.alpha_composite(img, over).convert("RGB")
+
+
+# ---------- 1. PIB ----------
+def _pib_releases(sources, title):
+    urls = [s.get("url") for s in sources or [] if "pib.gov.in" in (s.get("url") or "")]
+    try:  # a PIB release on the same event in the last 2 days
+        from .topics import collect_items
+        from .gates import COMMON
+        tt = set(tokens(title)) - COMMON
+        for i in collect_items(max_age=48):
+            if i.get("outlet", "").startswith("PIB") and len(tt & (set(tokens(i["title"])) - COMMON)) >= 3:
+                urls.append(i["link"])
+    except Exception:
+        pass
+    return list(dict.fromkeys(u for u in urls if u))
+
+
+def pib_photo(sources, title):
+    for url in _pib_releases(sources, title)[:3]:
+        try:
+            page = requests.get(url, headers=UA, timeout=30).text
+        except Exception:
+            continue
+        for m in re.finditer(r'<img[^>]+src="([^"]*static\.pib\.gov\.in/WriteReadData/[^"]+\.(?:jpe?g|JPE?G))"'
+                             r'[^>]*?(?:alt="([^"]*)")?', page):
+            src, alt = m.group(1), (m.group(2) or "").strip()
+            if re.search(r"logo|emblem|banner|g20|icon", src + alt, re.I):
+                continue
+            try:
+                img = _get_image(src, min_w=700)
+            except Exception:
+                continue
+            if img.height > img.width * 1.2:
+                continue  # documents and posters are portrait
+            cap = alt if len(alt) > 25 and not re.search(r"image|photo|\.jpe?g", alt, re.I) else ""
+            log(f"cover: PIB photo from {url}")
+            return {"img": _fit(img), "kind": "pib", "key": src, "by": "Press Information Bureau",
+                    "site": "PIB", "credit_url": url, "site_url": "https://pib.gov.in", "licence": "",
+                    "caption": cap}
+    return None
+
+
+# ---------- 2. Wikimedia Commons ----------
+def institution(title):
+    for rx, page, short in INSTITUTIONS:
+        if re.search(rx, title or "", re.I):
+            return page, short
+    return None, None
+
+
+def _commons_candidates(page):
+    r = requests.get("https://en.wikipedia.org/w/api.php", headers=UA, timeout=30,
+                     params={"action": "query", "format": "json", "titles": page, "prop": "images",
+                             "imlimit": 50, "redirects": 1})
+    files = []
+    for pg in (r.json().get("query", {}).get("pages", {}) or {}).values():
+        files += [i["title"] for i in pg.get("images", [])]
+    files = [f for f in files if not NOT_A_PHOTO.search(f)][:40]
+    if not files:
+        return []
+    r = requests.get("https://commons.wikimedia.org/w/api.php", headers=UA, timeout=30,
+                     params={"action": "query", "format": "json", "titles": "|".join(files),
+                             "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": 1600})
+    out = []
+    for pg in (r.json().get("query", {}).get("pages", {}) or {}).values():
+        if "missing" in pg or not pg.get("imageinfo"):
+            continue  # not on Commons: a local, possibly non-free file -> never used
+        ii = pg["imageinfo"][0]
+        meta = ii.get("extmetadata", {})
+        lic = (meta.get("LicenseShortName", {}).get("value") or "").strip()
+        if ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 1200:
+            continue
+        low = lic.lower()
+        if "nc" in low.split("-") or "-nd" in low or not any(l in low for l in OK_LICENCES):
+            continue
+        artist = re.sub(r"<[^>]+>", "", meta.get("Artist", {}).get("value", "") or "").strip() or "Unknown"
+        out.append({"file": pg["title"], "url": ii.get("thumburl") or ii.get("url"),
+                    "page": ii.get("descriptionurl"), "licence": lic, "by": artist[:60]})
+    return out
+
+
+PHOTO_CHECK = """Look at this image. Answer ONLY JSON:
+{"photo": true/false (a real photograph, not a logo, drawing, map, chart or document scan),
+ "place": true/false (it mainly shows a building, office, branch, street or place),
+ "face": true/false (a human face is shown close up and large)}"""
+
+
+def commons_photo(title):
+    page, short = institution(title)
+    if not page:
+        return None
+    if _used_since(2, "commons", short):
+        log(f"cover: {short} had a Commons photo in the last 2 days; making a fresh scene instead")
+        return None
+    recent = {u["key"] for u in _used_since(7, "commons")}
+    try:
+        cands = _commons_candidates(page)
+    except Exception as e:
+        log(f"cover: Commons lookup failed ({e})")
+        return None
+    for c in cands:
+        if c["file"] in recent:
+            continue
+        try:
+            img = _get_image(c["url"], min_w=1200)
+        except Exception:
+            continue
+        v = vision(img, PHOTO_CHECK)
+        if v and (not v.get("photo") or not v.get("place") or v.get("face")):
+            log(f"cover: skipped {c['file']} ({v})")
+            continue
+        if not v:
+            continue  # cannot check it: do not use it
+        log(f"cover: Commons photo {c['file']} ({c['licence']})")
+        return {"img": _fit(img), "kind": "commons", "key": c["file"], "inst": short, "by": c["by"],
+                "site": "Wikimedia Commons", "credit_url": c["page"], "site_url": c["page"],
+                "licence": f"{c['licence']}, adapted", "caption": f"File photo: {short}."}
+    return None
+
+
+# ---------- 3. a new AI scene ----------
+LOOKS = ["wide establishing shot in bright daylight, natural colours",
+         "street-level documentary shot, overcast monsoon light, cool tones",
+         "close-up detail with a blurred background, warm golden-hour light",
+         "interior of a modern bright office or branch, clean white light",
+         "low-angle shot against a blue sky, crisp contrast",
+         "night scene with city lights and reflections",
+         "top-down view of a table or counter, soft even light"]
+
+PLAN = """You plan the cover picture for a news story on ICC BizNews, an Indian banking and finance site.
+Headline: "{title}"
+Summary: "{summary}"
+Main objects used in recent covers (do not repeat them): {recent}
+
+1. label: 2-4 key words FROM THE HEADLINE that tell a reader what the story is about, separated by " · ",
+   e.g. "SEBI · AVADHUT SATHE ACADEMY · ₹100 CR", "RBI CURBS · NAGAR SAHAKARI BANK". Use the headline's own
+   spelling. Max 40 characters.
+2. prompt: an image prompt for a photorealistic editorial photo (45-75 words), written like a photo editor's
+   brief. Pick ONE literal idea in a REAL INDIAN setting that fits the story:
+   - bank curbs or trouble: the branch seen from an Indian street, a queue outside, a closed shutter
+   - deposits, savings, loans: an Indian family at a home table, a branch counter, a shop owner
+   - rates, policy, bonds, FPI, liquidity: Mumbai's financial district (BKC, Nariman Point), a trading floor
+   - markets, shares, IPOs: a trading floor, a busy Mumbai street in the Fort / Dalal Street area
+   - courts, prosecution, orders: an Indian court building, a courtroom corridor with case files
+   - deals, licences, company news: a modern Indian office, a boardroom, a handshake
+   - payments, UPI, fintech: a busy market stall or kirana shop, a commuter on a Mumbai street
+   - farm, rural, MSME: farmland, a small workshop, a village market
+   - trade, oil, exports: a container port, a cargo ship, a refinery
+   Choose the camera and light that suit the scene (e.g. {looks}). Main subject first, then setting, then
+   camera and light. Plain, unbranded objects. People only small, from behind or far away, or hands.
+   NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
+   emblems, flags, posters, screens, crypto.
+3. object: the main object or setting in 2-4 words.
+Return ONLY JSON: {{"label": "", "prompt": "", "object": ""}}"""
+
+BANNED = re.compile(r"banknote|currency note|rupee note|\bnotes?\b|₹|\bcards?\b|logo|emblem|\bseal|flag|poster|"
+                    r"bitcoin|crypto|screen|newspaper|headline|signboard|nameplate", re.I)
+
+TEXT_CHECK = """Read this image carefully. List EVERY word, letter group or number visible anywhere, in ANY language
+or script, exactly as written. Also say if you see any logo, brand mark, emblem or crest, and whether a human
+face is shown close up. Return ONLY JSON: {"words": [], "logo": true/false, "face": true/false}"""
+
+
+def plan(title, summary):
+    from . import writer
+    recent = [u.get("key", "") for u in _used_since(3, "ai")][-6:]
+    for attempt in range(3):
+        extra = "" if not attempt else "\nYour last prompt mentioned something not allowed. Write it again."
+        p = writer.ask_json(PLAN.format(title=title, summary=(summary or "")[:400],
+                                        recent=", ".join(recent) or "none", looks="; ".join(LOOKS)) + extra,
+                            budget=40)
+        if p.get("prompt") and not BANNED.search(p["prompt"]):
+            return p
+    return {"label": p.get("label", ""), "prompt": "", "object": ""}
+
+
+def _klein(prompt):
+    acc, tok = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_API_TOKEN", "").strip()
+    if not acc or not tok:
+        raise RuntimeError("no Cloudflare secrets")
+    r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/@cf/black-forest-labs/flux-2-klein-4b",
+                      headers={"Authorization": f"Bearer {tok}"}, timeout=180,
+                      files={"prompt": (None, prompt), "width": (None, "1200"), "height": (None, "640")})
+    if r.status_code != 200:
+        raise RuntimeError(f"Cloudflare {r.status_code}: {r.text[:200]}")
+    return Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"])))
+
+
+def ai_scene(p):
+    if not p.get("prompt"):
+        return None
+    if len(_used_since(1, "ai")) >= AI_PER_DAY:
+        log("cover: daily limit of new AI covers reached")
+        return None
+    try:
+        img = _klein(p["prompt"])
+    except Exception as e:
+        log(f"cover: AI scene failed ({e})")
+        return None
+    v = vision(img, TEXT_CHECK)
+    if not v:
+        log("cover: could not check the AI scene; not used")
+        return None
+    words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
+    if words or v.get("logo") or v.get("face"):
+        log(f"cover: AI scene rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
+        return None
+    log("cover: new AI scene passed the check")
+    return {"img": _fit(img), "kind": "ai", "key": p.get("object") or "scene", "ai": True, "caption": ""}
+
+
+# ---------- 4. library ----------
+def library_cover(title, summary, section, avoid):
+    from . import library
+    lib = library.image_for(title, summary, section, avoid)
+    if not lib:
+        return None
+    try:
+        img = _get_image(lib["hosted_url"], min_w=600)
+        lib["img"] = _fit(img)
+    except Exception as e:
+        log(f"cover: could not load the library image for labelling ({e}); using it as it is")
+    lib["kind"] = "library"
+    return lib
+
+
+# ---------- main ----------
+def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=()):
+    """Returns the image dict for builder.build_html, or None."""
+    from .images import host
+    p = {}
+    try:
+        p = plan(title, summary) if allow_ai else {"label": ""}
+    except Exception as e:
+        log(f"cover: plan failed ({e})")
+    label = clean_label(p.get("label", ""), title)
+    if not label and not allow_ai:
+        try:
+            from . import writer
+            q = writer.ask_json(PLAN.split("2. prompt")[0].format(title=title, summary=(summary or "")[:300],
+                                                                  recent="none", looks="") +
+                                'Return ONLY JSON: {"label": ""}', budget=20)
+            label = clean_label(q.get("label", ""), title)
+        except Exception:
+            pass
+    chosen = None
+    for step in ("pib", "commons", "ai", "library"):
+        try:
+            if step == "pib":
+                chosen = pib_photo(sources, title)
+            elif step == "commons":
+                chosen = commons_photo(title)
+            elif step == "ai" and allow_ai:
+                chosen = ai_scene(p)
+            elif step == "library":
+                chosen = library_cover(title, summary, section, avoid)
+        except Exception as e:
+            log(f"cover: {step} step failed ({e})")
+            chosen = None
+        if chosen:
+            break
+    if not chosen:
+        return None
+    if chosen.get("img") is not None:
+        try:
+            data = _jpeg(add_label(chosen.pop("img"), label))
+            url = host(data, f"{ym}/{slug}.jpg")
+            if url:
+                chosen["hosted_url"] = url
+        except Exception as e:
+            log(f"cover: labelling/hosting failed ({e})")
+            chosen.pop("img", None)
+    if not chosen.get("hosted_url"):
+        return None if chosen["kind"] != "library" else chosen
+    chosen["cover_label"] = label
+    chosen.setdefault("fallback", False)
+    chosen.setdefault("query", f"{chosen['kind']}: {chosen.get('key', '')}")
+    if chosen["kind"] in ("pib", "commons", "ai"):
+        remember(chosen["kind"], chosen.get("key", ""), chosen.get("inst", ""))
+    log(f"cover: {chosen['kind']} with label '{label}'")
+    return chosen

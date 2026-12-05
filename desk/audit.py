@@ -344,13 +344,21 @@ def _rewrite_new_layout(r, post, member, posts, terms):
     labels = fix_labels([l for l in old if l != "Top Story"], sec)
     if "Top Story" in old:
         labels.append("Top Story")
-    img = library.image_for(post["title"], story.get("synopsis", ""), sec, avoid=library.ever_used())
+    img = None
+    try:  # PIB / Commons photo or a labelled library image (no new AI scenes for the archive)
+        from . import cover
+        img = cover.make_cover(post["title"], story.get("synopsis", ""), sec, [], f"rw-{r['post_id']}",
+                               f"archive/{now_ist():%Y/%m}", allow_ai=False, avoid=library.ever_used())
+    except Exception as e:
+        log(f"cover step failed: {e}")
+    if not img:
+        img = library.image_for(post["title"], story.get("synopsis", ""), sec, avoid=library.ever_used())
     footer = (f"Originally published {pub_words}; updated {now_ist():%d %B %Y} by the ICC BizNews Desk "
               f"&middot; {team.byline(member)}.")
     html = build_html(story, [], img, terms, related(post["title"], labels, posts, k=4),
                       f"{now_ist():%d %B %Y}", footer_html=footer)
     google.update_post(r["post_id"], content=html, labels=labels)
-    if img:
+    if img and img.get("library"):
         library.remember(img["library"], r["post_id"], date=r["published"][:10])
     return story
 
