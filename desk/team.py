@@ -11,17 +11,17 @@ from . import google
 from .util import log, load_json, save_json, now_ist
 
 STATE = "state/team_pages.json"
-EDITOR = "manoj-kumar"
+EDITOR = "ashok-kumar"
 
 TEAM = [
-    {"slug": "manoj-kumar", "name": "Manoj Kumar", "title": "Editor & RBI Editor",
+    {"slug": "ashok-kumar", "name": "Ashok Kumar", "title": "Editor & RBI Editor",
      "beat": "Reserve Bank of India and monetary policy; final say on all coverage and corrections",
      "sections": ["RBI"],
-     "bio": "Manoj Kumar is the Editor of ICC BizNews. He oversees all coverage and reviews stories on the "
+     "bio": "Ashok Kumar is the Editor of ICC BizNews. He oversees all coverage and reviews stories on the "
             "Reserve Bank of India and monetary policy."},
-    {"slug": "zia-shaikh", "name": "Zia Shaikh", "title": "Banking Editor",
+    {"slug": "masood-shaikh", "name": "Masood Shaikh", "title": "Banking Editor",
      "beat": "Banks: results, deposits, lending and customer rules", "sections": ["banking"],
-     "bio": "Zia Shaikh reviews banking coverage for ICC BizNews, including bank results, deposits, lending "
+     "bio": "Masood Shaikh reviews banking coverage for ICC BizNews, including bank results, deposits, lending "
             "and customer rules."},
     {"slug": "rakesh-yelve", "name": "Rakesh Yelve", "title": "Markets Editor",
      "beat": "Stock market, mutual funds and SEBI", "sections": ["Indian stock market", "mutual funds"],
@@ -40,6 +40,8 @@ TEAM = [
             "ICC BizNews."},
 ]
 BY_SLUG = {m["slug"]: m for m in TEAM}
+# Former reviewers (Manoj Kumar, Zia Shaikh until 5 Dec 2026): their author pages stay up with the stories they
+# reviewed, and the footers of those stories are left unchanged. They are no longer assigned new stories.
 
 POLICY_MARK = "icc-team-and-ai-images"
 POLICY_HTML = (f'<div id="{POLICY_MARK}"><h2>Images and our team</h2>'
