@@ -480,6 +480,11 @@ def run():
                      "the next run will try again. Nothing needs doing.", ["desk-report"])
     elif not urgent:
         team.ensure(history, refresh=(now_ist().weekday() == 0 and now_ist().hour < 9 and not draft_mode))
+        try:  # tracker pages: press releases (every run), webinars (daily), conferences (weekly)
+            from . import trackers
+            trackers.refresh(draft_mode)
+        except Exception as e:
+            log(f"trackers skipped: {e}")
     if published and not draft_mode:
         google.submit_sitemap()
     if not draft_mode:
