@@ -4839,7 +4839,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4880,7 +4880,7 @@
     "image_library": "education-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4928,7 +4928,7 @@
     "image_library": "insurance-04",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4969,7 +4969,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -5132,9 +5133,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8252273119239538947",
     "labels": [
       "mutual funds",
+      "HDFC Mutual Fund",
       "mid-cap",
-      "small-cap",
-      "HDFC Mutual Fund"
+      "small-cap"
     ],
     "section": "mutual funds",
     "score": 7.63,
@@ -5163,7 +5164,9 @@
       "https://www.livemint.com/money/new-nfo-nuvama-mf-launches-numa-sif-with-equity-long-short-fund-offer-period-minimum-investment-amount-benchmark-details-11796448142362.html"
     ],
     "event": null,
-    "image_library": "mutual-funds"
+    "image_library": "mutual-funds",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
