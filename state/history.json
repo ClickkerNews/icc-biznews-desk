@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -5169,7 +5169,8 @@
     "event": null,
     "image_library": "mutual-funds",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Redirect error"
   },
   {
     "kind": "glossary",
@@ -5261,7 +5262,9 @@
     "source_urls": [
       "https://www.livemint.com/money/personal-finance/gold-price-crosses-1-30-lakh-again-despite-rbi-rate-hike-why-bullion-prices-are-rising-and-what-investors-should-know-11796564366770.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -5301,6 +5304,8 @@
       "https://www.thehindubusinessline.com/money-and-banking/rbis-general-purpose-bonds-for-banks-to-be-costlier-carry-refinancing-risks-experts/article71783216.ece"
     ],
     "event": null,
-    "image_library": "rbi-rates-03"
+    "image_library": "rbi-rates-03",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
