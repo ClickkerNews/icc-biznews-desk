@@ -56,6 +56,7 @@ jobs:
           git add state/audit || true
           [ -f state/library_used_archive.json ] && git add state/library_used_archive.json; true
           [ -f state/cover_used.json ] && git add state/cover_used.json; true
+          [ -f state/old_pages.json ] && git add state/old_pages.json; true
           git diff --cached --quiet && exit 0
           git commit -m "audit $(date -u +%F-%H%M)"
           git pull --rebase origin "${GITHUB_REF_NAME}"
