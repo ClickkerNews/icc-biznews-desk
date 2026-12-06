@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4512,7 +4512,7 @@
     "image_library": "car-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4967,11 +4967,105 @@
       "https://www.livemint.com/market/stock-market-news/best-3-stocks-to-buy-under-rs-100-sagility-websol-energy-lloyds-engineering-by-sumeet-bagadia-target-stoploss-11796478846950.html",
       "https://www.livemint.com/market/stock-market-news/best-stocks-to-buy-tcs-axis-bank-hindustan-unilever-by-sumeet-bagadia-target-stop-loss-nifty-bank-nifty-outlook-11796468577645.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
     "term": "Gold Loan Loan-to-Value (LTV) Ratio",
     "time": "2026-12-06T09:23:43.770994+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Liquidity Adjustment Facility- Change in rates",
+    "title": "Liquidity Adjustment Facility rate hike to 6.00% announced by RBI",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/liquidity-adjustment-facility-rate-hike.html",
+    "post_id": "6513127573187819927",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6513127573187819927",
+    "labels": [
+      "RBI",
+      "Monetary Policy",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 15.22,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:repo rate increase"
+    ],
+    "time": "2026-12-06T11:22:34.567765+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7348b66f15d79ea2db4ccf39ad9d3b033f728156/2026/12/liquidity-adjustment-facility-rate-hike-2026-061122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI raises Liquidity Adjustment Facility policy repo rate to 6.00% and adjusts SDF to 5.75% and MSF to 6.25% on Dec 4, 2026.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775&Mode=0"
+    ],
+    "event": null,
+    "image_library": "fintech-02"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-06T11:23:03.389276+05:30",
+    "action": "new",
+    "title": "Policy Repo Rate (LAF)",
+    "url": "https://www.iccbiznews.com/p/policy-repo-rate-laf-rbi.html",
+    "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
+    "title": "RBI proposes 25% Tier 1 cap for general purpose bank bonds",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-bank-bonds-framework-comments.html",
+    "post_id": "4994092890397780564",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4994092890397780564",
+    "labels": [
+      "RBI",
+      "Debt Markets"
+    ],
+    "section": "RBI",
+    "score": 5.81,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-06T11:23:20.805231+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0d9a9729bee337acd6128ec8dbefb1adf710779a/2026/12/rbi-bank-bonds-framework-comments-061123.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI invites public comments on a draft framework allowing banks to issue general purpose bonds, capped at 25% of Tier 1 capital.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132"
+    ],
+    "event": null,
+    "image_library": "capital-inflows"
+  },
+  {
+    "kind": "glossary_try",
+    "term": "NRE and NRO Accounts",
+    "time": "2026-12-06T11:23:53.442566+05:30"
   }
 ]
