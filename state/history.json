@@ -4558,7 +4558,7 @@
     "image_library": "licence",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -5071,5 +5071,53 @@
     "kind": "glossary_try",
     "term": "NRE and NRO Accounts",
     "time": "2026-12-06T11:23:53.442566+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Governor's policy tone softens despite 50 bps rate hike, signalling possible pause: SBI Research",
+    "title": "RBI rate hike to 6% softens tone, hints at pause – SBI Research",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rate-hike-soft-tone-pause.html",
+    "post_id": "8978370030705419110",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8978370030705419110",
+    "labels": [
+      "fintech",
+      "inflation",
+      "home loans",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "score": 192.81,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Awaz The Voice",
+      "GN:DD News",
+      "GN:Equitymaster",
+      "GN:HDFC Sky",
+      "GN:Kotak Neo",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:repo rate increase"
+    ],
+    "time": "2026-12-06T14:55:57.826363+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7575a51dd89db287dd4b8da5ecac63667d31fa3a/2026/12/rbi-rate-hike-soft-tone-pause-061455.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Biswarup Ganguly",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Samriddhi_Bhavan_-_River_Hooghly_2012-10-23_1265.JPG",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:Samriddhi_Bhavan_-_River_Hooghly_2012-10-23_1265.JPG",
+    "description": "RBI’s 50‑bps repo hike to 6% comes with a softer Governor’s statement, suggesting a pause in tightening, SBI Research says.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/rbi-governors-policy-tone-softens-despite-50-bps-rate-hike-signalling-possible-pause-sbi-research/article71780443.ece",
+      "https://www.livemint.com/money/personal-finance/rbi-50-bps-repo-rate-hike-impact-50-lakh-home-loan-should-you-make-one-time-1-76-lakh-prepayment-or-increase-emi-11796456119932.html"
+    ],
+    "event": null
   }
 ]
