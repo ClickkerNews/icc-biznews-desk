@@ -10,7 +10,7 @@ import re
 import requests
 
 from . import config, google, writer
-from .util import log, now_ist, load_json, save_json
+from .util import log, now_ist, load_json, save_json, fix_mojibake
 
 PATH = "descriptions.json"
 DONE_FILE = "state/desc_done.json"  # posts that already have their own description: never queued again
@@ -50,11 +50,11 @@ def clean(desc):
     desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", desc or "")).strip()
     if len(desc) > 150:
         desc = desc[:147].rsplit(" ", 1)[0].rstrip(",;:") + "..."
-    return desc
+    return fix_mojibake(desc)
 
 
 def item(h, desc):
-    return {"post_id": str(h["post_id"]), "title": h.get("title", ""), "url": h.get("url", ""),
+    return {"post_id": str(h["post_id"]), "title": fix_mojibake(h.get("title", "")), "url": h.get("url", ""),
             "edit_url": f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{h['post_id']}",
             "description": clean(desc), "added": now_ist().isoformat(timespec="minutes")}
 
@@ -101,6 +101,7 @@ def _archive(items, have):
 
 
 DEFAULT_MARK = None
+GONE = "__gone__"  # the post is no longer on the live site (unpublished, reverted to draft or deleted)
 
 
 def _live_description(url):
@@ -114,7 +115,10 @@ def _live_description(url):
             DEFAULT_MARK = (m.group(1) if m else "").strip()
         except Exception:
             DEFAULT_MARK = ""
-    html = requests.get(url, timeout=20).text
+    r = requests.get(url, timeout=20)
+    if r.status_code == 404:
+        return GONE
+    html = r.text
     m = re.search(r'<meta content=["\']([^"\']*)["\'] name=["\']description["\']', html) or \
         re.search(r'<meta name=["\']description["\'] content=["\']([^"\']*)["\']', html)
     d = (m.group(1) if m else "").strip()
@@ -145,7 +149,10 @@ def prune(items, limit=None):
         except Exception:
             keep.append(it)
             continue
-        if live:
+        if live == GONE:
+            dropped.append(str(it.get("post_id")))
+            log(f"descriptions list: dropped (post is not on the live site) {it.get('title', '')[:60]}")
+        elif live:
             dropped.append(str(it.get("post_id")))
             log(f"descriptions list: dropped (post already has a description) {it.get('title', '')[:60]}")
         else:
