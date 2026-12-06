@@ -18,7 +18,6 @@ from datetime import datetime, timedelta
 
 import requests
 
-from . import config
 from .util import log, load_json, save_json, now_ist
 
 STATE = "state/trackers.json"
@@ -128,16 +127,23 @@ def _nism(now):
     out = []
     for url in NISM_PAGES:
         try:
-            raw = requests.get(url, headers=UA, timeout=40).content.decode("utf-8", "replace")
+            resp = requests.get(url, headers={**UA, "Accept": "text/html", "Accept-Language": "en-IN,en"}, timeout=40)
+            raw = resp.content.decode("utf-8", "replace")
         except Exception as e:
             log(f"trackers: NISM page failed ({e})")
             continue
-        text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", raw, flags=re.S | re.I)
+        text = re.sub(r"<script.*?</script>|<style.*?</style>|<nav.*?</nav>|<header.*?</header>|<footer.*?</footer>",
+                      " ", raw, flags=re.S | re.I)
         links = sorted(set(re.findall(r'href="(https?://[^"]*(?:zoom\.us|register|webinar)[^"]*)"', raw, re.I)))[:60]
         text = re.sub(r"<[^>]+>", " ", text)
         text = re.sub(r"\s+", " ", H.unescape(text))
-        i = text.lower().find("upcoming")
-        text = text[max(0, i - 200): i + 7000] if i >= 0 else text[:7000]
+        low = text.lower()
+        i = max(low.find("upcoming investor education webinar"), low.find("programme title"))
+        if i < 0:
+            i = low.find("upcoming")
+        text = text[max(0, i - 200): i + 12000] if i >= 0 else text[:12000]
+        log(f"trackers: NISM {url.rsplit('/', 2)[-2] or url} HTTP {resp.status_code}, {len(raw)} bytes, "
+            f"{len(links)} registration links")
         try:
             res = writer.ask_json(WEB_PROMPT.format(today=f"{now:%Y-%m-%d}", text=text, links="\n".join(links)),
                                   budget=60)
@@ -150,12 +156,13 @@ def _nism(now):
             except ValueError:
                 continue
             core = re.sub(r"\s*\(.*?\)\s*$", "", w.get("title", "")).strip()
-            if d.date() < now.date() or not core or core[:25].lower() not in text.lower():
+            if d.date() < now.date() or not core or _norm(core)[:20] not in _norm(text):
                 continue  # keep only what the page really shows
             if w.get("link") and w["link"] not in links:
                 w["link"] = ""
             w["source"] = url
             out.append(w)
+        log(f"trackers: {len(out)} upcoming webinars so far")
     uniq = {}
     for w in out:
         uniq.setdefault((w["date"], w["title"][:40].lower()), w)
@@ -213,13 +220,22 @@ DISCOVER_QUERIES = ["BFSI summit India", "banking conference India", "fintech su
                     "insurance summit India", "NBFC summit", "capital markets conference India", "payments summit India"]
 
 DISCOVER_PROMPT = """Below are recent news headlines (with outlet and date). Today is {today}.
-Find announcements of UPCOMING conferences, summits or expos in India for banking, NBFC, fintech, payments,
-insurance or capital markets professionals, taking place after today. Use only what the headline/summary says.
+Find announcements of UPCOMING industry conferences, summits, expos, festivals or award events in India for
+banking, NBFC, fintech, payments, insurance or capital-markets professionals, open to many companies and taking
+place after today. Use only what the headline/summary says.
+NOT events: a single company's earnings/analyst/investor conference call, investor meet, AGM, EGM, board meeting,
+results date, roadshow, IPO, webinar of one company, or a government/regulator meeting.
 Return ONLY JSON: {{"events": [{{"name": "", "start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "city": "",
 "organiser": "", "index": <headline number>}}]}}. Skip anything without a clear date. Never guess.
 
 HEADLINES
 {items}"""
+
+
+NOT_EVENT = re.compile(r"conference call|earnings call|analyst (meet|call)|investor (meet|call|day)|\bagm\b|\begm\b|"
+                       r"board meeting|results? (date|call)|roadshow|\bipo\b|con-?call|concall", re.I)
+IS_EVENT = re.compile(r"summit|conference|conclave|expo|fest|festival|forum|awards?|congress|convention|week|"
+                      r"symposium|meet\b|leadership", re.I)
 
 
 def _discover(cal, now):
@@ -271,6 +287,8 @@ def _discover(cal, now):
         name = (e.get("name") or "").strip()
         if not name or end < now.date() or (start - now.date()).days > 400:
             continue
+        if NOT_EVENT.search(name + " " + src["title"]) or not IS_EVENT.search(name):
+            continue  # company calls and meetings are not conferences
         if any(k and (k & words(name)) for k in known) or _norm(name)[:10] not in _norm(src["title"] + src["summary"]):
             continue  # already listed, or the name is not really in the headline
         out.append({"name": name, "start": str(start), "end": str(end), "city": e.get("city", ""),
@@ -412,8 +430,7 @@ def refresh(draft_mode=False):
             log("trackers: webinars page updated")
         except Exception as e:
             log(f"trackers: webinars failed ({e})")
-    week_ago = (now - timedelta(days=7)).isoformat()
-    if st.get("events_at", "") < week_ago:  # 3. conferences, weekly
+    if st.get("events_at", "")[:10] < f"{now:%Y-%m-%d}":  # 3. conferences, daily (cheap: ~13 pages)
         try:
             html = events_html(st, now)
             title = f"BFSI Conferences and Events in India {now.year}-{str(now.year + 1)[2:]}"
