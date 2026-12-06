@@ -4558,7 +4558,7 @@
     "image_library": "licence",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4880,7 +4880,7 @@
     "image_library": "education-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4928,7 +4928,7 @@
     "image_library": "insurance-04",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -5082,8 +5082,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8978370030705419110",
     "labels": [
       "fintech",
-      "inflation",
       "home loans",
+      "inflation",
       "Top Story"
     ],
     "section": "fintech",
@@ -5118,6 +5118,59 @@
       "https://www.thehindubusinessline.com/money-and-banking/rbi-governors-policy-tone-softens-despite-50-bps-rate-hike-signalling-possible-pause-sbi-research/article71780443.ece",
       "https://www.livemint.com/money/personal-finance/rbi-50-bps-repo-rate-hike-impact-50-lakh-home-loan-should-you-make-one-time-1-76-lakh-prepayment-or-increase-emi-11796456119932.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "New NFO: HDFC Mutual Fund launches H-SIF Equity Ex-Top 100 Long-Short Fund; know offer period, minimum investment amount",
+    "title": "HDFC Mutual Fund launches H-SIF Equity Ex-Top 100 Long-Short NFO, 4-18 Dec",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/hdfc-mutual-fund-sif-equity-long.html",
+    "post_id": "8252273119239538947",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8252273119239538947",
+    "labels": [
+      "mutual funds",
+      "mid-cap",
+      "small-cap",
+      "HDFC Mutual Fund"
+    ],
+    "section": "mutual funds",
+    "score": 7.63,
+    "outlets": [
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-06T15:22:25.080654+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a110f0532c5ec70c96490c465c140622edfd98b5/2026/12/hdfc-mutual-fund-sif-equity-long-061522.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "HDFC Mutual Fund’s H-SIF Equity Ex-Top 100 Long-Short Fund opens for subscription from 4 to 18 Dec 2026, with a 65-100% equity focus.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/nfo-hdfc-mutual-fund-launch-h-sif-equity-ex-top-100-long-short-fund-offer-period-4-18-dec-minimum-invest-amount-10-lakh-11796533800218.html",
+      "https://www.livemint.com/money/new-nfo-nuvama-mf-launches-numa-sif-with-equity-long-short-fund-offer-period-minimum-investment-amount-benchmark-details-11796448142362.html"
+    ],
+    "event": null,
+    "image_library": "mutual-funds"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-06T15:23:55.818740+05:30",
+    "action": "new",
+    "title": "Specialized Investment Fund (SIF)",
+    "url": "https://www.iccbiznews.com/p/specialized-investment-fund-sif.html",
+    "category": "Capital Markets & Investing"
   }
 ]
