@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4512,7 +4512,7 @@
     "image_library": "car-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4929,5 +4929,49 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Best 3 stocks to buy under  ₹100: Sagility, Websol Energy, Lloyds Engineering by Sumeet Bagadia | Target, stop-loss",
+    "title": "Best 3 stocks under â¹100: Sagility, Websol Energy, Lloyds Engineering",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/best-stocks-under-100-sagility-websol.html",
+    "post_id": "4455557482667941218",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4455557482667941218",
+    "labels": [
+      "Indian stock market",
+      "Investors"
+    ],
+    "section": "Indian stock market",
+    "score": 5.79,
+    "outlets": [
+      "GN:Livemint",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-06T09:22:59.664473+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a54fc498a834b1f1c845780578925745b4aaa77f/2026/12/best-stocks-under-100-sagility-websol-060922.jpg",
+    "model": "gemini-3.8-flash",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Choice Broking analyst Sumeet Bagadia recommends Sagility, Websol Energy and Lloyds Engineering with detailed entry prices and targets.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/best-3-stocks-to-buy-under-rs-100-sagility-websol-energy-lloyds-engineering-by-sumeet-bagadia-target-stoploss-11796478846950.html",
+      "https://www.livemint.com/market/stock-market-news/best-stocks-to-buy-tcs-axis-bank-hindustan-unilever-by-sumeet-bagadia-target-stop-loss-nifty-bank-nifty-outlook-11796468577645.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Gold Loan Loan-to-Value (LTV) Ratio",
+    "time": "2026-12-06T09:23:43.770994+05:30"
   }
 ]
