@@ -4669,7 +4669,7 @@
     "image_library": "rbi-rates-07",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4756,7 +4756,7 @@
     "image_library": "banking-06",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -4839,7 +4839,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5018,7 +5018,8 @@
     "event": null,
     "image_library": "fintech-02",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -5066,7 +5067,8 @@
     "event": null,
     "image_library": "capital-inflows",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -5175,5 +5177,46 @@
     "title": "Specialized Investment Fund (SIF)",
     "url": "https://www.iccbiznews.com/p/specialized-investment-fund-sif.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Standard Chartered Suffers Mass Outage After Security Curbs",
+    "title": "Standard Chartered outage hits banking in Asia, Africa for over 24 hours",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/standard-chartered-outage-digital.html",
+    "post_id": "6725597703998752100",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6725597703998752100",
+    "labels": [
+      "banking",
+      "Singapore",
+      "Africa"
+    ],
+    "section": "banking",
+    "score": 8.41,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-06T19:22:24.843308+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@82a9771605a7b3b42b82c653e6ed61bee6b435fb/2026/12/standard-chartered-outage-digital-banking-061922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Standard Chartered's digital banking outage in Asia and Africa lasted over 24 hours, prompting scrutiny by Singapore's regulator.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/standard-chartered-suffers-widespread-digital-banking-outage/article71783171.ece"
+    ],
+    "event": null,
+    "image_library": "bank-outage"
   }
 ]
