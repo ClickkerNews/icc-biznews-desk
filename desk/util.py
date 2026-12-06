@@ -54,3 +54,22 @@ def need_env(name):
 
 def now_ist():
     return datetime.now(IST)
+
+
+_MOJI = re.compile("[\u00c2\u00c3\u00e2][\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u2122]+")
+
+
+def fix_mojibake(text):
+    """Repair UTF-8 text that was read as Latin-1/cp1252 (e.g. 'â‚¹100' -> '₹100', 'NiÃ±o' -> 'Niño')."""
+    if not text or not _MOJI.search(text):
+        return text
+
+    def one(m):
+        s = m.group(0)
+        for enc in ("cp1252", "latin-1"):
+            try:
+                return s.encode(enc).decode("utf-8")
+            except (UnicodeEncodeError, UnicodeDecodeError):
+                continue
+        return s
+    return _MOJI.sub(one, text)

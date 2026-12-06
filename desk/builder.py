@@ -2,14 +2,14 @@
 import html as H
 import re
 
-from .util import tokens, jaccard
+from .util import tokens, jaccard, fix_mojibake
 
 ALLOWED = re.compile(r"</?(strong|em|b|i)>", re.I)
 
 
 def clean(text):
     """Escape everything except a few inline tags."""
-    text = text or ""
+    text = fix_mojibake(text or "")
     keep = {}
     def stash(m):
         k = f"\x00{len(keep)}\x00"

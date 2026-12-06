@@ -10,7 +10,7 @@ from . import config, gates, glossary, google, images, report, team
 from .builder import build_html, glossary_map, related
 from .research import gather_sources
 from .topics import find_topics, topic_from_url
-from .util import log, load_json, save_json, now_ist, slugify
+from .util import log, load_json, save_json, now_ist, slugify, fix_mojibake
 from .writer import write_story, revise
 
 GENERIC_PHOTO = {"insurance": "Indian family", "RBI": "Mumbai skyline", "banking": "bank branch India",
@@ -386,7 +386,8 @@ def run():
                             f"See the Actions log, or write it by hand.\n\nLink: {topic_url}")
             continue
         story, sources = made
-        title = story["titles"][story.get("best_title_index", 0)].strip()
+        title = fix_mojibake(story["titles"][story.get("best_title_index", 0)].strip())
+        story["description"] = fix_mojibake(story.get("description", ""))
         labels = fix_labels(story.get("labels"), topic["section"])
         slug_words = " ".join(slugify(story.get("slug_words") or title, 6).split("-"))
         slug = slugify(slug_words, 6) or slugify(title, 6)

@@ -3,15 +3,17 @@ import requests
 import trafilatura
 
 from . import config
-from .util import log
+from .util import fix_mojibake, log
 
 
 def fetch_text(url):
     try:
         r = requests.get(url, headers=config.HTTP_HEADERS, timeout=25)
         r.raise_for_status()
-        text = trafilatura.extract(r.text, include_comments=False, include_tables=True, favor_precision=True)
-        return (text or "").strip()
+        # bytes, not r.text: requests assumes Latin-1 when the server sends no charset, which turns
+        # "₹" into "â‚¹"; trafilatura reads the page's own charset from the bytes
+        text = trafilatura.extract(r.content, include_comments=False, include_tables=True, favor_precision=True)
+        return fix_mojibake((text or "").strip())
     except Exception as e:
         log(f"source failed: {url} ({e})")
         return ""
