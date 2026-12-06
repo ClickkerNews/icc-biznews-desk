@@ -37,6 +37,15 @@ def _key_tokens(title):
     return {t for t in tokens(title) if t not in STOP and len(t) > 2}
 
 
+# Buy/sell calls and "best stocks" lists: close to investment advice (SEBI regulates research and advice), and
+# risky for AdSense. The robot never writes them.
+STOCK_TIPS = re.compile(r"\b(stocks?|shares?|picks?) to (buy|sell|watch|bet on|add|accumulate)\b|\bbest (\d+ )?"
+                        r"(stocks?|shares?|penny stocks?|small.?caps?|mid.?caps?)\b|\btop \d+ (stocks?|shares?|picks?)\b|"
+                        r"\bstock (picks?|ideas|recommendations?)\b|\bmultibagger|\bbuy or sell\b|\btarget price\b|"
+                        r"\b(stocks?|shares?) under (rs\.?|₹)?\s?\d+|\bbuy,? sell,? hold\b|\btrading (ideas|calls)\b|"
+                        r"\b(technical|stock) picks?\b|\bbrokerages? (recommend|bullish on|suggest)", re.I)
+
+
 def relevance(text):
     low = text.lower()
     if any(n in low for n in config.NEGATIVE_TERMS):
@@ -267,6 +276,9 @@ def score_clusters(clusters, sig, covered_titles, recent_sections=()):
                    if is_preview(t) == is_preview(head["title"])), default=0)
         if dup >= 0.45:
             log(f"skip (already covered): {head['title']}")
+            continue
+        if STOCK_TIPS.search(head["title"]):
+            log(f"skip (stock tips are not news, close to investment advice): {head['title']}")
             continue
         out.append({"headline": head["title"], "score": round(score, 2), "outlets": sorted(outlets),
                     "official": official, "trend": trend_hit, "items": its, "relevance": rel,

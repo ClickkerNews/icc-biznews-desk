@@ -209,6 +209,78 @@ PAGE TEXT
 {text}"""
 
 
+DISCOVER_QUERIES = ["BFSI summit India", "banking conference India", "fintech summit India", "fintech conference Mumbai",
+                    "insurance summit India", "NBFC summit", "capital markets conference India", "payments summit India"]
+
+DISCOVER_PROMPT = """Below are recent news headlines (with outlet and date). Today is {today}.
+Find announcements of UPCOMING conferences, summits or expos in India for banking, NBFC, fintech, payments,
+insurance or capital markets professionals, taking place after today. Use only what the headline/summary says.
+Return ONLY JSON: {{"events": [{{"name": "", "start": "YYYY-MM-DD", "end": "YYYY-MM-DD", "city": "",
+"organiser": "", "index": <headline number>}}]}}. Skip anything without a clear date. Never guess.
+
+HEADLINES
+{items}"""
+
+
+def _discover(cal, now):
+    """New events reported in the news (Google News), not yet in our list. Shown as 'reported', not confirmed."""
+    import urllib.parse
+    from . import writer
+    from .topics import _fetch_feed
+    items = []
+    for q in DISCOVER_QUERIES:
+        url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+            {"q": q + " when:30d", "hl": "en-IN", "gl": "IN", "ceid": "IN:en"})
+        try:
+            for e in _fetch_feed(url).entries[:15]:
+                items.append({"title": re.sub(r"\s+-\s+[^-]+$", "", e.get("title", "")),
+                              "outlet": (e.get("source") or {}).get("title", ""), "link": e.get("link", ""),
+                              "summary": re.sub(r"<[^>]+>", " ", e.get("summary", ""))[:200],
+                              "date": e.get("published", "")[:16]})
+        except Exception:
+            continue
+    seen, uniq = set(), []
+    for i in items:
+        k = _norm(i["title"])[:60]
+        if k and k not in seen:
+            seen.add(k)
+            uniq.append(i)
+    uniq = uniq[:80]
+    if not uniq:
+        return []
+    txt = "\n".join(f"[{n}] {i['title']} ({i['outlet']}, {i['date']}) {i['summary']}" for n, i in enumerate(uniq))
+    try:
+        res = writer.ask_json(DISCOVER_PROMPT.format(today=f"{now:%Y-%m-%d}", items=txt), budget=60)
+    except Exception:
+        return []
+    generic = {"india", "indian", "summit", "conference", "annual", "bfsi", "global", "banking", "bank", "fintech",
+               "the", "and", "of", "expo", "meet", "leaders", "technology", "financial", "services", "capital",
+               "markets", "market", "insurance", "awards", "edition", "event", "forum", "mumbai", "delhi"}
+
+    def words(n):
+        return {w for w in re.findall(r"[a-z]{3,}", (n or "").lower()) if w not in generic}
+    known = [words(e["name"]) for e in cal]
+    out = []
+    for e in res.get("events", []):
+        try:
+            start = datetime.strptime(e["start"], "%Y-%m-%d").date()
+            end = datetime.strptime(e.get("end") or e["start"], "%Y-%m-%d").date()
+            src = uniq[int(e["index"])]
+        except (KeyError, ValueError, IndexError, TypeError):
+            continue
+        name = (e.get("name") or "").strip()
+        if not name or end < now.date() or (start - now.date()).days > 400:
+            continue
+        if any(k and (k & words(name)) for k in known) or _norm(name)[:10] not in _norm(src["title"] + src["summary"]):
+            continue  # already listed, or the name is not really in the headline
+        out.append({"name": name, "start": str(start), "end": str(end), "city": e.get("city", ""),
+                    "organiser": e.get("organiser", ""), "news": src["link"], "outlet": src["outlet"]})
+    dedup = {}
+    for e in out:
+        dedup.setdefault(_norm(e["name"])[:20], e)
+    return sorted(dedup.values(), key=lambda e: e["start"])
+
+
 def _norm(s):
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
@@ -277,6 +349,36 @@ def events_html(st, now):
                         f'<br><span style="{S_NOTE}">{_e(e["organiser"])} · {_e(e["about"])}</span></td>'
                         f'<td style="{S_TD}">{_e(e.get("city", ""))}</td></tr>')
         body.append("</table>")
+    try:
+        found = _discover(cal, now)
+    except Exception as e:
+        log(f"trackers: event discovery failed ({e})")
+        found = []
+    new_names = [e["name"] for e in found if e["name"] not in st.get("reported_seen", [])]
+    st["reported_seen"] = (st.get("reported_seen", []) + new_names)[-200:]
+    st["reported"] = found
+    if found:
+        body.append(f'<h2>Recently announced, as reported in the news</h2><p style="{S_NOTE}">Dates as reported by '
+                    f'the outlet named; please confirm with the organiser.</p><table style="{S_TABLE}"><tr>'
+                    f'<th style="{S_TH}">Dates</th><th style="{S_TH}">Event</th><th style="{S_TH}">Where</th></tr>')
+        for e in found[:15]:
+            s_, en = datetime.strptime(e["start"], "%Y-%m-%d"), datetime.strptime(e["end"], "%Y-%m-%d")
+            when = f"{s_:%d %b %Y}" if s_ == en else f"{s_:%d %b}–{en:%d %b %Y}"
+            body.append(f'<tr><td style="{S_TD};white-space:nowrap">{when}</td><td style="{S_TD}"><strong>'
+                        f'{_e(e["name"])}</strong><br><span style="{S_NOTE}">{_e(e["organiser"])} · reported by '
+                        f'<a href="{_e(e["news"])}" rel="nofollow noopener" target="_blank">{_e(e["outlet"])}</a>'
+                        f'</span></td><td style="{S_TD}">{_e(e["city"])}</td></tr>')
+        body.append("</table>")
+    if new_names:
+        try:
+            from . import social
+            social.desk("ICC Desk: new BFSI events spotted in the news",
+                        "These were found this week and are now listed as 'reported in the news' on the conferences "
+                        "page. To list one as confirmed, add it with its official link to desk/bfsi_events.json:\n\n" +
+                        "\n".join(f"- {e['name']} ({e['start']}, {e['city']}) - {e['outlet']}: {e['news']}"
+                                  for e in found if e["name"] in new_names))
+        except Exception:
+            pass
     body.append('<p>Organising a BFSI event in India? Send the official link through our '
                 '<a href="/p/contact-us.html">contact page</a> and we will consider it for this list.</p>')
     body.append(_footer(now) + "</div>")

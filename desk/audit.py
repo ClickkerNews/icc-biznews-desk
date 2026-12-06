@@ -526,6 +526,11 @@ def cleanup():
         lines += ["", "### Please check tonight's rewrites (headline, key number, picture)"]
         for name, items in by_reviewer.items():
             lines += ["", f"**{name}**"] + [f"- [{t}]({u})" for t, u in items]
+    try:  # old 2024-era glossary/profile pages: rewrite BFSI ones, retire off-topic ones
+        from . import old_pages
+        lines += ["", *old_pages.run()]
+    except Exception as e:
+        log(f"old pages skipped: {e}")
     lines += ["", *log_lines[:40]]
     report.issue(f"Archive rewrites {now_ist():%d %b}: {sum(used.values())} done, reviewers inside",
                  "\n".join(lines),
