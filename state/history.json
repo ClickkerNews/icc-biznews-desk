@@ -4467,7 +4467,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5015,7 +5015,9 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775&Mode=0"
     ],
     "event": null,
-    "image_library": "fintech-02"
+    "image_library": "fintech-02",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -5061,7 +5063,9 @@
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132"
     ],
     "event": null,
-    "image_library": "capital-inflows"
+    "image_library": "capital-inflows",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
