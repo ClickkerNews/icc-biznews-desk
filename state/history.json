@@ -4669,7 +4669,7 @@
     "image_library": "rbi-rates-07",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4713,7 +4713,7 @@
     "image_library": "deposit-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -4756,7 +4756,7 @@
     "image_library": "banking-06",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -4839,7 +4839,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -4880,7 +4880,7 @@
     "image_library": "education-loan",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -4928,7 +4928,7 @@
     "image_library": "insurance-04",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -4970,7 +4970,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -5019,7 +5019,7 @@
     "image_library": "fintech-02",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "glossary",
@@ -5068,7 +5068,7 @@
     "image_library": "capital-inflows",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "glossary_try",
@@ -5123,7 +5123,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -5188,8 +5189,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6725597703998752100",
     "labels": [
       "banking",
-      "Singapore",
-      "Africa"
+      "Africa",
+      "Singapore"
     ],
     "section": "banking",
     "score": 8.41,
@@ -5217,6 +5218,89 @@
       "https://www.thehindubusinessline.com/money-and-banking/standard-chartered-suffers-widespread-digital-banking-outage/article71783171.ece"
     ],
     "event": null,
-    "image_library": "bank-outage"
+    "image_library": "bank-outage",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Gold price crosses  ₹1.30 lakh again despite RBI rate hike: Why bullion prices are rising and what investors should know",
+    "title": "Gold price crosses Rs 1.30 lakh despite RBI rate hike",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/gold-price-rbi-rate-hike-bullion.html",
+    "post_id": "2175548683759452804",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2175548683759452804",
+    "labels": [
+      "RBI",
+      "Gold"
+    ],
+    "section": "RBI",
+    "score": 20.16,
+    "outlets": [
+      "GN:India News Network",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:repo rate hike"
+    ],
+    "time": "2026-12-06T21:22:33.528595+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@609e6922d338e33fa22a72e90740c17c2baaa4da/2026/12/gold-price-rbi-rate-hike-bullion-062122.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Gold prices in India crossed Rs 1.30 lakh per 10 grams despite the RBI's 50 bps repo rate hike, driven by global factors and investor sentiment.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/gold-price-crosses-1-30-lakh-again-despite-rbi-rate-hike-why-bullion-prices-are-rising-and-what-investors-should-know-11796564366770.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "RBI's general-purpose bonds for banks to be costlier, carry refinancing risks: Experts",
+    "title": "RBI's 25% Tier‑1 Limit on General‑Purpose Bonds May Raise Bank Funding Costs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-general-purpose-bonds-banks-funding.html",
+    "post_id": "8681249726255618053",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8681249726255618053",
+    "labels": [
+      "RBI",
+      "credit-deposit ratio"
+    ],
+    "section": "RBI",
+    "score": 8.11,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-06T21:24:10.794578+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@80bdb987d20f6561490e15db828d5e936b12073d/2026/12/rbi-general-purpose-bonds-banks-funding-062124.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI's draft framework allows banks to issue general‑purpose bonds up to 25% of Tier‑1 capital, but experts say they will cost more than deposits.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/rbis-general-purpose-bonds-for-banks-to-be-costlier-carry-refinancing-risks-experts/article71783216.ece"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-03"
   }
 ]
