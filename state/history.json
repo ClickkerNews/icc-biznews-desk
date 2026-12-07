@@ -5352,7 +5352,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -5549,6 +5550,8 @@
       "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-drifts-flat-as-rbi-mpc-lifts-banking-index/article71786298.ece"
     ],
     "event": null,
-    "image_library": "mpc-meeting"
+    "image_library": "mpc-meeting",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
