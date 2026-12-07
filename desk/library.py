@@ -161,17 +161,24 @@ def _ai_picks(title, summary, lib):
     return [p.strip().lower() for p in out.get("picks", []) if isinstance(p, str) and p.strip().lower() in lib]
 
 
-def _word_picks(title, summary, lib):
+def _word_picks(title, summary, lib, section=""):
     """Backup when the AI is down: an image whose whole label appears in the headline ("gold loan" ->
     gold-loan), longest label first; then general sector images whose topic words appear in the headline."""
     tw = set(tokens(title))
     full, general = [], []
+    kw = _key_words(title)
+    df = {}  # how many scene images share each word: rare words ("ipo") count more than common ones ("fintech")
+    for n in lib:
+        if n in catalog() and not catalog()[n].get("label"):
+            for w in _key_words(catalog()[n].get("shows", "")):
+                df[w] = df.get(w, 0) + 1
     for n in lib:
         base = re.sub(r"-\d+$", "", n)
         core = set(tokens(base.replace("-", " "))) - {"and", "vs", "2"}
         if n in catalog() and not catalog()[n].get("label"):
-            s = len(tw & set(tokens(catalog()[n].get("shows", ""))))
-            if s:
+            s = sum(1.0 / df[w] for w in kw & _key_words(catalog()[n].get("shows", "")))
+            if s and base == SECTION_BASE.get(section, ""):
+                s += 1  # a matching image from the story's own section wins
                 general.append((s, n))
         elif base in HINTS and n not in catalog():
             continue  # printed text unknown: never chosen by word matching
@@ -180,6 +187,31 @@ def _word_picks(title, summary, lib):
     full.sort(key=lambda x: -x[0])
     general.sort(key=lambda x: -x[0])
     return [n for _, n in full[:4]] + [n for _, n in general[:4]]
+
+
+STOP = set("the and for with from into over that this its are was has have not new after before amid about more "
+           "than gets get says said will can may india indian rs crore lakh per cent".split())
+SECTION_BASE = {"insurance": "insurance", "IRDAI": "insurance", "fintech": "fintech", "Indian stock market": "markets",
+                "mutual funds": "markets", "Indian economy": "economy", "RBI": "rbi-rates", "NBFC": "loans",
+                "banking": "banking", "Regulatory Compliance": "legal"}
+
+
+def _key_words(text):
+    return {w for w in tokens(text) if len(w) >= 3 and w not in STOP and not w[0].isdigit()}
+
+
+def fits(name, title, section=""):
+    """A scene image (no printed text) suits a story only when its topic words share a word with the headline,
+    or it belongs to the story's own section. Labelled images are judged by their label in the AI prompt.
+    Added 7 Dec 2026: an IPO story got 'economy-29' (a highway through fields) from a weak AI pick."""
+    c = catalog().get(name)
+    if not c or c.get("label"):
+        return True
+    shows = c.get("shows", "")
+    m = re.search(r"\(([^)]*)\)", shows)
+    if _key_words(m.group(1) if m else shows) & _key_words(title):
+        return True
+    return re.sub(r"-\d+$", "", name) == SECTION_BASE.get(section, "")
 
 
 def pick(title, summary="", avoid=(), section=""):
@@ -193,9 +225,13 @@ def pick(title, summary="", avoid=(), section=""):
     try:
         picks = _ai_picks(title, summary, lib)
         log(f"image library: AI picks {picks}")
+        off = [p for p in picks if not fits(p, title, section)]
+        if off:
+            log(f"image library: AI picks that do not fit the story, skipped: {off}")
+            picks = [p for p in picks if p not in off]
     except Exception as e:
         log(f"image library: AI pick failed ({e}); matching words instead")
-    picks += [p for p in _word_picks(title, summary, lib) if p not in picks]
+    picks += [p for p in _word_picks(title, summary, lib, section) if p not in picks]
     for p in picks:
         if p not in blocked:
             return {"name": p, "url": lib[p]}
