@@ -5266,7 +5266,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5499,7 +5499,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/economists-lift-india-peak-rate-forecasts-after-rbis-jumbo-hike/article71785809.ece"
     ],
     "event": null,
-    "image_library": "rbi-rates-01"
+    "image_library": "rbi-rates-01",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -5508,5 +5510,45 @@
     "title": "Terminal Repo Rate (TRR)",
     "url": "https://www.iccbiznews.com/p/terminal-repo-rate-explainer.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "HDFC Bank flat even as RBI MPC lifts banking index",
+    "title": "HDFC Bank shares flat at Rs 863.50 as RBI MPC lifts Bank Nifty",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/hdfc-bank-flat-rbi-mpc-bank.html",
+    "post_id": "4698418435087326906",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4698418435087326906",
+    "labels": [
+      "Indian stock market",
+      "HDFC Bank"
+    ],
+    "section": "Indian stock market",
+    "score": 14.47,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T15:22:11.306333+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7ed336dc7ed7e2f1422e48ece082b1fb0c57bce1/2026/12/hdfc-bank-flat-rbi-mpc-bank-071522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "HDFC Bank stock edged up 0.16% to Rs 863.50 on Monday, trading in a narrow range as RBI’s policy decision lifted the Bank Nifty above 64,000.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-drifts-flat-as-rbi-mpc-lifts-banking-index/article71786298.ece"
+    ],
+    "event": null,
+    "image_library": "mpc-meeting"
   }
 ]
