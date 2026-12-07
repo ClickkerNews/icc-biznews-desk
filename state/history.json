@@ -4970,7 +4970,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -5266,7 +5266,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5350,11 +5350,110 @@
     "source_urls": [
       "https://www.livemint.com/market/stock-market-news/stock-market-changes-from-december-7-closing-auction-timings-derivatives-trading-and-f-o-settlement-explained-11796571856762.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
     "term": "Free-Look Period",
     "time": "2026-12-07T09:23:32.822422+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Sensex today | Stock Market Live Updates: Sensex trade nearly flat at 83,890.94; Nifty up 40 pts; IT stocks lead gainers",
+    "title": "Sensex near 84,048.20 as IT stocks lift Nifty by 63.60 points",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sensex-it-stocks-nifty-up.html",
+    "post_id": "727368663403477788",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/727368663403477788",
+    "labels": [
+      "Indian stock market",
+      "IT sector",
+      "Nifty 50",
+      "BSE",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.28,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:شبكة تواصل الإخبارية",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T11:22:45.726762+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d7d5f6d22c94020efd2b426718887797f0d6f468/2026/12/sensex-it-stocks-nifty-up-071122.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Sensex hovers around 84,048.20 as the Nifty 50 climbs 63.60 points, buoyed by IT giants TCS, Infosys and HCLTech posting over 2.5% gains.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-7-december-2026/article71783458.ece"
+    ],
+    "event": null,
+    "image_library": "sensex-up-2"
+  },
+  {
+    "kind": "story",
+    "topic": "Union Bank, IDFC First Bank eye dollar debt before RBI hedging window shuts, bankers say",
+    "title": "Union Bank, IDFC First eye dollar debt before RBI hedging window ends",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/union-bank-idfc-first-dollar-debt.html",
+    "post_id": "5684415046850105787",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5684415046850105787",
+    "labels": [
+      "RBI",
+      "Debt Markets",
+      "Union Bank",
+      "IDFC First",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 7.18,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates idfc first bank"
+    ],
+    "time": "2026-12-07T11:23:30.728863+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f6ec24d3aa2642171c1176e7efbc5b69446c9408/2026/12/union-bank-idfc-first-dollar-debt-071123.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Union Bank and IDFC First Bank plan dollar bond sales in December to use RBI's discounted hedging facility before it expires on December 31.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/union-bank-idfc-first-bank-eye-dollar-debt-before-rbi-hedging-window-shuts-bankers-say/article71785677.ece"
+    ],
+    "event": null,
+    "image_library": "dollar-bonds"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-07T11:24:07.459391+05:30",
+    "action": "new",
+    "title": "Perpetual Debt",
+    "url": "https://www.iccbiznews.com/p/perpetual-debt-bonds-banking.html",
+    "category": "Bonds & Structured Finance"
   }
 ]
