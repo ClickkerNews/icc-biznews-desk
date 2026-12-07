@@ -138,9 +138,11 @@ def _nism(now):
         text = re.sub(r"<[^>]+>", " ", text)
         text = re.sub(r"\s+", " ", H.unescape(text))
         low = text.lower()
-        i = max(low.find("upcoming investor education webinar"), low.find("programme title"))
-        if i < 0:
-            i = low.find("upcoming")
+        i = -1
+        for mark in ("upcoming investor education webinar", "upcoming webinar", "programme title", "upcoming"):
+            i = low.find(mark)  # the upcoming list comes BEFORE the "Programme Title" table of past webinars
+            if i >= 0:
+                break
         text = text[max(0, i - 200): i + 12000] if i >= 0 else text[:12000]
         log(f"trackers: NISM {url.rsplit('/', 2)[-2] or url} HTTP {resp.status_code}, {len(raw)} bytes, "
             f"{len(links)} registration links")
