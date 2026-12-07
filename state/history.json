@@ -5266,7 +5266,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5353,7 +5353,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -5404,7 +5404,8 @@
     "event": null,
     "image_library": "sensex-up-2",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5451,7 +5452,8 @@
     "event": null,
     "image_library": "dollar-bonds",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -5590,7 +5592,9 @@
     "source_urls": [
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64140"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -5628,6 +5632,8 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64142"
     ],
     "event": null,
-    "image_library": "rbi-rates-10"
+    "image_library": "rbi-rates-10",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
