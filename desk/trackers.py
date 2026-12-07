@@ -1,7 +1,8 @@
 """Tracker pages the robot keeps fresh (they replace old 2024 pages Google already shows as sitelinks).
 
   /p/news-press-releases.html      Latest official BFSI press releases (RBI, SEBI, Finance Ministry via PIB).
-                                   Every run.
+                                   Every run. Topped by the "Key rates and figures" table that the home-page
+                                   Rate Board reads (desk/rateboard.py).
   /p/webinars.html                 Free BFSI and investor-education webinars (NISM, SEBI's institute). Daily.
   /p/bfsi-conferences-events.html  BFSI conferences and events in India (new year-free address). Weekly.
                                    Built from desk/bfsi_events.json: each flagship event is shown only when a
@@ -71,7 +72,7 @@ def _footer(now, extra=""):
 
 
 # ---------- 1. press releases ----------
-def press_html(st, now):
+def press_html(st, now, rates_table=""):
     from .topics import collect_items
     seen = {i["link"]: i for i in st.get("press", [])}
     for i in collect_items(max_age=72):
@@ -94,7 +95,7 @@ def press_html(st, now):
             'Finance Ministry, newest first: Reserve Bank of India press releases and notifications, SEBI orders '
             'and circulars, and Finance Ministry releases from the Press Information Bureau. ICC BizNews checks these '
             'sources several times a day. For what the day\'s actions mean, read our evening '
-            '<a href="/search/label/Regulatory%20Radar">Regulatory Radar</a>.</p>',
+            '<a href="/search/label/Regulatory%20Radar">Regulatory Radar</a>.</p>', rates_table,
             f'<table style="{S_TABLE}"><tr><th style="{S_TH}">Date</th><th style="{S_TH}">Regulator</th>'
             f'<th style="{S_TH}">Release</th></tr>']
     for r in rows:
@@ -418,8 +419,9 @@ def refresh(draft_mode=False):
     except Exception as e:
         log(f"trackers: page lookup failed ({e})")
         return
-    try:  # 1. press releases, every run
-        html = press_html(st, now)
+    try:  # 1. press releases, every run, with the Rate Board figures table on top (desk/rateboard.py)
+        from . import rateboard
+        html = press_html(st, now, rateboard.refresh(now))
         if html and ids.get("press"):
             _patch_page(ids["press"], "Official BFSI Press Releases: RBI, SEBI, Finance Ministry", html)
             log("trackers: press releases page updated")
