@@ -5309,7 +5309,7 @@
     "image_library": "rbi-rates-03",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -5504,7 +5504,8 @@
     "event": null,
     "image_library": "rbi-rates-01",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -5635,5 +5636,47 @@
     "image_library": "rbi-rates-10",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "StockGro parent AssetGro Fintech gets Sebi nod to float IPO",
+    "title": "AssetGro Fintech gets Sebi nod to float StockGro IPO",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/assetgro-fintech-stockgro-sebi-ipo.html",
+    "post_id": "5671335622777320724",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5671335622777320724",
+    "labels": [
+      "fintech",
+      "IPO",
+      "AssetGro"
+    ],
+    "section": "fintech",
+    "score": 11.71,
+    "outlets": [
+      "Economic Times Markets",
+      "GN:Moneycontrol.com",
+      "GN:Rediff MoneyWiz",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T21:25:25.955974+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9f2c36bf1851658d5dd134f95c5c44bbdfc686d9/2026/12/assetgro-fintech-stockgro-sebi-ipo-072125.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Bengaluru-based AssetGro Fintech, parent of StockGro, has received final observations from Sebi, clearing the path for its IPO.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms"
+    ],
+    "event": null,
+    "image_library": "economy-29"
   }
 ]
