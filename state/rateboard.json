@@ -1,0 +1,43 @@
+{
+  "repo": {
+    "value": "6.00",
+    "as_of": "2026-12-04",
+    "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "outlet": "RBI",
+    "note": "hiked 4 Dec",
+    "move": "up"
+  },
+  "sdf": {
+    "value": "5.75",
+    "as_of": "2026-12-04",
+    "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "outlet": "RBI"
+  },
+  "msf": {
+    "value": "6.25",
+    "as_of": "2026-12-04",
+    "source": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+    "outlet": "RBI"
+  },
+  "cpi": {
+    "value": "6.1",
+    "period": "October 2026",
+    "as_of": "",
+    "source": "",
+    "outlet": "MoSPI",
+    "event": "cpi-2026-11"
+  },
+  "gdp": {
+    "value": "7.9",
+    "period": "Q2 FY27",
+    "as_of": "",
+    "source": "",
+    "outlet": "MoSPI",
+    "event": "gdp-2026-11"
+  },
+  "policy_date": "2026-12-04",
+  "done_links": [
+    "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx?prid=64116"
+  ],
+  "alerted": []
+}
