@@ -5591,5 +5591,43 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64140"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "RBI imposes monetary penalty on The Karnatak Central Co-operative Bank Ltd., Dharwad, Karnataka",
+    "title": "RBI penalty on Karnatak Central Co-operative Bank: Rs 10 lakh fine imposed",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-penalty-karnatak-central.html",
+    "post_id": "4131043291525163026",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4131043291525163026",
+    "labels": [
+      "RBI",
+      "co‑operative bank"
+    ],
+    "section": "RBI",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T17:51:01.119778+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9f7d867a6e868e9fc8b2e0566375291688d939b7/2026/12/rbi-penalty-karnatak-central-cooperative-bank-071751.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI penalises The Karnatak Central Co‑operative Bank Ltd. with a Rs 10 lakh fine for breaching the Banking Regulation Act.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64142",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64142"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-10"
   }
 ]
