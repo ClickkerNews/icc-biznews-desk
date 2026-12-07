@@ -5266,7 +5266,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -5309,6 +5309,52 @@
     "image_library": "rbi-rates-03",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
+  },
+  {
+    "kind": "story",
+    "topic": "Stock market changes from December 7: Closing auction timings, derivatives trading and F&amp;O settlement explained",
+    "title": "SEBI trims closing auction to 10 minutes from Dec 7, 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-closing-auction-derivatives.html",
+    "post_id": "2402838882787023453",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2402838882787023453",
+    "labels": [
+      "Indian stock market",
+      "futures and options",
+      "trading hours",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.12,
+    "outlets": [
+      "GN:Hindusthan Samachar English",
+      "GN:News18",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T09:22:11.527260+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@399701138c79bd7891c0108207169cd5bd3df2d9/2026/12/sebi-closing-auction-derivatives-trading-changes-070922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "From 7 December 2026 SEBI shortens the closing auction to 10 minutes and extends equity derivatives trading to 3:45 pm.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/stock-market-changes-from-december-7-closing-auction-timings-derivatives-trading-and-f-o-settlement-explained-11796571856762.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Free-Look Period",
+    "time": "2026-12-07T09:23:32.822422+05:30"
   }
 ]
