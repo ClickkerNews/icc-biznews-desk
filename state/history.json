@@ -5553,5 +5553,43 @@
     "image_library": "mpc-meeting",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI imposes monetary penalty on Hardoi District Co-operative Bank Ltd., Hardoi, Uttar Pradesh",
+    "title": "RBI penalises Hardoi District Co‑operative Bank Rs 5,000 for credit reporting breach",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-penalty-hardoi-co-operative-bank.html",
+    "post_id": "3968949869697933595",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3968949869697933595",
+    "labels": [
+      "RBI",
+      "co‑operative bank",
+      "Credit Information"
+    ],
+    "section": "RBI",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-07T17:36:08.435444+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8c7b5d4193a9ca4b5192fa9ff78906a4a2ea6eff/2026/12/rbi-penalty-hardoi-co-operative-bank-071736.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Sailko",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_02.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:Mumbai,_reserve_bank_of_india_02.jpg",
+    "description": "RBI imposes a Rs 5,000 monetary penalty on Hardoi District Co‑operative Bank for not reporting borrower credit information to Credit Information Companies.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64140",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64140"
+    ],
+    "event": null
   }
 ]
