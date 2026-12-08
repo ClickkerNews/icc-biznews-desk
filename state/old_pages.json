@@ -565,7 +565,8 @@
       "title": "Asirvad Microfinance Limited",
       "url": "https://www.iccbiznews.com/p/asirvad-microfinance-limited.html",
       "clicks": 0,
-      "kind": "bfsi_company"
+      "kind": "bfsi_company",
+      "tries": 1
     },
     {
       "id": "2878476879744336777",
@@ -3443,6 +3444,72 @@
       "title": "Rail Vikas Nigam Limited (RVNL)",
       "url": "https://www.iccbiznews.com/p/rail-vikas-nigam-limited-rvnl.html",
       "date": "07 December 2026"
+    },
+    "5839569476326535791": {
+      "action": "retired",
+      "title": "Extra Neutral Alcohol (ENA)",
+      "url": "https://www.iccbiznews.com/p/extra-neutral-alcohol-ena.html",
+      "date": "08 December 2026"
+    },
+    "4207992482897958426": {
+      "action": "retired",
+      "title": "Hindenburg Research",
+      "url": "https://www.iccbiznews.com/p/hindenburg-research.html",
+      "date": "08 December 2026"
+    },
+    "1616517724965094281": {
+      "action": "retired",
+      "title": "Ola Electric",
+      "url": "https://www.iccbiznews.com/p/ola-electric.html",
+      "date": "08 December 2026"
+    },
+    "4343805314579670190": {
+      "action": "retired",
+      "title": "Tata Consumer Products Ltd (TCPL)",
+      "url": "https://www.iccbiznews.com/p/tata-consumer-products-ltd-tcpl.html",
+      "date": "08 December 2026"
+    },
+    "2181888388586619493": {
+      "action": "retired",
+      "title": "Adani Ports & Special Economic Zone Ltd (APSEZ)",
+      "url": "https://www.iccbiznews.com/p/adani-ports-special-economic-zone-ltd.html",
+      "date": "08 December 2026"
+    },
+    "1860822899256627221": {
+      "action": "retired",
+      "title": "Bhavish Aggarwal",
+      "url": "https://www.iccbiznews.com/p/bhavish-aggarwal.html",
+      "date": "08 December 2026"
+    },
+    "8616072553492786649": {
+      "action": "retired",
+      "title": "Orient Technologies",
+      "url": "https://www.iccbiznews.com/p/orient-technologies.html",
+      "date": "08 December 2026"
+    },
+    "6216843556860869366": {
+      "action": "retired",
+      "title": "Kevan Parekh",
+      "url": "https://www.iccbiznews.com/p/kevan-parekh.html",
+      "date": "08 December 2026"
+    },
+    "7948063000240835288": {
+      "action": "retired",
+      "title": "Sameer Samat",
+      "url": "https://www.iccbiznews.com/p/sameer-samat.html",
+      "date": "08 December 2026"
+    },
+    "2647424363636243007": {
+      "action": "retired",
+      "title": "Salee Sukumaran Nair",
+      "url": "https://www.iccbiznews.com/p/salee-sukumaran-nair.html",
+      "date": "08 December 2026"
+    },
+    "2878476879744336777": {
+      "action": "rewritten",
+      "title": "Year-on-Year (YoY) ",
+      "url": "https://www.iccbiznews.com/p/year-on-year-yoy.html",
+      "date": "08 December 2026"
     }
   }
 }
