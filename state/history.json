@@ -5678,5 +5678,44 @@
     ],
     "event": null,
     "image_library": "economy-29"
+  },
+  {
+    "kind": "story",
+    "topic": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – Mogaveera Co-operative Bank Ltd., Bombay – Extension of Period",
+    "title": "RBI extends Mogaveera Co-operative Bank directive to March 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-mogaveera-co-operative-bank.html",
+    "post_id": "7526703756212742863",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7526703756212742863",
+    "labels": [
+      "banking",
+      "Co-operative Banks",
+      "Top Story"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-08T15:35:59.746079+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1204f2ea7545dcc39090652e9a4193e391f2f77f/2026/12/rbi-mogaveera-co-operative-bank-directive-081535.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI extends the Section 35A directive for Mogaveera Co-operative Bank Ltd., Bombay, by three months to March 12, 2027, subject to review.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64149",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64149"
+    ],
+    "event": null,
+    "image_library": "banking-10"
   }
 ]
