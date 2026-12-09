@@ -5832,7 +5832,7 @@
     "time": "2026-12-08T13:22:30+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5911,7 +5911,7 @@
     "time": "2026-12-08T17:25:54+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6016,7 +6016,7 @@
       "stage": "preview",
       "kind": "fomc"
     },
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6257,7 +6257,9 @@
       "https://www.livemint.com/market/stock-market-news/tata-investment-tata-chemicals-shares-in-focus-tata-sons-plans-ipo-within-6-months-of-shareholder-nod-says-report-11796824772413.html",
       "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -6299,6 +6301,91 @@
     "source_urls": [
       "https://www.livemint.com/market/stock-market-news/jane-street-wins-some-relief-in-india-market-manipulation-case-11796800357164.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "FD interest up to 7.75%: Banks revise rates after RBI repo rate hike; check latest slabs for senior citizens",
+    "title": "FD rates rise to 7.75% for seniors after RBI repo hike",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/fd-rates-senior-citizens-banks-repo.html",
+    "post_id": "2283035533309693835",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2283035533309693835",
+    "labels": [
+      "RBI",
+      "FD rates",
+      "Federal Bank",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 28.34,
+    "outlets": [
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates after repo rate increase"
+    ],
+    "time": "2026-12-09T23:23:41.064858+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0db481a2f99572cdcc65254529fbb3550ce04626/2026/12/fd-rates-senior-citizens-banks-repo-092323.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Banks raise senior citizen FD rates to a high of 7.75% after RBI lifts the repo rate to 6%, with new slabs from Dec 3-8.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/fd-interest-up-to-7-75-banks-revise-rates-after-rbi-repo-rate-hike-check-latest-slabs-for-senior-citizens-11796823200906.html",
+      "https://www.livemint.com/money/personal-finance/federal-bank-revises-term-deposit-rates-after-rbi-repo-rate-hike-senior-citizens-can-earn-up-to-7-75-interest-11796738268629.html"
+    ],
+    "event": null,
+    "image_library": "deposit-rates"
+  },
+  {
+    "kind": "story",
+    "topic": "Second Meeting of Payments Regulatory Board",
+    "title": "RBI's PRB Convenes Second Session in Mumbai to Review Payment Policies",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/payments-regulatory-board-meeting.html",
+    "post_id": "7897393886981030132",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7897393886981030132",
+    "labels": [
+      "fintech",
+      "Payments",
+      "Digital Payments"
+    ],
+    "section": "fintech",
+    "score": 9.39,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T23:25:28.658325+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@bca93b54203b2476b643abb4bab2c97ef6dead81/2026/12/payments-regulatory-board-meeting-digital-payments-092325.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "The Payments Regulatory Board met in Mumbai to review policy shifts in domestic and cross-border payments and discuss fraud prevention measures.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64162"
+    ],
+    "event": null,
+    "image_library": "payment-aggregator"
   }
 ]

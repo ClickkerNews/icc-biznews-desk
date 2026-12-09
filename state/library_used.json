@@ -519,6 +519,16 @@
       "name": "life-insurance",
       "post": "9221108700846596441",
       "date": "2026-12-09"
+    },
+    {
+      "name": "deposit-rates",
+      "post": "2283035533309693835",
+      "date": "2026-12-09"
+    },
+    {
+      "name": "payment-aggregator",
+      "post": "7897393886981030132",
+      "date": "2026-12-09"
     }
   ]
 }
