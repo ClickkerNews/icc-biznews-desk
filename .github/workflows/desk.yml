@@ -93,8 +93,8 @@ jobs:
         run: |
           git config user.name "icc-desk-robot"
           git config user.email "actions@users.noreply.github.com"
-          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json state/cover_used.json state/trackers.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json state/cover_used.json state/trackers.json state/rateboard.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "desk history $(date -u +%F-%H%M)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
