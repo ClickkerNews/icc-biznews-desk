@@ -158,8 +158,28 @@ def holiday_topic(day, hol):
 
 
 # ---------- what is due in this run ----------
-def due(history, now=None, force_next_preview=False):
-    """Event topics to write in this run (they go before the day's trending topics)."""
+def _on_site(posts, ev, stage, now):
+    """Belt and braces for _done(): a live post about this event at this stage already exists on the site.
+    Added 9 Dec 2026: when the history file was not saved (workflow bug), the Fed preview was published 6 times."""
+    if not posts:
+        return False
+    from .gates import is_preview
+    rx = re.compile(ev["match"], re.I)
+    since = (now - timedelta(hours=36)).strftime("%Y-%m-%dT%H:%M")
+    for p in posts:
+        t = p.get("title") or ""
+        if (p.get("published") or "")[:16] < since or not rx.search(t):
+            continue
+        if stage == "preview" and is_preview(t):
+            return True
+        if stage == "impact" and not is_preview(t) and re.search(r"\b(means?|impact|for your|for indian|what it)\b", t, re.I):
+            return True
+    return False
+
+
+def due(history, now=None, force_next_preview=False, posts=None):
+    """Event topics to write in this run (they go before the day's trending topics). posts: the live posts
+    (google.recent_posts), used as a second check that a stage has not already been published."""
     now = now or now_ist()
     today = now.date()
     if now.hour < 6 and not force_next_preview:
@@ -174,12 +194,14 @@ def due(history, now=None, force_next_preview=False):
     for ev in events:
         d = _d(ev["date"])
         series = ev.get("series", [])
-        if "preview" in series and today == d - timedelta(days=1) and not _done(history, ev["id"], "preview"):
+        if "preview" in series and today == d - timedelta(days=1) and not _done(history, ev["id"], "preview") \
+                and not _on_site(posts, ev, "preview", now):
             t = preview_topic(ev)
             if t:
                 out.append(t)
         off = int(ev.get("impact_offset", 1))
-        if "impact" in series and today == d + timedelta(days=off) and not _done(history, ev["id"], "impact"):
+        if "impact" in series and today == d + timedelta(days=off) and not _done(history, ev["id"], "impact") \
+                and not _on_site(posts, ev, "impact", now):
             if off == 0 and now.hour < 7:
                 continue
             t = impact_topic(ev, history)

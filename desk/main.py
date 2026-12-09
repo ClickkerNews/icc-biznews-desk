@@ -316,7 +316,7 @@ def run():
         topics = find_topics(covered, google, recent_sections)
         topics = events.boost(topics)
         try:
-            ev_topics = events.due(stories_hist, force_next_preview=(job == "next-preview"))
+            ev_topics = events.due(stories_hist, force_next_preview=(job == "next-preview"), posts=posts)
         except Exception as e:
             log(f"event calendar skipped: {e}")
             ev_topics = []
