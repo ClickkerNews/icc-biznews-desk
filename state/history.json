@@ -5832,7 +5832,7 @@
     "time": "2026-12-08T13:22:30+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5852,7 +5852,7 @@
     "time": "2026-12-08T13:24:37+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5911,7 +5911,7 @@
     "time": "2026-12-08T17:25:54+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5952,7 +5952,7 @@
     "time": "2026-12-08T19:24:51+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5992,7 +5992,7 @@
     "time": "2026-12-08T23:25:34+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6141,8 +6141,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5594963293129505609",
     "labels": [
       "NBFC",
-      "Veritas Finance",
-      "IPO"
+      "IPO",
+      "Veritas Finance"
     ],
     "section": "NBFC",
     "score": 8.8,
@@ -6170,7 +6170,9 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/veritas-finance-ipo-opens-today-in-333-351-price-band/article71794079.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -6211,6 +6213,92 @@
       "https://www.livemint.com/money/personal-finance/irdai-may-review-insurers-investment-rules-consider-gold-etfs-and-commodity-derivatives-to-boost-returns-11796740478340.html"
     ],
     "event": null,
-    "image_library": "life-insurance"
+    "image_library": "life-insurance",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Tata Investment, Tata Chemicals shares in focus; Tata Sons plans IPO within 6 months of shareholder nod, says report",
+    "title": "Tata Sons IPO plan expected within six months of nod",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/tata-sons-ipo-rbi-listing-deadline.html",
+    "post_id": "3203548493116807367",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3203548493116807367",
+    "labels": [
+      "Indian stock market",
+      "Tata Sons"
+    ],
+    "section": "Indian stock market",
+    "score": 11.36,
+    "outlets": [
+      "GN:Reuters",
+      "GN:The Economic Times",
+      "GN:TradingView",
+      "Livemint Companies",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T21:25:31.119596+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e35a60462ede6515822c0fa7f731285a72dda6b3/2026/12/tata-sons-ipo-rbi-listing-deadline-092125.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Tata Sons is expected to tell the RBI that it plans to launch its IPO within 6 months of getting shareholder approval.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/tata-investment-tata-chemicals-shares-in-focus-tata-sons-plans-ipo-within-6-months-of-shareholder-nod-says-report-11796824772413.html",
+      "https://www.livemint.com/companies/news/tata-sons-to-tell-rbi-it-plans-ipo-within-6-months-of-shareholder-approval-as-bid-to-avoid-mandatory-listing-is-rejected-11796821083015.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Jane Street wins some relief in India market manipulation case",
+    "title": "Jane Street wins relief in India market‑manipulation case, ₹484 crore escrow noted",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/jane-street-sebi-relief-escrow-documents.html",
+    "post_id": "4807957387100705679",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4807957387100705679",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "trading firms"
+    ],
+    "section": "Indian stock market",
+    "score": 9.99,
+    "outlets": [
+      "GN:BusinessLine",
+      "GN:Reuters",
+      "GN:The Economic Times",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T21:26:06.033076+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f617ba3a94f3a4d11eeb38bea3b72d3b354d5788/2026/12/jane-street-sebi-relief-escrow-documents-092126.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Jane Street wins court permission to review SEBI documents after depositing Rs 484 crore in escrow, strengthening its defence in the market‑manipulation case.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/jane-street-wins-some-relief-in-india-market-manipulation-case-11796800357164.html"
+    ],
+    "event": null
   }
 ]
