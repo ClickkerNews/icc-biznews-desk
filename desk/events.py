@@ -177,6 +177,24 @@ def _on_site(posts, ev, stage, now):
     return False
 
 
+def stage_of(title, published):
+    """The event stage a live post belongs to, judged from its headline and date (used to rebuild missing history)."""
+    from .gates import is_preview
+    day = (published or "")[:10]
+    for ev in _cal().get("events", []):
+        if not ev.get("confirmed", True) or not re.search(ev.get("match", "$^"), title or "", re.I):
+            continue
+        d = _d(ev["date"])
+        series = ev.get("series", [])
+        if "preview" in series and day == (d - timedelta(days=1)).isoformat() and is_preview(title):
+            return {"id": ev["id"], "stage": "preview", "kind": ev.get("kind")}
+        off = int(ev.get("impact_offset", 1))
+        if "impact" in series and day == (d + timedelta(days=off)).isoformat() and not is_preview(title) \
+                and re.search(r"\b(means?|impact|for your|for indian|what it)\b", title or "", re.I):
+            return {"id": ev["id"], "stage": "impact", "kind": ev.get("kind")}
+    return None
+
+
 def due(history, now=None, force_next_preview=False, posts=None):
     """Event topics to write in this run (they go before the day's trending topics). posts: the live posts
     (google.recent_posts), used as a second check that a stage has not already been published."""

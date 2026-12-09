@@ -185,6 +185,40 @@ def tidy_published(history):
         log(f"tidied {changed} published stories")
 
 
+def backfill_history(history, posts, days=4):
+    """Self-repair (added 9 Dec 2026): live posts from the last few days that are missing from the history file
+    (a run published them but could not save its history) are added back, so the daily count, the event stages,
+    the radar check and the search-description queue see them. Which library image was used cannot be recovered."""
+    from . import events
+    known = {str(h.get("post_id")) for h in history if h.get("post_id")}
+    known_urls = {h.get("url") for h in history if h.get("url")}
+    since = (now_ist() - timedelta(days=days)).strftime("%Y-%m-%d")
+    new = []
+    for p in posts:
+        pid = str(p.get("id") or "")
+        if not pid or pid in known or p.get("url") in known_urls or (p.get("published") or "")[:10] < since:
+            continue
+        title = p.get("title") or ""
+        labels = p.get("labels") or []
+        e = {"kind": "story", "status": "live", "post_id": pid, "url": p.get("url"), "title": title, "topic": title,
+             "labels": labels, "section": labels[0] if labels else "", "time": p.get("published") or "",
+             "trigger": "backfill", "backfilled": True}
+        try:
+            ev = events.stage_of(title, p.get("published"))
+            if ev:
+                e["event"] = ev
+        except Exception:
+            pass
+        if re.match(r"\s*Regulatory Radar", title, re.I):
+            e["radar"] = True
+        new.append(e)
+    if new:
+        new.sort(key=lambda e: e["time"])
+        history.extend(new)
+        log(f"history: added back {len(new)} live post(s) missing from the history file")
+    return len(new)
+
+
 def today(entries, key=None):
     d = f"{now_ist():%Y-%m-%d}"
     return [e for e in entries if e.get("time", "").startswith(d) and (key is None or key(e))]
@@ -303,6 +337,8 @@ def run():
             log("urgent limit for today reached")
             return 0
     posts = google.recent_posts()
+    if backfill_history(history, posts):
+        stories_hist = [h for h in history if h.get("kind", "story") == "story"]
     terms = glossary_map(google.live_pages())
     covered = [p["title"] for p in posts] + [h.get("topic", "") for h in stories_hist[-80:]
                                               if h.get("status") == "live"]  # test drafts don't block a topic
