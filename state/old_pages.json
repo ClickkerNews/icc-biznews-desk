@@ -566,7 +566,7 @@
       "url": "https://www.iccbiznews.com/p/asirvad-microfinance-limited.html",
       "clicks": 0,
       "kind": "bfsi_company",
-      "tries": 1
+      "tries": 2
     },
     {
       "id": "2878476879744336777",
@@ -3510,6 +3510,36 @@
       "title": "Year-on-Year (YoY) ",
       "url": "https://www.iccbiznews.com/p/year-on-year-yoy.html",
       "date": "08 December 2026"
+    },
+    "5549971584173174146": {
+      "action": "retired",
+      "title": "Foxconn",
+      "url": "https://www.iccbiznews.com/p/foxconn.html",
+      "date": "09 December 2026"
+    },
+    "4143714007869798571": {
+      "action": "retired",
+      "title": "NBCC (India) Limited",
+      "url": "https://www.iccbiznews.com/p/nbcc-india-limited.html",
+      "date": "09 December 2026"
+    },
+    "4982861562774017297": {
+      "action": "retired",
+      "title": "MSCI",
+      "url": "https://www.iccbiznews.com/p/msci.html",
+      "date": "09 December 2026"
+    },
+    "2667575267314001072": {
+      "action": "retired",
+      "title": "Rohan Verma",
+      "url": "https://www.iccbiznews.com/p/rohan-verma.html",
+      "date": "09 December 2026"
+    },
+    "2638807895292922515": {
+      "action": "editor",
+      "title": "Asirvad Microfinance Limited",
+      "url": "https://www.iccbiznews.com/p/asirvad-microfinance-limited.html",
+      "why": "failed (sequence item 6: expected str instance, list found)"
     }
   }
 }
