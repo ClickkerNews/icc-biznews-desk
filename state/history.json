@@ -5647,8 +5647,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5671335622777320724",
     "labels": [
       "fintech",
-      "IPO",
-      "AssetGro"
+      "AssetGro",
+      "IPO"
     ],
     "section": "fintech",
     "score": 11.71,
@@ -5677,7 +5677,9 @@
       "https://economictimes.indiatimes.com/markets/ipos/fpos/stockgro-parent-assetgro-fintech-gets-sebi-nod-to-float-ipo/articleshow/136533081.cms"
     ],
     "event": null,
-    "image_library": "economy-29"
+    "image_library": "economy-29",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -5716,6 +5718,413 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64149"
     ],
     "event": null,
-    "image_library": "banking-10"
+    "image_library": "banking-10",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "3371926711624745202",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-penalty-himachal-grameen-bank.html",
+    "title": "RBI imposes Rs 58 lakh penalty on Himachal Pradesh Grameen Bank, Mandi",
+    "topic": "RBI imposes Rs 58 lakh penalty on Himachal Pradesh Grameen Bank, Mandi",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "time": "2026-12-07T17:53:21+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "2297909984499927918",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-ai-threats-financial-markets.html",
+    "title": "SEBI warns AI cyber threats to markets are real, not distant",
+    "topic": "SEBI warns AI cyber threats to markets are real, not distant",
+    "labels": [
+      "Indian stock market",
+      "cybersecurity"
+    ],
+    "section": "cybersecurity",
+    "time": "2026-12-07T23:24:56+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "7417216764096951524",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rate-hike-home-loan-emi.html",
+    "title": "₹50 lakh home loan: RBI's 50 bps hike adds Rs 3.24 lakh interest",
+    "topic": "₹50 lakh home loan: RBI's 50 bps hike adds Rs 3.24 lakh interest",
+    "labels": [
+      "fintech",
+      "home loan",
+      "interest rates",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "time": "2026-12-08T07:22:40+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "3421600446621423805",
+    "url": "https://www.iccbiznews.com/2026/12/irdai-penalty-generali-central-insurance.html",
+    "title": "IRDAI slaps Rs 1.89 crore penalty on Generali Central Insurance",
+    "topic": "IRDAI slaps Rs 1.89 crore penalty on Generali Central Insurance",
+    "labels": [
+      "insurance",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "time": "2026-12-08T09:22:46+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "8456370533572503470",
+    "url": "https://www.iccbiznews.com/2026/12/gold-steady-fed-decision-bond-yields.html",
+    "title": "Gold holds steady at $3,780.29 as investors await Fed decision",
+    "topic": "Gold holds steady at $3,780.29 as investors await Fed decision",
+    "labels": [
+      "Indian economy",
+      "bond market",
+      "gold prices",
+      "Top Story"
+    ],
+    "section": "bond market",
+    "time": "2026-12-08T09:24:39+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "995368845577655852",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rate-hike-home-loan-emi_0591547086.html",
+    "title": "RBI’s 50‑bp hike to 6% may add ₹3.24 lakh interest on a ₹50 lakh home loan",
+    "topic": "RBI’s 50‑bp hike to 6% may add ₹3.24 lakh interest on a ₹50 lakh home loan",
+    "labels": [
+      "RBI",
+      "home loan",
+      "interest rates",
+      "Top Story"
+    ],
+    "section": "home loan",
+    "time": "2026-12-08T13:22:30+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "1084960902382432311",
+    "url": "https://www.iccbiznews.com/2026/12/gold-prices-fed-decision-us-interest.html",
+    "title": "Gold subdued at $3,772.17 as markets await US Fed decision",
+    "topic": "Gold subdued at $3,772.17 as markets await US Fed decision",
+    "labels": [
+      "Indian economy",
+      "Commodities",
+      "Top Story"
+    ],
+    "section": "Commodities",
+    "time": "2026-12-08T13:24:37+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "2026137297925304147",
+    "url": "https://www.iccbiznews.com/2026/12/india-bluechip-comeback-rbi-rate-hike.html",
+    "title": "India's blue-chip comeback gains steam after RBI's 50bp rate hike",
+    "topic": "India's blue-chip comeback gains steam after RBI's 50bp rate hike",
+    "labels": [
+      "Indian stock market",
+      "large caps",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "time": "2026-12-08T15:28:11+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "1635581769520751102",
+    "url": "https://www.iccbiznews.com/2026/12/sgb-2021-22-series-3-redemption.html",
+    "title": "SGB 2021-22 Series III: RBI sets Rs 12,746 redemption price for 8 Dec",
+    "topic": "SGB 2021-22 Series III: RBI sets Rs 12,746 redemption price for 8 Dec",
+    "labels": [
+      "RBI",
+      "Sovereign Gold Bonds",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "time": "2026-12-08T17:24:14+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "1589090948460081745",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-draft-interest-rate-disclosure.html",
+    "title": "RBI proposes harmonised rules for loan interest rate disclosure",
+    "topic": "RBI proposes harmonised rules for loan interest rate disclosure",
+    "labels": [
+      "NBFC",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "time": "2026-12-08T17:25:54+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "7518104527156585273",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-meta-whatsapp-scam-alerts.html",
+    "title": "SEBI, Meta launch WhatsApp scam alerts for investment fraud",
+    "topic": "SEBI, Meta launch WhatsApp scam alerts for investment fraud",
+    "labels": [
+      "Indian stock market",
+      "Investor Protection",
+      "SEBI",
+      "WhatsApp",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "time": "2026-12-08T17:56:28+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "4093492480391798791",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-offshore-dollar-defence-rupee-rally.html",
+    "title": "RBI to cut offshore currency defence to $5bn after rupee rally",
+    "topic": "RBI to cut offshore currency defence to $5bn after rupee rally",
+    "labels": [
+      "RBI",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "time": "2026-12-08T19:24:51+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "6458222892011855654",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-offshore-short-dollar-rupee-rebound.html",
+    "title": "RBI trims offshore short dollar bets by up to $20 bn as rupee jumps 3% in November",
+    "topic": "RBI trims offshore short dollar bets by up to $20 bn as rupee jumps 3% in November",
+    "labels": [
+      "Indian economy",
+      "foreign exchange",
+      "Top Story"
+    ],
+    "section": "foreign exchange",
+    "time": "2026-12-08T21:24:02+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "8745431610020800714",
+    "url": "https://www.iccbiznews.com/2026/12/navi-raises-100-million-funding.html",
+    "title": "Navi Secures $100 Million Funding Ahead of Planned FY27 IPO",
+    "topic": "Navi Secures $100 Million Funding Ahead of Planned FY27 IPO",
+    "labels": [
+      "fintech",
+      "Navi",
+      "Top Story"
+    ],
+    "section": "fintech",
+    "time": "2026-12-08T23:25:34+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "4765987739789567577",
+    "url": "https://www.iccbiznews.com/2026/12/fed-rate-decision-december-2026-preview.html",
+    "title": "Thursday, 10 Dec Fed decision preview: likely 25‑bp rise, rupee and gold in focus",
+    "topic": "Thursday, 10 Dec Fed decision preview: likely 25‑bp rise, rupee and gold in focus",
+    "labels": [
+      "Indian economy",
+      "foreign investment"
+    ],
+    "section": "foreign investment",
+    "time": "2026-12-09T07:22:55+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "event": {
+      "id": "fomc-2026-12",
+      "stage": "preview",
+      "kind": "fomc"
+    },
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI’s Q-SAFE committee proposes ‘SETU’ framework for a quantum-safe financial sector",
+    "title": "RBI’s Q‑SAFE committee launches SETU framework to guide quantum‑safe banking",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-setu-framework-quantum-safe.html",
+    "post_id": "4029021366454274755",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4029021366454274755",
+    "labels": [
+      "RBI",
+      "Cybersecurity",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 18.07,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:Analytics India Magazine",
+      "GN:BusinessLine",
+      "GN:Livemint",
+      "GN:Moneycontrol.com",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T19:03:09.972092+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ef98feab5fae4703f30e6520a56b7a3478fe45b6/2026/12/rbi-setu-framework-quantum-safe-091903.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "Arunvrparavur",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:People_gathered_at_SBI_ATM_in_Paravur_near_Kollam_city_in_Kerala_due_to_Indian_currency_demonetisation,_Nov_2016.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:People_gathered_at_SBI_ATM_in_Paravur_near_Kollam_city_in_Kerala_due_to_Indian_currency_demonetisation,_Nov_2016.jpg",
+    "description": "RBI’s Q‑SAFE committee introduces SETU, a 21‑recommendation framework to guide India’s financial sector toward quantum‑safe operations by 2029.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/rbis-q-safe-committee-proposes-setu-framework-for-a-quantum-safe-financial-sector/article71794845.ece",
+      "https://www.thehindubusinessline.com/money-and-banking/rbi-panel-proposes-framework-to-prepare-financial-sector-for-quantum-threats/article71794730.ece"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-09T19:03:39.546040+05:30",
+    "action": "new",
+    "title": "Quantum Computing",
+    "url": "https://www.iccbiznews.com/p/quantum-computing-bfsi.html",
+    "category": "Fintech & Cyber"
+  },
+  {
+    "kind": "story",
+    "topic": "Jane Street Vs SEBI: SAT Directs Regulator To Share Select Documents With Trading Firm",
+    "title": "SAT orders SEBI to share Jane Street docs in Rs 4,843.57 cr case",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sat-sebi-jane-street-documents.html",
+    "post_id": "8803836423254600418",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8803836423254600418",
+    "labels": [
+      "Indian stock market",
+      "Jane Street",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 10.46,
+    "outlets": [
+      "BusinessLine Markets",
+      "BusinessLine Money & Banking",
+      "Economic Times Markets",
+      "GN:BusinessLine",
+      "GN:The Economic Times",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T19:06:19.390477+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6fcc4a7399e283e714de74933aca8fb7664ba681/2026/12/sat-sebi-jane-street-documents-091906.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The Securities Appellate Tribunal has instructed SEBI to hand over select records to Jane Street in a Rs 4,843.57 crore manipulation case.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sat-directs-sebi-to-share-select-documents-with-jane-street/article71794757.ece",
+      "https://www.thehindubusinessline.com/markets/court-orders-markets-regulator-to-share-documents-with-jane-street/article71794363.ece",
+      "https://economictimes.indiatimes.com/markets/stocks/news/sat-orders-sebi-to-share-additional-documents-with-jane-street/articleshow/136582332.cms"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-09T19:06:53.307304+05:30",
+    "action": "new",
+    "title": "Securities Appellate Tribunal (SAT)",
+    "url": "https://www.iccbiznews.com/p/securities-appellate-tribunal-sat.html",
+    "category": "Regulators"
   }
 ]
