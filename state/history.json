@@ -5872,7 +5872,7 @@
     "time": "2026-12-08T15:28:11+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5952,7 +5952,7 @@
     "time": "2026-12-08T19:24:51+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -5992,7 +5992,7 @@
     "time": "2026-12-08T23:25:34+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6016,7 +6016,7 @@
       "stage": "preview",
       "kind": "fomc"
     },
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6062,7 +6062,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/rbis-q-safe-committee-proposes-setu-framework-for-a-quantum-safe-financial-sector/article71794845.ece",
       "https://www.thehindubusinessline.com/money-and-banking/rbi-panel-proposes-framework-to-prepare-financial-sector-for-quantum-threats/article71794730.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6117,7 +6119,9 @@
       "https://www.thehindubusinessline.com/markets/court-orders-markets-regulator-to-share-documents-with-jane-street/article71794363.ece",
       "https://economictimes.indiatimes.com/markets/stocks/news/sat-orders-sebi-to-share-additional-documents-with-jane-street/articleshow/136582332.cms"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6126,5 +6130,87 @@
     "title": "Securities Appellate Tribunal (SAT)",
     "url": "https://www.iccbiznews.com/p/securities-appellate-tribunal-sat.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Veritas Finance IPO opens today in ₹333-351 price band",
+    "title": "Veritas Finance IPO Opens Today in Rs 333-351 Price Band",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/veritas-finance-ipo-opens-price-band.html",
+    "post_id": "5594963293129505609",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5594963293129505609",
+    "labels": [
+      "NBFC",
+      "Veritas Finance",
+      "IPO"
+    ],
+    "section": "NBFC",
+    "score": 8.8,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:Free Press Journal",
+      "GN:Rediff MoneyWiz",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T19:24:22.863446+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9193653c24c30d93379e3655144cb80117a6400c/2026/12/veritas-finance-ipo-opens-price-band-091924.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Veritas Finance opens its initial public offering today in a price band of Rs 333 to Rs 351 per equity share.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/veritas-finance-ipo-opens-today-in-333-351-price-band/article71794079.ece"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI may review insurers' investment rules, consider gold ETFs and commodity derivatives to boost returns",
+    "title": "IRDAI May Review Insurer Investment Rules, 50% Allocation Norm",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/irdai-insurer-investment-rules-gold-etfs.html",
+    "post_id": "9221108700846596441",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9221108700846596441",
+    "labels": [
+      "insurance",
+      "Gold ETFs"
+    ],
+    "section": "insurance",
+    "score": 7.41,
+    "outlets": [
+      "GN:Business Standard",
+      "GN:Livemint",
+      "GN:NewsBytes",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-09T19:26:15.198373+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@05abf8c31adf57fd5fa7425e25ffc0572b013716/2026/12/irdai-insurer-investment-rules-gold-etfs-091926.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "IRDAI is considering a review of insurers' investment rules, including mandates requiring a 50% minimum allocation to government securities.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/irdai-may-review-insurers-investment-rules-consider-gold-etfs-and-commodity-derivatives-to-boost-returns-11796740478340.html"
+    ],
+    "event": null,
+    "image_library": "life-insurance"
   }
 ]
