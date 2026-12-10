@@ -3540,6 +3540,12 @@
       "title": "Asirvad Microfinance Limited",
       "url": "https://www.iccbiznews.com/p/asirvad-microfinance-limited.html",
       "why": "failed (sequence item 6: expected str instance, list found)"
+    },
+    "496922685755846650": {
+      "action": "rewritten",
+      "title": "HDFC AMC (HDFC Asset Management Company)",
+      "url": "https://www.iccbiznews.com/p/hdfc-amc-hdfc-asset-management-company.html",
+      "date": "10 December 2026"
     }
   }
 }
