@@ -1,0 +1,145 @@
+{
+ "day": "2026-12-10",
+ "made": "2026-12-10T19:10:10.632916+05:30",
+ "stories": [
+  {
+   "n": 1,
+   "title": "US Fed hikes rates 25 bps to 4‑4.25% – impact on Indian borrowers",
+   "url": "https://www.iccbiznews.com/2026/12/us-fed-rate-hike-india-impact.html",
+   "post_id": "3765589424780011459",
+   "time": "2026-12-10T07:22:38.827930+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0da497a15d76ee8b33fd5bdb2ce26da862ae2bcc/2026/12/us-fed-rate-hike-india-impact-100722.jpg",
+   "kicker": "ECONOMY",
+   "hook": "Fed hikes rates 25 bps to 4‑4.25%",
+   "direction": "up",
+   "tries": [
+    {
+     "scene": "A calculator, a pile of rupee coins, and a miniature green line chart showing an upward trend on a plain sheet.",
+     "file": "01-try1.jpg",
+     "ok": true,
+     "score": 7,
+     "reason": "relevant to finance and interest rates, symbolic, no branding or defects"
+    }
+   ],
+   "cover": "01-cover.jpg",
+   "passed": true
+  },
+  {
+   "n": 2,
+   "title": "Indian bonds flat at 6.94% as Fed’s 25‑bps hike priced in",
+   "url": "https://www.iccbiznews.com/2026/12/indian-bonds-fed-decision-oil.html",
+   "post_id": "3181333751238930519",
+   "time": "2026-12-10T09:22:43.662381+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb9e1b0bc11aec3b9e85cc2158fe0c2a684e1c1c/2026/12/indian-bonds-fed-decision-oil-100922.jpg",
+   "kicker": "BONDS",
+   "hook": "Bonds flat at 6.94%",
+   "direction": "none",
+   "tries": [
+    {
+     "scene": "A stack of sealed envelopes, a calculator, and a few rupee coins on a wooden desk.",
+     "file": "02-try1.jpg",
+     "ok": true,
+     "score": 6,
+     "reason": "The image features a calculator and coins, which are relevant to finance and could symbolically represent bond and interest rate discussions. However, it lacks "
+    }
+   ],
+   "cover": "02-cover.jpg",
+   "passed": true
+  },
+  {
+   "n": 3,
+   "title": "Sovereign Gold Bond redemption price set at Rs 12,887 per gram",
+   "url": "https://www.iccbiznews.com/2026/12/sovereign-gold-bond-redemption-price.html",
+   "post_id": "6444311390929420673",
+   "time": "2026-12-10T11:22:39.666649+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9f337ad55a81b09a892cdc237d70109dca74d929/2026/12/sovereign-gold-bond-redemption-price-2026-101122.jpg",
+   "kicker": "GOLD",
+   "hook": "SGB redemption set at Rs 12,887/gram",
+   "direction": "none",
+   "tries": [
+    {
+     "scene": "A jeweller's scale holds a handful of gold coins beside a small brass weight.",
+     "file": "03-try1.jpg",
+     "ok": true,
+     "score": 7,
+     "reason": "The image features coins on a scale, symbolically relating to gold and value, which fits well with the story about Sovereign Gold Bond redemption price."
+    }
+   ],
+   "cover": "03-cover.jpg",
+   "passed": true
+  },
+  {
+   "n": 4,
+   "title": "Equity mutual fund inflows tumble 79% to Rs 6,929 crore in Nov",
+   "url": "https://www.iccbiznews.com/2026/12/equity-mutual-fund-inflows-november.html",
+   "post_id": "8876075841518074923",
+   "time": "2026-12-10T13:22:14.703987+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dfdcca6adc152a61684a360737b2e43083261755/2026/12/equity-mutual-fund-inflows-november-profit-101322.jpg",
+   "kicker": "MUTUAL FUNDS",
+   "hook": "Fund inflows tumble 79%",
+   "direction": "down",
+   "tries": [
+    {
+     "scene": "A hand‑held smartphone displaying a falling red line chart beside a stack of rupee coins and an open mutual‑fund passbook.",
+     "file": "04-try1.jpg",
+     "ok": false,
+     "score": 4,
+     "reason": "The chart on the phone shows an overall rising trend, which contradicts the story about a fall in equity mutual fund inflows."
+    },
+    {
+     "scene": "A jar of rupee coins next to a calculator with a downward arrow drawn on its screen.",
+     "file": "04-try2.jpg",
+     "ok": false,
+     "score": 4,
+     "reason": "The graph in the background shows an upward trend, contradicting the story about a fall in equity mutual fund inflows."
+    }
+   ],
+   "cover": "04-cover-failed-check.jpg",
+   "passed": false
+  },
+  {
+   "n": 5,
+   "title": "IRDAI reviews 215,000 submissions, may raise commission caps to 10%",
+   "url": "https://www.iccbiznews.com/2026/12/irdai-insurance-distribution-reforms.html",
+   "post_id": "8146585988356774263",
+   "time": "2026-12-10T15:22:32.130683+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a2263516cb7abd979b80aea869be5d462f218ff4/2026/12/irdai-insurance-distribution-reforms-101522.jpg",
+   "kicker": "INSURANCE",
+   "hook": "IRDAI may raise commission caps to 10%",
+   "direction": "up",
+   "tries": [
+    {
+     "scene": "A plain policy folder, a pen, and a calculator are arranged on a desk.",
+     "file": "05-try1.jpg",
+     "ok": true,
+     "score": 7,
+     "reason": "The image features a calculator, notebook, and a graph showing an upward trend, which relates to finance and potential increases in commission caps, but lacks s"
+    }
+   ],
+   "cover": "05-cover.jpg",
+   "passed": true
+  },
+  {
+   "n": 6,
+   "title": "RAAI Guidance 2026: RBI Sets Framework for AI in Finance",
+   "url": "https://www.iccbiznews.com/2026/12/rbaa-guidance-ai-financial-sector-india.html",
+   "post_id": "2406929586201050741",
+   "time": "2026-12-10T17:22:25.467884+05:30",
+   "current_image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1a7a2b43d0944347d69308baa7a816d32e5bdb2d/2026/12/rbaa-guidance-ai-financial-sector-india-101722.jpg",
+   "kicker": "REGULATION",
+   "hook": "RBI sets AI framework 2026",
+   "direction": "none",
+   "tries": [
+    {
+     "scene": "A laptop displaying a circuit board pattern beside an open rule book on a plain desk.",
+     "file": "06-try1.jpg",
+     "ok": true,
+     "score": 7,
+     "reason": "The image features a laptop with a circuit board on its screen, symbolizing AI and technology in finance, which aligns well with the story about RBI's framework"
+    }
+   ],
+   "cover": "06-cover.jpg",
+   "passed": true
+  }
+ ]
+}
