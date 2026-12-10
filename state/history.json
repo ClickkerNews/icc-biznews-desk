@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6309,7 +6309,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6353,7 +6353,7 @@
     ],
     "event": null,
     "image_library": "deposit-rates",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6448,7 +6448,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6600,7 +6600,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6733,6 +6734,52 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64171",
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64171"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "radar": true,
+    "topic": "Regulatory Radar",
+    "title": "Regulatory Radar, 10 Dec: RCB loan caps, NBFC share rules",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/regulatory-radar-10-december-2026.html",
+    "post_id": "4155604033168385050",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4155604033168385050",
+    "labels": [
+      "Regulatory Compliance",
+      "Regulatory Radar",
+      "RBI"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 0,
+    "outlets": [
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-10T21:22:12.541735+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjTZNBDblw77vi233KJSuPnfyzf9d4OS6Hmv6H7aiYA5ldO3GkBXr2bG-fK9oorVRbJiBJP-Zzc_madqcjpWQGf7PqZ8gEKRuZZw_vfsXwnL3AS3bMTC9zVoqegHhch8pxzm0E0ofgTLS2dnFfboOaWX7gWZcIhf7vSNFOAgKqHZzL4zxPZvDhoJa6CqXc/s1200/legal-10.jpg",
+    "image_library": "legal-10",
+    "model": "groq:openai/gpt-oss-120b",
+    "description": "RBI tightens housing‑loan terms for rural co‑ops, opens comment window on NBFC share‑acquisition rules, and issues AI guidance to steer ethical technology use.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "radar",
+    "level": 2,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13784&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64171",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13785&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64169",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64172",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173"
+    ]
   }
 ]
