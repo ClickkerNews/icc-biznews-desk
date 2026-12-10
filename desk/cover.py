@@ -10,8 +10,8 @@
      logos or close-up faces. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
   4. The AI image library (catalogue-aware pick).
 
-Every cover then gets caption style B (since 10 Dec 2026): a dark fade at the bottom, a gold bar, the section
-in small gold capitals and one large white line (the AI's short hook, checked against the headline; else a cut
+Every cover then gets caption style B (since 10 Dec 2026; centred and crop-safe since 11 Dec): a dark fade at
+the bottom, the section in small gold capitals with a short gold rule and one or two large white lines (the AI's short hook, checked against the headline; else a cut
 of the headline), drawn by the robot in house fonts. The old key-words label (add_label) is kept but unused. The labelled image is hosted in the
 public media repository like other covers.
 """
@@ -221,11 +221,11 @@ def clean_hook(hook, title):
     title = title or ""
     hook = re.sub(r"\s+", " ", str(hook or "")).strip().strip('"\'')
     nums = re.findall(r"\d[\d,.]*", hook)
-    if 8 <= len(hook) <= 46 and all(n.rstrip(".,") in title for n in nums):
+    if 8 <= len(hook) <= 44 and all(n.rstrip(".,") in title for n in nums):
         return hook
     out = ""
     for w in title.split():
-        if len(out) + len(w) + 1 > 42:
+        if len(out) + len(w) + 1 > 40:
             break
         out = (out + " " + w).strip()
     while out and out.split()[-1].lower().strip(",:;") in _DANGLING:
@@ -277,38 +277,43 @@ def _wrap(d, text, font, width):
 
 
 def add_caption(img, kicker, hook):
-    """Caption style B: dark fade at the bottom, gold bar, small gold kicker, one large white line
-    (two at most), inside the bottom quarter, clear of the edges phones crop."""
+    """Caption style B, centred inside the crop-safe middle of the picture: the site shows covers cut to
+    about 4:3 (only the middle ~68% of the width) on phones and in section blocks, so all text stays between
+    x = 200 and x = 1000. Dark fade at the bottom, small gold kicker with a short gold rule, then one or two
+    large white lines."""
     if not hook:
         return img
     img = img.convert("RGBA")
     w_, h_ = img.size
     d0 = ImageDraw.Draw(img)
-    width = w_ - 2 * 48 - 40
-    size = 52
-    font = _font_w(size, "ExtraBold")
-    lines = _wrap(d0, hook, font, width)
-    if len(lines) > 1:
-        size = 46
+    safe = int(w_ * 0.635)                       # 762 px of 1200
+    size, lines = 52, []
+    for size in (52, 46, 40):
         font = _font_w(size, "ExtraBold")
-        lines = _wrap(d0, hook, font, width)[:2]
+        lines = _wrap(d0, hook, font, safe)
+        if len(lines) <= (1 if size == 52 else 2):
+            break
+    lines = lines[:2]
     kf = _font_w(23, "Bold")
     lh = round(size * 1.22)
     bottom = h_ - 30
-    top = bottom - (23 + 12 + lh * len(lines))
+    top = bottom - (23 + 18 + lh * len(lines))
     fade = Image.new("RGBA", img.size, (0, 0, 0, 0))
     fd = ImageDraw.Draw(fade)
     start = max(0, top - 110)
     for y in range(start, h_):
         a = min(1.0, (y - start) / max(1, top - start + 20))
-        fd.line([(0, y), (w_, y)], fill=SHADE + (int(200 * a),))
+        fd.line([(0, y), (w_, y)], fill=SHADE + (int(205 * a),))
     img = Image.alpha_composite(img, fade)
     d = ImageDraw.Draw(img)
-    d.rectangle([48, top, 58, bottom], fill=KICKER_GOLD + (255,))
-    d.text((76, top), kicker, font=kf, fill=KICKER_GOLD + (255,))
-    y = top + 23 + 12
+    cx = w_ // 2
+    kw = d.textlength(kicker, font=kf)
+    d.text((cx - kw / 2, top), kicker, font=kf, fill=KICKER_GOLD + (255,))
+    d.rectangle([cx - 28, top + 31, cx + 28, top + 34], fill=KICKER_GOLD + (255,))
+    y = top + 23 + 18
     for ln in lines:
-        d.text((76, y), ln, font=font, fill=WHITE + (255,))
+        tw = d.textlength(ln, font=font)
+        d.text((cx - tw / 2, y), ln, font=font, fill=WHITE + (255,))
         y += lh
     return img.convert("RGB")
 
@@ -450,7 +455,10 @@ Main objects used in recent covers (do not repeat them): {recent}
    spelling. Max 40 characters.
 2. prompt: an image prompt for a photorealistic editorial photo (45-75 words), written like a photo editor's
    brief. Pick ONE literal idea in a REAL INDIAN setting that fits the story:
-   - bank curbs or trouble: the branch seen from an Indian street, a queue outside, a closed shutter
+   - bank curbs or trouble (penalty, curbs, licence cancelled, fraud): the branch seen from an Indian street,
+     a closed shutter. A queue of people ONLY when the story itself is about depositors queueing.
+   - rules, directions, circulars, consultations, frameworks: a calm scene - an office desk with neat files and
+     a pen, a quiet branch interior, a meeting table. Never queues or crowds, nothing that looks like a crisis
    - deposits, savings, loans: an Indian family at a home table, a branch counter, a shop owner
    - rates, policy, bonds, FPI, liquidity: Mumbai's financial district (BKC, Nariman Point), a trading floor
    - markets, shares, IPOs: a trading floor, a busy Mumbai street in the Fort / Dalal Street area
@@ -464,9 +472,11 @@ Main objects used in recent covers (do not repeat them): {recent}
    NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
    emblems, flags, posters, screens, crypto.
 3. object: the main object or setting in 2-4 words.
-4. hook: the caption printed on the cover: ONE short line of at most 40 characters in plain English, taken from
+4. hook: the caption printed on the cover: ONE short line of at most 38 characters in plain English, taken from
    the headline's facts (e.g. "IRDAI may raise commission caps to 10%", "Bonds flat at 6.94%"). Never a
-   person's name. Any number in it written exactly as in the headline. Not the full headline.
+   person's name. Any number in it written exactly as in the headline. Keep the headline's own action word
+   (if it says "replaces", do not write "scraps"); never stronger or more dramatic than the headline. Not the
+   full headline. At most 36 characters is best.
 Return ONLY JSON: {{"label": "", "prompt": "", "object": "", "hook": ""}}"""
 
 HOOK_RULE = PLAN.split("4. hook")[1].split("Return ONLY")[0].replace("{{", "{").replace("}}", "}")
