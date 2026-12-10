@@ -6016,7 +6016,7 @@
       "stage": "preview",
       "kind": "fomc"
     },
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6064,7 +6064,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6121,7 +6122,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6172,7 +6174,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6215,7 +6218,8 @@
     "event": null,
     "image_library": "life-insurance",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6259,7 +6263,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6303,7 +6308,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6346,7 +6352,10 @@
       "https://www.livemint.com/money/personal-finance/federal-bank-revises-term-deposit-rates-after-rbi-repo-rate-hike-senior-citizens-can-earn-up-to-7-75-interest-11796738268629.html"
     ],
     "event": null,
-    "image_library": "deposit-rates"
+    "image_library": "deposit-rates",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -6358,8 +6367,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7897393886981030132",
     "labels": [
       "fintech",
-      "Payments",
-      "Digital Payments"
+      "Digital Payments",
+      "Payments"
     ],
     "section": "fintech",
     "score": 9.39,
@@ -6386,6 +6395,64 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64162"
     ],
     "event": null,
-    "image_library": "payment-aggregator"
+    "image_library": "payment-aggregator",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "WHAT IT MEANS FOR YOU: US Federal Reserve interest rate decision (FOMC meeting 8-9 December 2026), announced Thursday, 10 December 2026. Write an explainer, not a news recap: the outcome in one line, then what it means for home-loan and other borrowers, savers and fixed deposits, investors and lenders, with the key numbers from the SOURCES and a worked example where the SOURCES give the figures. The headline leads with the reader impact. This is for Indian readers: the rupee, foreign investor flows, Indian markets and what it could mean for the RBI, only as far as the SOURCES say.",
+    "title": "US Fed hikes rates 25 bps to 4‑4.25% – impact on Indian borrowers",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/us-fed-rate-hike-india-impact.html",
+    "post_id": "3765589424780011459",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3765589424780011459",
+    "labels": [
+      "Indian economy"
+    ],
+    "section": "Indian economy",
+    "score": 5.0,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times Markets",
+      "Livemint Markets",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-10T07:22:38.827930+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0da497a15d76ee8b33fd5bdb2ce26da862ae2bcc/2026/12/us-fed-rate-hike-india-impact-100722.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The US Fed lifted its policy rate by 25 basis points to a 4‑4.25% range, a move that could ripple through Indian borrowing costs, savers and the rupee.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/asia-markets-stage-relief-rally-after-us-fed-rate-hike-sensex-nifty-in-focus-11796865946452.html",
+      "https://www.thehindubusinessline.com/money-and-banking/us-fed-raises-interest-rates-signals-more-hikes-on-the-way/article71798149.ece",
+      "https://economictimes.indiatimes.com/markets/us-stocks/news/global-market-today-asian-stocks-rise-as-fed-seen-less-hawkish-nvidia-gains/articleshow/136608046.cms",
+      "https://www.livemint.com/market/golds-holds-gain-as-traders-assess-fed-signals-on-rate-hikes-11796860560199.html",
+      "https://www.livemint.com/market/dollar-whipsawed-as-fed-hikes-signals-more-tightening-is-ahead-11796852769030.html"
+    ],
+    "event": {
+      "id": "fomc-2026-12",
+      "stage": "impact",
+      "kind": "fomc"
+    }
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-10T07:23:46.641232+05:30",
+    "action": "new",
+    "title": "Federal Funds Rate",
+    "url": "https://www.iccbiznews.com/p/federal-funds-rate-us-fed-policy.html",
+    "category": "Policy & Institutions"
   }
 ]

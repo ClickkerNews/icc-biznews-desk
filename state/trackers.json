@@ -487,24 +487,51 @@
       "date": "2026-12-07"
     }
   ],
-  "webinars_at": "2026-12-09",
+  "webinars_at": "2026-12-10",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call"
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-09T19:06:58.270498+05:30",
+  "events_at": "2026-12-10T07:23:50.290817+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
-      "title": "NISM Ideathon 2026",
-      "date": "2026-12-31",
-      "time": "",
-      "language": "",
-      "link": "",
+      "title": "अनहोनी से पहले तैयारी: परिवार की आर्थिक सुरक्षा (Preparing for the Unforeseen: Your Family’s Financial Security)",
+      "date": "2026-12-14",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "Hindi",
+      "link": "https://zoom.us/webinar/register/WN_7eR-SmoGSy-M2BO0lY3P3A",
       "audience": "investors",
-      "source": "https://www.nism.ac.in/upcoming-webinar/"
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "Hedging and Price Risk Management in Commodity Derivatives",
+      "date": "2026-12-16",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "English",
+      "link": "https://zoom.us/webinar/register/WN_9ro3dVrGTbWjqeIJ20exkg",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "How to clean your portfolio",
+      "date": "2026-12-23",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "English",
+      "link": "https://zoom.us/webinar/register/WN_De7WVIhPSg2mEe6SHV1d9g",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "বিনিয়োগের গুরুত্বপূর্ণ দিকসমূহ (Important aspects of investment)",
+      "date": "2026-12-30",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "Bengali",
+      "link": "https://zoom.us/webinar/register/WN_VnUsq8yGR1K2sDm5fYYc-Q",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
     },
     {
       "title": "Upcoming IEW Webinars – Dec 2026",
@@ -513,15 +540,6 @@
       "language": "",
       "link": "",
       "audience": "investors",
-      "source": "https://www.nism.ac.in/upcoming-webinar/"
-    },
-    {
-      "title": "7th AIRCSM 2027",
-      "date": "2027-02-12",
-      "time": "4:00 pm To 5:00 pm",
-      "language": "",
-      "link": "",
-      "audience": "market professionals",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     }
   ]
