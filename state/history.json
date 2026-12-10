@@ -5992,7 +5992,7 @@
     "time": "2026-12-08T23:25:34+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6123,7 +6123,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6175,7 +6175,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6219,7 +6219,7 @@
     "image_library": "life-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6552,5 +6552,57 @@
     "kind": "glossary_try",
     "term": "Credit Score (CIBIL Score)",
     "time": "2026-12-10T11:23:12.895681+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Equity mutual fund inflows plunge 79% to ₹6,929 cr in Nov; profit booking weighs",
+    "title": "Equity mutual fund inflows tumble 79% to Rs 6,929 crore in Nov",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/equity-mutual-fund-inflows-november.html",
+    "post_id": "8876075841518074923",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8876075841518074923",
+    "labels": [
+      "mutual funds",
+      "AMFI"
+    ],
+    "section": "mutual funds",
+    "score": 24.07,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:Fortune India",
+      "GN:Moneycontrol.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-10T13:22:14.703987+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@dfdcca6adc152a61684a360737b2e43083261755/2026/12/equity-mutual-fund-inflows-november-profit-101322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Equity mutual fund inflows fell 79% to Rs 6,929 crore in November, the lowest since May 2023, as investors booked profits.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/equity-mutual-fund-inflows-plunge-79-to-6929-cr-in-nov-profit-booking-weighs/article71798655.ece",
+      "https://www.business-standard.com/markets/mutual-fund/equity-mutual-fund-inflows-plunge-79-to-6-929-crore-in-november-126121000347_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-10T13:22:34.641551+05:30",
+    "action": "new",
+    "title": "Assets Under Management (AUM)",
+    "url": "https://www.iccbiznews.com/p/assets-under-management-aum.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
