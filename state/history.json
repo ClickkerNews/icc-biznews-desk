@@ -5992,7 +5992,7 @@
     "time": "2026-12-08T23:25:34+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6123,7 +6123,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6175,7 +6175,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6445,7 +6445,9 @@
       "id": "fomc-2026-12",
       "stage": "impact",
       "kind": "fomc"
-    }
+    },
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6454,5 +6456,45 @@
     "title": "Federal Funds Rate",
     "url": "https://www.iccbiznews.com/p/federal-funds-rate-us-fed-policy.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "Indian bonds bolted in place as Fed decision looms",
+    "title": "Indian bonds flat at 6.94% as Fed’s 25‑bps hike priced in",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/indian-bonds-fed-decision-oil.html",
+    "post_id": "3181333751238930519",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3181333751238930519",
+    "labels": [
+      "RBI",
+      "Fed",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 11.68,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-10T09:22:43.662381+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb9e1b0bc11aec3b9e85cc2158fe0c2a684e1c1c/2026/12/indian-bonds-fed-decision-oil-100922.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Indian bonds remain flat at 6.94% as markets await the Fed’s 25‑bps hike, reflecting global oil and policy pressures.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/indian-bonds-bolted-in-place-as-fed-decision-looms/article71794285.ece",
+      "https://economictimes.indiatimes.com/markets/bonds/india-bonds-bolted-in-place-as-fed-decision-looms/articleshow/136581489.cms"
+    ],
+    "event": null
   }
 ]
