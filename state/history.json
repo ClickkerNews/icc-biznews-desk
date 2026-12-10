@@ -6065,7 +6065,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6123,7 +6123,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6219,7 +6219,7 @@
     "image_library": "life-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6498,7 +6498,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6650,6 +6651,46 @@
       "https://economictimes.indiatimes.com/industry/banking/finance/insure/irdai-may-dilute-proposed-insurance-commission-distribution-reforms-industry-sources-say/articleshow/136584116.cms"
     ],
     "event": null,
-    "image_library": "agent-commission"
+    "image_library": "agent-commission",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
+    "title": "RAAI Guidance 2026: RBI Sets Framework for AI in Finance",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbaa-guidance-ai-financial-sector-india.html",
+    "post_id": "2406929586201050741",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2406929586201050741",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 15.39,
+    "outlets": [
+      "RBI notifications",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-10T17:22:25.467884+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1a7a2b43d0944347d69308baa7a816d32e5bdb2d/2026/12/rbaa-guidance-ai-financial-sector-india-101722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI releases the 2026 RAAI Guidance, a principle‑based framework for responsible AI use across India's financial sector.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170"
+    ],
+    "event": null
   }
 ]
