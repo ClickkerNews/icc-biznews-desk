@@ -6016,7 +6016,7 @@
       "stage": "preview",
       "kind": "fomc"
     },
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6123,7 +6123,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6175,7 +6175,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6309,7 +6309,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6447,7 +6447,8 @@
       "kind": "fomc"
     },
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6595,7 +6596,9 @@
       "https://www.thehindubusinessline.com/markets/equity-mutual-fund-inflows-plunge-79-to-6929-cr-in-nov-profit-booking-weighs/article71798655.ece",
       "https://www.business-standard.com/markets/mutual-fund/equity-mutual-fund-inflows-plunge-79-to-6-929-crore-in-november-126121000347_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6604,5 +6607,49 @@
     "title": "Assets Under Management (AUM)",
     "url": "https://www.iccbiznews.com/p/assets-under-management-aum.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI may dilute proposed insurance distribution reforms, industry sources say",
+    "title": "IRDAI reviews 215,000 submissions, may raise commission caps to 10%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/irdai-insurance-distribution-reforms.html",
+    "post_id": "8146585988356774263",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8146585988356774263",
+    "labels": [
+      "insurance",
+      "insurance distribution"
+    ],
+    "section": "insurance",
+    "score": 13.48,
+    "outlets": [
+      "Economic Times BFSI",
+      "GN:(Re)in Asia",
+      "GN:Cafemutual",
+      "GN:ETCFO.com",
+      "GN:Inc42"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance commission"
+    ],
+    "time": "2026-12-10T15:22:32.130683+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a2263516cb7abd979b80aea869be5d462f218ff4/2026/12/irdai-insurance-distribution-reforms-101522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "IRDAI may ease its proposed insurance distribution reforms, considering higher commission caps of up to 10% after reviewing 215,000 submissions.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/industry/banking/finance/insure/irdai-may-dilute-proposed-insurance-commission-distribution-reforms-industry-sources-say/articleshow/136584116.cms"
+    ],
+    "event": null,
+    "image_library": "agent-commission"
   }
 ]
