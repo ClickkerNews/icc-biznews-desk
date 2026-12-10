@@ -5992,7 +5992,7 @@
     "time": "2026-12-08T23:25:34+05:30",
     "trigger": "backfill",
     "backfilled": true,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6065,7 +6065,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6219,7 +6219,7 @@
     "image_library": "life-insurance",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6353,7 +6353,7 @@
     ],
     "event": null,
     "image_library": "deposit-rates",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "Discovered - currently not indexed",
+    "index": "check failed (HTTPSConnectionPool(host='searchconsole.googleapis.com', port=443): Read timed out. (read timeout=30))",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6544,7 +6544,9 @@
       "https://www.livemint.com/money/personal-finance/sgb-2019-20-series-vii-gold-bond-rbi-fixes-10-december-premature-redemption-date-investors-to-earn-up-to-244-returns-11796869081856.html"
     ],
     "event": null,
-    "image_library": "sovereign-gold-bond"
+    "image_library": "sovereign-gold-bond",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
