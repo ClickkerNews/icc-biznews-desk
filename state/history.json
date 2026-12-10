@@ -6264,7 +6264,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6309,7 +6309,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6353,7 +6353,7 @@
     ],
     "event": null,
     "image_library": "deposit-rates",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6548,7 +6548,8 @@
     "event": null,
     "image_library": "sovereign-gold-bond",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -6690,6 +6691,47 @@
     "source_urls": [
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64170",
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank invites public comments on the draft “Reserve Bank of India (Non-Banking Financial Companies – Acquisition of Shareholding or Control) Amendment Directions, 2026”",
+    "title": "Reserve Bank invites comments on NBFC acquisition draft directions, 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-nbfc-acquisition-amendment-comments.html",
+    "post_id": "6683064389454691992",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6683064389454691992",
+    "labels": [
+      "NBFC"
+    ],
+    "section": "NBFC",
+    "score": 26.33,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:nbfc companies"
+    ],
+    "time": "2026-12-10T19:22:31.112302+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6422097ddf6e660b039a2bf81276e89b1292435e/2026/12/rbi-nbfc-acquisition-amendment-comments-101922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Reserve Bank invites public comments on the draft NBFC acquisition amendment directions, with feedback due by 31 December 2026.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64171",
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64171"
     ],
     "event": null
   }
