@@ -10,8 +10,9 @@
      logos or close-up faces. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
   4. The AI image library (catalogue-aware pick).
 
-Every cover then gets the key-words label (2-4 words from the headline, e.g. "RBI CURBS · NAGAR SAHAKARI
-BANK") drawn by the robot in house fonts, so spelling is always right. The labelled image is hosted in the
+Every cover then gets caption style B (since 10 Dec 2026): a dark fade at the bottom, a gold bar, the section
+in small gold capitals and one large white line (the AI's short hook, checked against the headline; else a cut
+of the headline), drawn by the robot in house fonts. The old key-words label (add_label) is kept but unused. The labelled image is hosted in the
 public media repository like other covers.
 """
 import base64
@@ -197,6 +198,121 @@ def add_label(img, label):
     return Image.alpha_composite(img, over).convert("RGB")
 
 
+# ---------- caption style B (from 10 Dec 2026) ----------
+SHADE = (8, 14, 28)
+KICKER_GOLD = (212, 168, 67)
+KICKERS = {"rbi": "RBI", "indian stock market": "MARKETS", "fintech": "FINTECH", "indian economy": "ECONOMY",
+           "nbfc": "NBFC", "insurance": "INSURANCE", "banking": "BANKING", "mutual funds": "MUTUAL FUNDS",
+           "regulatory compliance": "REGULATION", "cybersecurity": "CYBERSECURITY", "bond market": "BONDS",
+           "home loan": "HOME LOANS", "commodities": "COMMODITIES", "foreign exchange": "FOREX",
+           "foreign investment": "FOREIGN INVESTMENT"}
+_DANGLING = {"to", "in", "as", "at", "for", "of", "by", "and", "may", "the", "a", "an", "on", "with", "from",
+             "-", "\u2013", "\u2014", "after", "amid", "over"}
+
+
+def kicker_for(section):
+    s = (section or "").strip()
+    return KICKERS.get(s.lower(), s.upper()[:22] or "NEWS")
+
+
+def clean_hook(hook, title):
+    """The caption line: the AI's hook if short and every number in it is in the headline; else a clean
+    cut of the headline (whole words, no dangling 'to'/'as' at the end)."""
+    title = title or ""
+    hook = re.sub(r"\s+", " ", str(hook or "")).strip().strip('"\'')
+    nums = re.findall(r"\d[\d,.]*", hook)
+    if 8 <= len(hook) <= 46 and all(n.rstrip(".,") in title for n in nums):
+        return hook
+    out = ""
+    for w in title.split():
+        if len(out) + len(w) + 1 > 42:
+            break
+        out = (out + " " + w).strip()
+    while out and out.split()[-1].lower().strip(",:;") in _DANGLING:
+        out = " ".join(out.split()[:-1])
+    return out.rstrip(",:;")
+
+
+def _font_w(size, weight):
+    """Inter at a given weight (variable font from FONT_DIR), else the house fallbacks."""
+    from PIL import ImageFont
+    p = os.path.join(os.getenv("FONT_DIR", "fonts"), "Inter.ttf")
+    if os.path.exists(p):
+        try:
+            ft = ImageFont.truetype(p, size)
+            try:
+                names = [n.decode() if isinstance(n, bytes) else str(n) for n in ft.get_variation_names()]
+                want = [n for n in names if n.replace(" ", "").lower() == weight.lower()]
+                if want:
+                    ft.set_variation_by_name(want[0])
+                else:
+                    axes = ft.get_variation_axes()
+                    vals = []
+                    for a in axes:
+                        nm = a.get("name", b"")
+                        nm = nm.decode() if isinstance(nm, bytes) else str(nm)
+                        vals.append({"extrabold": 800, "bold": 700}.get(weight.lower(), 700)
+                                    if "weight" in nm.lower() else a.get("default", a.get("minimum")))
+                    ft.set_variation_by_axes(vals)
+            except Exception:
+                pass
+            return ft
+        except Exception:
+            pass
+    return _font(size)
+
+
+def _wrap(d, text, font, width):
+    lines, cur = [], ""
+    for w in text.split():
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=font) <= width or not cur:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def add_caption(img, kicker, hook):
+    """Caption style B: dark fade at the bottom, gold bar, small gold kicker, one large white line
+    (two at most), inside the bottom quarter, clear of the edges phones crop."""
+    if not hook:
+        return img
+    img = img.convert("RGBA")
+    w_, h_ = img.size
+    d0 = ImageDraw.Draw(img)
+    width = w_ - 2 * 48 - 40
+    size = 52
+    font = _font_w(size, "ExtraBold")
+    lines = _wrap(d0, hook, font, width)
+    if len(lines) > 1:
+        size = 46
+        font = _font_w(size, "ExtraBold")
+        lines = _wrap(d0, hook, font, width)[:2]
+    kf = _font_w(23, "Bold")
+    lh = round(size * 1.22)
+    bottom = h_ - 30
+    top = bottom - (23 + 12 + lh * len(lines))
+    fade = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fade)
+    start = max(0, top - 110)
+    for y in range(start, h_):
+        a = min(1.0, (y - start) / max(1, top - start + 20))
+        fd.line([(0, y), (w_, y)], fill=SHADE + (int(200 * a),))
+    img = Image.alpha_composite(img, fade)
+    d = ImageDraw.Draw(img)
+    d.rectangle([48, top, 58, bottom], fill=KICKER_GOLD + (255,))
+    d.text((76, top), kicker, font=kf, fill=KICKER_GOLD + (255,))
+    y = top + 23 + 12
+    for ln in lines:
+        d.text((76, y), ln, font=font, fill=WHITE + (255,))
+        y += lh
+    return img.convert("RGB")
+
+
 # ---------- 1. PIB ----------
 def _pib_releases(sources, title):
     urls = [s.get("url") for s in sources or [] if "pib.gov.in" in (s.get("url") or "")]
@@ -348,7 +464,13 @@ Main objects used in recent covers (do not repeat them): {recent}
    NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
    emblems, flags, posters, screens, crypto.
 3. object: the main object or setting in 2-4 words.
-Return ONLY JSON: {{"label": "", "prompt": "", "object": ""}}"""
+4. hook: the caption printed on the cover: ONE short line of at most 40 characters in plain English, taken from
+   the headline's facts (e.g. "IRDAI may raise commission caps to 10%", "Bonds flat at 6.94%"). Never a
+   person's name. Any number in it written exactly as in the headline. Not the full headline.
+Return ONLY JSON: {{"label": "", "prompt": "", "object": "", "hook": ""}}"""
+
+HOOK_RULE = PLAN.split("4. hook")[1].split("Return ONLY")[0].replace("{{", "{").replace("}}", "}")
+HOOK_RULE = "2. hook" + HOOK_RULE
 
 BANNED = re.compile(r"banknote|currency note|rupee note|\bnotes?\b|₹|\bcards?\b|logo|emblem|\bseal|flag|poster|"
                     r"bitcoin|crypto|screen|newspaper|headline|signboard|nameplate", re.I)
@@ -436,8 +558,10 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
             from . import writer
             q = writer.ask_json(PLAN.split("2. prompt")[0].format(title=title, summary=(summary or "")[:300],
                                                                   recent="none", looks="") +
-                                'Return ONLY JSON: {"label": ""}', budget=20)
+                                HOOK_RULE +
+                                'Return ONLY JSON: {"label": "", "hook": ""}', budget=20)
             label = clean_label(q.get("label", ""), title)
+            p["hook"] = q.get("hook", "")
         except Exception:
             pass
     chosen = None
@@ -460,7 +584,9 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         return None
     if chosen.get("img") is not None:
         try:
-            data = _jpeg(add_label(chosen.pop("img"), label))
+            hook = clean_hook(p.get("hook", ""), title)
+            chosen["cover_hook"] = hook
+            data = _jpeg(add_caption(chosen.pop("img"), kicker_for(section), hook))
             url = host(data, f"{ym}/{slug}.jpg")
             if url:
                 chosen["hosted_url"] = url
