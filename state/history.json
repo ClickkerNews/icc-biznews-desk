@@ -6656,7 +6656,7 @@
     "image_library": "agent-commission",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6697,7 +6697,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7191,5 +7191,43 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "27 NBFCs surrender their Certificate of Registration to the RBI",
+    "title": "RBI cancels registration certificates of 27 NBFCs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/nbfc-certificate-cancellation-rbi.html",
+    "post_id": "1955686081647143728",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1955686081647143728",
+    "labels": [
+      "NBFC"
+    ],
+    "section": "NBFC",
+    "score": 34.62,
+    "outlets": [
+      "GN:The Shillong Times",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T23:24:52.427287+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@458fe3c276805589cf7443176934ba0f2956a209/2026/12/nbfc-certificate-cancellation-rbi-surrender-112324.jpg",
+    "model": "gemini-3.6-flash",
+    "image_by": "Gppande",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:Nagpur_Reserve_Bank.JPG",
+    "description": "The Reserve Bank of India has cancelled the Certificate of Registration of 27 NBFCs after they surrendered their licences.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64185",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
+    ],
+    "event": null
   }
 ]
