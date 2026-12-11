@@ -7,6 +7,12 @@
   },
   "press": [
     {
+      "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+      "title": "Money Market Operations as on December 10, 2026",
+      "reg": "RBI",
+      "date": "2026-12-11"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64163",
       "title": "Money Market Operations as on December 09, 2026",
       "reg": "RBI",
@@ -367,6 +373,12 @@
       "date": "2026-12-10"
     },
     {
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64175",
+      "title": "Money Market Operations as on December 10, 2026",
+      "reg": "RBI",
+      "date": "2026-12-10"
+    },
+    {
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64162",
       "title": "Second Meeting of Payments Regulatory Board",
       "reg": "RBI",
@@ -471,18 +483,6 @@
     {
       "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-demand-under-recovery-certificate-number-9333-of-2026-dated-december-08-2026-issued-to-madhukar-dubey-its-proprietorship-firm-viz-alliance-traders-n-v-sales-corporation-a-one-furniture-mag-_106143.html",
       "title": "Notice of Demand under Recovery Certificate number 9333 of 2026 dated December 08, 2026, issued to Madhukar Dubey its proprietorship firm viz Alliance Traders N V Sales Corporation A One Furniture Magnum Industrial (PAN: AIJPD7329J) [Defaulter] in the matter of IPO of Channel Nine Entertainment Ltd: under Recovery Certificate No. 9333 of 2026.",
-      "reg": "SEBI",
-      "date": "2026-12-09"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-respect-of-summary-settlement-applications-in-the-matter-of-karnataka-information-technology-venture-capital-fund_106158.html",
-      "title": "SETTLEMENT ORDER In respect of Summary Settlement Applications In the matter of Karnataka Information Technology Venture Capital Fund",
-      "reg": "SEBI",
-      "date": "2026-12-09"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/settlement-order-in-the-matter-of-trafiksol-its-technologies-limited_106138.html",
-      "title": "Settlement Order in the matter of Trafiksol ITS Technologies Limited",
       "reg": "SEBI",
       "date": "2026-12-09"
     }

@@ -6448,7 +6448,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6697,7 +6697,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6845,8 +6845,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7783054109101035394",
     "labels": [
       "NBFC",
-      "Shriram Finance",
       "Sammaan Capital",
+      "Shriram Finance",
       "Top Story"
     ],
     "section": "NBFC",
@@ -6876,7 +6876,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/rbi-issues-draft-norms-for-acquisition-of-shareholdingcontrol-in-nbfcs/article71800904.ece"
     ],
     "event": null,
-    "image_library": "loans-10"
+    "image_library": "loans-10",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6885,5 +6887,55 @@
     "title": "Significant Beneficial Owner (SBO)",
     "url": "https://www.iccbiznews.com/p/significant-beneficial-owner-explainer.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "PREVIEW: India CPI retail inflation for November 2026 (MoSPI release, 12 December 2026) is due on Saturday, 12 December 2026. Write a preview for readers: what economists, lenders and markets expect according to the SOURCES, the background (the last decision or figure, with its date) and what to watch. It has NOT happened yet: the headline, description and synopsis must say 'expected', 'likely' or 'ahead of'. Never state an outcome. The headline starts with the event and its date (e.g. 'Fed rate decision on 10 December: ...', 'RBI policy on 5 February: ...'), not with a side figure. Say the date (Saturday, 12 December 2026); never 'this week' or 'tomorrow'.",
+    "title": "India CPI retail inflation preview for November 2026 on Saturday, 12 Dec",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-cpi-november-2026-preview.html",
+    "post_id": "7890828535950668946",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7890828535950668946",
+    "labels": [
+      "Indian economy",
+      "inflation",
+      "MoSPI",
+      "stock market"
+    ],
+    "section": "Indian economy",
+    "score": 5.0,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "Livemint Markets",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T09:22:23.942928+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b17edc56afb45d7747ace32b521fd699e944943e/2026/12/india-cpi-november-2026-preview-110922.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India’s November 2026 retail CPI is expected on Saturday, 12 Dec; economists gauge impact of global commodity moves and US inflation.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/gold-silver-rates-today-india-11-december-test-for-mcx-prices-as-soft-inflation-fails-to-ease-us-fed-rate-hike-buzz-11796956795916.html",
+      "https://www.livemint.com/market/stock-market-news/nvidia-stock-selloff-deepens-falls-5-as-nasdaq-drops-3-micron-amd-nebius-drop-up-to-10-why-are-ai-stocks-down-11796958086270.html",
+      "https://economictimes.indiatimes.com/markets/commodities/news/gold-heads-for-weekly-drop-as-fed-signals-more-rate-hikes/articleshow/136640780.cms",
+      "https://www.thehindubusinessline.com/markets/nifty-may-see-a-gap-down-opening-of-over-200-points/article71802541.ece",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/king-dollar-reigns-as-ai-trade-turns-sour/articleshow/136640124.cms"
+    ],
+    "event": {
+      "id": "cpi-2026-12",
+      "stage": "preview",
+      "kind": "cpi"
+    }
   }
 ]
