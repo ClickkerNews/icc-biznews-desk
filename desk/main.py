@@ -337,6 +337,8 @@ def run():
             log("urgent limit for today reached")
             return 0
     posts = google.recent_posts()
+    from . import imagestore
+    imagestore.step()                     # move pictures the owner uploaded to Blogger; list new ones
     if backfill_history(history, posts):
         stories_hist = [h for h in history if h.get("kind", "story") == "story"]
     terms = glossary_map(google.live_pages())
