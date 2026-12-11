@@ -1043,6 +1043,24 @@
       "date": "2026-12-11",
       "hash": 15318596163208853740,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@bbc2c5c73a9cae2692628f964883acef7ead11cb/2026/12/rbi-globe-fincap-penalty-npa-111737.jpg": {
+      "posts": [
+        "4623094513820590771"
+      ],
+      "title": "RBI fines Globe Fincap Rs 4.50 lakh for NPA classification lapses",
+      "date": "2026-12-11",
+      "hash": 17364976194268200285,
+      "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@31141f1de2fac4eca9d06c9a5e2a88dc500c9911/2026/12/rbi-penalty-consolidates-finvest-governance-111736.jpg": {
+      "posts": [
+        "3840869524501302057"
+      ],
+      "title": "RBI fines Consolidated Finvest ₹6 lakh for unauthorised director changes",
+      "date": "2026-12-11",
+      "hash": 17362639792421788830,
+      "done": ""
     }
   },
   "store_seen": [],

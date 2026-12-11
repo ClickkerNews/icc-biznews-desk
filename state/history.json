@@ -6697,7 +6697,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6940,7 +6940,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6988,7 +6988,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7127,7 +7128,9 @@
       "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-11-december-2026/article71799429.ece",
       "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-group-adani-green-share-price-11-december-2026/liveblog/136640386.cms"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -7165,6 +7168,26 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64181"
     ],
     "event": null,
-    "image_library": "rbi-rates-11"
+    "image_library": "rbi-rates-11",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "4623094513820590771",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-globe-fincap-penalty-npa.html",
+    "title": "RBI fines Globe Fincap Rs 4.50 lakh for NPA classification lapses",
+    "topic": "RBI fines Globe Fincap Rs 4.50 lakh for NPA classification lapses",
+    "labels": [
+      "RBI",
+      "Globe Fincap"
+    ],
+    "section": "Globe Fincap",
+    "time": "2026-12-11T17:38:05+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
