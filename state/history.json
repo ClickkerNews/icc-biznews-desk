@@ -6396,7 +6396,7 @@
     ],
     "event": null,
     "image_library": "payment-aggregator",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6448,7 +6448,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6834,5 +6834,56 @@
     "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI issues draft norms for acquisition of shareholding/control in NBFCs",
+    "title": "RBI Draft Norms Propose Tighter Rules for NBFC Ownership",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-draft-norms-nbfc-acquisition-control.html",
+    "post_id": "7783054109101035394",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7783054109101035394",
+    "labels": [
+      "NBFC",
+      "Shriram Finance",
+      "Sammaan Capital",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 19.04,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:Traders Union",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T07:23:20.830594+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3ab16af54f41ce161407b3ef4e80eb7dc923c9d6/2026/12/rbi-draft-norms-nbfc-acquisition-control-110723.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI proposes draft norms on acquisition of shareholding and control in NBFCs, requiring prior approval when holdings reach 50 per cent or more.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/rbi-issues-draft-norms-for-acquisition-of-shareholdingcontrol-in-nbfcs/article71800904.ece"
+    ],
+    "event": null,
+    "image_library": "loans-10"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-11T07:23:57.294188+05:30",
+    "action": "new",
+    "title": "Significant Beneficial Owner (SBO)",
+    "url": "https://www.iccbiznews.com/p/significant-beneficial-owner-explainer.html",
+    "category": "Regulators"
   }
 ]
