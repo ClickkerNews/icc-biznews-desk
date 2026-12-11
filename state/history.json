@@ -6499,7 +6499,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6601,7 +6601,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6656,7 +6656,7 @@
     "image_library": "agent-commission",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6939,7 +6939,8 @@
       "kind": "cpi"
     },
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7082,6 +7083,50 @@
       "https://www.business-standard.com/markets/ipo/sachin-bansal-led-navi-files-draft-papers-with-sebi-for-3-000-cr-ipo-126121100380_1.html"
     ],
     "event": null,
-    "image_library": "markets-12"
+    "image_library": "markets-12",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sensex today | Stock Market Highlights: Sensex up 765 pts, Nifty up 202 pts on easing oil",
+    "title": "Sensex climbs 765.42 points, Nifty adds 202.35 as oil slides under $90",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sensex-nifty-oil-easing.html",
+    "post_id": "8667290427127481392",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8667290427127481392",
+    "labels": [
+      "Indian stock market",
+      "auto",
+      "realty"
+    ],
+    "section": "Indian stock market",
+    "score": 10.67,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:NDTV Profit",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T17:22:51.058193+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@26c543b5ae6745cc1790ce93905b60296c26ab8e/2026/12/sensex-nifty-oil-easing-111722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The Sensex closed at 84,605.19, up 765.42 points (0.91%), while the Nifty 50 rose 202.35 points to 25,921.80 as oil fell below $90 a barrel.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-11-december-2026/article71799429.ece",
+      "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-group-adani-green-share-price-11-december-2026/liveblog/136640386.cms"
+    ],
+    "event": null
   }
 ]

@@ -160,6 +160,13 @@
       "inst": "HDFC Bank",
       "post": "",
       "time": "2026-12-11T14:23:47.277711+05:30"
+    },
+    {
+      "kind": "ai",
+      "key": "Mumbai trading floor",
+      "inst": "",
+      "post": "",
+      "time": "2026-12-11T17:23:04.360898+05:30"
     }
   ]
 }
