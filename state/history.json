@@ -7128,5 +7128,43 @@
       "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-tata-group-adani-green-share-price-11-december-2026/liveblog/136640386.cms"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India imposes monetary penalty on Consolidated Finvest and Holdings Limited",
+    "title": "RBI fines Consolidated Finvest ₹6 lakh for unauthorised director changes",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-penalty-consolidates-finvest.html",
+    "post_id": "3840869524501302057",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3840869524501302057",
+    "labels": [
+      "RBI",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T17:36:06.268626+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@31141f1de2fac4eca9d06c9a5e2a88dc500c9911/2026/12/rbi-penalty-consolidates-finvest-governance-111736.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "The RBI fined Consolidated Finvest ₹6 lakh for altering over 30% of its board without prior approval, citing serious governance compliance failures.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64181",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64181"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-11"
   }
 ]
