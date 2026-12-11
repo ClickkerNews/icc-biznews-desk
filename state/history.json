@@ -6499,7 +6499,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6697,7 +6697,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6936,6 +6936,62 @@
       "id": "cpi-2026-12",
       "stage": "preview",
       "kind": "cpi"
-    }
+    },
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Rupee rises 8 paise to 92.65 against US dollar on oil prices, FPI inflows",
+    "title": "Rupee gains 8 paise to 92.65 against dollar on crude dip and FPI inflows",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rupee-oil-fpi-inflows.html",
+    "post_id": "2026169566949856628",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2026169566949856628",
+    "labels": [
+      "Indian economy",
+      "foreign exchange",
+      "FPI",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 10.73,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund outlook 2027"
+    ],
+    "time": "2026-12-11T11:23:08.725673+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9c3beee7b059d4f84ac0ff588c85375b016f79c0/2026/12/rupee-oil-fpi-inflows-111123.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The rupee gained 8 paise to 92.65 per US dollar in early Friday trade, aided by weaker crude oil rates and strong foreign portfolio investments.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rupee-rises-8-paise-to-92-65-against-us-dollar-on-oil-prices-fpi-inflows-126121100230_1.html",
+      "https://www.thehindubusinessline.com/markets/forex/rupee-rises-8-paise-to-9265-against-us-dollar-in-early-trade/article71802754.ece",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-12-paise-to-92-46-against-us-dollar-in-early-trade/articleshow/136610686.cms",
+      "https://www.business-standard.com/finance/news/rupee-rises-12-paise-to-92-46-against-us-dollar-during-early-trade-126121000182_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-11T11:23:44.593353+05:30",
+    "action": "new",
+    "title": "Dollar Index (DXY)",
+    "url": "https://www.iccbiznews.com/p/dollar-index-dxy-explained.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
