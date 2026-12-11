@@ -6448,7 +6448,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6656,7 +6656,7 @@
     "image_library": "agent-commission",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6696,7 +6696,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6737,7 +6738,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6782,7 +6784,8 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64173"
     ],
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6794,8 +6797,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7724965529534285801",
     "labels": [
       "RBI",
-      "rural banks",
-      "co-operative banks"
+      "co-operative banks",
+      "rural banks"
     ],
     "section": "RBI",
     "score": 17.13,
@@ -6827,6 +6830,9 @@
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13784&Mode=0"
     ],
     "event": null,
-    "image_library": "banking-12"
+    "image_library": "banking-12",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
