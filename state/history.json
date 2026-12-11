@@ -6499,7 +6499,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6984,7 +6984,9 @@
       "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-rises-12-paise-to-92-46-against-us-dollar-in-early-trade/articleshow/136610686.cms",
       "https://www.business-standard.com/finance/news/rupee-rises-12-paise-to-92-46-against-us-dollar-during-early-trade-126121000182_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -6993,5 +6995,47 @@
     "title": "Dollar Index (DXY)",
     "url": "https://www.iccbiznews.com/p/dollar-index-dxy-explained.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "India bonds ride Treasury rally before new 10-year sale",
+    "title": "India bonds rally on Treasury dip ahead of ₹34,000 crore 10‑year auction",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-bonds-treasury-rally-10-year.html",
+    "post_id": "4577860550498510539",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4577860550498510539",
+    "labels": [
+      "RBI",
+      "government bonds",
+      "Treasury"
+    ],
+    "section": "RBI",
+    "score": 11.71,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T13:22:31.936336+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@02cbbc054bd861de4647fc8fc95ae8a84c726dee/2026/12/india-bonds-treasury-rally-10-year-111322.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Indian sovereign debt prices rose as US Treasury yields declined, setting the stage for a ₹34,000 crore 10‑year government note auction on Friday.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/bonds/india-bonds-ride-treasury-rally-before-new-10-year-sale/articleshow/136645142.cms",
+      "https://www.thehindubusinessline.com/markets/govt-bonds-ride-treasury-rally-before-new-10-year-sale/article71802798.ece"
+    ],
+    "event": null,
+    "image_library": "money-market"
   }
 ]
