@@ -6601,7 +6601,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -6656,7 +6656,7 @@
     "image_library": "agent-commission",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6878,7 +6878,8 @@
     "event": null,
     "image_library": "loans-10",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7036,6 +7037,51 @@
       "https://www.thehindubusinessline.com/markets/govt-bonds-ride-treasury-rally-before-new-10-year-sale/article71802798.ece"
     ],
     "event": null,
-    "image_library": "money-market"
+    "image_library": "money-market",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sachin Bansal-led Navi files draft papers with SEBI to raise ₹3,000 crore via IPO",
+    "title": "Navi IPO to raise Rs 3,000 crore as draft filed with SEBI",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/navi-ipo-rs-3000-crore-draft.html",
+    "post_id": "7480701743433889305",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7480701743433889305",
+    "labels": [
+      "fintech",
+      "digital lending"
+    ],
+    "section": "fintech",
+    "score": 13.95,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:MediaNama",
+      "GN:TradingView",
+      "GN:Upstox"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-11T15:23:10.245810+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3a191b2a5a722388493c6e9d8d245217a716b122/2026/12/navi-ipo-rs-3000-crore-draft-111523.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Navi Ltd has filed a draft prospectus to raise Rs 3,000 crore in a fresh issue IPO, with up to Rs 600 crore possible pre‑IPO placement.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sachin-bansal-led-navi-files-draft-papers-with-sebi-to-raise-3000-crore-via-ipo/article71803011.ece",
+      "https://www.business-standard.com/markets/ipo/sachin-bansal-led-navi-files-draft-papers-with-sebi-for-3-000-cr-ipo-126121100380_1.html"
+    ],
+    "event": null,
+    "image_library": "markets-12"
   }
 ]
