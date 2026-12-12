@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7232,7 +7232,7 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7282,7 +7282,7 @@
     "image_library": "rbi-rates-12",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7427,5 +7427,45 @@
     "image_library": "legal-13",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI cancels registration of 36 NBFCs on December 11 — check full list of affected firms",
+    "title": "36 NBFCs lose RBI registration on December 11 as regulator tightens rules",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-nbfc-registration-cancellation.html",
+    "post_id": "9215381379915637578",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9215381379915637578",
+    "labels": [
+      "NBFC",
+      "ownership rules",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 32.3,
+    "outlets": [
+      "GN:Livemint",
+      "GN:NDTV Profit",
+      "Livemint Companies"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-12T15:22:11.654097+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2689778d924a5694c9b7380446b8f2b9838c9624/2026/12/rbi-nbfc-registration-cancellation-draft-amendment-121522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI on December 11 cancelled the registration of 36 NBFCs and unveiled draft rules requiring a 25% ownership threshold, with comments open till 31 December 2026.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html"
+    ],
+    "event": null
   }
 ]
