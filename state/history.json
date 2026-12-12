@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7193,7 +7193,7 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7331,6 +7331,8 @@
       "https://www.thehindubusinessline.com/money-and-banking/the-latest-home-loan-interest-rates-oct-30-2026/article64808517.ece",
       "https://www.thehindubusinessline.com/money-and-banking/the-latest-fixed-deposit-interest-rates-oct-30-2026/article64808518.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
