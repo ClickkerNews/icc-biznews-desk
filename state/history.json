@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7334,7 +7334,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7466,6 +7467,46 @@
     "source_urls": [
       "https://www.livemint.com/companies/news/rbi-cancels-registration-of-36-nbfcs-on-december-11-check-full-list-of-affected-firms-11796999864956.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI issues Draft Amendment Directions on ‘Internal Grievance Redress Mechanism’",
+    "title": "RBI issues draft amendment directions on grievance redress, comments by Jan 1 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-grievance-redress-amendment-draft.html",
+    "post_id": "6851842554860044818",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6851842554860044818",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 17.15,
+    "outlets": [
+      "GN:ETLegalWorld",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-12T17:22:09.680844+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2af10eadc2b4137d9ca4879522ab06de431328fc/2026/12/rbi-grievance-redress-amendment-draft-121722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI issues draft amendment directions to tighten internal grievance redress mechanisms, inviting comments by Jan 1 2027.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64187"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-14"
   }
 ]
