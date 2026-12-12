@@ -7,6 +7,66 @@
   },
   "press": [
     {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13756&Mode=0",
+      "title": "Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Amendment Directions, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0",
+      "title": "Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Amendment Directions, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13754&Mode=0",
+      "title": "Reserve Bank of India (Small Finance Banks - Securitisation Transactions) Amendment Directions, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0",
+      "title": "Reserve Bank of India (Commercial Banks - Securitisation Transactions) Amendment Directions, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13752&Mode=0",
+      "title": "Reserve Bank of India (Domestic Money Transfer) Directions, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13751&Mode=0",
+      "title": "Master Directions on Cyber Resilience and Digital Payment Security Controls for non-bank Payment System Operators",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13750&Mode=0",
+      "title": "Foreign Exchange Management (Export and Import of Goods and Services) (Second Amendment) Regulations, 2026",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13749&Mode=0",
+      "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1988 (2011) Taliban Sanctions List: Amendment of 05 Entries",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13748&Mode=0",
+      "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Amendment of 03 Entries",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13747&Mode=0",
+      "title": "Implementation of Section 51A of UAPA, 1967: Updates to UNSC’s 1267/ 1989 ISIL (Da'esh) & Al-Qaida Sanctions List: Removal of 03 Entries",
+      "reg": "RBI",
+      "date": "2026-12-12"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64175",
       "title": "Money Market Operations as on December 10, 2026",
       "reg": "RBI",
@@ -423,66 +483,6 @@
     {
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64023",
       "title": "Money Market Operations as on November 22, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64022",
-      "title": "Money Market Operations as on November 21, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64021",
-      "title": "Result of the 2-day Variable Rate Repo (VRR) auction held on November 23, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13785&Mode=0",
-      "title": "Reserve Bank of India (Rural Co-operative Banks – Concentration Risk Management) Repeal Directions, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13784&Mode=0",
-      "title": "Reserve Bank of India (Rural Co-operative Banks – Credit Facilities) – Amendment Directions, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13783&Mode=0",
-      "title": "Reserve Bank of India (Rural Co-operative Banks - Concentration Risk Management) Directions, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
-      "title": "Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13781&Mode=0",
-      "title": "Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
-      "title": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13779&Mode=0",
-      "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
-      "reg": "RBI",
-      "date": "2026-12-11"
-    },
-    {
-      "link": "http://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0",
-      "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
       "reg": "RBI",
       "date": "2026-12-11"
     }
