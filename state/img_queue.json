@@ -1179,6 +1179,15 @@
       "date": "2026-12-12",
       "hash": 12751058788000262348,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4a28067f9b84414ba7b2bedfa6e63af6884a6f7b/2026/12/rbi-d-sibs-2026-banks-121923.jpg": {
+      "posts": [
+        "7725245817685503364"
+      ],
+      "title": "RBI releases 2026 list of Domestic Systemically Important Banks",
+      "date": "2026-12-12",
+      "hash": 15886633394103181536,
+      "done": ""
     }
   },
   "store_seen": [

@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7193,7 +7193,7 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7232,7 +7232,7 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7335,7 +7335,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7375,7 +7375,8 @@
     "event": null,
     "image_library": "fintech-10",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7427,7 +7428,8 @@
     "event": null,
     "image_library": "legal-13",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7549,6 +7551,49 @@
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025"
     ],
     "event": null,
-    "image_library": "banking-15"
+    "image_library": "banking-15",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Small-cap mutual funds: What Nippon India, SBI, HDFC and Bandhan bought and sold in November",
+    "title": "Small-cap mutual funds November inflows: Nippon, SBI, HDFC and Bandhan trade moves",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/small-cap-mutual-funds-november-trades.html",
+    "post_id": "4664897100167526646",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4664897100167526646",
+    "labels": [
+      "mutual funds",
+      "small-cap"
+    ],
+    "section": "mutual funds",
+    "score": 15.32,
+    "outlets": [
+      "GN:Livemint",
+      "GN:Upstox",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-12T21:22:17.255957+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ef5686ba19ae54606e56609892ca0eddd03a2bd7/2026/12/small-cap-mutual-funds-november-trades-122122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Small-cap mutual funds attracted ₹5,258 crore in November, with Nippon, SBI, HDFC and Bandhan reshuffling their holdings.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html"
+    ],
+    "event": null
   }
 ]
