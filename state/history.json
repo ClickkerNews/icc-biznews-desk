@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6879,7 +6879,7 @@
     "image_library": "loans-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6940,7 +6940,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7132,7 +7132,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7172,7 +7173,8 @@
     "event": null,
     "image_library": "rbi-rates-11",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7190,7 +7192,8 @@
     "trigger": "backfill",
     "backfilled": true,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7228,6 +7231,62 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64185",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
     ],
-    "event": null
+    "event": null,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (All India Financial Institutions - Securitisation Transactions) Amendment Directions, 2026",
+    "title": "RBI sets Rs 1 crore minimum ticket size for AIF securitisation from April 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-aif-securitisation-amendment-2026.html",
+    "post_id": "2623692696522941833",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2623692696522941833",
+    "labels": [
+      "RBI",
+      "securitisation",
+      "All India Financial Institutions",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 15.22,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:lic housing finance"
+    ],
+    "time": "2026-12-12T07:22:22.829125+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2988af897143a4c3348f7f3c38b09ebeaaf61104/2026/12/rbi-aif-securitisation-amendment-2026-120722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI's 2026 amendment for All India Financial Institutions' securitisation sets a Rs 1 crore minimum ticket size and dematerialised issuance from April 1 2027.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13756&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13754&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-12"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-12T07:23:22.797378+05:30",
+    "action": "new",
+    "title": "Dematerialised Form (DMF)",
+    "url": "https://www.iccbiznews.com/p/dematerialised-form-bfsi.html",
+    "category": "Capital Markets & Investing"
   }
 ]

@@ -1061,8 +1061,17 @@
       "date": "2026-12-11",
       "hash": 17362639792421788830,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@458fe3c276805589cf7443176934ba0f2956a209/2026/12/nbfc-certificate-cancellation-rbi-surrender-112324.jpg": {
+      "posts": [
+        "1955686081647143728"
+      ],
+      "title": "RBI cancels registration certificates of 27 NBFCs",
+      "date": "2026-12-11",
+      "hash": 17506698516283539552,
+      "done": ""
     }
   },
   "store_seen": [],
-  "full_scan": "2026-12-11"
+  "full_scan": "2026-12-12"
 }
