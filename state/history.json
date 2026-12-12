@@ -6940,7 +6940,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7232,7 +7232,7 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7281,7 +7281,8 @@
     "event": null,
     "image_library": "rbi-rates-12",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7371,7 +7372,9 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13752&Mode=0"
     ],
     "event": null,
-    "image_library": "fintech-10"
+    "image_library": "fintech-10",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -7391,8 +7394,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1384962393254135876",
     "labels": [
       "Indian stock market",
-      "SpiceJet",
-      "SEBI"
+      "SEBI",
+      "SpiceJet"
     ],
     "section": "Indian stock market",
     "score": 8.39,
@@ -7421,6 +7424,8 @@
       "https://www.livemint.com/companies/death-knell-for-spicejet-sebi-deepens-probe-as-airline-fights-for-survival-over-disclosure-violation-says-report-11797052529318.html"
     ],
     "event": null,
-    "image_library": "legal-13"
+    "image_library": "legal-13",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
