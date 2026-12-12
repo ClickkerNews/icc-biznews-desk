@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7282,7 +7282,7 @@
     "image_library": "rbi-rates-12",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7335,7 +7335,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7507,6 +7507,48 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64187"
     ],
     "event": null,
-    "image_library": "rbi-rates-14"
+    "image_library": "rbi-rates-14",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI releases 2026 list of Domestic Systemically Important Banks (D-SIBs)",
+    "title": "RBI releases 2026 list of Domestic Systemically Important Banks",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-d-sibs-2026-banks.html",
+    "post_id": "7725245817685503364",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7725245817685503364",
+    "labels": [
+      "RBI",
+      "Domestic Systemically Important Banks"
+    ],
+    "section": "RBI",
+    "score": 5.67,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:mutual fund trimming hdfc icici"
+    ],
+    "time": "2026-12-12T19:23:01.979837+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4a28067f9b84414ba7b2bedfa6e63af6884a6f7b/2026/12/rbi-d-sibs-2026-banks-121923.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI names SBI, HDFC, ICICI as 2026 D‑SIBs, adding 0.80%, 0.40%, and 0.20% CET1 surcharges to their RWAs.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64025"
+    ],
+    "event": null,
+    "image_library": "banking-15"
   }
 ]
