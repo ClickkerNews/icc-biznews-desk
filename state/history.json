@@ -7088,7 +7088,7 @@
     "image_library": "markets-12",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7174,7 +7174,7 @@
     "image_library": "rbi-rates-11",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7193,7 +7193,7 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7232,7 +7232,7 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64186"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Submitted and indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7282,7 +7282,7 @@
     "image_library": "rbi-rates-12",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -7335,7 +7335,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7376,7 +7376,7 @@
     "image_library": "fintech-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -7429,7 +7429,7 @@
     "image_library": "legal-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Redirect error"
   },
   {
     "kind": "story",
@@ -7471,7 +7471,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7594,6 +7595,8 @@
     "source_urls": [
       "https://www.livemint.com/money/personal-finance/smallcap-mutual-funds-what-nippon-india-sbi-hdfc-and-bandhan-bought-and-sold-in-november-11797081067883.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
