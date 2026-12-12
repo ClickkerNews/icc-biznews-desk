@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7246,8 +7246,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2623692696522941833",
     "labels": [
       "RBI",
-      "securitisation",
       "All India Financial Institutions",
+      "securitisation",
       "Top Story"
     ],
     "section": "RBI",
@@ -7279,7 +7279,9 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13753&Mode=0"
     ],
     "event": null,
-    "image_library": "rbi-rates-12"
+    "image_library": "rbi-rates-12",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -7288,5 +7290,47 @@
     "title": "Dematerialised Form (DMF)",
     "url": "https://www.iccbiznews.com/p/dematerialised-form-bfsi.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "The Latest Home Loan Interest Rates: Oct 30, 2026",
+    "title": "Home Loan Rates Oct 30 2026: SBI at 7.50%, LIC HF at 7.15%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/home-loan-interest-rates-oct-30.html",
+    "post_id": "5620872961057616382",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5620872961057616382",
+    "labels": [
+      "banking",
+      "home loans",
+      "interest rates",
+      "Top Story"
+    ],
+    "section": "banking",
+    "score": 6.36,
+    "outlets": [
+      "BusinessLine Money & Banking"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:home loan interest rate"
+    ],
+    "time": "2026-12-12T09:22:40.739558+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0d027f9131b36f15815428be00f85d97e49de435/2026/12/home-loan-interest-rates-oct-30-120922.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Ganesh Dhamodkar",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:State_Bank_of_India_Corporate_Centre_Mumbai.jpg",
+    "description": "Check the latest home loan interest rates for Oct 30, 2026. SBI offers floating rates from 7.50%, while LIC Housing Finance starts at 7.15%.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/the-latest-home-loan-interest-rates-oct-30-2026/article64808517.ece",
+      "https://www.thehindubusinessline.com/money-and-banking/the-latest-fixed-deposit-interest-rates-oct-30-2026/article64808518.ece"
+    ],
+    "event": null
   }
 ]
