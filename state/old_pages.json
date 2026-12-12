@@ -594,7 +594,8 @@
       "title": "Anand Rathi Wealth Ltd",
       "url": "https://www.iccbiznews.com/p/anand-rathi-wealth-ltd.html",
       "clicks": 0,
-      "kind": "bfsi_company"
+      "kind": "bfsi_company",
+      "tries": 1
     },
     {
       "id": "1835434113085232668",
@@ -3546,6 +3547,18 @@
       "title": "HDFC AMC (HDFC Asset Management Company)",
       "url": "https://www.iccbiznews.com/p/hdfc-amc-hdfc-asset-management-company.html",
       "date": "10 December 2026"
+    },
+    "8499381436364419739": {
+      "action": "rewritten",
+      "title": "Foreign Currency Convertible Bonds (FCCBs)",
+      "url": "https://www.iccbiznews.com/p/foreign-currency-convertible-bonds-fccbs.html",
+      "date": "12 December 2026"
+    },
+    "2743741838333914722": {
+      "action": "rewritten",
+      "title": "Dalal Street",
+      "url": "https://www.iccbiznews.com/p/dalal-street.html",
+      "date": "12 December 2026"
     }
   }
 }
