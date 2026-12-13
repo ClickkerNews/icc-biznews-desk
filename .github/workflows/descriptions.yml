@@ -6,6 +6,9 @@ on:
       count:
         description: "How many older posts to prepare descriptions for (1-500)"
         default: "50"
+      pages:
+        description: "How many pages without a description to check and prepare (0-500)"
+        default: "300"
 
 concurrency:
   group: descriptions
@@ -31,4 +34,5 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
           DESC_COUNT: ${{ inputs.count }}
+          DESC_PAGES_PER_RUN: ${{ inputs.pages }}
         run: python -m desk.desc_now
