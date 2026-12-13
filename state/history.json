@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6879,7 +6879,7 @@
     "image_library": "loans-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7662,5 +7662,44 @@
     "title": "Retail Inflation",
     "url": "https://www.iccbiznews.com/p/retail-inflation-cpi-india.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI issues Draft Amendment Directions for ‘Preventive Safeguards for Electronic Banking Transactions (EBTs)’",
+    "title": "RBI issues draft preventive safeguards for EBTs, comments due Dec 14",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-draft-preventive-safeguards-ebt.html",
+    "post_id": "8470299061506677323",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8470299061506677323",
+    "labels": [
+      "RBI",
+      "electronic banking",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 13.48,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T09:22:17.765433+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b773a4d6ae784954a90208f42e0855b959b5bef9/2026/12/rbi-draft-preventive-safeguards-ebt-130922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI has issued draft amendment directions to strengthen preventive safeguards for electronic banking transactions, with feedback due by Dec 14, 2026.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-13"
   }
 ]
