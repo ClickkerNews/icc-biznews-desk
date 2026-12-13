@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7804,7 +7804,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7848,7 +7848,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7971,6 +7972,48 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13781&Mode=0"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
+    "title": "RBI opens Single Access Route for non‑resident corporate debt, Dec 4 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-nonresident-debt-investment-2026.html",
+    "post_id": "43808844981006439",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/43808844981006439",
+    "labels": [
+      "RBI",
+      "Foreign Portfolio Investors",
+      "Corporate Debt"
+    ],
+    "section": "RBI",
+    "score": 8.46,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T23:22:58.014653+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ec63544ef9e67d9b801859b4f159d8999f171910/2026/12/rbi-nonresident-debt-investment-2026-directions-132322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI’s Dec 4, 2026 directions create a Single Access Route, drop the 15% cap and let NRIs, OCIs invest freely in corporate debt.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13779&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0"
+    ],
+    "event": null,
+    "image_library": "rbi-rates-15"
   }
 ]
