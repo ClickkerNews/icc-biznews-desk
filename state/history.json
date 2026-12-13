@@ -7703,7 +7703,8 @@
     "event": null,
     "image_library": "rbi-rates-13",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7748,7 +7749,8 @@
     "event": null,
     "image_library": "rates-on-hold",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7842,6 +7844,49 @@
     "source_urls": [
       "https://www.livemint.com/money/personal-finance/bajaj-finance-hikes-fd-interest-rates-by-up-to-35-bps-senior-citizens-can-earn-up-to-860-11797077488913.html",
       "https://www.business-standard.com/finance/personal-finance/bajaj-finance-raises-fd-rates-by-up-to-35-bps-senior-citizens-get-8-5-126121200752_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI's rupee measures dominate Malhotra's 2-year governorship",
+    "title": "RBI's rupee measures dominate Malhotra's 2-year term as currency falls 9.21%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rupee-measures-malhotra-governorship.html",
+    "post_id": "8425295064304019454",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8425295064304019454",
+    "labels": [
+      "Indian economy"
+    ],
+    "section": "Indian economy",
+    "score": 14.13,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Markets",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T17:24:57.353624+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0d531cc594c03dbaa08b61d751e91e203dea8af7/2026/12/rbi-rupee-measures-malhotra-governorship-131724.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI's swap and deposit incentives under Governor Malhotra see rupee down 9.21% while $143.596bn inflows lift reserves to $785.706bn.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/forex/rbis-rupee-measures-dominate-malhotras-2-year-governorship/article71810479.ece",
+      "https://www.business-standard.com/finance/news/rbi-s-rupee-measures-dominate-sanjay-malhotra-s-2-year-governorship-126121300490_1.html"
     ],
     "event": null
   }
