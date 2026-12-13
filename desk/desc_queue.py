@@ -258,9 +258,15 @@ def _page_desc(p):
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()[:1500]
     if len(text) < 80:            # an empty or near-empty page: nothing true to describe
         return ""
-    out = writer.ask_json(PAGE_PROMPT.format(title=p.get("title", ""), text=text), budget=60)
-    desc = clean((out or {}).get("description") or "")
-    return desc if 60 <= len(desc) <= 150 else ""
+    prompt = PAGE_PROMPT.format(title=p.get("title", ""), text=text)
+    for _ in range(2):           # never cut a sentence: a description over 150 characters is asked for again
+        out = writer.ask_json(prompt, budget=60)
+        raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (out or {}).get("description") or "")).strip()
+        if 60 <= len(raw) <= 150:
+            return fix_mojibake(raw)
+        prompt = PAGE_PROMPT.replace("120-150 characters", "110-140 characters (strictly under 140)").format(
+            title=p.get("title", ""), text=text)
+    return ""
 
 
 def sync_pages(limit=None):
@@ -276,10 +282,14 @@ def sync_pages(limit=None):
     # 1) listed pages that got their description (filled by the extension or by hand), or were removed: drop them
     import random
     to_check = set(range(len(items))) if limit >= 100 else set(random.sample(range(len(items)), min(25, len(items))))
+    to_check |= {n for n, it in enumerate(items) if str(it.get("description", "")).endswith("...")}
     keep, dropped = [], 0
     for n, it in enumerate(items):
         if n not in to_check:          # an hourly run re-checks 25 listed pages; the button run checks all
             keep.append(it)
+            continue
+        if str(it.get("description", "")).endswith("..."):   # a cut-off description: drop it, it is written again
+            dropped += 1
             continue
         try:
             pid = it["post_id"].replace("page-", "")
