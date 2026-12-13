@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7750,7 +7750,7 @@
     "image_library": "rates-on-hold",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7934,5 +7934,43 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Re-organisation of districts in the NCT of Delhi - Lead Bank responsibility - North East district",
+    "title": "Lead Bank re-assignment in Delhi’s North East district – Canara Bank",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/lead-bank-north-east-delhi.html",
+    "post_id": "1675812931708181610",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1675812931708181610",
+    "labels": [
+      "RBI",
+      "Delhi",
+      "Lead Bank"
+    ],
+    "section": "RBI",
+    "score": 6.34,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T21:22:29.711579+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@56c2ec94c9202cbeb361f0a03d03070a33490037/2026/12/lead-bank-north-east-delhi-reorganisation-132122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Raghavan2010",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Canara_Bank_Head_Office.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:Canara_Bank_Head_Office.jpg",
+    "description": "RBI on Dec 9, 2026 reassigns Lead Bank for North East Delhi district (code 366) from Punjab National Bank to Canara Bank.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13781&Mode=0"
+    ],
+    "event": null
   }
 ]
