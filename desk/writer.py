@@ -161,26 +161,49 @@ def _groq_models(key):
     return ids
 
 
-def _groq(prompt, key):
-    """Free backup writer (Groq, OpenAI-compatible API)."""
+_groq_dead = set()     # (key number, model) pairs that hit their daily limit in this run: not tried again
+_groq_ids = None       # the model list, fetched once per run
+
+
+def groq_keys():
+    """Groq keys in order: ICC's own key, then the friend's key (GROQ_API_KEY_2), when set."""
+    return [k for k in (os.getenv("GROQ_API_KEY", "").strip(), os.getenv("GROQ_API_KEY_2", "").strip()) if k]
+
+
+def _groq(prompt, keys):
+    """Free writer (Groq, OpenAI-compatible API). For each model, best first, every key is tried before a
+    smaller model is used, so a second key keeps the best model working when the first one hits its limit."""
+    global _groq_ids
+    if isinstance(keys, str):
+        keys = [keys]
+    if not _groq_ids:            # fetched once per run; a failed fetch is tried again on the next call
+        for k in keys:
+            _groq_ids = _groq_models(k)
+            if _groq_ids:
+                break
     last = None
-    for model in _groq_models(key)[:3]:
-        try:
-            r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=(20, 180),
-                              headers={"Authorization": f"Bearer {key}"},
-                              json={"model": model, "temperature": 0.4, "max_tokens": 6000,
-                                    "response_format": {"type": "json_object"},
-                                    "messages": [{"role": "system", "content": "Reply with valid JSON only."},
-                                                 {"role": "user", "content": prompt}]})
-            if r.status_code >= 300:
-                raise RuntimeError(f"{r.status_code} {r.text[:200]}")
-            story = parse_json(r.json()["choices"][0]["message"]["content"])
-            story["model"] = "groq:" + model
-            log(f"draft written with groq {model}")
-            return story
-        except Exception as e:
-            last = e
-            log(f"groq {model} failed: {e}")
+    for model in (_groq_ids or [])[:3]:
+        for n, key in enumerate(keys, 1):
+            if (n, model) in _groq_dead:
+                continue
+            try:
+                r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=(20, 180),
+                                  headers={"Authorization": f"Bearer {key}"},
+                                  json={"model": model, "temperature": 0.4, "max_tokens": 6000,
+                                        "response_format": {"type": "json_object"},
+                                        "messages": [{"role": "system", "content": "Reply with valid JSON only."},
+                                                     {"role": "user", "content": prompt}]})
+                if r.status_code >= 300:
+                    if r.status_code == 429 and "per day" in r.text:
+                        _groq_dead.add((n, model))
+                    raise RuntimeError(f"{r.status_code} {r.text[:200]}")
+                story = parse_json(r.json()["choices"][0]["message"]["content"])
+                story["model"] = "groq:" + model
+                log(f"draft written with groq {model}" + (f" (key {n})" if len(keys) > 1 else ""))
+                return story
+            except Exception as e:
+                last = e
+                log(f"groq {model} key {n} failed: {e}")
     raise RuntimeError(f"Groq failed: {last}")
 
 
@@ -192,7 +215,7 @@ def ask_json(prompt, short_prompt=None, budget=150):
     """Ask Groq (free, fast) for a JSON answer; fall back to Gemini (free) if Groq fails."""
     global _gemini_down, _good_model
     last = None
-    groq_key = os.getenv("GROQ_API_KEY", "").strip()
+    groq_key = groq_keys()
     if groq_key:
         try:
             return _groq(short_prompt or prompt, groq_key)
