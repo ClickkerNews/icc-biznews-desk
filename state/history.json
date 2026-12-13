@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6879,7 +6879,7 @@
     "image_library": "loans-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6940,7 +6940,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7700,6 +7700,59 @@
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64026"
     ],
     "event": null,
-    "image_library": "rbi-rates-13"
+    "image_library": "rbi-rates-13",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI likely to hold rates, rupee may strengthen to 90-92: SBI Research",
+    "title": "RBI likely to keep repo at 6% as rupee eyes Rs 90‑92 by 2027 – SBI Research",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rates-rupee-outlook-sbiresearch.html",
+    "post_id": "698901401554765146",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/698901401554765146",
+    "labels": [
+      "Indian economy",
+      "currency",
+      "interest rates",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 14.05,
+    "outlets": [
+      "Business Standard Finance",
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Fortune India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T11:22:22.930115+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@93b5f670274bc99110794d5fb84ee4d78d01dee7/2026/12/rbi-rates-rupee-outlook-sbiresearch-131122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SBI Research expects RBI to hold repo rate at 6% and rupee to rise to Rs 90‑92 per dollar by March 2027, with easing rates and softer bond yields.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-likely-to-hold-rates-rupee-may-strengthen-to-90-92-sbi-research-126121200456_1.html"
+    ],
+    "event": null,
+    "image_library": "rates-on-hold"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-13T11:22:58.931030+05:30",
+    "action": "new",
+    "title": "Benchmark Federal Funds Rate",
+    "url": "https://www.iccbiznews.com/p/benchmark-federal-funds-rate.html",
+    "category": "Policy & Institutions"
   }
 ]
