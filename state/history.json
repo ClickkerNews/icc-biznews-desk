@@ -6940,7 +6940,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7653,7 +7653,8 @@
       "kind": "cpi"
     },
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7745,7 +7746,9 @@
       "https://www.business-standard.com/finance/news/rbi-likely-to-hold-rates-rupee-may-strengthen-to-90-92-sbi-research-126121200456_1.html"
     ],
     "event": null,
-    "image_library": "rates-on-hold"
+    "image_library": "rates-on-hold",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -7754,5 +7757,48 @@
     "title": "Benchmark Federal Funds Rate",
     "url": "https://www.iccbiznews.com/p/benchmark-federal-funds-rate.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "India's $814 Billion Comeback Faces A Test Beyond AI In 2027",
+    "title": "India's $814 Billion Stock Market Comeback Eyes 12th Straight Gain in 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-stock-market-comeback-2027.html",
+    "post_id": "2560111626407503679",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2560111626407503679",
+    "labels": [
+      "Indian stock market",
+      "stock market",
+      "Nifty 50",
+      "global banks",
+      "foreign inflows"
+    ],
+    "section": "Indian stock market",
+    "score": 8.21,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:NDTV Profit",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T13:22:10.735976+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7200bcf58b989c10109d7813233b72252839bf21/2026/12/india-stock-market-comeback-2027-131322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India's stock market regains $814 billion in value, narrowing the Nifty 50’s gap to its 2026 losses to 1.5 % and eyeing a 12th straight annual rise in 2027.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/india-s-814-billion-stock-market-comeback-faces-fresh-tests-in-2027-126121300194_1.html"
+    ],
+    "event": null
   }
 ]
