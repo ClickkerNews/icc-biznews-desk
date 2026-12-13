@@ -6739,7 +6739,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -7612,8 +7612,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8919613659007792515",
     "labels": [
       "Indian economy",
-      "home loans",
-      "fixed deposits"
+      "fixed deposits",
+      "home loans"
     ],
     "section": "Indian economy",
     "score": 5.0,
@@ -7651,7 +7651,9 @@
       "id": "cpi-2026-12",
       "stage": "impact",
       "kind": "cpi"
-    }
+    },
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
