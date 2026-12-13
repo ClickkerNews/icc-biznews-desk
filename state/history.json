@@ -6879,7 +6879,7 @@
     "image_library": "loans-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7750,7 +7750,7 @@
     "image_library": "rates-on-hold",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7887,6 +7887,48 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/forex/rbis-rupee-measures-dominate-malhotras-2-year-governorship/article71810479.ece",
       "https://www.business-standard.com/finance/news/rbi-s-rupee-measures-dominate-sanjay-malhotra-s-2-year-governorship-126121300490_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "CPI, WPI inflation, crude oil prices, FII flows to guide markets this week",
+    "title": "Sensex hits 84,605.19 as CPI, WPI and crude oil dominate",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/cpi-wpi-inflation-crude-oil-fii.html",
+    "post_id": "969491641186694004",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/969491641186694004",
+    "labels": [
+      "Indian stock market",
+      "Inflation",
+      "Crude Oil"
+    ],
+    "section": "Indian stock market",
+    "score": 10.2,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T19:22:34.270356+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9fff51b8b618d23b3aaa081e1ae9f14dbb7cb197/2026/12/cpi-wpi-inflation-crude-oil-fii-131922.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Indian markets focus on November CPI, WPI and crude oil prices. Brent fell 6% to $84.77 as investors await key data.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html"
     ],
     "event": null
   }
