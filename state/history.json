@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7512,7 +7512,8 @@
     "event": null,
     "image_library": "rbi-rates-14",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7554,7 +7555,8 @@
     "event": null,
     "image_library": "banking-15",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7597,6 +7599,66 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Redirect error"
+  },
+  {
+    "kind": "story",
+    "topic": "WHAT IT MEANS FOR YOU: India CPI retail inflation for November 2026 (MoSPI release, 12 December 2026), announced Saturday, 12 December 2026. Write an explainer, not a news recap: the outcome in one line, then what it means for home-loan and other borrowers, savers and fixed deposits, investors and lenders, with the key numbers from the SOURCES and a worked example where the SOURCES give the figures. The headline leads with the reader impact.",
+    "title": "India November 2026 CPI released: inflation near 5.3% projected level",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-november-2026-cpi-inflation.html",
+    "post_id": "8919613659007792515",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8919613659007792515",
+    "labels": [
+      "Indian economy",
+      "home loans",
+      "fixed deposits"
+    ],
+    "section": "Indian economy",
+    "score": 5.0,
+    "outlets": [
+      "Business Standard Finance",
+      "Business Standard Markets",
+      "Economic Times Markets",
+      "Livemint Money",
+      "NDTV Profit",
+      "Official"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-13T06:59:50.022891+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f706743966c7017d27496829bdd47d9f03118afc/2026/12/india-november-2026-cpi-inflation-borrowers-130659.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India's November 2026 CPI released on Dec 12 shows inflation hovering around the RBI's 5.3% projected target, shaping loan and deposit rates.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.livemint.com/market/stock-market-news/gold-silver-rates-today-india-11-december-test-for-mcx-prices-as-soft-inflation-fails-to-ease-us-fed-rate-hike-buzz-11796956795916.html",
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/gold-silver-rates-today-india-11-december-test-for-mcx-prices-as-soft-inflation-fails-to-ease-us-fed-rate-hike-buzz-11796956795916.html",
+      "https://www.livemint.com/market/stock-market-news/nvidia-stock-selloff-deepens-falls-5-as-nasdaq-drops-3-micron-amd-nebius-drop-up-to-10-why-are-ai-stocks-down-11796958086270.html",
+      "https://economictimes.indiatimes.com/markets/commodities/news/gold-heads-for-weekly-drop-as-fed-signals-more-rate-hikes/articleshow/136640780.cms",
+      "https://www.thehindubusinessline.com/markets/nifty-may-see-a-gap-down-opening-of-over-200-points/article71802541.ece",
+      "https://www.business-standard.com/finance/news/rbi-likely-to-hold-rates-rupee-may-strengthen-to-90-92-sbi-research-126121200456_1.html"
+    ],
+    "event": {
+      "id": "cpi-2026-12",
+      "stage": "impact",
+      "kind": "cpi"
+    }
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-13T07:00:17.754725+05:30",
+    "action": "new",
+    "title": "Retail Inflation",
+    "url": "https://www.iccbiznews.com/p/retail-inflation-cpi-india.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
