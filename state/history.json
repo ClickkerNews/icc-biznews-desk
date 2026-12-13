@@ -6785,7 +6785,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -6831,7 +6831,7 @@
     ],
     "event": null,
     "image_library": "banking-12",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -6879,7 +6879,7 @@
     "image_library": "loans-10",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7768,10 +7768,10 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2560111626407503679",
     "labels": [
       "Indian stock market",
-      "stock market",
-      "Nifty 50",
+      "foreign inflows",
       "global banks",
-      "foreign inflows"
+      "Nifty 50",
+      "stock market"
     ],
     "section": "Indian stock market",
     "score": 8.21,
@@ -7798,6 +7798,50 @@
     "source_url": null,
     "source_urls": [
       "https://www.business-standard.com/markets/news/india-s-814-billion-stock-market-comeback-faces-fresh-tests-in-2027-126121300194_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Bajaj Finance hikes FD interest rates by up to 35 bps; senior citizens can earn up to 8.60%",
+    "title": "Bajaj Finance FD rates rise up to 35 bps, senior citizens get 8.60%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bajaj-finance-fd-rates-senior-citizens.html",
+    "post_id": "8522965606841374183",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8522965606841374183",
+    "labels": [
+      "NBFC",
+      "fixed deposits"
+    ],
+    "section": "NBFC",
+    "score": 6.71,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates in sbi for senior citizens"
+    ],
+    "time": "2026-12-13T15:22:11.692310+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@027518eb8513aa4c3401b3b597609623e83d1e6f/2026/12/bajaj-finance-fd-rates-senior-citizens-131522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Bajaj Finance raises fixed deposit rates by up to 35 basis points, allowing senior citizens to earn as much as 8.60% per annum.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/bajaj-finance-hikes-fd-interest-rates-by-up-to-35-bps-senior-citizens-can-earn-up-to-860-11797077488913.html",
+      "https://www.business-standard.com/finance/personal-finance/bajaj-finance-raises-fd-rates-by-up-to-35-bps-senior-citizens-get-8-5-126121200752_1.html"
     ],
     "event": null
   }
