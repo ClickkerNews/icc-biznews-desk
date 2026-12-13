@@ -39,6 +39,8 @@
   "done_links": [
     "https://www.rbi.org.in/scripts/bs_pressreleasedisplay.aspx?prid=64116"
   ],
-  "alerted": [],
+  "alerted": [
+    "cpi-2026-12"
+  ],
   "cal_alerted": []
 }

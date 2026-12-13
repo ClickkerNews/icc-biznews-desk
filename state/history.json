@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7803,7 +7803,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7902,8 +7903,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/969491641186694004",
     "labels": [
       "Indian stock market",
-      "Inflation",
-      "Crude Oil"
+      "Crude Oil",
+      "Inflation"
     ],
     "section": "Indian stock market",
     "score": 10.2,
@@ -7930,6 +7931,8 @@
     "source_urls": [
       "https://www.business-standard.com/markets/news/cpi-wpi-inflation-crude-oil-prices-fii-flows-to-guide-markets-this-week-126121300399_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
