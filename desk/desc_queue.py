@@ -194,3 +194,143 @@ def sync(history):
             log(f"descriptions list: {added} added, {len(dropped)} dropped")
     except Exception as e:
         log(f"descriptions list failed: {e}")
+    try:
+        sync_pages()
+    except Exception as e:
+        log(f"page descriptions failed: {e}")
+
+
+# ---------------------------------------------------------------- Blogger pages (glossary, team, policy pages)
+# Same idea as posts: the robot writes a Search description for every live page that has none (or only its title)
+# and puts it on page_descriptions.json in the media repo; the Description Filler extension types it into Blogger.
+# Pages found to have a real description are remembered in page_desc_checked.json so they are not fetched again.
+PAGES_FILE = "page_descriptions.json"
+CHECKED_FILE = "page_desc_checked.json"
+
+PAGE_PROMPT = """Write a Google search description (meta description) for this page on ICC BizNews, a business and
+banking news site. 120-150 characters, one sentence, plain text, facts only from the text below, start with the
+page's subject. Return ONLY JSON: {{"description": ""}}
+
+PAGE TITLE: {title}
+PAGE TEXT: {text}"""
+
+
+def _media_load(path, default):
+    api = f"https://api.github.com/repos/{config.MEDIA_REPO}/contents/{path}"
+    r = requests.get(api, headers=_headers(), timeout=30, params={"ref": config.MEDIA_BRANCH})
+    if r.status_code == 404:
+        return default, None
+    r.raise_for_status()
+    j = r.json()
+    return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
+
+
+def _media_save(path, data, sha, message):
+    api = f"https://api.github.com/repos/{config.MEDIA_REPO}/contents/{path}"
+    body = {"message": message, "branch": config.MEDIA_BRANCH,
+            "content": base64.b64encode(json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")).decode()}
+    if sha:
+        body["sha"] = sha
+    r = requests.put(api, headers=_headers(), timeout=30, json=body)
+    r.raise_for_status()
+
+
+def _page_item(p, desc):
+    return {"post_id": "page-" + str(p["id"]), "kind": "page", "title": fix_mojibake(p.get("title", "")),
+            "url": p.get("url", ""),
+            "edit_url": f"https://www.blogger.com/blog/page/edit/{config.BLOG_ID}/{p['id']}",
+            "description": clean(desc), "added": now_ist().isoformat(timespec="minutes")}
+
+
+def _page_needs(p):
+    """'' if the live page already has its own real description; otherwise why it needs one."""
+    live = _live_description(p["url"])
+    if live == GONE:
+        return GONE
+    title = (p.get("title") or "").strip()
+    if live and live != title and len(live) >= 40:     # same rule as the extension: title-only or <40 = missing
+        return ""
+    return "weak" if live else "none"
+
+
+def _page_desc(p):
+    text = re.sub(r"<!--.*?-->|<(script|style)[^>]*>.*?</\1>", " ", p.get("content") or "", flags=re.S)
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()[:1500]
+    if len(text) < 80:            # an empty or near-empty page: nothing true to describe
+        return ""
+    out = writer.ask_json(PAGE_PROMPT.format(title=p.get("title", ""), text=text), budget=60)
+    desc = clean((out or {}).get("description") or "")
+    return desc if 60 <= len(desc) <= 150 else ""
+
+
+def sync_pages(limit=None):
+    """Add descriptions for live pages that have none; drop listed pages that have one now. Returns (added, dropped)."""
+    import time
+    limit = int(limit if limit is not None else (os.getenv("DESC_PAGES_PER_RUN") or "10"))
+    if not os.getenv("MEDIA_TOKEN") or limit <= 0:
+        return 0, 0
+    items, sha = _media_load(PAGES_FILE, [])
+    checked, csha = _media_load(CHECKED_FILE, [])
+    checked = set(checked)
+    listed = {i["post_id"] for i in items}
+    # 1) listed pages that got their description (filled by the extension or by hand), or were removed: drop them
+    import random
+    to_check = set(range(len(items))) if limit >= 100 else set(random.sample(range(len(items)), min(25, len(items))))
+    keep, dropped = [], 0
+    for n, it in enumerate(items):
+        if n not in to_check:          # an hourly run re-checks 25 listed pages; the button run checks all
+            keep.append(it)
+            continue
+        try:
+            pid = it["post_id"].replace("page-", "")
+            need = _page_needs({"url": it["url"], "title": it.get("title", ""), "id": pid})
+        except Exception:
+            keep.append(it)
+            continue
+        if need == "":
+            checked.add(pid)
+            dropped += 1
+        elif need == GONE:
+            dropped += 1
+        else:
+            keep.append(it)
+        time.sleep(0.3)
+    items = keep
+    listed = {i["post_id"] for i in items}
+    # 2) new or unchecked pages: check the live page; write a description where it is missing
+    added, looked = 0, 0
+    try:
+        pages = google.live_pages_full()
+    except Exception as e:
+        log(f"page descriptions: page list failed: {e}")
+        pages = []
+    for p in pages:
+        if looked >= limit:
+            break
+        pid = str(p.get("id") or "")
+        if not pid or not p.get("url") or pid in checked or "page-" + pid in listed:
+            continue
+        looked += 1
+        try:
+            need = _page_needs(p)
+            if need == "":
+                checked.add(pid)
+                continue
+            if need == GONE:
+                continue
+            desc = _page_desc(p)
+            if desc:
+                items.insert(0, _page_item(p, desc))
+                listed.add("page-" + pid)
+                added += 1
+            else:
+                log(f"page descriptions: no description written for {p.get('title', '')[:60]}")
+            time.sleep(2)
+        except Exception as e:
+            log(f"page descriptions: skipped {p.get('title', '')[:60]}: {e}")
+    if added or dropped:
+        _media_save(PAGES_FILE, items, sha, "page descriptions list update")
+    if checked != set(_media_load(CHECKED_FILE, [])[0]):
+        _media_save(CHECKED_FILE, sorted(checked), csha, "pages with their own description")
+    log(f"page descriptions: {added} added, {dropped} dropped, {looked} pages checked, {len(items)} waiting")
+    return added, dropped
