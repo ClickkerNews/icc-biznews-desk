@@ -257,15 +257,19 @@ def _page_desc(p):
     text = re.sub(r"<!--.*?-->|<(script|style)[^>]*>.*?</\1>", " ", p.get("content") or "", flags=re.S)
     text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()[:1500]
     if len(text) < 80:            # an empty or near-empty page: nothing true to describe
+        log(f"page descriptions: page text too short ({len(text)} characters)")
         return ""
-    prompt = PAGE_PROMPT.format(title=p.get("title", ""), text=text)
-    for _ in range(2):           # never cut a sentence: a description over 150 characters is asked for again
-        out = writer.ask_json(prompt, budget=60)
+    lengths = []
+    for target in ("120-150 characters", "110-140 characters (strictly under 140)",
+                   "90-120 characters (strictly under 120)"):
+        # never cut a sentence: a description that is too long (or too short) is asked for again, shorter
+        out = writer.ask_json(PAGE_PROMPT.replace("120-150 characters", target).format(
+            title=p.get("title", ""), text=text), budget=60)
         raw = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", (out or {}).get("description") or "")).strip()
         if 60 <= len(raw) <= 150:
             return fix_mojibake(raw)
-        prompt = PAGE_PROMPT.replace("120-150 characters", "110-140 characters (strictly under 140)").format(
-            title=p.get("title", ""), text=text)
+        lengths.append(len(raw))
+    log(f"page descriptions: AI answers had {lengths} characters (need 60-150)")
     return ""
 
 
@@ -276,6 +280,7 @@ def sync_pages(limit=None):
     if not os.getenv("MEDIA_TOKEN") or limit <= 0:
         return 0, 0
     items, sha = _media_load(PAGES_FILE, [])
+    start = {i["post_id"]: i.get("description") for i in items}     # to merge our changes on save
     checked, csha = _media_load(CHECKED_FILE, [])
     checked = set(checked)
     listed = {i["post_id"] for i in items}
@@ -339,8 +344,32 @@ def sync_pages(limit=None):
         except Exception as e:
             log(f"page descriptions: skipped {p.get('title', '')[:60]}: {e}")
     if added or dropped:
-        _media_save(PAGES_FILE, items, sha, "page descriptions list update")
-    if checked != set(_media_load(CHECKED_FILE, [])[0]):
-        _media_save(CHECKED_FILE, sorted(checked), csha, "pages with their own description")
+        # another run (the hourly desk) may have saved the list meanwhile: merge our changes into the newest copy
+        new_items = {i["post_id"]: i for i in items if start.get(i["post_id"]) != i.get("description")}
+        gone = set(start) - {i["post_id"] for i in items}
+        for attempt in range(4):
+            cur, cur_sha = _media_load(PAGES_FILE, [])
+            merged = list(new_items.values()) + [i for i in cur if i["post_id"] not in gone
+                                                 and i["post_id"] not in new_items]
+            try:
+                _media_save(PAGES_FILE, merged, cur_sha, "page descriptions list update")
+                items = merged
+                break
+            except requests.HTTPError as e:
+                if attempt == 3 or e.response is None or e.response.status_code not in (409, 422):
+                    raise
+                time.sleep(3)
+    for attempt in range(4):
+        cur, cur_sha = _media_load(CHECKED_FILE, [])
+        both = set(cur) | checked
+        if both == set(cur):
+            break
+        try:
+            _media_save(CHECKED_FILE, sorted(both), cur_sha, "pages with their own description")
+            break
+        except requests.HTTPError as e:
+            if attempt == 3 or e.response is None or e.response.status_code not in (409, 422):
+                raise
+            time.sleep(3)
     log(f"page descriptions: {added} added, {dropped} dropped, {looked} pages checked, {len(items)} waiting")
     return added, dropped
