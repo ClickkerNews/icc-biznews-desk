@@ -7892,7 +7892,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7934,7 +7935,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7974,7 +7976,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -7986,8 +7989,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/43808844981006439",
     "labels": [
       "RBI",
-      "Foreign Portfolio Investors",
-      "Corporate Debt"
+      "Corporate Debt",
+      "Foreign Portfolio Investors"
     ],
     "section": "RBI",
     "score": 8.46,
@@ -8014,6 +8017,9 @@
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0"
     ],
     "event": null,
-    "image_library": "rbi-rates-15"
+    "image_library": "rbi-rates-15",
+    "index": "URL is unknown to Google",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
