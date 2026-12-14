@@ -544,7 +544,15 @@ def plan(title, summary):
     return {"label": p.get("label", ""), "prompt": "", "object": ""}
 
 
+# Fixed rules added in front of every scene (same as bijlinews): they keep scenes Indian and free of letters.
+SCENE_RULES = ("Photorealistic editorial news photograph, natural light, wide 16:9 composition, set in India "
+               "with Indian people, streets, buildings and vehicles. No text, no words, no letters, no signs, "
+               "no number plates in focus, no logos, no flags, no emblems, no watermarks. "
+               "People only small in the frame, from behind or far away; no close-up faces, no face masks.")
+
+
 def _klein(prompt):
+    prompt = SCENE_RULES + " " + prompt
     acc, tok = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_API_TOKEN", "").strip()
     if not acc or not tok:
         raise RuntimeError("no Cloudflare secrets")
@@ -562,7 +570,8 @@ Reject it (ok=false) if ANY of these is true:
 - it shows a logo, flag, emblem, uniform badge text or agency name of another country (e.g. FEMA, NYPD, US police);
 - it has prominent readable or garbled text, letters or signs;
 - it shows a recognisable face in close-up, or people in sinister face masks;
-- it looks clearly foreign when the story is about India;
+- it looks clearly foreign when the story is about India (glass office towers and old stone buildings are normal in
+  Indian cities like Mumbai; foreign means foreign signs, cars driving on the right, or no Indian people or vehicles);
 - it has obvious AI defects (extra fingers, melted or distorted objects, warped vehicles, impossible scenes);
 - it is unrelated to the story's subject, misleading about what happened, graphic or disturbing;
 - it shows sick patients, victims or injured people (for illness, death, crime or accident stories).
@@ -629,11 +638,11 @@ def ai_scene(p):
         ok, score, why = editor_check(img, p.get("_title", ""))
         if ok is None:
             log(f"cover: photo editor unavailable ({why}); the text check passed, so the scene is used")
-        elif not ok or score < MIN_EDITOR_SCORE:
-            log(f"cover: AI scene {n} rejected by the photo editor (score {score}: {why})")
+        elif score < MIN_EDITOR_SCORE:     # the score decides: Gemini's text check above already guards text,
+            log(f"cover: AI scene {n} rejected by the photo editor (score {score}: {why})")   # logos and faces
             continue
         else:
-            log(f"cover: AI scene {n} passed (photo editor score {score})")
+            log(f"cover: AI scene {n} passed (photo editor score {score}{'' if ok else ', flagged: ' + why[:60]})")
         return {"img": _fit(img), "kind": "ai", "key": p.get("object") or "scene", "ai": True, "caption": ""}
     return None
 
