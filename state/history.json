@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -8120,7 +8120,8 @@
     "event": null,
     "image_library": "fixed-deposit",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8170,7 +8171,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8316,6 +8318,48 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/sebi-to-investigate-resignation-of-auditors-at-spicejet-not-to-challenge-court-order-in-jane-street-case/article71813369.ece",
       "https://www.business-standard.com/markets/news/sebi-not-to-challenge-sat-order-on-document-disclosure-in-jane-street-case-126121400551_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "India rate swaps signal traders see end to RBI’s hiking cycle",
+    "title": "India rate swaps point to end of RBI’s tightening as 10‑year yield falls to 7.23%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/india-rate-swaps-rbi-cycle.html",
+    "post_id": "3485121733525292201",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3485121733525292201",
+    "labels": [
+      "RBI",
+      "financial markets"
+    ],
+    "section": "RBI",
+    "score": 8.92,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times Markets",
+      "GN:Bloomberg"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T19:22:30.830628+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@8eaf0795e252d67c9364a2e10d2ccb9b562f8715/2026/12/india-rate-swaps-rbi-cycle-141922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India rate swaps signal the RBI’s tightening may be ending, with the 10‑year benchmark yield at 7.23% and inflation expected at 6.3% in November.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
+      "https://www.thehindubusinessline.com/money-and-banking/indias-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/article71812638.ece"
     ],
     "event": null
   }
