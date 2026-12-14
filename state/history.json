@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8063,7 +8063,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8268,6 +8269,54 @@
       "https://www.livemint.com/money/personal-finance/missed-emis-after-a-job-loss-why-rbi-s-proposed-50-lakh-wilful-defaulter-rule-could-change-everything-for-borrowers-11797169461503.html"
     ],
     "event": null,
-    "image_library": "fintech-19"
+    "image_library": "fintech-19",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI to investigate resignation ‌of ‌auditors ⁠at ⁠SpiceJet; not to challenge ⁠court order in Jane Street case",
+    "title": "SEBI probes SpiceJet auditor resignation as Jane Street case stays",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-spicejet-auditor-resignation-jane.html",
+    "post_id": "1599214531230530484",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1599214531230530484",
+    "labels": [
+      "Indian stock market",
+      "Aviation",
+      "Hedge funds",
+      "SEBI"
+    ],
+    "section": "Indian stock market",
+    "score": 8.98,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:ETLegalWorld",
+      "GN:Rediff MoneyWiz",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T17:22:15.824667+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@af4139a34a2d5f77d90e40b2a5dc9799b81fb1d5/2026/12/sebi-spicejet-auditor-resignation-jane-street-141722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Jimmy vikas",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:SEBI_Bhavan.jpg",
+    "description": "SEBI investigates SpiceJet auditor resignation and confirms no appeal against the SAT order in the Jane Street case, noting a Rs 4,843 crore penalty.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sebi-to-investigate-resignation-of-auditors-at-spicejet-not-to-challenge-court-order-in-jane-street-case/article71813369.ece",
+      "https://www.business-standard.com/markets/news/sebi-not-to-challenge-sat-order-on-document-disclosure-in-jane-street-case-126121400551_1.html"
+    ],
+    "event": null
   }
 ]
