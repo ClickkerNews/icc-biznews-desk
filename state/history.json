@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7750,7 +7750,7 @@
     "image_library": "rates-on-hold",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8212,7 +8212,9 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
@@ -8226,5 +8228,46 @@
     "title": "Free-Look Period",
     "url": "https://www.iccbiznews.com/p/free-look-period-insurance.html",
     "category": "Insurance"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI proposes Rs 50 lakh wilful default limit: What changes for borrowers",
+    "title": "RBI wilful default limit raised to Rs 50 lakh: impact on borrowers",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-wilful-default-limit-borrowers.html",
+    "post_id": "8928694276463176672",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8928694276463176672",
+    "labels": [
+      "fintech"
+    ],
+    "section": "fintech",
+    "score": 15.73,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Livemint",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T15:22:01.861582+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@30b4a78d46aca3bcf0d3be59b37ff0f1a0ae6d45/2026/12/rbi-wilful-default-limit-borrowers-141522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI proposes raising the wilful default threshold to Rs 50 lakh, changing borrower classification and tightening credit penalties.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/personal-finance/rbi-proposes-rs-50-lakh-wilful-default-limit-what-changes-for-borrowers-126121400518_1.html",
+      "https://www.livemint.com/money/personal-finance/missed-emis-after-a-job-loss-why-rbi-s-proposed-50-lakh-wilful-defaulter-rule-could-change-everything-for-borrowers-11797169461503.html"
+    ],
+    "event": null,
+    "image_library": "fintech-19"
   }
 ]
