@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8217,7 +8217,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8273,7 +8274,8 @@
     "event": null,
     "image_library": "fintech-19",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8360,6 +8362,48 @@
     "source_urls": [
       "https://economictimes.indiatimes.com/markets/stocks/news/india-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/articleshow/136714051.cms",
       "https://www.thehindubusinessline.com/money-and-banking/indias-rate-swaps-signal-traders-see-end-to-rbis-hiking-cycle/article71812638.ece"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Annapurna Scheme:  ₹3,000 payments begin today; how to check bank credit status, helpline numbers",
+    "title": "Annapurna Scheme Rs 3,000 Payments Start Today – How to Check Status & Helplines",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/annapurna-scheme-payments-status.html",
+    "post_id": "9207388478412741991",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9207388478412741991",
+    "labels": [
+      "fintech",
+      "West Bengal",
+      "welfare schemes"
+    ],
+    "section": "fintech",
+    "score": 7.16,
+    "outlets": [
+      "Business Standard Finance",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T21:25:16.648803+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@bec76e666bf9eb2f95019309977de5023b41e631/2026/12/annapurna-scheme-payments-status-helpline-142125.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Annapurna Scheme launches Rs 3,000 monthly payments on Dec 14; see eligibility, status check steps and helpline numbers.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/annapurna-scheme-3-000-payments-begin-today-how-to-check-bank-credit-status-helpline-numbers-11797258720896.html",
+      "https://www.business-standard.com/finance/personal-finance/annapurna-scheme-s-rs-3-000-payments-begin-today-check-status-eligibility-126121400507_1.html"
     ],
     "event": null
   }
