@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8018,8 +8018,57 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Wall Street banks see more gains ahead for emerging-market bonds",
+    "title": "Wall Street banks forecast 10-11% gains for EM bonds in 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/wall-street-em-bonds-2027-forecast.html",
+    "post_id": "6269911176925866165",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6269911176925866165",
+    "labels": [
+      "Indian economy",
+      "Emerging Markets",
+      "Fixed Income",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 6.77,
+    "outlets": [
+      "Economic Times Markets",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T09:22:50.972254+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@12c38601ae5741ab8b2b55009a07cde3b266a800/2026/12/wall-street-em-bonds-2027-forecast-140922.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Goldman Sachs and Bank of America forecast 10-11% returns for emerging-market local debt in 2027, citing resilient growth and high real yields.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-street-banks-see-more-gains-ahead-for-emerging-market-bonds/articleshow/136713382.cms",
+      "https://www.livemint.com/market/emergingmarket-rally-has-room-to-run-wall-street-banks-say-11797169323634.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-14T09:23:32.383596+05:30",
+    "action": "new",
+    "title": "Real Yields (RY)",
+    "url": "https://www.iccbiznews.com/p/real-yields-explainer.html",
+    "category": "Financial Metrics & Reporting"
   }
 ]
