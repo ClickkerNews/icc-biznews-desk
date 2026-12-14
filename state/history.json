@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8275,7 +8275,7 @@
     "image_library": "fintech-19",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8377,8 +8377,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/9207388478412741991",
     "labels": [
       "fintech",
-      "West Bengal",
-      "welfare schemes"
+      "welfare schemes",
+      "West Bengal"
     ],
     "section": "fintech",
     "score": 7.16,
@@ -8405,6 +8405,50 @@
       "https://www.livemint.com/money/personal-finance/annapurna-scheme-3-000-payments-begin-today-how-to-check-bank-credit-status-helpline-numbers-11797258720896.html",
       "https://www.business-standard.com/finance/personal-finance/annapurna-scheme-s-rs-3-000-payments-begin-today-check-status-eligibility-126121400507_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI open to allowing mutual fund distributors to sell insurance, pension products",
+    "title": "SEBI open to letting fund distributors sell insurance, pension products",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-mutual-fund-distributors-insurance.html",
+    "post_id": "8412514145142540678",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8412514145142540678",
+    "labels": [
+      "insurance",
+      "financial distribution"
+    ],
+    "section": "insurance",
+    "score": 30.35,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-14T23:22:49.021354+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3fc67c770c71f06f8bdb14b5671ce8bb420a1c4a/2026/12/sebi-mutual-fund-distributors-insurance-pension-142322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SEBI says it is open to letting fund distributors sell insurance and pension products, aiming to boost mutual fund investors to at least 10 crore.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sebi-open-to-allowing-mutual-fund-distributors-to-sell-insurance-pension-products/article71814963.ece"
+    ],
+    "event": null,
+    "image_library": "pension"
   }
 ]
