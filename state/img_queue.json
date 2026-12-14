@@ -1518,6 +1518,24 @@
       "date": "2026-12-14",
       "hash": 10652376354030572313,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@fcc99312c99d7c2d771598b50e9ec055d545d55e/2026/12/sensex-nifty-stock-market-cpi-data-141123.jpg": {
+      "posts": [
+        "2039784831960086973"
+      ],
+      "title": "Sensex down 200 pts, Nifty below 25,900 as investors await CPI data",
+      "date": "2026-12-14",
+      "hash": 17433659515393680934,
+      "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@de08afda3067ffde5599cbbf399f65eb59889b64/2026/12/bajaj-finance-shriram-finance-fd-rate-141122.jpg": {
+      "posts": [
+        "1638443149188758653"
+      ],
+      "title": "Fixed deposit rates jump: Bajaj Finance 8.10%, Shriram Finance 8.25%",
+      "date": "2026-12-14",
+      "hash": 15632250958618308659,
+      "done": ""
     }
   },
   "store_seen": [

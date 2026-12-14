@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8117,7 +8117,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/shriram-finance-raises-fixed-deposit-rates-by-up-to-40-basis-points/article71810452.ece"
     ],
     "event": null,
-    "image_library": "fixed-deposit"
+    "image_library": "fixed-deposit",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
@@ -8165,11 +8167,64 @@
       "https://www.business-standard.com/markets/news/stock-market-live-december-14-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-oyo-ipo-today-126121400075_1.html",
       "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-wipro-glenmark-pharma-share-price-14-december-2026/liveblog/136713293.cms"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
     "term": "NRE and NRO Accounts",
     "time": "2026-12-14T11:24:38.218513+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
+    "title": "RBI amends FEMA Debt Regulations to allow unlimited NRI FPI purchases",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-fema-debt-nri-fpi-amendment.html",
+    "post_id": "1162913439898533904",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1162913439898533904",
+    "labels": [
+      "RBI",
+      "FPI",
+      "NRI"
+    ],
+    "section": "RBI",
+    "score": 8.71,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T13:22:43.944028+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e01e77e6e85b83eea3a004fc5a05830738ef625e/2026/12/rbi-fema-debt-nri-fpi-amendment-141322.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "AnshumanF",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:MonetaryMuseumRBIPlaque.JPG",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:MonetaryMuseumRBIPlaque.JPG",
+    "description": "RBI's Fifth Amendment to FEMA Debt Regulations allows NRIs and OCIs to purchase FPI instruments without limit on a repatriation basis.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Free-Look Period",
+    "time": "2026-12-14T13:24:00.900305+05:30"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-14T13:24:05.336489+05:30",
+    "action": "new",
+    "title": "Free-Look Period",
+    "url": "https://www.iccbiznews.com/p/free-look-period-insurance.html",
+    "category": "Insurance"
   }
 ]
