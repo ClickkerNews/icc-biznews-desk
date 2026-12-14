@@ -10,9 +10,11 @@
      logos or close-up faces. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
   4. The AI image library (catalogue-aware pick).
 
-Every cover then gets caption style B (since 10 Dec 2026; centred and crop-safe since 11 Dec): a dark fade at
-the bottom, the section in small gold capitals with a short gold rule and one or two large white lines (the AI's short hook, checked against the headline; else a cut
-of the headline), drawn by the robot in house fonts. The old key-words label (add_label) is kept but unused. The labelled image is hosted in the
+Every cover then gets the badges (since 14 Dec 2026, same look as bijlinews): a soft fade at the bottom, the
+section chip top-left, the ICC BizNews pill bottom-left and iccbiznews.com bottom-right; the picture itself stays
+clean. Caption style B (add_caption, 10-13 Dec) is kept in the code but no longer used. AI scenes are wide, real
+Indian settings of the story's subject (no pen-and-desk close-ups), checked for text by Gemini and for fit by an
+AI photo editor (Llama 4 Scout on Cloudflare, score >= 6), with a second, simpler scene when the first fails. The old key-words label (add_label) is kept but unused. The labelled image is hosted in the
 public media repository like other covers.
 """
 import base64
@@ -318,6 +320,38 @@ def add_caption(img, kicker, hook):
     return img.convert("RGB")
 
 
+# ---------- badges (from 14 Dec 2026, same look as bijlinews) ----------
+def add_badges(img, kicker):
+    """The picture stays clean: a soft fade at the bottom, the section chip top-left, the ICC BizNews pill
+    bottom-left, iccbiznews.com bottom-right and a thin gold line along the bottom."""
+    img = img.convert("RGB")
+    w_, h_ = img.size
+    fade = Image.new("L", (1, h_))
+    for y in range(h_):
+        fade.putpixel((0, y), int(170 * max(0.0, (y - h_ * 0.62) / (h_ * 0.38)) ** 1.5))
+    img = Image.composite(Image.new("RGB", (w_, h_), (0, 0, 0)), img, fade.resize((w_, h_)))
+    d = ImageDraw.Draw(img)
+    f = _font_w(30, "ExtraBold")
+    x, y = 28, h_ - 28 - 58
+    tw = d.textlength("ICC BizNews", font=f)
+    d.rounded_rectangle((x, y, x + 58 + 14 + tw + 22, y + 58), radius=29, fill=NAVY)
+    d.ellipse((x + 4, y + 4, x + 54, y + 54), fill=GOLD)
+    fm = _font_w(17, "ExtraBold")
+    d.text((x + 29, y + 29), "ICC", font=fm, fill=NAVY, anchor="mm")
+    d.text((x + 64, y + 29), "ICC ", font=f, fill=WHITE, anchor="lm")
+    d.text((x + 64 + d.textlength("ICC ", font=f), y + 29), "BizNews", font=f, fill=KICKER_GOLD, anchor="lm")
+    if kicker:
+        fc = _font_w(22, "Bold")
+        cw = d.textlength(kicker, font=fc)
+        d.rounded_rectangle((28, 26, 28 + cw + 28, 66), radius=8, fill=KICKER_GOLD)
+        d.text((42, 46), kicker, font=fc, fill=NAVY, anchor="lm")
+    fs = _font_w(20, "Medium")
+    sw = d.textlength("iccbiznews.com", font=fs)
+    d.text((w_ - 28 - sw, h_ - 28 - 29), "iccbiznews.com", font=fs, fill=(235, 235, 235), anchor="lm")
+    d.rectangle((0, h_ - 6, w_, h_), fill=KICKER_GOLD)
+    return img
+
+
 # ---------- 1. PIB ----------
 def _pib_releases(sources, title):
     urls = [s.get("url") for s in sources or [] if "pib.gov.in" in (s.get("url") or "")]
@@ -438,12 +472,11 @@ def commons_photo(title):
 
 # ---------- 3. a new AI scene ----------
 LOOKS = ["wide establishing shot in bright daylight, natural colours",
-         "street-level documentary shot, overcast monsoon light, cool tones",
-         "close-up detail with a blurred background, warm golden-hour light",
-         "interior of a modern bright office or branch, clean white light",
+         "street-level documentary shot, soft overcast light",
+         "wide shot at golden hour, warm light",
+         "interior of a bright modern office, bank branch or trading room, clean daylight from large windows",
          "low-angle shot against a blue sky, crisp contrast",
-         "night scene with city lights and reflections",
-         "top-down view of a table or counter, soft even light"]
+         "evening scene with city lights and reflections"]
 
 PLAN = """You plan the cover picture for a news story on ICC BizNews, an Indian banking and finance site.
 Headline: "{title}"
@@ -453,31 +486,37 @@ Main objects used in recent covers (do not repeat them): {recent}
 1. label: 2-4 key words FROM THE HEADLINE that tell a reader what the story is about, separated by " · ",
    e.g. "SEBI · AVADHUT SATHE ACADEMY · ₹100 CR", "RBI CURBS · NAGAR SAHAKARI BANK". Use the headline's own
    spelling. Max 40 characters.
-2. prompt: an image prompt for a photorealistic editorial photo (45-75 words), written like a photo editor's
-   brief. Pick ONE literal idea in a REAL INDIAN setting that fits the story:
-   - bank curbs or trouble (penalty, curbs, licence cancelled, fraud): the branch seen from an Indian street,
-     a closed shutter. A queue of people ONLY when the story itself is about depositors queueing.
-   - rules, directions, circulars, consultations, frameworks: a calm scene - an office desk with neat files and
-     a pen, a quiet branch interior, a meeting table. Never queues or crowds, nothing that looks like a crisis
-   - deposits, savings, loans: an Indian family at a home table, a branch counter, a shop owner
-   - rates, policy, bonds, FPI, liquidity: Mumbai's financial district (BKC, Nariman Point), a trading floor
-   - markets, shares, IPOs: a trading floor, a busy Mumbai street in the Fort / Dalal Street area
-   - courts, prosecution, orders: an Indian court building, a courtroom corridor with case files
-   - deals, licences, company news: a modern Indian office, a boardroom, a handshake
-   - payments, UPI, fintech: a busy market stall or kirana shop, a commuter on a Mumbai street
+2. prompt: an image prompt for a photorealistic editorial news photo (45-75 words), written like a photo
+   editor's brief: the most NATURAL, obvious real setting of the story's subject in INDIA, as a news
+   photographer would shoot it - a WIDE or MEDIUM shot of a real place with people small, from behind or far away:
+   - rates, RBI policy, rupee, bonds, FPI, liquidity: Mumbai's financial district (Nariman Point, BKC) seen from the
+     street or the seafront, office towers, commuters
+   - markets, shares, IPOs, mutual funds: a bright Mumbai brokerage office with traders at their desks seen from
+     behind, the city outside the windows; or the Fort area near Dalal Street
+   - deposits, FDs, savings, loans, senior citizens: people at the counter of a bright Indian bank branch, seen
+     from behind; a family at home
+   - bank curbs or trouble (penalty, curbs, licence cancelled, fraud): a bank branch seen from an Indian street, a
+     closed shutter. A queue ONLY when the story is about depositors queueing
+   - rules, circulars, frameworks, consultations: a modern Indian office or meeting room with people working,
+     seen wide; never a crisis scene
+   - courts, prosecution, orders: an Indian court building seen from the street
+   - deals, licences, company news: a modern Indian office or campus, a factory floor
+   - payments, UPI, fintech: a busy market stall or kirana shop, a commuter in a Mumbai street
    - farm, rural, MSME: farmland, a small workshop, a village market
-   - trade, oil, exports: a container port, a cargo ship, a refinery
-   Choose the camera and light that suit the scene (e.g. {looks}). Main subject first, then setting, then
-   camera and light. Plain, unbranded objects. People only small, from behind or far away, or hands.
+   - trade, oil, gold, exports: a container port, a refinery, a jewellery market street
+   Name a city only if the story names it (Mumbai is fine for markets and RBI). Choose the camera and light that
+   suit the scene (e.g. {looks}). Main subject first, then setting, then camera and light. NOT a close-up of a
+   pen, paper, desk, hands, wooden blocks or symbols; no top-down table shots. Plain, unbranded objects.
    NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
-   emblems, flags, posters, screens, crypto.
+   emblems, flags, posters, newspapers, screens, crypto.
+   prompt_alt: a second, simpler wide scene for the same story in a different setting (30-50 words), same rules.
 3. object: the main object or setting in 2-4 words.
 4. hook: the caption printed on the cover: ONE short line of at most 38 characters in plain English, taken from
    the headline's facts (e.g. "IRDAI may raise commission caps to 10%", "Bonds flat at 6.94%"). Never a
    person's name. Any number in it written exactly as in the headline. Keep the headline's own action word
    (if it says "replaces", do not write "scraps"); never stronger or more dramatic than the headline. Not the
    full headline. At most 36 characters is best.
-Return ONLY JSON: {{"label": "", "prompt": "", "object": "", "hook": ""}}"""
+Return ONLY JSON: {{"label": "", "prompt": "", "prompt_alt": "", "object": "", "hook": ""}}"""
 
 HOOK_RULE = PLAN.split("4. hook")[1].split("Return ONLY")[0].replace("{{", "{").replace("}}", "}")
 HOOK_RULE = "2. hook" + HOOK_RULE
@@ -499,6 +538,8 @@ def plan(title, summary):
                                         recent=", ".join(recent) or "none", looks="; ".join(LOOKS)) + extra,
                             budget=40)
         if p.get("prompt") and not BANNED.search(p["prompt"]):
+            if BANNED.search(p.get("prompt_alt") or ""):
+                p["prompt_alt"] = ""
             return p
     return {"label": p.get("label", ""), "prompt": "", "object": ""}
 
@@ -515,27 +556,86 @@ def _klein(prompt):
     return Image.open(io.BytesIO(base64.b64decode(r.json()["result"]["image"])))
 
 
-def ai_scene(p):
-    if not p.get("prompt"):
-        return None
-    if len(_used_since(1, "ai")) >= AI_PER_DAY:
-        log("cover: daily limit of new AI covers reached")
-        return None
+EDITOR = """You are the photo editor of an Indian business news website. Judge this AI image as the cover image for this story:
+"{title}"
+Reject it (ok=false) if ANY of these is true:
+- it shows a logo, flag, emblem, uniform badge text or agency name of another country (e.g. FEMA, NYPD, US police);
+- it has prominent readable or garbled text, letters or signs;
+- it shows a recognisable face in close-up, or people in sinister face masks;
+- it looks clearly foreign when the story is about India;
+- it has obvious AI defects (extra fingers, melted or distorted objects, warped vehicles, impossible scenes);
+- it is unrelated to the story's subject, misleading about what happened, graphic or disturbing;
+- it shows sick patients, victims or injured people (for illness, death, crime or accident stories).
+This is a SYMBOLIC illustration: the real people in the story are never shown, and that is correct.
+A setting that matches the story's subject is a GOOD fit: a cricket ground for a cricket story, a hospital for a
+health story, police vehicles for a security story, a trading screen for a markets story (score 6-8; 9-10 only if
+it is also specific to this story). "Unrelated" means the subject does not match (e.g. a street market for a cricket story).
+Return only JSON: {{"ok": true or false, "score": 0-10 for how well it fits the story, "reason": "short"}}"""
+MIN_EDITOR_SCORE = 6
+
+
+def editor_check(img, title):
+    """AI photo editor on Cloudflare (Llama 4 Scout, as on bijlinews). Returns (ok, score, reason);
+    (None, 0, why) when the checker cannot be reached."""
+    acc, tok = os.getenv("CF_ACCOUNT_ID", "").strip(), os.getenv("CF_API_TOKEN", "").strip()
+    if not acc or not tok:
+        return None, 0, "no Cloudflare secrets"
+    buf = io.BytesIO()
+    im = img.convert("RGB")
+    im.thumbnail((768, 768))
+    im.save(buf, "JPEG", quality=80)
+    body = {"messages": [{"role": "user", "content": [
+                {"type": "text", "text": EDITOR.format(title=(title or "").replace('"', "'"))},
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," +
+                                                   base64.b64encode(buf.getvalue()).decode()}}]}],
+            "max_tokens": 200, "temperature": 0}
     try:
-        img = _klein(p["prompt"])
+        r = requests.post(f"https://api.cloudflare.com/client/v4/accounts/{acc}/ai/run/"
+                          "@cf/meta/llama-4-scout-17b-16e-instruct",
+                          headers={"Authorization": f"Bearer {tok}"}, json=body, timeout=90)
+        if r.status_code != 200:
+            return None, 0, f"checker HTTP {r.status_code}"
+        res = r.json().get("result") or {}
+        text = res.get("response") or ((res.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+        m = re.search(r"\{.*\}", text if isinstance(text, str) else json.dumps(text), re.S)
+        data = json.loads(m.group(0)) if m else {}
+        return bool(data.get("ok")), int(data.get("score") or 0), str(data.get("reason", ""))[:160]
     except Exception as e:
-        log(f"cover: AI scene failed ({e})")
+        return None, 0, f"checker failed: {e}"
+
+
+def ai_scene(p):
+    """A new AI scene: the main prompt, then the simpler second scene if the first fails a check."""
+    prompts = [x for x in (p.get("prompt"), p.get("prompt_alt")) if x]
+    if not prompts:
         return None
-    v = vision(img, TEXT_CHECK)
-    if not v:
-        log("cover: could not check the AI scene; not used")
-        return None
-    words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
-    if words or v.get("logo") or v.get("face"):
-        log(f"cover: AI scene rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
-        return None
-    log("cover: new AI scene passed the check")
-    return {"img": _fit(img), "kind": "ai", "key": p.get("object") or "scene", "ai": True, "caption": ""}
+    for n, prompt in enumerate(prompts, 1):
+        if len(_used_since(1, "ai")) >= AI_PER_DAY:
+            log("cover: daily limit of new AI covers reached")
+            return None
+        try:
+            img = _klein(prompt)
+        except Exception as e:
+            log(f"cover: AI scene {n} failed ({e})")
+            return None              # Cloudflare down or out of allowance: a second try would fail too
+        v = vision(img, TEXT_CHECK)
+        if not v:
+            log("cover: could not check the AI scene; not used")
+            return None
+        words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
+        if words or v.get("logo") or v.get("face"):
+            log(f"cover: AI scene {n} rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
+            continue
+        ok, score, why = editor_check(img, p.get("_title", ""))
+        if ok is None:
+            log(f"cover: photo editor unavailable ({why}); the text check passed, so the scene is used")
+        elif not ok or score < MIN_EDITOR_SCORE:
+            log(f"cover: AI scene {n} rejected by the photo editor (score {score}: {why})")
+            continue
+        else:
+            log(f"cover: AI scene {n} passed (photo editor score {score})")
+        return {"img": _fit(img), "kind": "ai", "key": p.get("object") or "scene", "ai": True, "caption": ""}
+    return None
 
 
 # ---------- 4. library ----------
@@ -562,6 +662,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         p = plan(title, summary) if allow_ai else {"label": ""}
     except Exception as e:
         log(f"cover: plan failed ({e})")
+    p["_title"] = title
     label = clean_label(p.get("label", ""), title)
     if not label and not allow_ai:
         try:
@@ -596,7 +697,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         try:
             hook = clean_hook(p.get("hook", ""), title)
             chosen["cover_hook"] = hook
-            data = _jpeg(add_caption(chosen.pop("img"), kicker_for(section), hook))
+            data = _jpeg(add_badges(chosen.pop("img"), kicker_for(section)))   # style B caption kept in add_caption
             url = host(data, f"{ym}/{slug}.jpg")
             if url:
                 chosen["hosted_url"] = url
