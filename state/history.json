@@ -6989,7 +6989,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7042,7 +7042,7 @@
     "image_library": "money-market",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -7133,7 +7133,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7750,7 +7750,7 @@
     "image_library": "rates-on-hold",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8061,7 +8061,9 @@
       "https://economictimes.indiatimes.com/markets/us-stocks/news/wall-street-banks-see-more-gains-ahead-for-emerging-market-bonds/articleshow/136713382.cms",
       "https://www.livemint.com/market/emergingmarket-rally-has-room-to-run-wall-street-banks-say-11797169323634.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -8070,5 +8072,104 @@
     "title": "Real Yields (RY)",
     "url": "https://www.iccbiznews.com/p/real-yields-explainer.html",
     "category": "Financial Metrics & Reporting"
+  },
+  {
+    "kind": "story",
+    "topic": "Bajaj Finance, Shriram Finance raise FD rates by up to 40 basis points",
+    "title": "Fixed deposit rates jump: Bajaj Finance 8.10%, Shriram Finance 8.25%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bajaj-finance-shriram-finance-fd-rate.html",
+    "post_id": "1638443149188758653",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1638443149188758653",
+    "labels": [
+      "NBFC",
+      "fixed deposits",
+      "Top Story"
+    ],
+    "section": "NBFC",
+    "score": 14.55,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:ET BFSI"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates in sbi for senior citizens"
+    ],
+    "time": "2026-12-14T11:22:18.875145+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@de08afda3067ffde5599cbbf399f65eb59889b64/2026/12/bajaj-finance-shriram-finance-fd-rate-141122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Bajaj Finance and Shriram Finance raise FD rates by up to 40 basis points, with top yields of 8.10% and 8.25% respectively.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/bajaj-finance-shriram-finance-raise-fd-rates-by-up-to-40-basis-points-126121300797_1.html",
+      "https://www.thehindubusinessline.com/money-and-banking/shriram-finance-and-bajaj-finance-up-fd-rates/article71811391.ece",
+      "https://www.thehindubusinessline.com/money-and-banking/shriram-finance-raises-fixed-deposit-rates-by-up-to-40-basis-points/article71810452.ece"
+    ],
+    "event": null,
+    "image_library": "fixed-deposit"
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Gold Loan Loan-to-Value (LTV) Ratio",
+    "time": "2026-12-14T11:23:22.491843+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Sensex today | Stock Market Live: Sensex down 200 pts, Nifty below 25,900 as investors await inflation data; SunPharma leads gainers",
+    "title": "Sensex down 200 pts, Nifty below 25,900 as investors await CPI data",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sensex-nifty-stock-market-cpi-data.html",
+    "post_id": "2039784831960086973",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2039784831960086973",
+    "labels": [
+      "Indian stock market",
+      "CPI",
+      "Sun Pharma",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 9.94,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-14T11:23:53.420776+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@fcc99312c99d7c2d771598b50e9ec055d545d55e/2026/12/sensex-nifty-stock-market-cpi-data-141123.jpg",
+    "model": "groq:openai/gpt-oss-20b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Sensex fell 200 points and Nifty 50 traded below 25,900 on Monday as investors awaited key inflation data, with Sun Pharma leading gainers.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-14-december-2026/article71810419.ece",
+      "https://www.business-standard.com/markets/news/stock-market-live-december-14-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-oyo-ipo-today-126121400075_1.html",
+      "https://economictimes.indiatimes.com/markets/stocks/live-blog/bse-sensex-today-nifty50-stock-market-live-updates-gift-nifty-wipro-glenmark-pharma-share-price-14-december-2026/liveblog/136713293.cms"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "NRE and NRO Accounts",
+    "time": "2026-12-14T11:24:38.218513+05:30"
   }
 ]
