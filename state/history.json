@@ -8275,7 +8275,7 @@
     "image_library": "fintech-19",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8323,7 +8323,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8365,7 +8366,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8407,7 +8409,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8449,6 +8452,60 @@
       "https://www.thehindubusinessline.com/markets/sebi-open-to-allowing-mutual-fund-distributors-to-sell-insurance-pension-products/article71814963.ece"
     ],
     "event": null,
-    "image_library": "pension"
+    "image_library": "pension",
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SBI MF launches NFO on MSCI India ETF",
+    "title": "SBI MF launches MSCI India ETF NFO with ₹5,000 minimum investment",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sbi-mf-msci-india-etf-nfo.html",
+    "post_id": "8716561851520359168",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8716561851520359168",
+    "labels": [
+      "mutual funds",
+      "MSCI",
+      "ETF",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 15.77,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:CNBC TV18",
+      "GN:Cafemutual"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-15T07:22:34.786195+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@90cddc352a7caa5e82732579a59a0a78a967b523/2026/12/sbi-mf-msci-india-etf-nfo-150722.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": "Biswarup Ganguly",
+    "image_site": "Wikimedia Commons",
+    "image_credit_url": "https://commons.wikimedia.org/wiki/File:Samriddhi_Bhavan_-_River_Hooghly_2012-10-23_1265.JPG",
+    "image_site_url": "https://commons.wikimedia.org/wiki/File:Samriddhi_Bhavan_-_River_Hooghly_2012-10-23_1265.JPG",
+    "description": "SBI Mutual Fund has opened the NFO for its MSCI India ETF, which runs from December 15 to 18 with a minimum investment of Rs 5,000.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sbi-mf-launches-nfo-on-msci-india-etf/article71813197.ece"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-15T07:24:16.059116+05:30",
+    "action": "new",
+    "title": "New Fund Offer (NFO)",
+    "url": "https://www.iccbiznews.com/p/new-fund-offer-explainer.html",
+    "category": "Capital Markets & Investing"
   }
 ]
