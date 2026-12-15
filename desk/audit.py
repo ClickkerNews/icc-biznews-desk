@@ -320,7 +320,7 @@ def _assign_reviewers(rows, n):
 def _rewrite_new_layout(r, post, member, posts, terms):
     """Rewrite one old post in the same layout as new robot stories, with a library cover."""
     from . import gates, library, team
-    from .builder import build_html, related
+    from .builder import build_html, related, written_by
     from .main import fix_labels
     old_text = _text(post["content"])[:9000]
     pub = datetime.fromisoformat(r["published"][:10])
@@ -353,8 +353,8 @@ def _rewrite_new_layout(r, post, member, posts, terms):
         log(f"cover step failed: {e}")
     if not img:
         img = library.image_for(post["title"], story.get("synopsis", ""), sec, avoid=library.ever_used())
-    footer = (f"Originally published {pub_words}; updated {now_ist():%d %B %Y} by the ICC BizNews Desk "
-              f"&middot; {team.byline(member)}.")
+    footer = (f"Originally published {pub_words}; updated {now_ist():%d %B %Y} "
+              f"&middot; {written_by(team.byline(member))}.")
     html = build_html(story, [], img, terms, related(post["title"], labels, posts, k=4),
                       f"{now_ist():%d %B %Y}", footer_html=footer)
     google.update_post(r["post_id"], content=html, labels=labels)

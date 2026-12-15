@@ -22,12 +22,32 @@ def clean(text):
     return text
 
 
+NOT_GLOSSARY = {"about us", "contact us", "privacy policy", "disclaimer", "editorial policy", "corrections policy",
+                "icc biznews desk", "advertise with us", "bfsi glossary", "our team", "terms of use", "terms and conditions"}
+
+
+def _team_urls():
+    """Our own team members' pages (state/team_pages.json): never glossary terms. Without this, a news story about
+    a different person with the same name (e.g. a SEBI official called Manoj Kumar) linked to our editor's page."""
+    import json
+    try:
+        with open("state/team_pages.json", encoding="utf-8") as f:
+            pages = json.load(f).get("pages", {})
+        return {str(v.get("url", "")).replace("http://", "https://") for v in pages.values() if v.get("url")} | \
+               {f"/p/{k}.html" for k in pages}
+    except Exception:
+        return set()
+
+
 def glossary_map(pages):
     terms = []
+    team = _team_urls()
     for p in pages:
         t = p.get("title", "")
         url = p.get("url", "").replace("http://", "https://")
-        if "/p/" not in url or t.lower() in {"about us", "contact us", "privacy policy", "disclaimer"}:
+        if "/p/" not in url or t.lower().strip() in NOT_GLOSSARY:
+            continue
+        if url in team or any(url.endswith(x) for x in team if x.startswith("/p/")):
             continue
         m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", t)
         if m:
@@ -289,6 +309,14 @@ def comparison_table(story, sources):
             f'<tbody>{rows}</tbody></table></div>')
 
 
+def written_by(reviewer_html, date_str=""):
+    """'Written and reviewed by <name>, <title>, on <date>' from team.byline(); the Desk only when no reviewer."""
+    on = f" on {date_str}" if date_str else ""
+    if reviewer_html and reviewer_html.startswith("Reviewed by "):
+        return f"Written and reviewed by {reviewer_html[len('Reviewed by '):]}{',' if on else ''}{on}"
+    return f"Written by the ICC BizNews Desk{on}"
+
+
 def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html="", footer_html=None):
     title = story["titles"][story.get("best_title_index", 0)]
     parts = []
@@ -302,7 +330,8 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
             f'style="max-width:100%;height:auto"></div>')
         cap = clean(image.get("caption") or story.get("image_caption") or "")
         if image.get("library") or image.get("ai"):
-            parts.append(f'<p style="{S_CAP}">{cap + " " if cap else ""}<em>(AI illustration)</em></p>')
+            if cap:  # the "AI illustration" credit sits once, at the end of the post
+                parts.append(f'<p style="{S_CAP}">{cap}</p>')
             credit_line = f'<p style="{S_CREDIT}">{LIBRARY_CREDIT}</p>'
         else:
             if cap:
@@ -389,8 +418,8 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     else:
         src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
                         f'{H.escape(s["outlet"])}</a>' for s in sources)
-        parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. Written by the ICC BizNews Desk '
-                     f'on {date_str}{" &middot; " + reviewer_html if reviewer_html else ""}. Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
+        parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. {written_by(reviewer_html, date_str)}. '
+                     f'Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
                      f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
                      f'information only and is not investment advice.</em></p>')
     if credit_line:
