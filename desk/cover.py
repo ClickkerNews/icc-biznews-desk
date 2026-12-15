@@ -1,21 +1,19 @@
-"""Story covers, in this order (first that works):
+"""Story covers (since 14 Dec 2026 the same order as bijlinews), first that works:
 
-  1. PIB photo: the photo from the PIB release the story is based on (or a PIB release on the same event from
-     the last 2 days). Credit "Press Information Bureau (PIB)".
-  2. Wikimedia Commons photo of the story's main institution (RBI, SEBI, a bank ...): freely licensed real
-     photographs of buildings and places only, found through the institution's Wikipedia page. Not the same
-     institution's photo twice within a week. Credit: photographer / Wikimedia Commons (licence), adapted.
-  3. A new AI scene made for this story with FLUX.2 klein on Cloudflare Workers AI (free daily allowance,
-     Apache-2.0 model). No text in the scene; Gemini reads the image and rejects it if it sees any words,
-     logos or close-up faces. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
-  4. The AI image library (catalogue-aware pick).
+  1. A new AI scene made for this story with FLUX.2 klein on Cloudflare Workers AI (free daily allowance,
+     Apache-2.0 model): a wide, real Indian setting of the story's subject. Gemini rejects it if it sees any
+     words, logos or close-up faces; an AI photo editor (Llama 4 Scout on Cloudflare, same prompt as bijlinews)
+     must score it 6 or more. At most AI_COVERS_PER_DAY a day. Credit "AI illustration".
+  2. A second, simpler AI scene when the first fails.
+  3. An Unsplash photo, India-first search words, each candidate scored by the same photo editor (2 per search
+     word, 6 at most); the best photo it accepts is used. Credit: photographer / Unsplash.
+  4. The AI image library, only if the pick passes the same text check and photo editor (3 picks at most).
 
-Every cover then gets the badges (since 14 Dec 2026, same look as bijlinews): a soft fade at the bottom, the
-section chip top-left, the ICC BizNews pill bottom-left and iccbiznews.com bottom-right; the picture itself stays
-clean. Caption style B (add_caption, 10-13 Dec) is kept in the code but no longer used. AI scenes are wide, real
-Indian settings of the story's subject (no pen-and-desk close-ups), checked for text by Gemini and for fit by an
-AI photo editor (Llama 4 Scout on Cloudflare, score >= 6), with a second, simpler scene when the first fails. The old key-words label (add_label) is kept but unused. The labelled image is hosted in the
-public media repository like other covers.
+PIB and Wikimedia Commons photos (pib_photo, commons_photo) are no longer used since 14 Dec; the code is kept.
+Every cover gets the badges (same look as bijlinews): a soft fade at the bottom, the section chip top-left, the
+ICC BizNews pill bottom-left and iccbiznews.com bottom-right; the picture itself stays clean. Caption style B
+(add_caption, 10-13 Dec) and the key-words label (add_label) are kept in the code but unused. The labelled image
+is hosted in the public media repository like other covers.
 """
 import base64
 import io
@@ -511,12 +509,15 @@ Main objects used in recent covers (do not repeat them): {recent}
    emblems, flags, posters, newspapers, screens, crypto.
    prompt_alt: a second, simpler wide scene for the same story in a different setting (30-50 words), same rules.
 3. object: the main object or setting in 2-4 words.
+   unsplash: 2-4 English words for a GENERIC stock photo search of the same kind of place: objects or places only,
+   e.g. "mumbai office towers", "indian bank counter", "container port", "trading desk". Never a person's name,
+   brand, bank, regulator or company.
 4. hook: the caption printed on the cover: ONE short line of at most 38 characters in plain English, taken from
    the headline's facts (e.g. "IRDAI may raise commission caps to 10%", "Bonds flat at 6.94%"). Never a
    person's name. Any number in it written exactly as in the headline. Keep the headline's own action word
    (if it says "replaces", do not write "scraps"); never stronger or more dramatic than the headline. Not the
    full headline. At most 36 characters is best.
-Return ONLY JSON: {{"label": "", "prompt": "", "prompt_alt": "", "object": "", "hook": ""}}"""
+Return ONLY JSON: {{"label": "", "prompt": "", "prompt_alt": "", "object": "", "unsplash": "", "hook": ""}}"""
 
 HOOK_RULE = PLAN.split("4. hook")[1].split("Return ONLY")[0].replace("{{", "{").replace("}}", "}")
 HOOK_RULE = "2. hook" + HOOK_RULE
@@ -548,7 +549,8 @@ def plan(title, summary):
 SCENE_RULES = ("Photorealistic editorial news photograph, natural light, wide 16:9 composition, set in India "
                "with Indian people, streets, buildings and vehicles. No text, no words, no letters, no signs, "
                "no number plates in focus, no logos, no flags, no emblems, no watermarks. "
-               "People only small in the frame, from behind or far away; no close-up faces, no face masks.")
+               "People only small in the frame, from behind or far away; no close-up faces, no face masks. "
+               "One single photograph of one scene: never a collage, split screen, diptych or several panels.")
 
 
 def _klein(prompt):
@@ -647,19 +649,99 @@ def ai_scene(p):
     return None
 
 
+# ---------- 3. Unsplash ----------
+FOREIGN = re.compile(r"\b(fema|nypd|lapd|fbi|cia|homeland|u\.?s\.?a?|united states|america|american|uk|british|"
+                     r"london|new york|washington|wall street|china|chinese|europe|european|canada|australia|logo|"
+                     r"sign|signage|flag|text|letter|words?|poster|banner)\b", re.I)
+
+
+def _clean_query(q):
+    q = re.sub(r"[^A-Za-z ]+", " ", str(q or "")).strip().lower()
+    return " ".join(q.split()[:4])
+
+
+def unsplash_photo(p, title):
+    """A real photo from Unsplash, scored by the photo editor: 2 candidates per search word, 6 at most."""
+    from .images import search_unsplash
+    base = [_clean_query(p.get("unsplash")), _clean_query(p.get("object"))]
+    queries = []
+    for q in base:
+        if q:
+            for qq in ((q if "india" in q else q + " india"), q):
+                if qq not in queries:
+                    queries.append(qq)
+    if not queries:
+        return None
+    recent = {u["key"] for u in _used_since(30, "unsplash")}
+    best, checked, seen = None, 0, set()
+    for q in queries:
+        tried = 0
+        for cand in search_unsplash(q):
+            if checked >= 6 or tried >= 2:
+                break
+            key = cand["url"].split("?")[0]
+            if key in recent or key in seen or FOREIGN.search(cand.get("desc") or ""):
+                continue
+            seen.add(key)
+            try:
+                img = _get_image(cand["url"], min_w=1200)
+            except Exception:
+                continue
+            tried += 1
+            checked += 1
+            ok, score, why = editor_check(img, title)
+            if ok is None:
+                log(f"cover: photo editor unavailable ({why}); Unsplash photo not used")
+                return None
+            log(f"cover: Unsplash '{q}' photo scored {score} ({why[:60]})")
+            if score >= MIN_EDITOR_SCORE and (best is None or score > best[0]):
+                best = (score, img, cand, key, q)
+            if best and best[0] >= 8:
+                break
+        if checked >= 6 or (best and best[0] >= 8):
+            break
+    if not best:
+        return None
+    score, img, cand, key, q = best
+    if cand.get("download_location"):  # Unsplash API rule: register the download
+        try:
+            requests.get(cand["download_location"], timeout=10,
+                         headers={"Authorization": f"Client-ID {os.getenv('UNSPLASH_ACCESS_KEY', '')}"})
+        except Exception:
+            pass
+    log(f"cover: Unsplash photo by {cand['by']} for '{q}' (score {score})")
+    return {"img": _fit(img), "kind": "unsplash", "key": key, "by": cand["by"], "site": "Unsplash",
+            "credit_url": cand["credit_url"], "site_url": cand["site_url"], "licence": "", "caption": ""}
+
+
 # ---------- 4. library ----------
 def library_cover(title, summary, section, avoid):
+    """A library image, only if it passes the same text check and photo editor (3 picks at most)."""
     from . import library
-    lib = library.image_for(title, summary, section, avoid)
-    if not lib:
-        return None
-    try:
-        img = _get_image(lib["hosted_url"], min_w=600)
+    avoid = list(avoid or ())
+    for _ in range(3):
+        lib = library.image_for(title, summary, section, avoid)
+        if not lib:
+            return None
+        avoid.append(lib.get("library"))
+        try:
+            img = _get_image(lib["hosted_url"], min_w=600)
+        except Exception as e:
+            log(f"cover: could not load library image {lib.get('library')} ({e})")
+            continue
+        v = vision(img, TEXT_CHECK)
+        words = [w for w in (v or {}).get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
+        if words or (v or {}).get("logo"):
+            log(f"cover: library image {lib.get('library')} skipped (words {words[:4]}, logo {(v or {}).get('logo')})")
+            continue
+        ok, score, why = editor_check(img, title)
+        if ok is not None and score < MIN_EDITOR_SCORE:
+            log(f"cover: library image {lib.get('library')} skipped by the photo editor (score {score}: {why[:60]})")
+            continue
         lib["img"] = _fit(img)
-    except Exception as e:
-        log(f"cover: could not load the library image for labelling ({e}); using it as it is")
-    lib["kind"] = "library"
-    return lib
+        lib["kind"] = "library"
+        return lib
+    return None
 
 
 # ---------- main ----------
@@ -685,14 +767,12 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         except Exception:
             pass
     chosen = None
-    for step in ("pib", "commons", "ai", "library"):
+    for step in ("ai", "unsplash", "library"):     # same order as bijlinews (PIB and Commons no longer used)
         try:
-            if step == "pib":
-                chosen = pib_photo(sources, title)
-            elif step == "commons":
-                chosen = commons_photo(title)
-            elif step == "ai" and allow_ai:
+            if step == "ai" and allow_ai:
                 chosen = ai_scene(p)
+            elif step == "unsplash" and allow_ai:
+                chosen = unsplash_photo(p, title)
             elif step == "library":
                 chosen = library_cover(title, summary, section, avoid)
         except Exception as e:
@@ -718,7 +798,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
     chosen["cover_label"] = label
     chosen.setdefault("fallback", False)
     chosen.setdefault("query", f"{chosen['kind']}: {chosen.get('key', '')}")
-    if chosen["kind"] in ("pib", "commons", "ai"):
+    if chosen["kind"] in ("pib", "commons", "ai", "unsplash"):
         remember(chosen["kind"], chosen.get("key", ""), chosen.get("inst", ""))
     log(f"cover: {chosen['kind']} with label '{label}'")
     return chosen
