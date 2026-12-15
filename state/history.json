@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8453,7 +8453,7 @@
     ],
     "event": null,
     "image_library": "pension",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8467,8 +8467,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8716561851520359168",
     "labels": [
       "mutual funds",
-      "MSCI",
       "ETF",
+      "MSCI",
       "Top Story"
     ],
     "section": "mutual funds",
@@ -8498,7 +8498,9 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/sbi-mf-launches-nfo-on-msci-india-etf/article71813197.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -8506,6 +8508,58 @@
     "action": "new",
     "title": "New Fund Offer (NFO)",
     "url": "https://www.iccbiznews.com/p/new-fund-offer-explainer.html",
+    "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi looks to ease friction in MF distribution, widen scope of products",
+    "title": "Sebi aims to boost mutual fund investors to 10 crore, ease distribution friction",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-mutual-fund-distribution-pension.html",
+    "post_id": "4075131483682289265",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4075131483682289265",
+    "labels": [
+      "insurance",
+      "Amfi",
+      "Sebi",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 12.88,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Magzter"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-15T09:22:59.058908+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@405793b6f4660cc6b44e68bf5dd9cb0df8498f04/2026/12/sebi-mutual-fund-distribution-pension-insurance-150922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Sebi plans to ease mutual fund distribution friction and target at least 10 crore investors, while allowing distributors to offer pension and insurance products.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/sebi-looks-to-ease-friction-in-mf-distribution-widen-scope-of-products-126121401206_1.html"
+    ],
+    "event": null,
+    "image_library": "mutual-fund-nav"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-15T09:24:23.578215+05:30",
+    "action": "new",
+    "title": "Mutual Fund Distribution",
+    "url": "https://www.iccbiznews.com/p/mutual-fund-distribution-explainer.html",
     "category": "Capital Markets & Investing"
   }
 ]
