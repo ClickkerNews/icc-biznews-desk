@@ -1806,6 +1806,15 @@
       "date": "2026-12-15",
       "hash": 14886111008352428274,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4a52d7fb92d305cc42783d33f9636431b28e192e/2026/12/rbi-fcnr-claims-lockin-banks-152123.jpg": {
+      "posts": [
+        "5003227145382060876"
+      ],
+      "title": "RBI orders banks to settle FCNR (B) claims if depositor dies in lock‑in",
+      "date": "2026-12-15",
+      "hash": 15482485835052774002,
+      "done": ""
     }
   },
   "store_seen": [

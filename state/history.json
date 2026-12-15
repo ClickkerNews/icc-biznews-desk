@@ -7750,7 +7750,7 @@
     "image_library": "rates-on-hold",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8653,7 +8653,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8695,7 +8695,8 @@
     "event": null,
     "image_library": "financial-inclusion",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8819,6 +8820,53 @@
     "source_url": null,
     "source_urls": [
       "https://www.business-standard.com/finance/news/rbi-asks-banks-to-settle-fcnr-claims-if-depositor-dies-during-lock-in-126121501418_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI proposes freeze on dormant demat accounts after 5 years, closure after 7 years: What investors should know",
+    "title": "SEBI proposes freeze on dormant demat accounts after 5 years, closure after 7",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-dormant-demat-freeze-closure.html",
+    "post_id": "4479612513823562514",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4479612513823562514",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "demat"
+    ],
+    "section": "Indian stock market",
+    "score": 20.62,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:Livemint",
+      "GN:Upstox",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-15T23:22:46.636152+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b42fea14cf8ac6ed91099e023899de6ba8f55723/2026/12/sebi-dormant-demat-freeze-closure-152322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI proposes freezing debit transactions after five years of inactivity and closing zero‑balance demat accounts after seven years, seeking comments by Jan 4 2027.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/sebi-proposes-freeze-on-dormant-demat-accounts-after-5-years-closure-after-7-years-what-investors-should-know-11797346575218.html",
+      "https://www.thehindubusinessline.com/markets/sebi-proposes-freezing-debit-transactions-in-demat-accounts-inactive-for-five-years/article71816529.ece",
+      "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null
   }
