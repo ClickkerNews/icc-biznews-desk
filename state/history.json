@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8500,7 +8500,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -8647,6 +8648,48 @@
       "https://economictimes.indiatimes.com/markets/bonds/indian-benchmark-bond-yield-drops-to-3-week-low-on-easing-oil-treasury-yields/articleshow/136746786.cms",
       "https://www.thehindubusinessline.com/markets/govt-benchmark-bond-yield-drops-to-3-week-low-on-easing-oil-treasury-yields/article71816563.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SBI Life Insurance, Muthoot MCred join hands to offer life insurance products",
+    "title": "SBI Life partners Muthoot MCred to reach 35 lakh customers",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sbi-life-muthoot-mcred-partnership.html",
+    "post_id": "378071378261122141",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/378071378261122141",
+    "labels": [
+      "insurance",
+      "financial inclusion"
+    ],
+    "section": "insurance",
+    "score": 8.11,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:ANI News",
+      "GN:The Tribune"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-15T15:22:08.912435+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@34cb88ece037b166db1cc4fc9bc725b6b179e529/2026/12/sbi-life-muthoot-mcred-partnership-insurance-151522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "SBI Life Insurance teams up with Muthoot MCred to offer its life products to over 35 lakh customers through 1,000+ branches.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/sbi-life-insurance-muthoot-mcred-join-hands-to-offer-life-insurance-products/article71814118.ece"
+    ],
+    "event": null,
+    "image_library": "financial-inclusion"
   }
 ]
