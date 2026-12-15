@@ -321,16 +321,19 @@ def add_caption(img, kicker, hook):
 # ---------- badges (from 14 Dec 2026, same look as bijlinews) ----------
 def add_badges(img, kicker):
     """The picture stays clean: a soft fade at the bottom, the section chip top-left, the ICC BizNews pill
-    bottom-left, iccbiznews.com bottom-right and a thin gold line along the bottom."""
+    bottom-left, iccbiznews.com bottom-right and a thin gold line along the bottom. All badges sit inside the
+    crop-safe middle (x from 18% to 82% of the width): the homepage, section blocks and phones show covers cut
+    to about 4:3, so anything nearer the edges is cut off."""
     img = img.convert("RGB")
     w_, h_ = img.size
+    left, right = int(w_ * 0.18) + 12, w_ - int(w_ * 0.18) - 12
     fade = Image.new("L", (1, h_))
     for y in range(h_):
         fade.putpixel((0, y), int(170 * max(0.0, (y - h_ * 0.62) / (h_ * 0.38)) ** 1.5))
     img = Image.composite(Image.new("RGB", (w_, h_), (0, 0, 0)), img, fade.resize((w_, h_)))
     d = ImageDraw.Draw(img)
     f = _font_w(30, "ExtraBold")
-    x, y = 28, h_ - 28 - 58
+    x, y = left, h_ - 24 - 58
     tw = d.textlength("ICC BizNews", font=f)
     d.rounded_rectangle((x, y, x + 58 + 14 + tw + 22, y + 58), radius=29, fill=NAVY)
     d.ellipse((x + 4, y + 4, x + 54, y + 54), fill=GOLD)
@@ -339,13 +342,13 @@ def add_badges(img, kicker):
     d.text((x + 64, y + 29), "ICC ", font=f, fill=WHITE, anchor="lm")
     d.text((x + 64 + d.textlength("ICC ", font=f), y + 29), "BizNews", font=f, fill=KICKER_GOLD, anchor="lm")
     if kicker:
-        fc = _font_w(22, "Bold")
+        fc = _font_w(24, "Bold")
         cw = d.textlength(kicker, font=fc)
-        d.rounded_rectangle((28, 26, 28 + cw + 28, 66), radius=8, fill=KICKER_GOLD)
-        d.text((42, 46), kicker, font=fc, fill=NAVY, anchor="lm")
-    fs = _font_w(20, "Medium")
+        d.rounded_rectangle((left, 24, left + cw + 30, 68), radius=8, fill=KICKER_GOLD)
+        d.text((left + 15, 46), kicker, font=fc, fill=NAVY, anchor="lm")
+    fs = _font_w(24, "Bold")
     sw = d.textlength("iccbiznews.com", font=fs)
-    d.text((w_ - 28 - sw, h_ - 28 - 29), "iccbiznews.com", font=fs, fill=(235, 235, 235), anchor="lm")
+    d.text((right - sw, y + 29), "iccbiznews.com", font=fs, fill=WHITE, anchor="lm")
     d.rectangle((0, h_ - 6, w_, h_), fill=KICKER_GOLD)
     return img
 
