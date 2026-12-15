@@ -20,12 +20,12 @@
     "outlet": "RBI"
   },
   "cpi": {
-    "value": "6.1",
-    "period": "October 2026",
-    "as_of": "",
-    "source": "",
-    "outlet": "MoSPI",
-    "event": "cpi-2026-11"
+    "value": "6.2",
+    "period": "November 2026",
+    "as_of": "2026-12-12",
+    "source": "https://www.thehindubusinessline.com/markets/sensex-nifty50-today-stock-market-live-updates-15-december-2026/article71814692.ece",
+    "outlet": "BusinessLine Markets",
+    "event": "cpi-2026-12"
   },
   "gdp": {
     "value": "7.9",
