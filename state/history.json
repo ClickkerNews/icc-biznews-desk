@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8652,7 +8652,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8775,6 +8776,49 @@
     "source_url": null,
     "source_urls": [
       "https://www.business-standard.com/markets/news/sebi-eases-executive-pay-disclosure-norms-for-asset-management-companies-126121501021_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI asks banks to settle FCNR claims if depositor dies during lock-in",
+    "title": "RBI orders banks to settle FCNR (B) claims if depositor dies in lock‑in",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-fcnr-claims-lockin-banks.html",
+    "post_id": "5003227145382060876",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5003227145382060876",
+    "labels": [
+      "RBI",
+      "foreign exchange"
+    ],
+    "section": "RBI",
+    "score": 11.8,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:FlipItMoney",
+      "GN:TradingView",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-15T21:23:08.389941+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4a52d7fb92d305cc42783d33f9636431b28e192e/2026/12/rbi-fcnr-claims-lockin-banks-152123.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The RBI has told banks to settle FCNR (B) claims if a depositor dies during the one‑year lock‑in, after $132.98 bn was mobilised through the scheme.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-asks-banks-to-settle-fcnr-claims-if-depositor-dies-during-lock-in-126121501418_1.html"
     ],
     "event": null
   }
