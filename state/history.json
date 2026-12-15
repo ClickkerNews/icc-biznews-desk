@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8610,7 +8610,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8729,6 +8730,51 @@
     "source_urls": [
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13786&Mode=0",
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786&Mode=0"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi eases executive pay disclosure norms for asset management companies",
+    "title": "SEBI eases pay disclosure for AMCs, Rs 1.02 crore threshold set",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-executive-pay-disclosure-asset.html",
+    "post_id": "4987146021315038683",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4987146021315038683",
+    "labels": [
+      "mutual funds",
+      "asset management"
+    ],
+    "section": "mutual funds",
+    "score": 30.08,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Rediff MoneyWiz",
+      "GN:Reuters",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-15T19:23:23.325847+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f2320cc27973ef792c28a7d99c7f68ec2ef961fb/2026/12/sebi-executive-pay-disclosure-asset-management-151923.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI eases executive pay disclosure for asset management companies, introducing a Rs 1.02 crore threshold for high earners.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/sebi-eases-executive-pay-disclosure-norms-for-asset-management-companies-126121501021_1.html"
     ],
     "event": null
   }
