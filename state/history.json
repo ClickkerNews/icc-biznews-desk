@@ -7654,7 +7654,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -7704,7 +7704,7 @@
     "image_library": "rbi-rates-13",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8555,7 +8555,8 @@
     "event": null,
     "image_library": "mutual-fund-nav",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -8690,6 +8691,45 @@
       "https://www.thehindubusinessline.com/money-and-banking/sbi-life-insurance-muthoot-mcred-join-hands-to-offer-life-insurance-products/article71814118.ece"
     ],
     "event": null,
-    "image_library": "financial-inclusion"
+    "image_library": "financial-inclusion",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Swap Facility for FCNR (B) Deposits",
+    "title": "Swap Facility for FCNR (B) Deposits: RBI Clarifies Death Claim Rules",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/swap-facility-fcnr-b-deposits-india.html",
+    "post_id": "4093635866520558801",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4093635866520558801",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 11.65,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-15T17:22:27.898949+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@09a1a351c7670def5079dcc80eaa3ae45177050e/2026/12/swap-facility-fcnr-b-deposits-india-151722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI clarifies that banks can settle death claims on FCNR (B) deposits before the one‑year lock‑in, while the swap remains active.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13786&Mode=0",
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786&Mode=0"
+    ],
+    "event": null
   }
 ]
