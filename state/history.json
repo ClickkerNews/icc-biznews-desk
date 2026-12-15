@@ -8218,7 +8218,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary_try",
@@ -8275,7 +8275,7 @@
     "image_library": "fintech-19",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8453,7 +8453,7 @@
     ],
     "event": null,
     "image_library": "pension",
-    "index": "URL is unknown to Google",
+    "index": "Submitted and indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8605,6 +8605,47 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/sebi-proposes-freezing-debit-transactions-in-demat-accounts-inactive-for-five-years/article71816529.ece",
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Indian benchmark bond yield drops to 3-week low on easing oil, Treasury yields",
+    "title": "Yield on India's 2036 benchmark bond falls to 7.1845%, lowest since Nov 25",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/indian-bond-yield-low-oil-treasury.html",
+    "post_id": "3823794484182421768",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3823794484182421768",
+    "labels": [
+      "Indian economy",
+      "fixed income"
+    ],
+    "section": "Indian economy",
+    "score": 7.57,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-15T13:22:13.583820+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@bd48ad61f053f9933997b19b712ed0b79c7bc0c8/2026/12/indian-bond-yield-low-oil-treasury-151322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India's 2036 benchmark bond yield fell to 7.1845%, its lowest since Nov 25, as oil prices dip and US Treasury yields stay near 4.85%.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/bonds/indian-benchmark-bond-yield-drops-to-3-week-low-on-easing-oil-treasury-yields/articleshow/136746786.cms",
+      "https://www.thehindubusinessline.com/markets/govt-benchmark-bond-yield-drops-to-3-week-low-on-easing-oil-treasury-yields/article71816563.ece"
     ],
     "event": null
   }
