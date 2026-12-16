@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -9158,6 +9158,24 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64201"
     ],
     "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "1677337421515552792",
+    "url": "https://www.iccbiznews.com/2026/12/year-end-client-gifts-in-bfsi-rules.html",
+    "title": "Year-End Client Gifts in BFSI: Rules, Gift Limits and Safe Ideas",
+    "topic": "Year-End Client Gifts in BFSI: Rules, Gift Limits and Safe Ideas",
+    "labels": [
+      "banking",
+      "corporate gifting"
+    ],
+    "section": "banking",
+    "time": "2026-12-16T19:18:05+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
     "tidy": 1,
     "credit_moved": 1
   }
