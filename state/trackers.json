@@ -7,6 +7,12 @@
   },
   "press": [
     {
+      "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64202",
+      "title": "Money Market Operations as on December 15, 2026",
+      "reg": "RBI",
+      "date": "2026-12-16"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64195",
       "title": "Money Market Operations as on December 14, 2026",
       "reg": "RBI",
@@ -231,6 +237,18 @@
     {
       "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7182-of-2026-filed-by-surajit-rout_106227.html",
       "title": "Appeal No. 7182 of 2026 filed by Surajit Rout",
+      "reg": "SEBI",
+      "date": "2026-12-15"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64202",
+      "title": "Money Market Operations as on December 15, 2026",
+      "reg": "RBI",
+      "date": "2026-12-15"
+    },
+    {
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7184-of-2026-filed-by-sahundala_106229.html",
+      "title": "Appeal No. 7184 of 2026 filed by Sahundala",
       "reg": "SEBI",
       "date": "2026-12-15"
     },
@@ -466,24 +484,6 @@
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64180",
       "title": "Reserve Bank of India – Bulletin Weekly Statistical Supplement – Extract",
       "reg": "RBI",
-      "date": "2026-12-13"
-    },
-    {
-      "link": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
-      "title": "Foreign Exchange Management (Debt Instruments) (Fifth Amendment) Regulations, 2026",
-      "reg": "RBI",
-      "date": "2026-12-13"
-    },
-    {
-      "link": "https://www.sebi.gov.in/https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Extension%20of%20timelines%20for%20compliance_p.pdf",
-      "title": "Extension of timelines for compliance with the implementation of Separate Business Unit and the revised Half Yearly Report submission.",
-      "reg": "SEBI",
-      "date": "2026-12-13"
-    },
-    {
-      "link": "https://www.sebi.gov.in/https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Appeal%20No.%207176%20of%202026%20filed%20by%20Amit%20Jain%20-420_p.pdf",
-      "title": "Appeal No. 7176 of 2026 filed by Amit Jain",
-      "reg": "SEBI",
       "date": "2026-12-13"
     }
   ],

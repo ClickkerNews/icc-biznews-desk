@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8928,5 +8928,52 @@
     "title": "Non‑Banking Financial Company – Microfinance Institution (NBFC‑MFI)",
     "url": "https://www.iccbiznews.com/p/nbfc-mfi-explainer.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Bima Sugam goes live with motor insurance: How it works, what policies it offers and what vehicle owners need to know",
+    "title": "Bima Sugam motor insurance goes live with 18‑19 insurers on 15 Dec",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bima-sugam-motor-insurance-launch.html",
+    "post_id": "1446938679611679028",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1446938679611679028",
+    "labels": [
+      "insurance",
+      "digital marketplace",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 13.51,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:CNBC TV18",
+      "GN:Livemint",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:insurance policy"
+    ],
+    "time": "2026-12-16T09:22:32.045167+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2f6afcd89244e87af73cb5e26053b9c96b20b108/2026/12/bima-sugam-motor-insurance-launch-160922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Bima Sugam launches its Bima Vahan motor insurance platform on 15 Dec 2026, bringing 18‑19 insurers together for new cars and two‑wheelers.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/bima-sugam-goes-live-with-motor-insurance-how-it-works-what-policies-it-offers-and-what-vehicle-owners-need-to-know-11797352859022.html",
+      "https://www.business-standard.com/finance/insurance/bima-sugam-rolls-out-motor-insurance-for-new-cars-two-wheelers-in-beta-126121501513_1.html"
+    ],
+    "event": null,
+    "image_library": "insurance-11"
   }
 ]
