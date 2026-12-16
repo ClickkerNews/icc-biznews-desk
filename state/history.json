@@ -8018,7 +8018,7 @@
     ],
     "event": null,
     "image_library": "rbi-rates-15",
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -9023,7 +9023,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -9156,6 +9157,8 @@
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64201"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
