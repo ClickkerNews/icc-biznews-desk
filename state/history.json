@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9078,7 +9078,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9178,5 +9179,52 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI advises regulated entities against associating with grey market premium platforms",
+    "title": "SEBI warns regulated entities to shun grey market premium platforms on Dec 16 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-grey-market-premium-advisory-ipo.html",
+    "post_id": "1936401286185534326",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1936401286185534326",
+    "labels": [
+      "insurance",
+      "IPO"
+    ],
+    "section": "insurance",
+    "score": 28.37,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:BW Businessworld",
+      "GN:BusinessLine",
+      "GN:CNBC TV18",
+      "GN:LinkedIn",
+      "GN:The 420.in",
+      "GN:The Federal"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi registered research analyst"
+    ],
+    "time": "2026-12-16T21:22:19.827899+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c1674c5c2abf8fd3a085c6c6d03bc499e88722e9/2026/12/sebi-grey-market-premium-advisory-ipo-162122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI's Dec 16 2026 advisory tells regulated entities to stop using grey market premium data for IPOs.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sebi-advises-regulated-entities-against-associating-with-grey-market-premium-platforms/article71822915.ece",
+      "https://www.business-standard.com/markets/ipo/sebi-bars-market-entities-from-associating-with-ipo-grey-market-platforms-126121601255_1.html"
+    ],
+    "event": null
   }
 ]
