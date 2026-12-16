@@ -8064,7 +8064,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9042,10 +9042,10 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5089129313275120978",
     "labels": [
       "banking",
-      "retail deposits",
+      "City Union Bank",
       "interest rates",
-      "Ujjivan SFB",
-      "City Union Bank"
+      "retail deposits",
+      "Ujjivan SFB"
     ],
     "section": "banking",
     "score": 6.59,
@@ -9073,6 +9073,46 @@
     "source_urls": [
       "https://www.livemint.com/money/personal-finance/ujjivan-sfb-raises-fd-rates-to-8-20-city-union-bank-offers-up-to-7-80-check-latest-fd-rates-and-tenures-11797359170967.html",
       "https://www.business-standard.com/finance/personal-finance/ujjivan-sfb-raises-fd-rates-city-union-bank-introduces-new-tenures-126121500541_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI overhauls business correspondent norms, prohibits credit risk-sharing",
+    "title": "RBI bans credit risk‑sharing by business correspondents from April 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-business-correspondent-norms.html",
+    "post_id": "2736770752153909103",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2736770752153909103",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 10.41,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Magzter"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-16T15:22:01.361822+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2441fc97c314d261be2bbf803111b889393bdcc5/2026/12/rbi-business-correspondent-norms-overhaul-161522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI's new framework, effective April 1 2027, fixes BC pay, bars credit risk‑sharing and requires exclusive bank affiliation.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-overhauls-business-correspondent-norms-prohibits-credit-risk-sharing-126121501443_1.html"
     ],
     "event": null
   }
