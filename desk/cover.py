@@ -10,9 +10,10 @@
   4. The AI image library, only if the pick passes the same text check and photo editor (3 picks at most).
 
 PIB and Wikimedia Commons photos (pib_photo, commons_photo) are no longer used since 14 Dec; the code is kept.
-Every cover gets the badges (same look as bijlinews): a soft fade at the bottom, the section chip top-left, the
-ICC BizNews pill bottom-left and iccbiznews.com bottom-right; the picture itself stays clean. Caption style B
-(add_caption, 10-13 Dec) and the key-words label (add_label) are kept in the code but unused. The labelled image
+From 17 Dec 2026 every cover gets one small mark (add_mark): the ICC BizNews pill with iccbiznews.com in small
+letters under it, lower right; no section chip (the theme shows the section) and no gold line. The badges of
+14-16 Dec (add_badges), caption style B (add_caption, 10-13 Dec) and the key-words label (add_label) are kept in
+the code but unused. The website crops the old badge strip off covers made before the switch. The labelled image
 is hosted in the public media repository like other covers.
 """
 import base64
@@ -350,6 +351,39 @@ def add_badges(img, kicker):
     sw = d.textlength("iccbiznews.com", font=fs)
     d.text((right - sw, y + 29), "iccbiznews.com", font=fs, fill=WHITE, anchor="lm")
     d.rectangle((0, h_ - 6, w_, h_), fill=KICKER_GOLD)
+    return img
+
+
+# ---------- logo mark (from 17 Dec 2026): one small signature, no section chip ----------
+def add_mark(img, kicker=None):
+    """The picture stays clean. One small mark in the lower right: the ICC BizNews pill with iccbiznews.com in
+    small letters under it, on a soft shadow. It sits inside the crop-safe middle (x up to 82% of the width),
+    so the homepage and phone crops keep it. No section chip (the theme shows the section), no gold line.
+    kicker is accepted and ignored so callers of add_badges can switch without other changes."""
+    img = img.convert("RGB")
+    w_, h_ = img.size
+    right = w_ - int(w_ * 0.18) - 12
+    f = _font_w(21, "ExtraBold")
+    fm = _font_w(12, "ExtraBold")
+    fs = _font_w(15, "Bold")
+    d0 = ImageDraw.Draw(img)
+    ph, tw = 40, d0.textlength("ICC BizNews", font=f)
+    pw = ph + 10 + tw + 16
+    sw = d0.textlength("iccbiznews.com", font=fs)
+    x, y = right - pw, h_ - 22 - 20 - ph            # pill; the address line sits under it
+    # soft round shadow behind the mark, so it reads on bright and dark photos
+    sh = Image.new("L", (w_, h_), 0)
+    ImageDraw.Draw(sh).rounded_rectangle((x - 26, y - 22, right + 26, h_ - 8), radius=40, fill=120)
+    from PIL import ImageFilter
+    sh = sh.filter(ImageFilter.GaussianBlur(18))
+    img = Image.composite(Image.new("RGB", (w_, h_), (0, 0, 0)), img, sh)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((x, y, x + pw, y + ph), radius=ph // 2, fill=NAVY)
+    d.ellipse((x + 3, y + 3, x + ph - 3, y + ph - 3), fill=GOLD)
+    d.text((x + ph / 2, y + ph / 2), "ICC", font=fm, fill=NAVY, anchor="mm")
+    d.text((x + ph + 6, y + ph / 2), "ICC ", font=f, fill=WHITE, anchor="lm")
+    d.text((x + ph + 6 + d.textlength("ICC ", font=f), y + ph / 2), "BizNews", font=f, fill=KICKER_GOLD, anchor="lm")
+    d.text((x + pw / 2, y + ph + 13), "iccbiznews.com", font=fs, fill=WHITE, anchor="mm")
     return img
 
 
@@ -789,7 +823,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         try:
             hook = clean_hook(p.get("hook", ""), title)
             chosen["cover_hook"] = hook
-            data = _jpeg(add_badges(chosen.pop("img"), kicker_for(section)))   # style B caption kept in add_caption
+            data = _jpeg(add_mark(chosen.pop("img")))   # small logo + iccbiznews.com, lower right (from 17 Dec)
             url = host(data, f"{ym}/{slug}.jpg")
             if url:
                 chosen["hosted_url"] = url
