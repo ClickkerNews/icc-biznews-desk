@@ -211,6 +211,18 @@
       "date": "2026-12-15"
     },
     {
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7181-of-2026-filed-by-abhishek-kumar-shaw_106225.html",
+      "title": "Appeal No. 7181 of 2026 filed by Abhishek Kumar Shaw",
+      "reg": "SEBI",
+      "date": "2026-12-15"
+    },
+    {
+      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-secunderabad-healthcare-limited-defaulter-pan-aaccs8246b-in-the-matter-of-secunderabad-healthcare-limited-under-recovery-certificate-no-7734-of-2024_106242.html",
+      "title": "General Remittance Order against Secunderabad Healthcare Limited [Defaulter] PAN: AACCS8246B in the matter of Secunderabad Healthcare Limited under Recovery Certificate No. 7734 of 2024",
+      "reg": "SEBI",
+      "date": "2026-12-15"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64190",
       "title": "Money Market Operations as on December 11, 2026",
       "reg": "RBI",
@@ -473,35 +485,23 @@
       "title": "Appeal No. 7184 of 2026 filed by Sahundala",
       "reg": "SEBI",
       "date": "2026-12-13"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7183-of-2026-filed-by-sristi-nimodia_106228.html",
-      "title": "Appeal No. 7183 of 2026 filed by Sristi Nimodia",
-      "reg": "SEBI",
-      "date": "2026-12-13"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7182-of-2026-filed-by-surajit-rout_106227.html",
-      "title": "Appeal No. 7182 of 2026 filed by Surajit Rout",
-      "reg": "SEBI",
-      "date": "2026-12-13"
     }
   ],
-  "webinars_at": "2026-12-15",
+  "webinars_at": "2026-12-16",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call"
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-15T07:24:23.827847+05:30",
+  "events_at": "2026-12-16T07:02:12.785443+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
       "title": "Hedging and Price Risk Management in Commodity Derivatives",
       "date": "2026-12-16",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "https://zoom.us/webinar/register/WN_9ro3dVrGTbWjqeIJ20exkg",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -510,7 +510,7 @@
       "title": "How to clean your portfolio",
       "date": "2026-12-23",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "https://zoom.us/webinar/register/WN_De7WVIhPSg2mEe6SHV1d9g",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -519,7 +519,7 @@
       "title": "বিনিয়োগের গুরুত্বপূর্ণ দিকসমূহ (Important aspects of investment)",
       "date": "2026-12-30",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Bengali",
       "link": "https://zoom.us/webinar/register/WN_VnUsq8yGR1K2sDm5fYYc-Q",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -529,8 +529,8 @@
       "date": "2026-12-31",
       "time": "",
       "language": "",
-      "link": "https://www.nism.ac.in/investor-education-webinars#Webinar",
-      "audience": "investors",
+      "link": "",
+      "audience": "market professionals",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
@@ -538,7 +538,7 @@
       "date": "2026-12-31",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "https://www.nism.ac.in/investor-education-webinars#Webinar",
+      "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
@@ -547,7 +547,7 @@
       "date": "2027-02-12",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "https://www.nism.ac.in/investor-education-webinars#Webinar",
+      "link": "",
       "audience": "market professionals",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     }

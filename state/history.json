@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8735,7 +8735,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8780,7 +8781,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8823,7 +8825,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -8835,8 +8838,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4479612513823562514",
     "labels": [
       "Indian stock market",
-      "SEBI",
-      "demat"
+      "demat",
+      "SEBI"
     ],
     "section": "Indian stock market",
     "score": 20.62,
@@ -8868,6 +8871,60 @@
       "https://www.thehindubusinessline.com/markets/sebi-proposes-freezing-debit-transactions-in-demat-accounts-inactive-for-five-years/article71816529.ece",
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
+    "event": null,
+    "index": "Discovered - currently not indexed",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Ananya Birla-led Svatantra Microfin raises ₹631 crore from anchor investors ahead of IPO",
+    "title": "Svatantra Microfin raises Rs 631 crore from anchors ahead of Rs 2,115 crore IPO",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/svatantra-microfin-anchor-funding-ipo.html",
+    "post_id": "7834301975046169456",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7834301975046169456",
+    "labels": [
+      "mutual funds",
+      "microfinance",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 30.67,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-16T07:00:30.284861+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eed3bf5e0076a8eaa377b9334879c317ae81e679/2026/12/svatantra-microfin-anchor-funding-ipo-160700.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Svatantra Microfin, led by Ananya Birla, raised Rs 631 crore from anchor investors ahead of its Rs 2,115 crore IPO.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/ananya-birla-led-svatantra-microfin-raises-631-crore-from-anchor-investors-ahead-of-ipo/article71820049.ece",
+      "https://www.business-standard.com/markets/ipo/ananya-birla-led-svatantra-microfin-raises-631-cr-from-anchor-investors-126121501575_1.html"
+    ],
     "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-16T07:02:06.993828+05:30",
+    "action": "new",
+    "title": "Non‑Banking Financial Company – Microfinance Institution (NBFC‑MFI)",
+    "url": "https://www.iccbiznews.com/p/nbfc-mfi-explainer.html",
+    "category": "Banking & Lending"
   }
 ]

@@ -1815,6 +1815,33 @@
       "date": "2026-12-15",
       "hash": 15482485835052774002,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b42fea14cf8ac6ed91099e023899de6ba8f55723/2026/12/sebi-dormant-demat-freeze-closure-152322.jpg": {
+      "posts": [
+        "4479612513823562514"
+      ],
+      "title": "SEBI proposes freeze on dormant demat accounts after 5 years, closure after 7",
+      "date": "2026-12-15",
+      "hash": 17650931536363765499,
+      "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f8a00bbb9d2cd9ac19ea9ca0cce5e991a7240621/archive/2026/12/rw-7085184047338003509.jpg": {
+      "posts": [
+        "7085184047338003509"
+      ],
+      "title": "Jefferies downgrades BSE: Slashes target, earnings on key regulatory risks — Is options growth peaking?",
+      "date": "2026-08-17",
+      "hash": 15915834637336134428,
+      "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@cd53cc66ef6712a5eb6d1ffd5bc4063b27159d5d/archive/2026/12/rw-3755417037207811900.jpg": {
+      "posts": [
+        "3755417037207811900"
+      ],
+      "title": "Stocks making the biggest moves midday: BSE, Voltas, Molbio Diagnostics, PhysicsWallah and more",
+      "date": "2026-08-17",
+      "hash": 14728642995945595108,
+      "done": ""
     }
   },
   "store_seen": [
@@ -2163,5 +2190,5 @@
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH7xRyzNqf3E2S0-n2hfRV2Zu4DKRh6Rgu2aGZLLorJPeKqoOT4AhgnU1DtRHPr0_RirjFhbHTIxbJVV58-T63rJ_ks5HDnCh7x6Ta-p6N9xmHY6-Cz3C1pJNLpZ1vy-vtMui6Nx4aHynhC9HjvJfuaLmvzb3LmttEsF8h8IL8Eevu7WZoFIzwfI_aeiA/s1200/indian-bond-yield-low-oil-treasury-151322.jpg",
     "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgH7xRyzNqf3E2S0-n2hfRV2Zu4DKRh6Rgu2aGZLLorJPeKqoOT4AhgnU1DtRHPr0_RirjFhbHTIxbJVV58-T63rJ_ks5HDnCh7x6Ta-p6N9xmHY6-Cz3C1pJNLpZ1vy-vtMui6Nx4aHynhC9HjvJfuaLmvzb3LmttEsF8h8IL8Eevu7WZoFIzwfI_aeiA/s320/indian-bond-yield-low-oil-treasury-151322.jpg"
   ],
-  "full_scan": "2026-12-15"
+  "full_scan": "2026-12-16"
 }
