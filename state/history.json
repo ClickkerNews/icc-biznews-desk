@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8919,7 +8919,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -9019,7 +9020,9 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-uniform-dormancy-rules-for-demat-and-trading-accounts-126121501554_1.html",
       "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-uniform-dormancy-rules-for-demat-trading-accounts/articleshow/136760758.cms"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -9028,5 +9031,49 @@
     "title": "Dematerialised Account (DEMAT)",
     "url": "https://www.iccbiznews.com/p/demat-account-explainer.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Ujjivan SFB raises FD rates to 8.20%, City Union Bank offers up to 7.80%: Check latest FD rates and tenures",
+    "title": "Ujjivan SFB hikes FD rates to 8.20% as City Union Bank caps at 7.80%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/ujjivan-fd-rates-city-union-bank.html",
+    "post_id": "5089129313275120978",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5089129313275120978",
+    "labels": [
+      "banking",
+      "retail deposits",
+      "interest rates",
+      "Ujjivan SFB",
+      "City Union Bank"
+    ],
+    "section": "banking",
+    "score": 6.59,
+    "outlets": [
+      "Business Standard Finance",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates in sbi for senior citizens"
+    ],
+    "time": "2026-12-16T13:22:27.502556+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a63dce13aff5f250f72f35e08259a5383dc02171/2026/12/ujjivan-fd-rates-city-union-bank-161322.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Ujjivan Small Finance Bank lifts its top FD rate to 8.20% while City Union Bank offers up to 7.80% for super seniors on new tenures.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/personal-finance/ujjivan-sfb-raises-fd-rates-to-8-20-city-union-bank-offers-up-to-7-80-check-latest-fd-rates-and-tenures-11797359170967.html",
+      "https://www.business-standard.com/finance/personal-finance/ujjivan-sfb-raises-fd-rates-city-union-bank-introduces-new-tenures-126121500541_1.html"
+    ],
+    "event": null
   }
 ]
