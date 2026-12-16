@@ -5,11 +5,14 @@ import re
 from .util import tokens, jaccard, fix_mojibake
 
 ALLOWED = re.compile(r"</?(strong|em|b|i)>", re.I)
+# the writer sometimes leaves its source numbers in the text: "(source 0)", "[1]", "(sources 0 and 2)"
+SRC_TAG = re.compile(r"\s*[\(\[]\s*(?:sources?|src)\s*(?:no\.?\s*|index\s*)?\[?\d{1,2}\]?"
+                     r"(?:\s*(?:,|and|&)\s*\[?\d{1,2}\]?)*\s*[\)\]]|\s*\[\d{1,2}\](?!\()", re.I)
 
 
 def clean(text):
     """Escape everything except a few inline tags."""
-    text = fix_mojibake(text or "")
+    text = SRC_TAG.sub("", fix_mojibake(text or ""))
     keep = {}
     def stash(m):
         k = f"\x00{len(keep)}\x00"

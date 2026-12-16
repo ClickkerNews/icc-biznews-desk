@@ -50,6 +50,7 @@ SEO
 
 READER EXTRAS
 - key_points: 3-4 short bullet points (max 20 words each) a busy reader needs; numbers only from the sources.
+- Never write source numbers or citations such as "(source 0)" or "[1]" anywhere in the text.
 - image_caption: one line (max 110 characters) about the story's subject, for under the cover picture. The
   picture is a general illustration, so do not describe it; say what the story is about. No numbers,
   no names of people (the picture shows no one).
