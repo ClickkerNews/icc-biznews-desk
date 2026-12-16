@@ -7936,7 +7936,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8974,6 +8974,59 @@
       "https://www.business-standard.com/finance/insurance/bima-sugam-rolls-out-motor-insurance-for-new-cars-two-wheelers-in-beta-126121501513_1.html"
     ],
     "event": null,
-    "image_library": "insurance-11"
+    "image_library": "insurance-11",
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi proposes uniform dormancy rules for demat and trading accounts",
+    "title": "Sebi proposes 24‑month dormancy rule for demat accounts, aligns with trading",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-demat-dormancy-rules-proposal.html",
+    "post_id": "3679121103272459231",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3679121103272459231",
+    "labels": [
+      "Indian stock market",
+      "depositories"
+    ],
+    "section": "Indian stock market",
+    "score": 18.75,
+    "outlets": [
+      "Business Standard Markets",
+      "Economic Times Markets",
+      "GN:Business Standard",
+      "GN:FlipItMoney",
+      "GN:GK Today",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-16T11:22:06.301436+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c82e95a648c3ab9e2f872112384b7558e252c872/2026/12/sebi-demat-dormancy-rules-proposal-161122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI has floated a consultation to extend demat account dormancy to 24 months, freeze debits after five years and close zero‑balance accounts after seven years.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/sebi-proposes-uniform-dormancy-rules-for-demat-and-trading-accounts-126121501554_1.html",
+      "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-uniform-dormancy-rules-for-demat-trading-accounts/articleshow/136760758.cms"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-16T11:23:15.333023+05:30",
+    "action": "new",
+    "title": "Dematerialised Account (DEMAT)",
+    "url": "https://www.iccbiznews.com/p/demat-account-explainer.html",
+    "category": "Capital Markets & Investing"
   }
 ]
