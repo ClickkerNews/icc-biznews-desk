@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -9275,7 +9275,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -9287,9 +9287,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1991050017212889125",
     "labels": [
       "Indian stock market",
-      "SEBI",
       "bullion",
       "ETFs",
+      "SEBI",
       "Top Story"
     ],
     "section": "Indian stock market",
@@ -9317,6 +9317,52 @@
     "source_url": null,
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/sebi-expands-framework-for-electronic-gold-receipts-and-vaulting-services/article71823471.ece"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Irdai reclassifies Prudential as investor, sets 18-month deadline for ICICI Life stake cut",
+    "title": "IRDAI reclassifies Prudential investor, orders stake below 10% in 18 months",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/irdai-prudential-icici-life-stake.html",
+    "post_id": "5021907450242901491",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5021907450242901491",
+    "labels": [
+      "insurance",
+      "ICICI Life",
+      "Prudential",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 16.71,
+    "outlets": [
+      "GN:Dalal Street Investment Journal",
+      "GN:FlipItMoney",
+      "GN:Livemint",
+      "GN:Rediff MoneyWiz",
+      "GN:The Economic Times",
+      "Livemint Companies"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T09:22:14.735556+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5068a31fd7f14c584038050d86c1e7f43e1c55c7/2026/12/irdai-prudential-icici-life-stake-deadline-170922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "IRDAI reclassifies Prudential as investor and orders its ICICI Life stake to fall below 10% within 18 months, to meet promoter‑level limits.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/companies/news/irdai-reclassifies-prudential-as-investor-sets-18-month-deadline-for-icici-life-stake-cut-11797421248107.html"
     ],
     "event": null
   }
