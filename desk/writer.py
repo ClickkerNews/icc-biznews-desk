@@ -110,13 +110,16 @@ STRUCTURE
 - sections, in this order:
   1. "What changes": the new rules in plain words (2-4 paragraphs).
   2. 0-2 more sections for important details, each with a clear heading.
-  3. "Who is affected": bullets, each starting with the group in <strong>, then what changes for them.
+  3. "Who is affected": bullets, each starting with the group in <strong>, then what the text requires of
+     them. List ONLY groups the text gives a duty, right or change. Entities that are merely addressees of
+     the circular (e.g. trustees, RTAs, an industry body) get NO bullet unless the text assigns them a task.
   4. "Key dates": bullets with the dates the text gives (issue, effective, comment deadline), or omit this
      section if the text gives only the issue date.
 - comparison_table: "Before and after" with columns ["Rule", "Before", "After"] (use the dates in the column
   names when the text gives them), ONLY for points where the text itself states both the old and the new
-  position, or says a paragraph/section is deleted, replaced or newly inserted. Write "—" for an old position
-  the text does not state. Null if there is nothing to compare. Max 6 rows.
+  position, or says a paragraph/section is deleted, replaced or newly inserted. Never infer or describe an
+  old position the text does not state (no "no safeguards", "not required" guesses); leave such points out
+  of the table and explain them in the sections instead. Null if there is nothing to compare. Max 6 rows.
 - what_it_means: one paragraph: what readers or compliance teams should do next, based only on the text.
 - faq: 3 questions a reader would ask, answered only from the text.
 - key_points: 3-4 bullets (max 20 words each).
@@ -337,6 +340,11 @@ def write_story(topic, sources):
         story["table_after"] = 1                       # "Before and after" right after "What changes"
         story["what_it_means_heading"] = "What to do next"
         story["official_url"] = (sources[0].get("url") if sources else "") or topic.get("source_url", "")
+        t = story.get("comparison_table")
+        if isinstance(t, dict):  # keep only rows whose "Before" the text states
+            rows = [r for r in (t.get("rows") or []) if isinstance(r, list) and len(r) >= 3
+                    and str(r[1]).strip() not in ("", "—", "-", "–", "N/A", "n/a", "Not stated", "None")]
+            story["comparison_table"] = dict(t, rows=rows) if rows else None
     log(f"draft written with {story.get('model')}")
     return story
 

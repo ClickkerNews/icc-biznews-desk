@@ -199,6 +199,37 @@ def covered_by_recent(title, recent_titles):
     return False
 
 
+AI_CHECK = """Below is a new official document and the headlines ICC BizNews published in the last 14 days.
+Has any headline ALREADY reported this same document or decision (same regulator, same rule change), even in
+different words (e.g. "pay" for "remuneration", "eases" for "rationalises")? Different documents on a similar
+topic do not count.
+
+NEW DOCUMENT: {title}
+FIRST LINES: {text}
+
+HEADLINES:
+{headlines}
+
+Return ONLY JSON: {{"covered": true or false, "headline": "the matching headline or empty"}}"""
+
+
+def ai_covered(title, text, recent_titles):
+    """Second duplicate check (after the word check): ask the AI whether a recent headline already told this
+    document's story. Returns the matching headline or ''. On any error, '' (the word check still applies)."""
+    if not recent_titles:
+        return ""
+    try:
+        from .writer import ask_json
+        heads = "\n".join(f"- {t}" for t in recent_titles[:120] if t)
+        out = ask_json(AI_CHECK.format(title=title, text=re.sub(r"\s+", " ", text[:900]), headlines=heads),
+                       budget=60)
+        if out.get("covered") is True:
+            return str(out.get("headline") or "a recent post")
+    except Exception as e:
+        log(f"official AI duplicate check failed: {e}")
+    return ""
+
+
 def topics(history, limit=PER_RUN):
     """New official documents as explainer topics, newest first, siblings grouped, never repeated."""
     seen = load_json(STATE, {})
@@ -229,6 +260,12 @@ def topics(history, limit=PER_RUN):
         text = doc_text(main)
         if len(text) < 400:
             seen[main["url"]] = {"key": key, "date": str(d), "status": "unreadable"}
+            continue
+        dup = ai_covered(main["title"], text, recent_titles)
+        if dup:
+            log(f"official item already covered (AI check: '{dup}'): {main['title']}")
+            for i in its:
+                seen[i["url"]] = {"key": key, "date": str(d), "status": "covered"}
             continue
         src = [{"outlet": f"{main['reg']} (official document)", "title": main["title"],
                 "url": main.get("pdf") or main["url"], "official": True, "text": text[:12000]}]
