@@ -9367,7 +9367,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9509,5 +9510,82 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Review of Periodic Reporting format for Credit Rating Agencies",
+    "title": "SEBI revises periodic reporting format for CRAs, effective immediately",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "8432700117854015083",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8432700117854015083",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Credit Rating Agencies"
+    ],
+    "section": "Indian stock market",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T17:02:13.356744+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6043ffd7c31cb392206df6a63477e14489d03ad6/2026/12/sebi-cra-periodic-reporting-changes-171702.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI circular revises CRA periodic reporting, mandating half‑yearly Excel filings and integrating audit action reports, effective immediately.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797338580778.pdf"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Rationalisation and harmonisation of disclosures relating to executive remuneration by AMCs",
+    "title": "SEBI rationalises AMC executive remuneration disclosures, effective Dec 15 2026",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "631797069865044688",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/631797069865044688",
+    "labels": [
+      "mutual funds",
+      "SEBI",
+      "asset management",
+      "financial disclosure"
+    ],
+    "section": "mutual funds",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T17:02:54.382646+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@fcd182232a4ff329e2bda924d7751ee0f5c68e60/2026/12/sebi-executive-remuneration-disclosures-amc-171702.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Smartworks Coworking",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@smartworkscoworking?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SEBI revises the executive remuneration disclosure framework for mutual funds and AMCs to balance transparency with privacy, effective from Dec 15 2026.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797335074571.pdf"
+    ],
+    "event": null
   }
 ]
