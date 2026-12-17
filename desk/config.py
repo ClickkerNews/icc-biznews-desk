@@ -21,7 +21,7 @@ GEMINI_MODELS = [m for m in os.getenv(
     "GEMINI_MODELS", "").split(",") if m.strip()]  # empty = pick the newest free flash model automatically
 
 # Urgent stories started by the official-source watcher, per day (they count within the daily total).
-URGENT_PER_DAY = int(os.getenv("URGENT_PER_DAY") or "4")
+URGENT_PER_DAY = int(os.getenv("URGENT_PER_DAY") or "2")
 
 # ---------- cover images ----------
 # The AI image library is the unpublished Blogger post "AI image library - do not publish" (this id).
@@ -67,7 +67,7 @@ OFFICIAL_FEEDS = {
 }
 
 GOOGLE_NEWS_QUERIES = ["RBI", "SEBI", "IRDAI", "NBFC", "UPI NPCI", "bank results India",
-                       "insurance India", "mutual fund India", "fintech India", "Sensex Nifty"]
+                       "insurance India", "mutual fund India", "fintech India"]  # no "Sensex Nifty": daily market reports stopped 17 Dec 2026
 
 TRENDS_RSS = "https://trends.google.com/trending/rss?geo=IN"
 

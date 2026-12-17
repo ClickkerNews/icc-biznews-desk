@@ -67,6 +67,15 @@ LEVEL1 = re.compile(
     r"gst (rate|council)|union budget", re.I)
 
 
+# Daily market moves (Sensex/Nifty points, opening/closing bell, rupee ticks, "stocks to watch"): every big site
+# has them within minutes, they expire the same day, and Google indexed almost none of ours. Not written since 17 Dec 2026.
+MARKET_DAY = re.compile(r"\b(sensex|nifty)\b.*\b(points?|pts|rises?|rose|falls?|fell|gains?|slips?|jumps?|climbs?|drops?|ends?|"
+                        r"closes?|opens?|soars?|crash\w*|tumbles?|rall(y|ies)|higher|lower|flat|extends?)\b|"
+                        r"\b(closing|opening) bell\b|\bmarket (wrap|highlights|live|close|today|update)\b|"
+                        r"\bstocks? (to watch|in focus|making (big |biggest )?moves)\b|"
+                        r"\brupee (opens|closes|ends|rises|falls|gains|slips|settles)\b|\bstock market (today|live|highlights)\b", re.I)
+
+
 MARKET_STORY = re.compile(r"\b(sensex|nifty|stocks?|shares?|ipos?|equit(y|ies)|market (close|wrap|highlights)|"
                           r"closing bell|opening bell|rupee (ends|closes|opens))\b", re.I)
 
@@ -276,6 +285,9 @@ def score_clusters(clusters, sig, covered_titles, recent_sections=()):
                    if is_preview(t) == is_preview(head["title"])), default=0)
         if dup >= 0.45:
             log(f"skip (already covered): {head['title']}")
+            continue
+        if MARKET_DAY.search(head["title"]) and level != 1:
+            log(f"skip (daily market move, not written any more): {head['title']}")
             continue
         if STOCK_TIPS.search(head["title"]):
             log(f"skip (stock tips are not news, close to investment advice): {head['title']}")

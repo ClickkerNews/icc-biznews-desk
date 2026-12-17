@@ -19,6 +19,7 @@ STRICT RULES
   not in the sources, leave it out.
 - Write in your own words. Do not copy sentences from the sources. No more than one short quote overall.
 - Plain, precise, neutral Indian English. Use "Rs" and "crore"/"lakh". No hype, no emojis, no "LIVE".
+- No hype words in headlines or text: soars, crashes, rockets, skyrockets, plunges, mania, shockwave, bets big.
 - Length follows the material: 450-800 words in total. A short press release gets a short story.
   Never pad, never repeat a point in different words.
 - Write numbers the way a newspaper does: "Rs 9 lakh" not "Rs 9.00 lakh", "6 November 2026" not

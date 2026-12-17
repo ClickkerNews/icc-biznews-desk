@@ -36,7 +36,7 @@ def fix_labels(labels, section):
     return [main_label or "banking"] + out[:4]
 
 
-SLOTS = [(7, 0), (9, 0), (11, 0), (13, 0), (15, 0), (17, 0), (19, 0), (21, 0), (23, 0)]  # 9 stories a day
+SLOTS = [(8, 0), (11, 0), (14, 0), (17, 0), (20, 0)]  # 5 stories a day (17 Dec 2026: fewer, better stories)
 
 
 def stories_needed(stories_hist):

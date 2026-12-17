@@ -32,7 +32,9 @@ INSPECTED = f"{DIR}/inspected.json"
 DONE = f"{DIR}/done.json"
 STATUS = f"{DIR}/status.json"
 INSPECT_PER_DAY = 1900
-LIMITS = {"remove": 1000, "merge": 100, "fix": 60, "rewrite": int(os.getenv("REWRITES_PER_NIGHT") or "23")}
+# Archive rewrites are paused since 17 Dec 2026 (old news is hidden from Google instead). ARCHIVE_REWRITES=on restarts them.
+LIMITS = {"remove": 1000, "merge": 100, "fix": 60,
+          "rewrite": int(os.getenv("REWRITES_PER_NIGHT") or "23") if os.getenv("ARCHIVE_REWRITES", "").lower() == "on" else 0}
 OWN_IMAGE_HOSTS = ("blogger.googleusercontent.com", "bp.blogspot.com", "blogspot.com", "iccbiznews.com",
                    "cdn.jsdelivr.net/gh/clickkernews", "googleusercontent.com")
 KNOWN_BACKLINKS = {  # from Search Console > Links (14 Nov 2026)
