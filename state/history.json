@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9629,7 +9629,8 @@
     "event": null,
     "image_library": "banking-11",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
