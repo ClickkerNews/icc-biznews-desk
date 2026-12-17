@@ -19,10 +19,10 @@ on:
         type: choice
         options: [manual, timer, watch]
       job:
-        description: "story = normal run; radar = write today's Regulatory Radar now; next-preview = test the next event preview"
+        description: "story = normal run; explainer = official-document explainers only; radar = write today's Regulatory Radar now; next-preview = test the next event preview"
         default: "story"
         type: choice
-        options: [story, radar, next-preview]
+        options: [story, explainer, radar, next-preview]
       topic_url:
         description: "Cover this: paste a link (RBI/SEBI release, filing or article) and the robot writes that story"
         default: ""
@@ -94,7 +94,7 @@ jobs:
         run: |
           git config user.name "icc-desk-robot"
           git config user.email "actions@users.noreply.github.com"
-          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json state/cover_used.json state/trackers.json state/rateboard.json state/img_queue.json; do [ -f "$f" ] && git add "$f"; done; true
+          for f in state/history.json state/photos_used.json state/synopsis_label_removed.json state/library_used.json desk/image_library.json state/team_pages.json state/desc_done.json state/desc_prune_cursor.json state/cover_used.json state/trackers.json state/rateboard.json state/img_queue.json state/official_seen.json; do [ -f "$f" ] && git add "$f"; done; true
           git diff --cached --quiet && exit 0
           git commit -m "desk history $(date -u +%F-%H%M)"
           git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
