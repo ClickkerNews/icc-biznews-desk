@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9275,7 +9275,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9378,8 +9378,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4731079928486731963",
     "labels": [
       "RBI",
-      "REIT",
-      "real estate"
+      "real estate",
+      "REIT"
     ],
     "section": "RBI",
     "score": 6.67,
@@ -9407,6 +9407,8 @@
       "https://www.business-standard.com/finance/news/nexus-select-trust-secures-1-080-cr-loan-from-domestic-bank-for-15-years-126121601384_1.html",
       "https://www.thehindubusinessline.com/money-and-banking/nexus-select-trust-secures-1080-crore-loan-with-15-year-tenure/article71822788.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
