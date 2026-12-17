@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9410,5 +9410,61 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Rupee falls 28 paise to 92.41 against US dollar in early trade",
+    "title": "Rupee slides to Rs 92.41 per dollar in early trade, down 28 paise",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rupee-falls-92-41-usd-early.html",
+    "post_id": "7807608771629537456",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7807608771629537456",
+    "labels": [
+      "Indian stock market",
+      "Forex",
+      "FIIs"
+    ],
+    "section": "Indian stock market",
+    "score": 7.24,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Markets",
+      "Economic Times Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T13:21:54.503353+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@973c33aa6109b73ba42abb74f60143c2d1f8a288/2026/12/rupee-falls-92-41-usd-early-171321.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The rupee slipped 28 paise to Rs 92.41 per dollar in trade, as a dollar near a 21‑month high and Brent crude at $88 a barrel pressured the currency.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-falls-28-paise-to-92-41-against-us-dollar-in-early-trade/articleshow/136810638.cms",
+      "https://www.thehindubusinessline.com/markets/forex/rupee-falls-28-paise-to-9241-against-us-dollar-in-early-trade/article71825690.ece",
+      "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-sheds-12-paise-to-settle-at-92-11-against-us-dollar/articleshow/136788176.cms",
+      "https://www.business-standard.com/finance/news/rupee-falls-by-11-paise-to-92-10-against-us-dollar-during-early-trade-126121600231_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Credit Score (CIBIL Score)",
+    "time": "2026-12-17T13:22:22.127223+05:30"
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-17T13:22:30.817823+05:30",
+    "action": "new",
+    "title": "Credit Score (CIBIL Score)",
+    "url": "https://www.iccbiznews.com/p/credit-score-cibil-explainer.html",
+    "category": "Banking & Lending"
   }
 ]
