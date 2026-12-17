@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9275,7 +9275,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -9363,6 +9363,49 @@
     "source_url": null,
     "source_urls": [
       "https://www.livemint.com/companies/news/irdai-reclassifies-prudential-as-investor-sets-18-month-deadline-for-icici-life-stake-cut-11797421248107.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Nexus Select Trust secures ₹1,080 cr loan from domestic bank for 15 years",
+    "title": "India's first REIT gets Rs 1,080 crore 15‑year bank financing",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/nexus-select-trust-loan-1080-crore.html",
+    "post_id": "4731079928486731963",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4731079928486731963",
+    "labels": [
+      "RBI",
+      "REIT",
+      "real estate"
+    ],
+    "section": "RBI",
+    "score": 6.67,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:Kotak Neo"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T11:22:08.589422+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@679ef40db183878e804c1e90f3fe5e248ae0fee2/2026/12/nexus-select-trust-loan-1080-crore-171122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Zoshua Colah",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@zoshuacolah?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Nexus Select Trust secured a Rs 1,080 crore, 15‑year loan from the country’s largest domestic bank under RBI’s new framework.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/nexus-select-trust-secures-1-080-cr-loan-from-domestic-bank-for-15-years-126121601384_1.html",
+      "https://www.thehindubusinessline.com/money-and-banking/nexus-select-trust-secures-1080-crore-loan-with-15-year-tenure/article71822788.ece"
     ],
     "event": null
   }
