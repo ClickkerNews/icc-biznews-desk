@@ -38,5 +38,10 @@
     "key": "RBI:amendment authorisation branch directions",
     "date": "2026-12-15",
     "status": "covered"
+  },
+  "https://www.sebi.gov.in/legal/circulars/dec-2026/rationalisation-and-harmonisation-of-disclosures-relating-to-executive-remuneration-by-amcs_106292.html": {
+    "key": "SEBI:amcs disclosures executive harmonisation rationalisation relating remuneration",
+    "date": "2026-12-15",
+    "status": "covered"
   }
 }

@@ -9625,5 +9625,43 @@
     ],
     "event": null,
     "image_library": "banking-11"
+  },
+  {
+    "kind": "story",
+    "topic": "Review of Periodic Reporting format for Credit Rating Agencies",
+    "title": "SEBI updates CRA reporting format, effective immediately",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "7127233746292048118",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7127233746292048118",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Credit Rating Agencies"
+    ],
+    "section": "Indian stock market",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T17:20:25.270332+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e6cd720846ffeaa2778257c42a99650f75a2d017/2026/12/sebi-periodic-reporting-cra-171720.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI revises credit rating agency reporting rules, requiring Excel-based half-yearly filings and integrating internal audit action reports.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797338580778.pdf"
+    ],
+    "event": null
   }
 ]
