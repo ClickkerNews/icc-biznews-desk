@@ -9466,5 +9466,43 @@
     "title": "Credit Score (CIBIL Score)",
     "url": "https://www.iccbiznews.com/p/credit-score-cibil-explainer.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Valsad Mahila Nagrik Sahakari Bank Ltd., Valsad Gujarat– Extension of period",
+    "title": "Valsad Mahila Nagrik Sahakari Bank receives three‑month RBI extension",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/valsad-mahila-sahakari-bank-rbi.html",
+    "post_id": "3097818466245032567",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3097818466245032567",
+    "labels": [
+      "banking",
+      "cooperative bank",
+      "Top Story"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T13:51:32.774028+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f255829bbe432358032ed144daec55eae5935d40/2026/12/valsad-mahila-sahakari-bank-rbi-extension-171351.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The RBI has extended the operational directive for Valsad Mahila Nagrik Sahakari Bank by three months, now running until 18 March 2027.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64211",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64211"
+    ],
+    "event": null
   }
 ]
