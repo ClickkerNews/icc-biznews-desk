@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9320,7 +9320,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9421,8 +9422,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7807608771629537456",
     "labels": [
       "Indian stock market",
-      "Forex",
-      "FIIs"
+      "FIIs",
+      "Forex"
     ],
     "section": "Indian stock market",
     "score": 7.24,
@@ -9452,7 +9453,9 @@
       "https://economictimes.indiatimes.com/markets/forex/forex-news/rupee-sheds-12-paise-to-settle-at-92-11-against-us-dollar/articleshow/136788176.cms",
       "https://www.business-standard.com/finance/news/rupee-falls-by-11-paise-to-92-10-against-us-dollar-during-early-trade-126121600231_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
@@ -9503,6 +9506,8 @@
     "source_urls": [
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64211"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
