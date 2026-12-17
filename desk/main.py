@@ -363,6 +363,17 @@ def run():
         else:
             topics = ev_topics + topics
         index_lines = index_status(history)
+        if job in ("story", "explainer"):  # official-document explainers come before ordinary news (17 Dec 2026)
+            try:
+                from . import official
+                ex = official.topics(history)
+            except Exception as e:
+                log(f"official explainers skipped: {e}")
+                ex = []
+            if job == "explainer":
+                topics = ex
+            else:
+                topics = [t for t in topics if t.get("event")] + ex + [t for t in topics if not t.get("event")]
     if not draft_mode and not urgent:
         for step in (repair_cleanup_damage, tidy_published, move_credits, drop_synopsis_label):
             try:
@@ -414,6 +425,12 @@ def run():
             log(f"story failed: {e}")
             made = None
         if not made:
+            if topic.get("format") == "explainer" and not draft_mode:
+                try:
+                    from . import official
+                    official.mark(topic, "skipped")  # unreadable, failed checks or already covered: not retried
+                except Exception as e:
+                    log(f"official mark failed: {e}")
             if urgent and topic.get("duplicate_of"):
                 social.desk("ICC Desk: already covered",
                             f"The robot did not write this link because the site already has a story on the same "
@@ -477,6 +494,12 @@ def run():
         history.append(entry)
         save_json(config.STATE_FILE, history)
         log(f"{entry['status'].upper()}: {title} -> {entry['url']}")
+        if topic.get("format") == "explainer" and not draft_mode:
+            try:
+                from . import official
+                official.mark(topic, "written", entry["url"])
+            except Exception as e:
+                log(f"official mark failed: {e}")
 
         gl = None
         try:

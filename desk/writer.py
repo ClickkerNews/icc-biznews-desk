@@ -78,6 +78,72 @@ SOURCES
 """
 
 
+EXPLAINER_PROMPT = """You are the regulation editor of ICC BizNews (iccbiznews.com), an Indian BFSI site read by bankers,
+NBFC, fintech and insurance professionals, compliance teams, investors, borrowers and policyholders.
+
+Write ONE explainer of this official document: "{headline}"
+
+The SOURCES are the regulator's own text (circular, directions, press release or consultation paper).
+
+STRICT RULES
+- Use ONLY what the official text says. Never invent numbers, dates, names, paragraph numbers or old rules.
+  If the text does not say what the old rule was, do not guess it.
+- Write in your own plain words; quote at most one short phrase. Explain legal wording simply.
+- Plain, precise, neutral Indian English. "Rs"/"₹", "crore"/"lakh". No hype words (soars, crashes, bets big).
+- Never write source numbers or citations such as "(source 0)" or "[1]" anywhere in the text.
+- Length follows the document: 450-800 words. A short notice gets a short explainer. Never pad.
+- Every number and date you use must appear in "facts" with source_index 0.
+- A draft or consultation paper is a PROPOSAL: say "proposes", give the deadline for comments if stated.
+- If several near-identical documents were issued together (named in the topic), explain them once and say
+  which entities each applies to.
+
+STRUCTURE
+- titles: 5 options, 55-75 characters: regulator first, then what changes, then the date it applies from when
+  the text gives one, e.g. "RBI changes home-loan rules for rural co-op banks from April 1, 2027". Exact, no
+  clickbait. Pick the strongest.
+- synopsis: 2 sentences: what changed and who it affects.
+- lead: first paragraph: who issued what, on which date, and the main change.
+- glance: the facts for the "At a glance" card, exactly as the text states them ("" when not stated):
+  regulator (with department if stated), document (its full title), reference (circular / notification
+  number), issued (date), effective (date or "From the date of issue" if the text says so), applies_to (who
+  must follow it).
+- sections, in this order:
+  1. "What changes": the new rules in plain words (2-4 paragraphs).
+  2. 0-2 more sections for important details, each with a clear heading.
+  3. "Who is affected": bullets, each starting with the group in <strong>, then what changes for them.
+  4. "Key dates": bullets with the dates the text gives (issue, effective, comment deadline), or omit this
+     section if the text gives only the issue date.
+- comparison_table: "Before and after" with columns ["Rule", "Before", "After"] (use the dates in the column
+  names when the text gives them), ONLY for points where the text itself states both the old and the new
+  position, or says a paragraph/section is deleted, replaced or newly inserted. Write "—" for an old position
+  the text does not state. Null if there is nothing to compare. Max 6 rows.
+- what_it_means: one paragraph: what readers or compliance teams should do next, based only on the text.
+- faq: 3 questions a reader would ask, answered only from the text.
+- key_points: 3-4 bullets (max 20 words each).
+- description: one sentence, 120-150 characters. slug_words: 4-6 lowercase URL words.
+- labels: 3-5; use these section labels first where they fit: {labels}; add the regulator and 1 specific label.
+- image_queries: 3 generic photo searches of what the rule is ABOUT (e.g. "house under construction India",
+  "mutual fund office desk", "gold bars vault"), never a regulator, building, logo or person.
+- image_alt (max 125 characters), image_caption (one line about the subject, no numbers),
+  glossary_terms (BFSI terms that deserve an explainer link).
+
+Return ONLY JSON in exactly this shape:
+{{"titles": ["", "", "", "", ""], "best_title_index": 0, "description": "", "slug_words": "",
+  "labels": [""], "synopsis": "", "lead": "",
+  "glance": {{"regulator": "", "document": "", "reference": "", "issued": "", "effective": "", "applies_to": ""}},
+  "sections": [{{"heading": "", "paragraphs": [""], "bullets": [""]}}],
+  "what_it_means": "", "faq": [{{"q": "", "a": ""}}, {{"q": "", "a": ""}}, {{"q": "", "a": ""}}],
+  "facts": [{{"figure": "exact number or date as written", "claim": "what it refers to", "source_index": 0}}],
+  "image_queries": ["", "", ""], "image_alt": "", "glossary_terms": [""], "key_points": ["", "", ""],
+  "image_caption": "", "comparison_table": null or {{"title": "Before and after", "columns": ["Rule", "Before",
+  "After"], "rows": [["", "", ""]]}}}}
+You may use <strong> inside text for key figures. Bullets may be an empty list.
+
+SOURCES
+{sources}
+"""
+
+
 def _call(model, prompt, key):
     """Stream the answer so a slow but working model never hits a timeout."""
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent"
@@ -263,8 +329,14 @@ def _sources_text(sources, limit=None):
 
 def write_story(topic, sources):
     fill = dict(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS))
-    story = ask_json(PROMPT.format(sources=_sources_text(sources), **fill),
-                     PROMPT.format(sources=_sources_text(sources, 3500), **fill))
+    tpl = EXPLAINER_PROMPT if topic.get("format") == "explainer" else PROMPT
+    story = ask_json(tpl.format(sources=_sources_text(sources), **fill),
+                     tpl.format(sources=_sources_text(sources, 3500), **fill))
+    if topic.get("format") == "explainer":
+        story["format"] = "explainer"
+        story["table_after"] = 1                       # "Before and after" right after "What changes"
+        story["what_it_means_heading"] = "What to do next"
+        story["official_url"] = (sources[0].get("url") if sources else "") or topic.get("source_url", "")
     log(f"draft written with {story.get('model')}")
     return story
 
@@ -300,5 +372,8 @@ def revise(story, problems, sources):
                                        sources=_sources_text(sources)),
                      FIX_PROMPT.format(problems="\n".join("- " + p for p in problems), draft=draft,
                                        sources=_sources_text(sources, 3000)), budget=180)
+    for k in ("format", "table_after", "what_it_means_heading", "official_url", "glance"):  # explainer extras
+        if k in story and k not in fixed:
+            fixed[k] = story[k]
     log(f"story revised with {fixed.get('model')}")
     return fixed

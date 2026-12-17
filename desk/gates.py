@@ -123,19 +123,20 @@ def forecast_flags(story, sources):
     return out
 
 
-def table_ok(table, sources):
-    """A comparison table is shown only if every number in it appears in a source."""
+def table_ok(table, sources, explainer=False):
+    """A comparison table is shown only if every number in it appears in a source. An explainer's "Before and
+    after" table may have a single row and no figures (e.g. "Section E ... | Deleted")."""
     if not isinstance(table, dict):
         return False
     cols, rows = table.get("columns") or [], table.get("rows") or []
-    if not (2 <= len(cols) <= 4 and 2 <= len(rows) <= 6):
+    if not (2 <= len(cols) <= 4 and (1 if explainer else 2) <= len(rows) <= 6):
         return False
     if any(not isinstance(r, list) or len(r) != len(cols) for r in rows):
         return False
     src = _source_numbers(sources)
     cells = " ".join(str(c) for r in rows for c in r) + " " + " ".join(str(c) for c in cols)
     nums = re.findall(r"\d[\d,]*(?:\.\d+)?", re.sub(r"<[^>]+>", " ", cells))
-    if not nums:
+    if not nums and not explainer:
         return False  # a table without figures adds nothing
     for n in nums:
         n = n.replace(",", "").rstrip(".")

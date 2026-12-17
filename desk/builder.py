@@ -320,10 +320,34 @@ def also_read(post):
             f'<a href="{post["url"]}">{H.escape(post["title"])}</a></p>')
 
 
+S_GLANCE = ("margin:0 0 1.4em;padding:14px 18px;border:1px solid #e5e0d5;border-top:3px solid #0b1f3a;"
+            "background:#fbfaf7;font-size:14.5px;line-height:1.6")
+S_GLANCE_K = "font:800 11px Roboto,Arial,sans-serif;letter-spacing:.12em;color:#8a6420;margin-bottom:6px"
+
+
+def glance_card(story):
+    """'At a glance' box of an official-document explainer: only the fields the document states."""
+    g = story.get("glance") or {}
+    if story.get("format") != "explainer" or not isinstance(g, dict):
+        return ""
+    rows = [(lbl, clean(str(g.get(k) or "")).strip()) for k, lbl in
+            (("regulator", "Regulator"), ("document", "Document"), ("reference", "Reference"), ("issued", "Issued"),
+             ("effective", "Effective"), ("applies_to", "Applies to"))]
+    rows = [(l, v) for l, v in rows if v and v not in ("-", "—")]
+    url = story.get("official_url") or ""
+    if url.startswith("http"):
+        host = re.sub(r"^www\.", "", url.split("/")[2])
+        rows.append(("Official text", f'<a href="{H.escape(url)}" target="_blank" rel="noopener">{H.escape(host)} ↗</a>'))
+    if len(rows) < 3:
+        return ""
+    return (f'<div style="{S_GLANCE}"><div style="{S_GLANCE_K}">AT A GLANCE</div>'
+            + "".join(f"<div><b>{l}:</b> {v}</div>" for l, v in rows) + "</div>")
+
+
 def comparison_table(story, sources):
     from .gates import table_ok
     t = story.get("comparison_table")
-    if not t or not table_ok(t, sources):
+    if not t or not table_ok(t, sources, explainer=story.get("format") == "explainer"):
         return ""
     head = "".join(f'<th style="{S_TH}">{clean(str(c))}</th>' for c in t["columns"])
     rows = "".join("<tr>" + "".join(f'<td style="{S_TD}">{clean(str(c))}</td>' for c in r) + "</tr>"
@@ -370,6 +394,9 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     kp = key_points_box(story)
     if kp:
         parts.append(kp)
+    gc = glance_card(story)
+    if gc:
+        parts.append(gc)
 
     paras = [clean(story.get("lead"))]
     body = []
@@ -391,7 +418,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     if n_sec >= 4:
         inline_after[3] = 1
     table = comparison_table(story, sources)
-    table_after = 2 if n_sec >= 3 else n_sec
+    table_after = story.get("table_after") or (2 if n_sec >= 3 else n_sec)
     used_rel = set()
     sec_no = 0
 
@@ -416,7 +443,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     if sec_no:
         end_of_section(sec_no)
     if story.get("what_it_means"):
-        parts.append("<h2>What it means for you</h2>")
+        parts.append(f"<h2>{clean(story.get('what_it_means_heading') or 'What it means for you')}</h2>")
         parts.append(f"<p>{clean(story['what_it_means'])}</p>")
     ex = worked_example(story)
     if ex:
