@@ -9587,5 +9587,43 @@
       "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797335074571.pdf"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Directions under Section 35A read with Section 56 of the Banking Regulation Act, 1949 – The Gauhati Co-operative Urban Bank Ltd., Guwahati – Extension of period",
+    "title": "RBI extends Gauhati Co‑operative Urban Bank directive by three months",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/gauhati-bank-rbi-extension-2027.html",
+    "post_id": "7905746154017423356",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7905746154017423356",
+    "labels": [
+      "banking",
+      "co-operative bank"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T17:06:18.775493+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@15c3219ab47ccaa0b0b2d45ffb01de9b55fd784c/2026/12/gauhati-bank-rbi-extension-2027-171706.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "RBI extends the Gauhati Co‑operative Urban Bank directive by three months, moving closure to March 17 2027, after an extension to December 17 2026.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "watch",
+    "level": 1,
+    "source_url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64212",
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64212"
+    ],
+    "event": null,
+    "image_library": "banking-11"
   }
 ]
