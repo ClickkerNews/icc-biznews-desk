@@ -8121,7 +8121,7 @@
     "image_library": "fixed-deposit",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -8172,7 +8172,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -9274,6 +9274,50 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Framework for Electronic Gold Receipts and Standard Operating Procedures for providing Vaulting Services for bullion underlying the bullion related instruments",
+    "title": "SEBI expands Electronic Gold Receipts framework, effective Jan 7 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-electronic-gold-receipts-vaulting.html",
+    "post_id": "1991050017212889125",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1991050017212889125",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "bullion",
+      "ETFs",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 11.21,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:BusinessLine",
+      "GN:ETLegalWorld",
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-17T07:22:03.055791+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4745123bd7d7fe8bf9f55ab4ce1e6222467aef8f/2026/12/sebi-electronic-gold-receipts-vaulting-bullion-170722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI's amended framework for Electronic Gold Receipts and vaulting services takes effect on Jan 7 2027, covering bullion ETFs and derivatives.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/sebi-expands-framework-for-electronic-gold-receipts-and-vaulting-services/article71823471.ece"
+    ],
+    "event": null
   }
 ]
