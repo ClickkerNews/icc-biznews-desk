@@ -42,13 +42,31 @@ def _team_urls():
         return set()
 
 
+def hidden_paths():
+    """Addresses the owner hid from Google (state/noindex.json, review of 17 Dec 2026). New stories never link to
+    them: no glossary links to off-topic pages, no 'Read also' links to weak old posts."""
+    import json
+    try:
+        with open("state/noindex.json", encoding="utf-8") as f:
+            data = json.load(f)
+        return set(data.get("paths", []) if isinstance(data, dict) else data)
+    except Exception:
+        return set()
+
+
+def _path(url):
+    parts = str(url or "").split("/", 3)
+    return "/" + parts[3].split("?")[0] if len(parts) > 3 else ""
+
+
 def glossary_map(pages):
     terms = []
     team = _team_urls()
+    hidden = hidden_paths()
     for p in pages:
         t = p.get("title", "")
         url = p.get("url", "").replace("http://", "https://")
-        if "/p/" not in url or t.lower().strip() in NOT_GLOSSARY:
+        if "/p/" not in url or t.lower().strip() in NOT_GLOSSARY or _path(url) in hidden:
             continue
         if url in team or any(url.endswith(x) for x in team if x.startswith("/p/")):
             continue
@@ -85,7 +103,10 @@ def link_terms(paragraphs, terms, limit=4):
 def related(title, labels, posts, k=3):
     tt = set(tokens(title)) | {l.lower() for l in labels}
     scored = []
+    hidden = hidden_paths()
     for p in posts:
+        if _path(p.get("url", "")) in hidden:
+            continue
         s = jaccard(tt, set(tokens(p.get("title", ""))) | {l.lower() for l in p.get("labels", [])})
         if s > 0.08:
             scored.append((s, p))
