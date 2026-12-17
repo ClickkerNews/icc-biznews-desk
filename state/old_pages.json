@@ -687,7 +687,8 @@
       "title": "S&P 500 Index",
       "url": "https://www.iccbiznews.com/p/s-500-index.html",
       "clicks": 0,
-      "kind": "term"
+      "kind": "term",
+      "tries": 1
     },
     {
       "id": "6613958460433455021",
@@ -701,7 +702,8 @@
       "title": "Bajaj Housing Finance Limited (BHFL)",
       "url": "https://www.iccbiznews.com/p/bajaj-housing-finance-limited-bhfl.html",
       "clicks": 0,
-      "kind": "bfsi_company"
+      "kind": "bfsi_company",
+      "tries": 1
     },
     {
       "id": "2216432615078966517",
@@ -743,7 +745,8 @@
       "title": "International Financial Services Centre (IFSC) Banking Unit",
       "url": "https://www.iccbiznews.com/p/international-financial-services-centre.html",
       "clicks": 0,
-      "kind": "term"
+      "kind": "term",
+      "tries": 1
     },
     {
       "id": "2181888388586619493",
@@ -785,14 +788,16 @@
       "title": "Manappuram Finance",
       "url": "https://www.iccbiznews.com/p/manappuram-finance.html",
       "clicks": 0,
-      "kind": "bfsi_company"
+      "kind": "bfsi_company",
+      "tries": 1
     },
     {
       "id": "5005937497937031056",
       "title": "HDB Financial Services",
       "url": "https://www.iccbiznews.com/p/hdb-financial-services.html",
       "clicks": 0,
-      "kind": "bfsi_company"
+      "kind": "bfsi_company",
+      "tries": 1
     },
     {
       "id": "7948063000240835288",
@@ -806,7 +811,8 @@
       "title": "Compound Annual Growth Rate (CAGR)",
       "url": "https://www.iccbiznews.com/p/compound-annual-growth-rate-cagr.html",
       "clicks": 0,
-      "kind": "term"
+      "kind": "term",
+      "tries": 1
     },
     {
       "id": "2647424363636243007",
@@ -3566,6 +3572,30 @@
       "title": "Anand Rathi Wealth Ltd",
       "url": "https://www.iccbiznews.com/p/anand-rathi-wealth-ltd.html",
       "why": "too short"
+    },
+    "4724191932037541754": {
+      "action": "rewritten",
+      "title": "Asia-Pacific (APAC) Region",
+      "url": "https://www.iccbiznews.com/p/asia-pacific-apac-region.html",
+      "date": "18 December 2026"
+    },
+    "8776678240583203156": {
+      "action": "rewritten",
+      "title": "TransUnion CIBIL",
+      "url": "https://www.iccbiznews.com/p/transunion-cibil.html",
+      "date": "18 December 2026"
+    },
+    "7602415692756627779": {
+      "action": "rewritten",
+      "title": "SMC Global Securities",
+      "url": "https://www.iccbiznews.com/p/smc-global-securities.html",
+      "date": "18 December 2026"
+    },
+    "4516572738097618317": {
+      "action": "rewritten",
+      "title": "Paytm Payment Services Limited (PPSL) ",
+      "url": "https://www.iccbiznews.com/p/paytm-payment-services-limited-ppsl.html",
+      "date": "18 December 2026"
     }
   }
 }
