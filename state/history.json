@@ -9708,7 +9708,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9791,6 +9792,51 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64213",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64213"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Settlement order in the matter of Aavishkaar India Micro Venture Capital Fund",
+    "title": "Aavishkaar India Micro VC Fund settlement pays Rs 10.87 lakh",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/aavishkaar-micro-venture-fund-settlement.html",
+    "post_id": "5818168164177624430",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5818168164177624430",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Venture Capital"
+    ],
+    "section": "Indian stock market",
+    "score": 15.47,
+    "outlets": [
+      "Economic Times Markets",
+      "GN:The Economic Times",
+      "GN:sports.economictimes.indiatimes.com",
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "search:mutual fund investment"
+    ],
+    "time": "2026-12-18T17:21:46.908977+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9be4feb7d69bd3206d72ef5547012a22f7b753d2/2026/12/aavishkaar-micro-venture-fund-settlement-181721.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Aavishkaar India Micro Venture Capital Fund settled its SEBI case by paying a fine of Rs 10.87 lakh, ending enforcement actions.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/stocks/news/aavishkaar-india-micro-venture-capital-fund-settles-sebi-case-pays-rs-10-87-lakh/articleshow/136826063.cms"
     ],
     "event": null
   }
