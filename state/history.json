@@ -9706,6 +9706,50 @@
     "source_urls": [
       "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797338580778.pdf"
     ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Governor meets MSME entrepreneurs in Shillong to improve credit access",
+    "title": "RBI Governor meets MSME entrepreneurs in Shillong to discuss credit access",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-msme-credit-shillong-meeting.html",
+    "post_id": "733157364905958833",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/733157364905958833",
+    "labels": [
+      "RBI",
+      "MSME",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 18.14,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:NewsBytes",
+      "GN:The Economic Times",
+      "GN:https://www.newsage.in/"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-18T11:21:53.935810+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b7821ad00fd190ac660e5556551a5b3d410eaa16/2026/12/rbi-msme-credit-shillong-meeting-181121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI Governor Sanjay Malhotra meets MSME entrepreneurs in Shillong on 17 December 2026 to explore ways to enhance credit access for the sector.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-governor-meets-msme-entrepreneurs-in-shillong-to-improve-credit-access-126121701172_1.html"
+    ],
     "event": null
   }
 ]
