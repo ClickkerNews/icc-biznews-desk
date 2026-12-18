@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9750,6 +9750,8 @@
     "source_urls": [
       "https://www.business-standard.com/finance/news/rbi-governor-meets-msme-entrepreneurs-in-shillong-to-improve-credit-access-126121701172_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
