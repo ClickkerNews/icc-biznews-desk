@@ -703,7 +703,7 @@
       "url": "https://www.iccbiznews.com/p/bajaj-housing-finance-limited-bhfl.html",
       "clicks": 0,
       "kind": "bfsi_company",
-      "tries": 1
+      "tries": 2
     },
     {
       "id": "2216432615078966517",
@@ -797,7 +797,7 @@
       "url": "https://www.iccbiznews.com/p/hdb-financial-services.html",
       "clicks": 0,
       "kind": "bfsi_company",
-      "tries": 1
+      "tries": 2
     },
     {
       "id": "7948063000240835288",
@@ -812,7 +812,7 @@
       "url": "https://www.iccbiznews.com/p/compound-annual-growth-rate-cagr.html",
       "clicks": 0,
       "kind": "term",
-      "tries": 1
+      "tries": 2
     },
     {
       "id": "2647424363636243007",
@@ -3596,6 +3596,42 @@
       "title": "Paytm Payment Services Limited (PPSL) ",
       "url": "https://www.iccbiznews.com/p/paytm-payment-services-limited-ppsl.html",
       "date": "18 December 2026"
+    },
+    "3588729048339285701": {
+      "action": "rewritten",
+      "title": "S&P 500 Index",
+      "url": "https://www.iccbiznews.com/p/s-500-index.html",
+      "date": "19 December 2026"
+    },
+    "5568696928807197397": {
+      "action": "editor",
+      "title": "Bajaj Housing Finance Limited (BHFL)",
+      "url": "https://www.iccbiznews.com/p/bajaj-housing-finance-limited-bhfl.html",
+      "why": "numbers not in source: ['300']"
+    },
+    "7768715573363960902": {
+      "action": "rewritten",
+      "title": "International Financial Services Centre (IFSC) Banking Unit",
+      "url": "https://www.iccbiznews.com/p/international-financial-services-centre.html",
+      "date": "19 December 2026"
+    },
+    "8778728966291876035": {
+      "action": "rewritten",
+      "title": "Manappuram Finance",
+      "url": "https://www.iccbiznews.com/p/manappuram-finance.html",
+      "date": "19 December 2026"
+    },
+    "5005937497937031056": {
+      "action": "editor",
+      "title": "HDB Financial Services",
+      "url": "https://www.iccbiznews.com/p/hdb-financial-services.html",
+      "why": "too close to Wikipedia wording (11%)"
+    },
+    "2593933836269512704": {
+      "action": "editor",
+      "title": "Compound Annual Growth Rate (CAGR)",
+      "url": "https://www.iccbiznews.com/p/compound-annual-growth-rate-cagr.html",
+      "why": "numbers not in source: ['14.87']"
     }
   }
 }
