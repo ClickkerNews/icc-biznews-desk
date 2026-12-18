@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "URL is unknown to Google",
+    "index": "Discovered - currently not indexed",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9853,8 +9853,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8234603314085371571",
     "labels": [
       "RBI",
-      "monetary policy",
-      "interest rates"
+      "interest rates",
+      "monetary policy"
     ],
     "section": "RBI",
     "score": 68.03,
@@ -9882,6 +9882,8 @@
     "source_urls": [
       "https://www.business-standard.com/finance/news/rate-cut-off-the-table-for-now-monetary-policy-has-no-preset-path-rbi-126121800972_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
