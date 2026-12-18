@@ -7,6 +7,12 @@
   },
   "press": [
     {
+      "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64215",
+      "title": "Money Market Operations as on December 17, 2026",
+      "reg": "RBI",
+      "date": "2026-12-18"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64207",
       "title": "Money Market Operations as on December 16, 2026",
       "reg": "RBI",
@@ -190,6 +196,12 @@
       "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/notice-of-attachment-of-demat-account-and-mutual-fund-folio-s-15932-of-2026-dated-december-14-2026-against-manish-mishra-pan-amppm6823l-anshu-mishra-pan-bmips3480h-dipak-dwiwedi-pan-atdpd4-_106351.html",
       "title": "Notice of Attachment of Demat Account and Mutual Fund Folio(s) 15932 of 2026 dated December 14, 2026 against Manish Mishra (PAN: AMPPM6823L), Anshu Mishra (PAN: BMIPS3480H), Dipak Dwiwedi (PAN: ATDPD4055C), Vivek Chauhan (PAN: AHPPC9620A), Ankur Sharma (PAN: BMIPS3640D), Abhay Dwivedi (PAN: CWYPD8949K), Neetu Dwivedi (PAN: CTTPD8770N), Pallavi (PAN: BRTPP3401M), and Amrit Pal Singh (PAN: DTMPS0895B), [Defaulters], jointly and severally, in the matter of Decillion Finance Limited: under Recovery Certificate No. 9317 of 2026.",
       "reg": "SEBI",
+      "date": "2026-12-17"
+    },
+    {
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64215",
+      "title": "Money Market Operations as on December 17, 2026",
+      "reg": "RBI",
       "date": "2026-12-17"
     },
     {
@@ -471,18 +483,6 @@
     {
       "link": "https://www.sebi.gov.in/https://www.sebi.gov.in/sebi_data/commondocs/dec-2026/Appeal%20No.%207177%20of%202026%20filed%20by%20NOUSHAD%20ALI-421_p.pdf",
       "title": "Appeal No. 7177 of 2026 filed by Noushad Ali",
-      "reg": "SEBI",
-      "date": "2026-12-15"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/final-order-in-respect-of-oro-financial-consultants-private-limited_106253.html",
-      "title": "Final Order in respect of Oro Financial Consultants Private Limited",
-      "reg": "SEBI",
-      "date": "2026-12-15"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/recovery-proceedings/dec-2026/general-remittance-order-against-chennai-commodities-defaulter-pan-agopg2342m-in-the-matter-of-first-futures-and-stocks-private-limited-under-recovery-certificate-no-7470-of-2023_106240.html",
-      "title": "General Remittance Order against Chennai Commodities [Defaulter] PAN: AGOPG2342M in the matter of First Futures and Stocks Private Limited under Recovery Certificate No. 7470 of 2023",
       "reg": "SEBI",
       "date": "2026-12-15"
     }

@@ -43,5 +43,11 @@
     "key": "SEBI:amcs disclosures executive harmonisation rationalisation relating remuneration",
     "date": "2026-12-15",
     "status": "covered"
+  },
+  "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html": {
+    "key": "SEBI:agencies credit for format periodic rating reporting review",
+    "date": "2026-12-18",
+    "status": "written",
+    "post": "https://www.iccbiznews.com/2026/12/sebi-periodic-reporting-cra-changes.html"
   }
 }

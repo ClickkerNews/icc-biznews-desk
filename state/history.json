@@ -8611,7 +8611,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -9661,6 +9661,44 @@
     "image_credit_url": null,
     "image_site_url": null,
     "description": "SEBI revises credit rating agency reporting rules, requiring Excel-based half-yearly filings and integrating internal audit action reports.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/review-of-periodic-reporting-format-for-credit-rating-agencies_106293.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797338580778.pdf"
+    ],
+    "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Review of Periodic Reporting format for Credit Rating Agencies",
+    "title": "SEBI revises periodic reporting format for CRAs, effective immediately",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-periodic-reporting-cra-changes.html",
+    "post_id": "3088438051479735793",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3088438051479735793",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-18T09:21:44.091420+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7de69dc298b523ff33f9eddd65b480b6d5f1a60c/2026/12/sebi-periodic-reporting-cra-changes-180921.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI mandates half-yearly Excel reports for CRAs, merging internal audit actions into the periodic filing to streamline compliance.",
     "reviewer": "Rakesh Yelve",
     "trigger": "slot",
     "level": 2,
