@@ -8872,7 +8872,7 @@
       "https://www.business-standard.com/markets/news/sebi-proposes-debit-freeze-on-demat-accounts-inactive-for-five-years-126121500237_1.html"
     ],
     "event": null,
-    "index": "Discovered - currently not indexed",
+    "index": "URL is unknown to Google",
     "tidy": 1,
     "credit_moved": 1
   },
@@ -9842,5 +9842,46 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Rate cut off the table for now but no 'preset path': RBI Governor Malhotra",
+    "title": "RBI repo rate at 6% after December hike, cuts off the table",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-repo-rate-hike-inflation.html",
+    "post_id": "8234603314085371571",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8234603314085371571",
+    "labels": [
+      "RBI",
+      "monetary policy",
+      "interest rates"
+    ],
+    "section": "RBI",
+    "score": 68.03,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:Mathrubhumi English",
+      "GN:The Times of India"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-18T19:49:38.201666+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2e2c1a561fafb435edc4c9dac73545c2c06a7f68/2026/12/rbi-repo-rate-hike-inflation-181949.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI raises the repo rate to 6% with a 50‑basis‑point hike, saying cuts are off the table amid inflation above the 4% target.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rate-cut-off-the-table-for-now-monetary-policy-has-no-preset-path-rbi-126121800972_1.html"
+    ],
+    "event": null
   }
 ]
