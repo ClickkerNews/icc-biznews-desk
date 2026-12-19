@@ -9797,7 +9797,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9843,7 +9843,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9887,7 +9887,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9950,8 +9950,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4937131390475544063",
     "labels": [
       "Indian economy",
-      "gold",
       "commodities",
+      "gold",
       "Top Story"
     ],
     "section": "Indian economy",
@@ -9984,7 +9984,9 @@
       "https://www.thehindubusinessline.com/markets/gold/gold-set-for-second-weekly-fall-as-fed-rate-concerns-loom/article71829908.ece",
       "https://economictimes.indiatimes.com/markets/commodities/news/gold-poised-for-second-weekly-fall-as-fed-rate-concerns-loom/articleshow/136837354.cms"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
