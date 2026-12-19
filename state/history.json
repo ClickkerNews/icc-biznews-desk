@@ -10041,7 +10041,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10124,7 +10125,9 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/money-and-banking/rbi-likely-to-hold-rates-steady-until-union-budget-shift-stance-to-neutral-sbi-research/article71834444.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
