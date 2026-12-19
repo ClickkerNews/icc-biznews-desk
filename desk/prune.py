@@ -6,9 +6,12 @@ mode=apply  : reverts each live item to draft (reversible: Blogger > Posts/Pages
               state/prune_done.json with its id, so it can be republished later.
 Redirects for merged/duplicate items are printed at the end; they are added by hand in Blogger > Settings >
 Custom redirects (Blogger has no API for them).
-Run: python -m desk.prune check | apply
+Run: python -m desk.prune check | apply [list file]
+A list file (e.g. state/prune_hide.txt: one path per line, "#" lines are notes) replaces ITEMS. 20 Dec 2026: the 930
+pages hidden from Google on 17 Dec leave the site, so Blogger's sitemap lists only pages we want indexed.
 """
 import sys
+import time
 
 import requests
 
@@ -88,8 +91,14 @@ def _pages_by_path():
     return out
 
 
-def main(mode):
-    items = ITEMS
+def main(mode, list_file=None):
+    if list_file:
+        with open(list_file, encoding="utf-8") as f:
+            items = [{"path": l.strip(), "kind": "page" if l.strip().startswith("/p/") else "post"}
+                     for l in f if l.strip() and not l.startswith("#")]
+    else:
+        items = ITEMS
+    log(f"{len(items)} items from {list_file or 'the built-in list'}")
     done = load_json(DONE, {})
     pages = _pages_by_path() if any(i["kind"] == "page" for i in items) else {}
     n_ok = n_skip = n_missing = 0
@@ -110,7 +119,11 @@ def main(mode):
         try:
             kind = "posts" if it["kind"] == "post" else "pages"
             r = requests.post(f"{google.BLOG}/{kind}/{found['id']}/revert", headers=google._h(), timeout=30)
+            if r.status_code in (403, 429):  # Blogger's limit: stop cleanly, the next run carries on
+                log(f"Blogger limit reached ({r.status_code}); stopping, run again later")
+                break
             r.raise_for_status()
+            time.sleep(0.3)
             done[path] = {"id": found["id"], "kind": it["kind"], "title": found.get("title", ""),
                           "redirect_to": it.get("redirect_to")}
             save_json(DONE, done)
@@ -127,4 +140,4 @@ def main(mode):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "check")
+    main(sys.argv[1] if len(sys.argv) > 1 else "check", sys.argv[2] if len(sys.argv) > 2 else None)
