@@ -73,7 +73,12 @@ MARKET_DAY = re.compile(r"\b(sensex|nifty)\b.*\b(points?|pts|rises?|rose|falls?|
                         r"closes?|opens?|soars?|crash\w*|tumbles?|rall(y|ies)|higher|lower|flat|extends?)\b|"
                         r"\b(closing|opening) bell\b|\bmarket (wrap|highlights|live|close|today|update)\b|"
                         r"\bstocks? (to watch|in focus|making (big |biggest )?moves)\b|"
-                        r"\brupee (opens|closes|ends|rises|falls|gains|slips|settles)\b|\bstock market (today|live|highlights)\b", re.I)
+                        r"\brupee (opens|closes|ends|rises|falls|gains|slips|settles)\b|\bstock market (today|live|highlights)\b|"
+                        # daily gold / silver / crude / rupee price moves (19 Dec 2026); "gold loan" stories are kept
+                        r"^\W*(spot |mcx |comex )?(gold|silver|crude( oil)?|brent|oil prices?|rupee)\b(?! loans?)( prices?| rates?| futures)?"
+                        r"\b.*\b(falls?|fell|rises?|rose|gains?|slips?|slides?|jumps?|drops?|climbs?|tumbles?|surges?|eases?|"
+                        r"steadies|hovers?|edges?|plunges?|weekly (fall|gain|loss|decline|rise)|per ounce|an ounce|record high|"
+                        r"\d+ paise)\b", re.I)
 
 
 MARKET_STORY = re.compile(r"\b(sensex|nifty|stocks?|shares?|ipos?|equit(y|ies)|market (close|wrap|highlights)|"

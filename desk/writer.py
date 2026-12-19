@@ -88,6 +88,8 @@ The SOURCES are the regulator's own text (circular, directions, press release or
 STRICT RULES
 - Use ONLY what the official text says. Never invent numbers, dates, names, paragraph numbers or old rules.
   If the text does not say what the old rule was, do not guess it.
+- Keep the text's exact force: "may" stays "may", "and/or" stays "and/or", "shall" is a must. Never add
+  ideas the text does not state, such as one channel being a "fallback", "default" or "replaced/superseded".
 - Write in your own plain words; quote at most one short phrase. Explain legal wording simply.
 - Plain, precise, neutral Indian English. "Rs"/"₹", "crore"/"lakh". No hype words (soars, crashes, bets big).
 - Never write source numbers or citations such as "(source 0)" or "[1]" anywhere in the text.

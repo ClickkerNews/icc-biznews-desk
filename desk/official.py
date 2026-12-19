@@ -240,7 +240,8 @@ def topics(history, limit=PER_RUN):
     seen_keys = {v.get("key") for v in seen.values() if v.get("key") and v.get("date", "") >= recent}
     groups = {}
     for it in sorted(candidates(), key=lambda i: i["date"], reverse=True):
-        if it["url"] in seen or _norm(it["url"]) in used:
+        old = seen.get(it["url"])
+        if (old and not (old.get("status") == "unreadable" and old.get("tries", 1) < 3)) or _norm(it["url"]) in used:
             continue
         key = group_key(it["reg"], it["title"])
         if key in seen_keys:
@@ -259,7 +260,9 @@ def topics(history, limit=PER_RUN):
             continue
         text = doc_text(main)
         if len(text) < 400:
-            seen[main["url"]] = {"key": key, "date": str(d), "status": "unreadable"}
+            tries = (seen.get(main["url"]) or {}).get("tries", 0) + 1  # PDF may not be up yet: retried 3 times
+            seen[main["url"]] = {"key": key, "date": str(d), "status": "unreadable", "tries": tries}
+            log(f"official document unreadable (try {tries} of 3): {main['title']}")
             continue
         dup = ai_covered(main["title"], text, recent_titles)
         if dup:
