@@ -10084,7 +10084,8 @@
     "event": null,
     "image_library": "bank-board",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
