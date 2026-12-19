@@ -10084,5 +10084,54 @@
     "image_library": "bank-board",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI likely to hold rates steady until Union Budget, shift stance to neutral: SBI Research",
+    "title": "RBI expected to pause policy action until 2027‑28 budget, shift to neutral",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-rates-budget-neutral-hold.html",
+    "post_id": "2293698255296703849",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2293698255296703849",
+    "labels": [
+      "Indian economy",
+      "monetary policy",
+      "policy stance",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 35.7,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:ANI News",
+      "GN:BusinessLine"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-19T21:21:18.527086+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0092afdc609f6a70bf28d1e6825e80fb01f95aec/2026/12/rbi-rates-budget-neutral-hold-192121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SBI Research says RBI will keep repo rate unchanged until the 2027‑28 Union Budget and move from calibrated tightening to a neutral stance.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 1,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/rbi-likely-to-hold-rates-steady-until-union-budget-shift-stance-to-neutral-sbi-research/article71834444.ece"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-19T21:22:30.635386+05:30",
+    "action": "new",
+    "title": "Macro Tone Index (MTI)",
+    "url": "https://www.iccbiznews.com/p/macro-tone-index-rbi.html",
+    "category": "Regulators"
   }
 ]
