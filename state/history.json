@@ -9987,7 +9987,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -10052,8 +10053,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1374075346072963129",
     "labels": [
       "RBI",
-      "KYC",
-      "AML"
+      "AML",
+      "KYC"
     ],
     "section": "RBI",
     "score": 8.54,
@@ -10080,6 +10081,8 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64217"
     ],
     "event": null,
-    "image_library": "bank-board"
+    "image_library": "bank-board",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
