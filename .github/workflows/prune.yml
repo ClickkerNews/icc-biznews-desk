@@ -9,6 +9,10 @@ on:
         default: check
         type: choice
         options: [check, apply]
+      list:
+        description: "list file (empty = the built-in 40-item list)"
+        required: false
+        default: "state/prune_hide.txt"
 
 permissions:
   contents: write
@@ -20,7 +24,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +36,7 @@ jobs:
           GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
           GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
-        run: python -m desk.prune ${{ inputs.mode }}
+        run: python -m desk.prune ${{ inputs.mode }} ${{ inputs.list }}
       - name: Save record
         if: always() && inputs.mode == 'apply'
         run: |
