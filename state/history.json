@@ -10007,8 +10007,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5022598280858898473",
     "labels": [
       "Indian stock market",
-      "electric vehicles",
-      "Battery Smart"
+      "Battery Smart",
+      "electric vehicles"
     ],
     "section": "Indian stock market",
     "score": 12.85,
@@ -10038,6 +10038,48 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/battery-smart-files-draft-papers-for-1650-cr-ipo/article71834217.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "626<sup>th</sup> Meeting of Central Board of the Reserve Bank of India",
+    "title": "RBI 626th Board Meeting Approves KYC/AML Framework and DEA Fund Scheme",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-626th-board-meeting-shillong.html",
+    "post_id": "1374075346072963129",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1374075346072963129",
+    "labels": [
+      "RBI",
+      "KYC",
+      "AML"
+    ],
+    "section": "RBI",
+    "score": 8.54,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-19T17:21:39.999691+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixJ-4RCBPSIVGRX_XNkONdC88AZN47o_baaoTHhYM8JC_cJkYRK-iVEe6A0lfRcDUOF3ALyOKji1c41OoFgcR_zu9kpPB6ODt2vZO2BgCBXF77UeQ9AjOcMPaNyba_IhYMcyh_ni6DI9YhDHxrIjR6U6bjS-AnSGxPWGLOptsFkx1-iFuRp3VdCbpAuds/s1200/bank-board.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "The RBI's 626th Central Board meeting in Shillong approved a new KYC/AML framework, the DEA Fund Scheme and emphasized customer service.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64217",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64217"
+    ],
+    "event": null,
+    "image_library": "bank-board"
   }
 ]
