@@ -9843,7 +9843,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -9887,7 +9887,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -9936,6 +9936,62 @@
     "source_urls": [
       "https://www.livemint.com/market/stock-market-news/kotak-mahindra-bank-gets-rbi-nod-to-acquire-up-to-9-99-stake-in-indusind-bank-11797615635298.html"
     ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Gold set for second weekly fall as hawkish Fed keeps investors wary",
+    "title": "Gold falls 1% to $3,657.16 as Fed rate‑hike odds rise to 85%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/gold-fall-fed-hawkish.html",
+    "post_id": "4937131390475544063",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4937131390475544063",
+    "labels": [
+      "Indian economy",
+      "gold",
+      "commodities",
+      "Top Story"
+    ],
+    "section": "Indian economy",
+    "score": 18.03,
+    "outlets": [
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:gold loan interest rate"
+    ],
+    "time": "2026-12-19T11:22:31.266846+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0857f41ea9ef5abe58c5fe58412a2cfc15f4e696/2026/12/gold-fall-fed-hawkish-191122.jpg",
+    "model": "gemini-flash-latest",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Spot gold dropped 1% to $3,657.16 on Friday as hawkish Fed signals, a firm dollar, and elevated bond yields set up a second weekly fall.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/commodities/news/gold-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary/articleshow/136868443.cms",
+      "https://www.livemint.com/market/gold-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary-11797621747403.html",
+      "https://www.thehindubusinessline.com/markets/gold/gold-set-for-second-weekly-fall-as-fed-rate-concerns-loom/article71829908.ece",
+      "https://economictimes.indiatimes.com/markets/commodities/news/gold-poised-for-second-weekly-fall-as-fed-rate-concerns-loom/articleshow/136837354.cms"
+    ],
     "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-19T11:24:00.339542+05:30",
+    "action": "new",
+    "title": "Futures Contracts (FUTURES)",
+    "url": "https://www.iccbiznews.com/p/futures-contracts-explainer.html",
+    "category": "Capital Markets & Investing"
   }
 ]
