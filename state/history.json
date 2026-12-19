@@ -9843,7 +9843,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -9888,5 +9888,54 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Kotak Mahindra Bank gets RBI nod to acquire up to 9.99% stake in IndusInd Bank",
+    "title": "Kotak Mahindra Bank gets RBI nod to acquire up to 9.99% of IndusInd Bank",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/kotak-mahindra-rbi-indusind-stake.html",
+    "post_id": "1940000779882571662",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1940000779882571662",
+    "labels": [
+      "RBI",
+      "IndusInd Bank",
+      "Kotak Mahindra Bank",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 14.2,
+    "outlets": [
+      "GN:Business Standard",
+      "GN:LinkedIn",
+      "GN:Livemint",
+      "GN:Moneycontrol.com",
+      "GN:Multibagg AI",
+      "GN:NDTV Profit",
+      "GN:The Economic Times",
+      "GN:bfsi.economictimes.indiatimes.com",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:fd rates in kotak mahindra bank"
+    ],
+    "time": "2026-12-19T09:21:34.966187+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@94cd5a2da5f895749456bf95e8f9d9d5df6692ad/2026/12/kotak-mahindra-rbi-indusind-stake-approval-190921.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Perminder Kumar",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@perminder?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI approval lets Kotak Mahindra Bank acquire up to 9.99% of IndusInd Bank, shaping shareholding and future returns.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/kotak-mahindra-bank-gets-rbi-nod-to-acquire-up-to-9-99-stake-in-indusind-bank-11797615635298.html"
+    ],
+    "event": null
   }
 ]
