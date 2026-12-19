@@ -9938,7 +9938,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -9995,5 +9996,48 @@
     "title": "Futures Contracts (FUTURES)",
     "url": "https://www.iccbiznews.com/p/futures-contracts-explainer.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "Battery Smart files draft papers for ₹1,650-cr IPO",
+    "title": "Battery Smart IPO targets Rs 1,650 crore to fund swap network expansion",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/battery-smart-ipo-rs-1650-crore.html",
+    "post_id": "5022598280858898473",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5022598280858898473",
+    "labels": [
+      "Indian stock market",
+      "electric vehicles",
+      "Battery Smart"
+    ],
+    "section": "Indian stock market",
+    "score": 12.85,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:Autocar Professional",
+      "GN:BW Disrupt",
+      "GN:CNBC TV18",
+      "GN:NewsBytes",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-19T15:23:09.489238+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@4a30e400e4bcc6dbc2493bd4d2921ccdf479732c/2026/12/battery-smart-ipo-rs-1650-crore-191523.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Battery Smart files SEBI draft for a Rs 1,650 crore IPO, including a Rs 1,500 crore fresh issue to fund swap network expansion.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/battery-smart-files-draft-papers-for-1650-cr-ipo/article71834217.ece"
+    ],
+    "event": null
   }
 ]
