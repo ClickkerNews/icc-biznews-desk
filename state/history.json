@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10236,5 +10236,48 @@
     "title": "Standing Deposit Facility (SDF)",
     "url": "https://www.iccbiznews.com/p/standing-deposit-facility-explainer.html",
     "category": "Policy & Institutions"
+  },
+  {
+    "kind": "story",
+    "topic": "MSEDCL plans ₹10,000 crore IPO by March-end; proceeds to be used for debt reduction",
+    "title": "MSEDCL eyes ₹10,000 crore IPO by March 2027 to cut debt",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/msedcl-ipo-debt-reduction-march2027.html",
+    "post_id": "2111554756599615171",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2111554756599615171",
+    "labels": [
+      "fintech",
+      "electricity"
+    ],
+    "section": "fintech",
+    "score": 11.63,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:NewsBytes"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi chairman"
+    ],
+    "time": "2026-12-20T15:21:16.847118+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3b6198c8a34ff4a7e0612b708e738c609efe9e69/2026/12/msedcl-ipo-debt-reduction-march2027-201521.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "MSEDCL aims to launch a ₹10,000 crore IPO by March 2027, using roughly ₹9,500 crore of proceeds to lower its debt burden.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/msedcl-plans-10000-crore-ipo-by-march-end-proceeds-to-be-used-for-debt-reduction/article71837544.ece",
+      "https://www.business-standard.com/markets/ipo/msedcl-targets-march-2027-launch-of-10-000-crore-ipo-to-cut-debt-126122000184_1.html"
+    ],
+    "event": null
   }
 ]
