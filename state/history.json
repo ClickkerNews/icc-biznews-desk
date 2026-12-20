@@ -10177,7 +10177,9 @@
     "source_urls": [
       "https://www.business-standard.com/finance/news/rbi-governor-flags-need-to-reach-people-outside-formal-financial-system-126121900775_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -10186,5 +10188,51 @@
     "title": "Kisan Credit Card (KCC)",
     "url": "https://www.iccbiznews.com/p/kisan-credit-card-explainer.html",
     "category": "Banking & Lending"
+  },
+  {
+    "kind": "story",
+    "topic": "Minutes of the Monetary Policy Committee Meeting, December 2 to 4, 2026",
+    "title": "Repo rate lifted to 6.00% as MPC concludes Dec 2‑4 2026 meeting",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/repo-rate-mpc-december-2026.html",
+    "post_id": "8146595116748887122",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8146595116748887122",
+    "labels": [
+      "RBI",
+      "Monetary Policy",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 13.48,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-20T11:21:23.409112+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c9a2a144bc5393848efff2d488c6a779b4ca2ce4/2026/12/repo-rate-mpc-december-2026-201121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI's MPC raised the policy repo rate by 50 bps to 6.00% in its Dec 2‑4, 2026 meeting, indicating continued calibrated tightening.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-20T11:22:38.383139+05:30",
+    "action": "new",
+    "title": "Standing Deposit Facility (SDF)",
+    "url": "https://www.iccbiznews.com/p/standing-deposit-facility-explainer.html",
+    "category": "Policy & Institutions"
   }
 ]
