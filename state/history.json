@@ -10282,7 +10282,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10368,6 +10369,8 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/money-and-banking/irdai-set-to-release-guidelines-for-public-insurance-registry/article71837817.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
