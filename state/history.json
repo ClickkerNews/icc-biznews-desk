@@ -10225,7 +10225,9 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
