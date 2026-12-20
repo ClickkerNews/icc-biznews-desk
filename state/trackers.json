@@ -487,14 +487,14 @@
       "date": "2026-12-17"
     }
   ],
-  "webinars_at": "2026-12-20",
+  "webinars_at": "2026-12-21",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call"
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-20T07:22:53.129220+05:30",
+  "events_at": "2026-12-21T01:02:43.959711+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
@@ -510,7 +510,7 @@
       "title": "বিনিয়োগের গুরুত্বপূর্ণ দিকসমূহ (Important aspects of investment)",
       "date": "2026-12-30",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Bengali",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -520,7 +520,7 @@
       "date": "2026-12-31",
       "time": "",
       "language": "",
-      "link": "https://www.nism.ac.in/upcoming-webinar/",
+      "link": "",
       "audience": "",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
@@ -529,7 +529,7 @@
       "date": "2026-12-31",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "https://www.nism.ac.in/upcoming-webinar/",
+      "link": "",
       "audience": "",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
@@ -538,7 +538,7 @@
       "date": "2027-02-12",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "https://www.nism.ac.in/upcoming-webinar/",
+      "link": "",
       "audience": "",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     }
