@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10179,7 +10179,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10277,6 +10278,52 @@
     "source_urls": [
       "https://www.thehindubusinessline.com/markets/msedcl-plans-10000-crore-ipo-by-march-end-proceeds-to-be-used-for-debt-reduction/article71837544.ece",
       "https://www.business-standard.com/markets/ipo/msedcl-targets-march-2027-launch-of-10-000-crore-ipo-to-cut-debt-126122000184_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Mutual funds add ₹8.65 lakh cr in 2026, eye ₹100 lakh cr AUM in next year",
+    "title": "Mutual funds add Rs 8.65 lakh crore in 2026, eye Rs 100 lakh crore AUM in 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/mutual-funds-aum-2026-target-2027.html",
+    "post_id": "1810036469854023428",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1810036469854023428",
+    "labels": [
+      "mutual funds",
+      "retail investors",
+      "SIP",
+      "equity markets"
+    ],
+    "section": "mutual funds",
+    "score": 15.24,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Money & Banking",
+      "GN:Business Standard"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-20T17:21:40.443853+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@e618263c0c17cf30897af5c0151a6997335d2e64/2026/12/mutual-funds-aum-2026-target-2027-201721.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Mutual funds added Rs 8.65 lakh crore in 2026, taking AUM to Rs 88.88 lakh crore and setting a Rs 100 lakh crore target for 2027.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/mutual-funds-add-865-lakh-cr-in-2026-eye-100-lakh-cr-aum-in-next-year/article71837797.ece",
+      "https://www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html"
     ],
     "event": null
   }
