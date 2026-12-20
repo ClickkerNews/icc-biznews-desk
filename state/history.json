@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10228,7 +10228,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10293,9 +10294,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1810036469854023428",
     "labels": [
       "mutual funds",
+      "equity markets",
       "retail investors",
-      "SIP",
-      "equity markets"
+      "SIP"
     ],
     "section": "mutual funds",
     "score": 15.24,
@@ -10325,6 +10326,8 @@
       "https://www.thehindubusinessline.com/money-and-banking/mutual-funds-add-865-lakh-cr-in-2026-eye-100-lakh-cr-aum-in-next-year/article71837797.ece",
       "https://www.business-standard.com/markets/mutual-fund/mutual-funds-add-8-65-trn-in-2026-eye-100-trn-in-assets-next-year-126122000395_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
