@@ -10329,5 +10329,45 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "IRDAI set to release guidelines for Public Insurance Registry",
+    "title": "IRDAI to release Public Insurance Registry guidelines in 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/irda-public-insurance-registry.html",
+    "post_id": "8804666541078831288",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/8804666541078831288",
+    "labels": [
+      "insurance",
+      "digital public infrastructure"
+    ],
+    "section": "insurance",
+    "score": 10.07,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:BusinessLine",
+      "GN:NewsBytes",
+      "GN:TechnoSports Media Group"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-20T21:21:42.684156+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6d959b6e0dc6344bcd7bbee945c27bafcacffc31/2026/12/irda-public-insurance-registry-guidelines-202121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "IRDAI plans to unveil Public Insurance Registry guidelines in 2026, aiming to boost transparency and consumer protection in the insurance sector.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/irdai-set-to-release-guidelines-for-public-insurance-registry/article71837817.ece"
+    ],
+    "event": null
   }
 ]
