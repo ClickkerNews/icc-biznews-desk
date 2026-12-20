@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10138,5 +10138,53 @@
     "title": "Macro Tone Index (MTI)",
     "url": "https://www.iccbiznews.com/p/macro-tone-index-rbi.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI governor flags need to reach people outside formal financial system",
+    "title": "RBI governor urges banks to reach unbanked on Dec 19 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-financial-inclusion-unbanked-banks.html",
+    "post_id": "2261203695889508040",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2261203695889508040",
+    "labels": [
+      "insurance",
+      "financial inclusion",
+      "Top Story"
+    ],
+    "section": "insurance",
+    "score": 14.17,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:The Economic Times"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-20T09:21:15.455356+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@05894567eda7b5460e4ae2592525e36b02e10585/2026/12/rbi-financial-inclusion-unbanked-banks-200921.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI Governor Sanjay Malhotra stresses extending banking, insurance, pension and MSME services to the unbanked on Dec 19 2026.",
+    "reviewer": "Mammen Philip",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-governor-flags-need-to-reach-people-outside-formal-financial-system-126121900775_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-20T09:22:52.867749+05:30",
+    "action": "new",
+    "title": "Kisan Credit Card (KCC)",
+    "url": "https://www.iccbiznews.com/p/kisan-credit-card-explainer.html",
+    "category": "Banking & Lending"
   }
 ]
