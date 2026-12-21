@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -10180,7 +10180,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -10229,7 +10229,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -10283,7 +10283,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10330,7 +10330,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10373,7 +10373,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10422,7 +10422,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10503,11 +10504,66 @@
       "https://www.business-standard.com/finance/personal-finance/epfo-asks-employers-to-check-wages-eps-eligibility-before-pf-contributions-126122100373_1.html",
       "https://www.livemint.com/money/personal-finance/epfo-advisory-for-employers-check-new-employees-wages-and-eps-membership-before-making-epf-contribution-payments-11797752412622.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
     "term": "Gold Loan Loan-to-Value (LTV) Ratio",
     "time": "2026-12-21T15:23:52.649091+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "SEBI cautions investors against unregulated fractional real estate investment platforms",
+    "title": "SEBI warns investors on unregulated fractional real estate platforms",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-fractional-real-estate-platforms.html",
+    "post_id": "522130295640001973",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/522130295640001973",
+    "labels": [
+      "Indian stock market",
+      "real estate",
+      "REIT"
+    ],
+    "section": "Indian stock market",
+    "score": 14.09,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:NewsBytes"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi registered research analyst"
+    ],
+    "time": "2026-12-21T17:22:39.688607+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c225b801aaa9bf8796dd9d57deda435869f1e441/2026/12/sebi-fractional-real-estate-platforms-211722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI warns investors that unregulated fractional real estate platforms lack regulatory oversight and grievance redressal, urging REIT investments.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/news/real-estate/sebi-cautions-investors-against-unregulated-fractional-real-estate-investment-platforms/article71840843.ece",
+      "https://www.business-standard.com/markets/news/sebi-warns-investors-against-unregulated-fractional-real-estate-platforms-126122100727_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-21T17:24:01.462355+05:30",
+    "action": "new",
+    "title": "Real Estate Investment Trust (REIT)",
+    "url": "https://www.iccbiznews.com/p/real-estate-investment-trust.html",
+    "category": "Capital Markets & Investing"
   }
 ]
