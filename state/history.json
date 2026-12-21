@@ -10465,7 +10465,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -10556,7 +10557,9 @@
       "https://www.thehindubusinessline.com/news/real-estate/sebi-cautions-investors-against-unregulated-fractional-real-estate-investment-platforms/article71840843.ece",
       "https://www.business-standard.com/markets/news/sebi-warns-investors-against-unregulated-fractional-real-estate-platforms-126122100727_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",

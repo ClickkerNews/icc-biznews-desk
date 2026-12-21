@@ -54,5 +54,11 @@
     "key": "SEBI:advertisement code common entities for regulated sebi specified",
     "date": "2026-12-18",
     "status": "unreadable"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794&Mode=0": {
+    "key": "RBI:directions government market secondary securities transactions",
+    "date": "2026-12-21",
+    "status": "unreadable",
+    "tries": 1
   }
 }
