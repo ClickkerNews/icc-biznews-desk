@@ -358,10 +358,11 @@ def comparison_table(story, sources):
 
 
 def written_by(reviewer_html, date_str=""):
-    """'Written and reviewed by <name>, <title>, on <date>' from team.byline(); the Desk only when no reviewer."""
+    """'Written by <name>, <title>, on <date>' from team.byline(); the Desk only when no team member (21 Dec 2026:
+    the owner's choice of wording; the team checks every story after it is published)."""
     on = f" on {date_str}" if date_str else ""
     if reviewer_html and reviewer_html.startswith("Reviewed by "):
-        return f"Written and reviewed by {reviewer_html[len('Reviewed by '):]}{',' if on else ''}{on}"
+        return f"Written by {reviewer_html[len('Reviewed by '):]}{',' if on else ''}{on}"
     return f"Written by the ICC BizNews Desk{on}"
 
 

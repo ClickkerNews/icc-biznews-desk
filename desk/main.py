@@ -264,6 +264,24 @@ def make_story(topic, posts):
                        and len(topic.get("outlets", [])) < 3 and not asked):
         log("not enough readable sources, next topic")
         return None
+    stage = (topic.get("event") or {}).get("stage")
+    if not stage and topic.get("format") != "explainer":  # explainers have their own check (official.py)
+        from . import editor
+        since14 = (now_ist() - timedelta(days=14)).strftime("%Y-%m-%d")
+        verdict = editor.check(topic, [p["title"] for p in posts if (p.get("published") or "9999")[:10] >= since14])
+        if verdict.get("covered") is True:
+            log(f"editor: already covered ({verdict.get('covered_by') or 'a recent post'}), next topic")
+            topic["duplicate_of"] = verdict.get("covered_by") or "a recent post"
+            return None
+        if not asked and verdict.get("stale") is True:
+            log(f"editor: old event, nothing new ({verdict.get('reason', '')}), next topic")
+            return None
+        if not asked and verdict.get("bfsi") is False:
+            log(f"editor: not BFSI news ({verdict.get('reason', '')}), next topic")
+            return None
+        if verdict.get("section") in config.SECTION_LABELS and verdict["section"] != topic.get("section"):
+            log(f"editor: section {topic.get('section')} -> {verdict['section']}")
+            topic["section"] = verdict["section"]
     if topic.get("crowded"):
         topic = {**topic, "headline": topic["headline"] + " (many outlets have already reported this: write an "
                  "explainer that adds what it means for readers, the background and the key numbers, not a plain "
@@ -272,7 +290,6 @@ def make_story(topic, posts):
     recent = [p["title"] for p in posts[:80]]
     since3 = (now_ist() - timedelta(days=3)).strftime("%Y-%m-%d")
     recent3 = [p["title"] for p in posts if (p.get("published") or "")[:10] >= since3]
-    stage = (topic.get("event") or {}).get("stage")
     if stage:
         recent3 = []  # each event stage is written once (checked in events.due); the outcome must not block it
     same = gates.same_event(story["titles"][story.get("best_title_index", 0)], recent3)

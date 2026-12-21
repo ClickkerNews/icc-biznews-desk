@@ -7,7 +7,7 @@ import time
 import requests
 
 from . import config
-from .util import log, need_env
+from .util import log, need_env, now_ist
 
 PROMPT = """You are a senior business journalist at ICC BizNews (iccbiznews.com), an Indian BFSI news site
 for bankers, NBFC, fintech and insurance professionals and investors.
@@ -37,6 +37,8 @@ STRICT RULES
 SEO
 - Give 5 different headline options, 55-75 characters each, main keyword first, include the key number
   when there is one, curiosity without clickbait, factually exact. Pick the strongest one.
+- Dates in headlines only when the date IS the news (a deadline, the day a rule starts). Never end a headline
+  with "on Dec 19 2026", "in 2026" or "this year"; never put the current year in a headline just to fill it.
 - Description: one sentence, 120-150 characters, keyword plus the key figure.
 - slug_words: 4-6 lowercase keywords for the URL, separated by spaces.
 - labels: 3-5 labels. Use these section labels first where they fit: {labels}. Add 1-2 specific ones,
@@ -332,11 +334,31 @@ def _sources_text(sources, limit=None):
         f"{s['text'][:limit] if limit else s['text']}" for i, s in enumerate(sources))
 
 
+MONTHS = r"(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+TAIL_DATE = re.compile(rf"(?:,)?\s+(?:on\s+(?:{MONTHS}\.?\s+\d{{1,2}}(?:st|nd|rd|th)?|\d{{1,2}}(?:st|nd|rd|th)?\s+{MONTHS}\.?),?\s+20\d\d"
+                       rf"|in\s+20\d\d|this year)\s*$", re.I)
+
+
+def tidy_title(t):
+    """Drop a filler date at the end of a headline: '... unbanked on Dec 19 2026' -> '... unbanked' (21 Dec 2026)."""
+    t = str(t or "").strip()
+    m = TAIL_DATE.search(t)
+    if not m:
+        return t
+    y = re.search(r"in\s+(20\d\d)\s*$", m.group(0), re.I)
+    if y and y.group(1) != str(now_ist().year):
+        return t  # "... eye Rs 100 lakh crore AUM in 2027": a target year is news, keep it
+    new = t[:m.start()].rstrip(" ,;:-")
+    return new if len(new) >= 30 else t
+
+
 def write_story(topic, sources):
     fill = dict(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS))
     tpl = EXPLAINER_PROMPT if topic.get("format") == "explainer" else PROMPT
     story = ask_json(tpl.format(sources=_sources_text(sources), **fill),
                      tpl.format(sources=_sources_text(sources, 3500), **fill))
+    if isinstance(story.get("titles"), list):
+        story["titles"] = [tidy_title(t) for t in story["titles"]]
     if topic.get("format") == "explainer":
         story["format"] = "explainer"
         story["table_after"] = 1                       # "Before and after" right after "What changes"

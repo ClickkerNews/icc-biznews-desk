@@ -237,7 +237,8 @@ def topics(history, limit=PER_RUN):
     since = (now_ist() - timedelta(days=14)).isoformat()
     recent_titles = [h.get("title", "") for h in history if h.get("status") == "live" and h.get("time", "") >= since]
     recent = str((now_ist() - timedelta(days=30)).date())
-    seen_keys = {v.get("key") for v in seen.values() if v.get("key") and v.get("date", "") >= recent}
+    seen_keys = {v.get("key") for v in seen.values() if v.get("key") and v.get("date", "") >= recent
+                 and not (v.get("status") == "unreadable" and v.get("tries", 1) < 3)}  # unreadable: retried
     groups = {}
     for it in sorted(candidates(), key=lambda i: i["date"], reverse=True):
         old = seen.get(it["url"])
