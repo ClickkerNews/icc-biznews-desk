@@ -10568,5 +10568,50 @@
     "title": "Real Estate Investment Trust (REIT)",
     "url": "https://www.iccbiznews.com/p/real-estate-investment-trust.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "RBI issues Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026",
+    "title": "RBI issues 2026 Secondary Market Directions for Government Securities",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-secondary-market-directions-2026.html",
+    "post_id": "2277698172686264884",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2277698172686264884",
+    "labels": [
+      "RBI",
+      "government securities"
+    ],
+    "section": "RBI",
+    "score": 33.25,
+    "outlets": [
+      "GN:News On AIR",
+      "RBI notifications",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-21T21:21:42.529522+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@2fd54acca211c3c4fc60d0059815e6ac5ff7b076/2026/12/rbi-secondary-market-directions-2026-212121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Drone Master",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@dronemaster?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI releases final 2026 Directions consolidating rules for secondary market transactions in government securities and updates repo timings.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64230",
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "NRE and NRO Accounts",
+    "time": "2026-12-21T21:23:37.614178+05:30"
   }
 ]
