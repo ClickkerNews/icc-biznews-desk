@@ -10129,7 +10129,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10229,7 +10229,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10283,7 +10283,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10330,7 +10330,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10465,5 +10465,49 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "EPFO asks employers to check wages, EPS eligibility before PF contributions",
+    "title": "EPFO urges employers to verify wages and EPS eligibility before PF contributions",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/epfo-employers-wages-eps-pf.html",
+    "post_id": "2054804905559797678",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2054804905559797678",
+    "labels": [
+      "fintech",
+      "HR"
+    ],
+    "section": "fintech",
+    "score": 8.34,
+    "outlets": [
+      "Business Standard Finance",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-21T15:22:02.793478+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a4ae306815264da436c71ede15e7b7bd5011706b/2026/12/epfo-employers-wages-eps-pf-contributions-211522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "EPFO reminds employers on 19 Dec 2026 to verify wages and EPS eligibility for new hires, stressing three essential checks to avoid PF errors.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/personal-finance/epfo-asks-employers-to-check-wages-eps-eligibility-before-pf-contributions-126122100373_1.html",
+      "https://www.livemint.com/money/personal-finance/epfo-advisory-for-employers-check-new-employees-wages-and-eps-membership-before-making-epf-contribution-payments-11797752412622.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary_try",
+    "term": "Gold Loan Loan-to-Value (LTV) Ratio",
+    "time": "2026-12-21T15:23:52.649091+05:30"
   }
 ]
