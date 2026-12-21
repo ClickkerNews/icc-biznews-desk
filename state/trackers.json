@@ -199,6 +199,12 @@
       "date": "2026-12-21"
     },
     {
+      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7194-and-7195-of-2026-filed-by-vinod-kumar-jain_106192.html",
+      "title": "Appeal No. 7194 & 7195 of 2026 filed by Vinod Kumar Jain",
+      "reg": "SEBI",
+      "date": "2026-12-21"
+    },
+    {
       "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64226",
       "title": "Money Market Operations as on December 18, 2026",
       "reg": "RBI",
@@ -479,29 +485,34 @@
       "title": "Appeal No. 7192 of 2026 filed by Krishna Kumar Singh",
       "reg": "SEBI",
       "date": "2026-12-18"
-    },
-    {
-      "link": "https://www.sebi.gov.in/enforcement/orders/dec-2026/appeal-no-7191-of-2026-filed-by-sawai-ram_106194.html",
-      "title": "Appeal No. 7191 of 2026 filed by Sawai Ram",
-      "reg": "SEBI",
-      "date": "2026-12-18"
     }
   ],
-  "webinars_at": "2026-12-21",
+  "webinars_at": "2026-12-22",
   "events": [],
   "reported_seen": [
-    "Alpha Connect Conference Call"
+    "Alpha Connect Conference Call",
+    "RGNUL National Conference on AI-Driven Finance, Data Governance and Accountability 2027"
   ],
-  "reported": [],
+  "reported": [
+    {
+      "name": "RGNUL National Conference on AI-Driven Finance, Data Governance and Accountability 2027",
+      "start": "2027-01-01",
+      "end": "2027-12-31",
+      "city": "India",
+      "organiser": "RGNUL",
+      "news": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPS3dFTXJSX2lNbDNCMjRMcENNWmlhVVRWMTN6QkROcXF1UHZPY0k1bXd4ZmhiSnROQlY0Y0NrU004ckZDMEhpS095WERuUG0wX20ya3NhU1czSnJQRFBqSmhIWDNuRnFEV3JoS3JsN3ctTG9vak5LUFBhbXRraHI5bGFTcll6d3FnT0hIcmJmYm9JVGxHUm1UbDFtYVJvV3pPbkZYNnhSd0tXbS1QdUpaaVpB?oc=5",
+      "outlet": "SCC Online"
+    }
+  ],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-21T01:02:43.959711+05:30",
+  "events_at": "2026-12-22T00:53:07.292621+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
       "title": "How to clean your portfolio",
       "date": "2026-12-23",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -532,6 +543,60 @@
       "link": "",
       "audience": "",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
+    },
+    {
+      "title": "जीवन के विभिन्न मोड़ पर निवेश की सही रणनीति (Managing Investments During Different Life Events)",
+      "date": "2027-01-08",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "Hindi",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "The Secrets of Lasting Wealth",
+      "date": "2027-01-13",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "English",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "નાણાકીય આયોજન વગરનું જીવન એટલે દિશા વગરની સફર! (Life Without Financial Planning Is Like a Journey Without Direction!)",
+      "date": "2027-01-15",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "Gujarati",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "What investors should plan for in 2027?",
+      "date": "2027-01-20",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "English",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "(اپنی بچت کی دانشمندانہ سرمایہ کاری: میوچل فنڈز کا تعارف) Invest Your Savings Wisely: An Introduction to Mutual Funds",
+      "date": "2027-01-22",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "Urdu",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
+    },
+    {
+      "title": "Preparedness, Not Prediction: What Investors Can Learn from Military Planning",
+      "date": "2027-01-27",
+      "time": "4:00 pm To 5:00 pm",
+      "language": "English",
+      "link": "",
+      "audience": "investors",
+      "source": "https://www.nism.ac.in/investor-education-webinars"
     },
     {
       "title": "7th AIRCSM 2027",
