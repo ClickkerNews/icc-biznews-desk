@@ -10507,7 +10507,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary_try",
@@ -10607,7 +10608,9 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64230",
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary_try",
