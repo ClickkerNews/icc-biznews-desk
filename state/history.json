@@ -10229,7 +10229,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10373,7 +10373,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10386,8 +10386,8 @@
     "labels": [
       "Indian stock market",
       "BFSI",
-      "Spirits",
       "SEBI",
+      "Spirits",
       "Top Story"
     ],
     "section": "Indian stock market",
@@ -10419,6 +10419,48 @@
       "https://www.business-standard.com/companies/news/pernod-ricard-s-indian-subsidiary-confidentially-files-for-ipo-with-sebi-126122100043_1.html",
       "https://economictimes.indiatimes.com/markets/ipos/fpos/pernod-ricards-indian-subsidiary-confidentially-files-for-ipo-reports/articleshow/136907714.cms",
       "https://www.thehindubusinessline.com/markets/pernod-ricard-india-confidentially-files-draft-papers-for-proposed-ipo/article71839936.ece"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "171<sup>st</sup> Special SLBC Meeting for the State of Rajasthan",
+    "title": "171st Special SLBC Meeting in Rajasthan targets financial inclusion",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rajasthan-slbc-meeting-financial.html",
+    "post_id": "4755482478022464076",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4755482478022464076",
+    "labels": [
+      "RBI",
+      "financial inclusion",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 11.0,
+    "outlets": [
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [
+      "our-searchers:icici prudential crisil ibx aaa bond financial services index dec 2026 fund growth"
+    ],
+    "time": "2026-12-21T11:21:56.433465+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@3f7eb700cfce2e2956edf59584e53882aa640650/2026/12/rajasthan-slbc-meeting-financial-inclusion-211121.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The 171st Special SLBC Meeting in Rajasthan, held on 19 December 2026, focused on expanding financial inclusion and strengthening digital banking.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64225"
     ],
     "event": null
   }
