@@ -10330,7 +10330,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10374,5 +10374,52 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Pernod Ricard India IPO: Royal Stag Maker Files Confidential IPO Papers With SEBI",
+    "title": "Pernod Ricard India IPO filing could raise up to $1 billion",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/pernod-ricard-india-ipo-filing.html",
+    "post_id": "3172986242196560640",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3172986242196560640",
+    "labels": [
+      "Indian stock market",
+      "BFSI",
+      "Spirits",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 13.4,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:Moneycontrol.com",
+      "GN:NDTV Profit",
+      "NDTV Profit"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-21T09:21:53.477205+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@528fa805c2f7afcb0733281a526d27beb51d50a4/2026/12/pernod-ricard-india-ipo-filing-210921.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Pernod Ricard's Indian subsidiary has confidentially filed IPO draft papers with SEBI, targeting a potential raise of up to $1 billion.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/companies/news/pernod-ricard-s-indian-subsidiary-confidentially-files-for-ipo-with-sebi-126122100043_1.html",
+      "https://economictimes.indiatimes.com/markets/ipos/fpos/pernod-ricards-indian-subsidiary-confidentially-files-for-ipo-reports/articleshow/136907714.cms",
+      "https://www.thehindubusinessline.com/markets/pernod-ricard-india-confidentially-files-draft-papers-for-proposed-ipo/article71839936.ece"
+    ],
+    "event": null
   }
 ]
