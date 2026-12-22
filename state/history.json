@@ -10702,7 +10702,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10792,6 +10793,8 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]

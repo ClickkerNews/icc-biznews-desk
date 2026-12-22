@@ -72,5 +72,30 @@
     "date": "2026-12-22",
     "status": "written",
     "post": "https://www.iccbiznews.com/2026/12/rbi-cic-compliance-audit-directions-2026.html"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13802&Mode=0": {
+    "key": "RBI:amendment directions governance second",
+    "date": "2026-12-22",
+    "status": "covered"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13801&Mode=0": {
+    "key": "RBI:amendment directions governance second",
+    "date": "2026-12-22",
+    "status": "covered"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13798&Mode=0": {
+    "key": "RBI:amendment directions governance second",
+    "date": "2026-12-22",
+    "status": "covered"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13797&Mode=0": {
+    "key": "RBI:amendment directions governance second",
+    "date": "2026-12-22",
+    "status": "covered"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13796&Mode=0": {
+    "key": "RBI:amendment directions governance second",
+    "date": "2026-12-22",
+    "status": "covered"
   }
 }
