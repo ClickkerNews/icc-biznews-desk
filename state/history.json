@@ -10749,7 +10749,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10808,8 +10809,7 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5559014700915806670",
     "labels": [
       "Regulatory Compliance",
-      "Regulatory Radar",
-      "RBI"
+      "Regulatory Radar"
     ],
     "section": "Regulatory Compliance",
     "score": 0,
@@ -10843,6 +10843,8 @@
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13799&Mode=0",
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13798&Mode=0",
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13796&Mode=0"
-    ]
+    ],
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
