@@ -10796,5 +10796,53 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "radar": true,
+    "topic": "Regulatory Radar",
+    "title": "Regulatory Radar, 22 Dec: RBI amends Payments Banks, NBFC governance",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/regulatory-radar-22-december-2026.html",
+    "post_id": "5559014700915806670",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5559014700915806670",
+    "labels": [
+      "Regulatory Compliance",
+      "Regulatory Radar",
+      "RBI"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 0,
+    "outlets": [
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-22T21:21:38.754936+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiqY2XDINDGtNScsR1Gmel-l51RuxyApNO1w6MarApQTrEaxz1o2FlTqLScbBttLZeQR1z2I7ikLbpEIV6m0UBu-cAt6vBP6_lsKq26DyRjHy7S_V7cPgyl84xZpzxlmO1hF4Nh0zC33a1sS7DTP6QY2ZG7SNbDNxd5awpAZSEcgEr9kKiv_xw3PZNL22E/s1200/nbfc.jpg",
+    "image_library": "nbfc",
+    "model": "groq:openai/gpt-oss-120b",
+    "description": "RBI issues amendment directions for payment banks and NBFCs, tightening governance and defining compliance risk, control functions and internal control.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "radar",
+    "level": 2,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13797&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13804&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13803&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13802&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13801&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13799&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13798&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13796&Mode=0"
+    ]
   }
 ]
