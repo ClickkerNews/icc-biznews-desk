@@ -10612,7 +10612,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -10702,5 +10702,57 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "BharatPe secures RBI's final approval for Payment Aggregator Licences",
+    "title": "BharatPe gets RBI nod for payment aggregator, over 2 crore merchants",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bharatpe-rbi-approval-payment-aggregator.html",
+    "post_id": "1996921661698628989",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1996921661698628989",
+    "labels": [
+      "fintech",
+      "payment aggregator",
+      "UPI"
+    ],
+    "section": "fintech",
+    "score": 21.6,
+    "outlets": [
+      "Business Standard Finance",
+      "BusinessLine Money & Banking",
+      "GN:MediaBrief",
+      "GN:MediaNama",
+      "GN:YourStory.com",
+      "GN:bfsi.economictimes.indiatimes.com"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-22T15:21:42.279064+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@a28fa6d676b8d083cb1aaf9bb5faf16c8ab67823/2026/12/bharatpe-rbi-approval-payment-aggregator-221521.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "BharatPe’s parent Resilient Innovations secured RBI’s final approval to operate as an offline payment aggregator, tapping a network of over 2 crore merchants.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/bharatpe-secures-rbis-final-approval-for-payment-aggregator-licences/article71840622.ece",
+      "https://www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-22T15:23:08.363507+05:30",
+    "action": "new",
+    "title": "Payment Aggregator (PA)",
+    "url": "https://www.iccbiznews.com/p/payment-aggregator-explainer.html",
+    "category": "Payments"
   }
 ]
