@@ -10618,5 +10618,43 @@
     "kind": "glossary_try",
     "term": "NRE and NRO Accounts",
     "time": "2026-12-21T21:23:37.614178+05:30"
+  },
+  {
+    "kind": "story",
+    "topic": "Common Advertisement Code for Specified SEBI Regulated Entities",
+    "title": "SEBI launches Common Advertisement Code for entities effective April 8, 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-common-advertisement-code-2027.html",
+    "post_id": "4122676780834817362",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4122676780834817362",
+    "labels": [
+      "mutual funds",
+      "SEBI",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-22T09:21:58.835555+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0de2bafe354c6e4f6886100ea6b3775ae02d702e/2026/12/sebi-common-advertisement-code-2027-220921.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI’s Common Advertisement Code standardises ad warnings and disclosures for brokers, advisers, funds and related entities from April 8, 2027.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/common-advertisement-code-for-specified-sebi-regulated-entities_106360.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1797592530615.pdf"
+    ],
+    "event": null
   }
 ]
