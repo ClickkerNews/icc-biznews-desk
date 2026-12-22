@@ -10612,7 +10612,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -10657,7 +10657,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10745,7 +10746,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/bharatpe-secures-rbis-final-approval-for-payment-aggregator-licences/article71840622.ece",
       "https://www.business-standard.com/finance/news/bharatpe-gets-final-rbi-approval-for-offline-payment-aggregator-business-126122100597_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -10754,5 +10757,41 @@
     "title": "Payment Aggregator (PA)",
     "url": "https://www.iccbiznews.com/p/payment-aggregator-explainer.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026",
+    "title": "RBI mandates Compliance and Internal Audit functions for CICs from July 1, 2027",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-cic-compliance-audit-directions-2026.html",
+    "post_id": "511024604096586938",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/511024604096586938",
+    "labels": [
+      "RBI"
+    ],
+    "section": "RBI",
+    "score": 7.0,
+    "outlets": [
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-22T17:21:57.161502+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f727d5a2951c1df5d8a5f12674db070f34577ae6/2026/12/rbi-cic-compliance-audit-directions-2026-221721.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI mandates independent Compliance and Internal Audit functions for Credit Information Companies, effective July 1, 2027, to strengthen governance.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0",
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0"
+    ],
+    "event": null
   }
 ]

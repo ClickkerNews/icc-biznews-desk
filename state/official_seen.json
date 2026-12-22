@@ -60,5 +60,17 @@
     "key": "RBI:directions government market secondary securities transactions",
     "date": "2026-12-21",
     "status": "covered"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0": {
+    "key": "RBI:amendment asset companies directions reconstruction second",
+    "date": "2026-12-22",
+    "status": "skipped",
+    "post": null
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0": {
+    "key": "RBI:amendment companies credit directions information",
+    "date": "2026-12-22",
+    "status": "written",
+    "post": "https://www.iccbiznews.com/2026/12/rbi-cic-compliance-audit-directions-2026.html"
   }
 }
