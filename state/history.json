@@ -10612,7 +10612,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -10750,7 +10750,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10903,8 +10903,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/697129789495465160",
     "labels": [
       "mutual funds",
-      "Sebi",
       "IPO",
+      "Sebi",
       "Top Story"
     ],
     "section": "mutual funds",
@@ -10937,6 +10937,8 @@
       "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html"
     ],
     "event": null,
-    "image_library": "markets-22"
+    "image_library": "markets-22",
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
