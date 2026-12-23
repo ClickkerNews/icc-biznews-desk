@@ -20,8 +20,14 @@ STRICT RULES
 - Write in your own words. Do not copy sentences from the sources. No more than one short quote overall.
 - Plain, precise, neutral Indian English. Use "Rs" and "crore"/"lakh". No hype, no emojis, no "LIVE".
 - No hype words in headlines or text: soars, crashes, rockets, skyrockets, plunges, mania, shockwave, bets big.
-- Length follows the material: 450-800 words in total. A short press release gets a short story.
-  Never pad, never repeat a point in different words.
+- {length_rule}
+- Only what the SOURCES say. Never describe reactions, virality or debate (retweeted, went viral, drew attention,
+  sparked a debate, users echoed, commentators are discussing) and never say what experts, analysts, observers,
+  policy makers or regulators think or were urged to do, unless a SOURCE says exactly that.
+- No guesswork about consequences: do not write what something could, may or is likely to mean for liquidity,
+  settlement, prices, staffing or policy unless a SOURCE says it. "what_it_means" gives only practical points that
+  follow directly from the facts (dates, deadlines, who is affected, what to check).
+- A post on X or another social site is one person's statement: report it as what that person said, by name.
 - Write numbers the way a newspaper does: "Rs 9 lakh" not "Rs 9.00 lakh", "6 November 2026" not
   "November 06, 2026".
 - Every number you use must appear in "facts" with the index of the source it came from.
@@ -58,8 +64,9 @@ READER EXTRAS
   picture is a general illustration, so do not describe it; say what the story is about. No numbers,
   no names of people (the picture shows no one).
 - comparison_table: ONLY when the sources give comparable figures side by side (rates of several banks,
-  forecasts by several economists or brokerages, this year vs last year, old rule vs new rule). Otherwise
-  null. Max 6 rows and 4 columns; every number copied exactly from the sources; first column names the item.
+  forecasts by several economists or brokerages, this year vs last year, old rule vs new rule) or an official
+  schedule (a holiday list, deadlines). Otherwise null. Max 6 rows (12 for a schedule) and 4 columns; every number
+  and date copied exactly from the sources; first column names the item.
 
 Return ONLY JSON in exactly this shape:
 {{"titles": ["", "", "", "", ""], "best_title_index": 0, "description": "", "slug_words": "",
@@ -352,8 +359,15 @@ def tidy_title(t):
     return new if len(new) >= 30 else t
 
 
-def write_story(topic, sources):
-    fill = dict(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS))
+LENGTH_RULE = ("Length follows the material: 450-800 words in total. A short press release gets a short story.\n"
+               "  Never pad, never repeat a point in different words.")
+SHORT_RULE = ("The SOURCES are thin (a short post or notice). Write a SHORT story: 250-400 words in total, 2-3\n"
+              "  sections. Say what is known, once. Never pad, never repeat a point in different words.")
+
+
+def write_story(topic, sources, short=False):
+    fill = dict(headline=topic["headline"], labels=", ".join(config.SECTION_LABELS),
+                length_rule=SHORT_RULE if short else LENGTH_RULE)
     tpl = EXPLAINER_PROMPT if topic.get("format") == "explainer" else PROMPT
     story = ask_json(tpl.format(sources=_sources_text(sources), **fill),
                      tpl.format(sources=_sources_text(sources, 3500), **fill))
@@ -384,8 +398,8 @@ RULES
   Never keep or invent an unsupported figure. Update "facts" to match.
 - Passages too close to the source wording must be rewritten in fresh words with the same meaning.
 - Headline options: 55-75 characters. Description: 120-150 characters, one sentence.
-- If the story is too short or has fewer than 3 sections: expand it to 450-700 words with at least 3 sections,
-  using ONLY further facts, context and background found in the SOURCES (never invent anything).
+- {expand_rule}
+- Sentences flagged as not in the SOURCES (reactions, virality, experts, guesses) must be deleted, not reworded.
 - key_points follow the same number rule as the story.
 - Keep everything else unchanged.
 
@@ -397,13 +411,20 @@ SOURCES
 """
 
 
-def revise(story, problems, sources):
+EXPAND_RULE = ("If the story is too short or has fewer than 3 sections: expand it to 450-700 words with at least 3\n"
+               "  sections, using ONLY further facts, context and background found in the SOURCES (never invent anything).")
+SHORT_EXPAND = ("The SOURCES are thin: the story must stay SHORT (250-400 words, 2-3 sections). If it is too long, cut\n"
+                "  repetition and anything not in the SOURCES. Never add filler to make it longer.")
+
+
+def revise(story, problems, sources, short=False):
     keep = {k: story[k] for k in story if k not in ("model", "copied_ratio")}
     draft = json.dumps(keep, ensure_ascii=False)
+    rule = SHORT_EXPAND if short else EXPAND_RULE
     fixed = ask_json(FIX_PROMPT.format(problems="\n".join("- " + p for p in problems), draft=draft,
-                                       sources=_sources_text(sources)),
+                                       sources=_sources_text(sources), expand_rule=rule),
                      FIX_PROMPT.format(problems="\n".join("- " + p for p in problems), draft=draft,
-                                       sources=_sources_text(sources, 3000)), budget=180)
+                                       sources=_sources_text(sources, 3000), expand_rule=rule), budget=180)
     for k in ("format", "table_after", "what_it_means_heading", "official_url", "glance"):  # explainer extras
         if k in story and k not in fixed:
             fixed[k] = story[k]

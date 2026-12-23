@@ -6,6 +6,12 @@ Rules for a finance site:
     reports found in the robot's own feeds) and the post is quoted with credit, never copied;
   - published only when confirmed: one official source, or two independent non-social sources. Otherwise the story
     is saved as a DRAFT and the owner is told why (check it in Blogger, then press Publish);
+  - (23 Dec 2026, after the Bengaluru SIP post) an OPINION post (someone's view, advice or complaint, no new event or
+    data) is not written unless a news report or official source carries it, or the owner adds the word 'opinion';
+    a story that rests ONLY on a social post can never go live from the preview: it stays a draft; thin sources make
+    a short story (never padded);
+  - (23 Dec 2026, after the NSE 2027 holidays draft) reports are found with AI search words, and NSE circulars and
+    BSE notices count as official sources (their PDFs are read), so the story is written from the official document;
   - the owner's photo (sent with the tip) becomes the cover after the photo-editor check; images from the post are
     never used;
   - 'embed' in the note shows the original X post in the article (X's official embed); 'draft' keeps it as a draft.
@@ -54,7 +60,7 @@ def wants(word):
 
 def clean_note():
     """The owner's note without the control words."""
-    return re.sub(r"\b(embed|draft)\b", "", note(), flags=re.I).strip(" ,.;:-")
+    return re.sub(r"\b(embed|draft|opinion)\b", "", note(), flags=re.I).strip(" ,.;:-")
 
 
 # ---------- replies to the owner ----------
@@ -108,28 +114,111 @@ def page_title(url):
         return ""
 
 
-def corroboration(text, skip_url, limit=4):
-    """News and official items from the robot's own feeds (last 3 days) about the same thing."""
-    key = _key_tokens(text)
+ASSESS = """You check a tip for ICC BizNews, an Indian business and finance news site. Below is a post or page
+someone shared. Return ONLY JSON:
+{{"kind": "news", "claim": "", "keywords": [], "body": ""}}
+kind: "news" if it reports an event, decision, announcement, result, rule, schedule or new data (even with a comment
+added); "opinion" if it mainly gives someone's view, advice, complaint, prediction or joke with no new event or data;
+"other" if it is not about money, business or finance.
+claim: one plain line with the fact the post reports (empty for an opinion).
+keywords: 6-10 short search words or phrases a NEWS REPORT or OFFICIAL NOTICE about it would use, with synonyms
+(e.g. "trading holidays", "holiday calendar", "NSE", "BSE", "stock market"). No hashtags, no handles.
+body: who would officially announce it: RBI, SEBI, NSE, BSE, IRDAI, NPCI, PFRDA, Government, company or none.
+
+POST
+{text}
+"""
+
+PICK = """A tip says: "{claim}"
+Which of these headlines report the SAME news (the same event, decision, schedule or figures), not just the same
+subject? Return ONLY JSON: {{"same": [numbers]}} (an empty list if none).
+
+{lines}
+"""
+
+EXCHANGE_FEEDS = {"NSE circulars": "https://nsearchives.nseindia.com/content/RSS/Circulars.xml",
+                  "BSE notices": "https://www.bseindia.com/data/xml/notices.xml"}
+
+
+def assess(text):
+    """The AI's reading of the tip: kind (news/opinion/other), the claim, search words, the announcing body.
+    {} when the AI is unavailable (the old word matching is used then)."""
+    try:
+        from .writer import ask_json
+        out = ask_json(ASSESS.format(text=text[:2500]), budget=60)
+        kw = [str(k).strip() for k in (out.get("keywords") or []) if str(k).strip()][:10]
+        res = {"kind": str(out.get("kind") or "").lower().strip(), "claim": str(out.get("claim") or "").strip()[:250],
+               "keywords": kw, "body": str(out.get("body") or "").strip()}
+        log(f"tip: assessed as {res['kind']}: {res['claim'][:120]} | {kw}")
+        return res
+    except Exception as e:
+        log(f"tip: assessment skipped ({e})")
+        return {}
+
+
+def exchange_items():
+    """NSE circulars and BSE notices (official), last 3 days. They are not in the desk's own feeds: most are
+    routine listings, but a tip about an exchange decision is confirmed by them."""
+    from .topics import _age_hours, _fetch_feed
+    out = []
+    for outlet, url in EXCHANGE_FEEDS.items():
+        for e in _fetch_feed(url).entries[:60]:
+            title = re.sub(r"\s+", " ", e.get("title", "")).strip()
+            if title and e.get("link"):
+                out.append({"outlet": outlet, "title": title, "link": e["link"].strip(), "summary": "",
+                            "age": _age_hours(e), "official": True})
+    return [i for i in out if i["age"] <= 72]
+
+
+def _pick(claim, cands):
+    """The AI keeps only the candidates that report the same news. None when the AI is unavailable."""
+    try:
+        from .writer import ask_json
+        lines = "\n".join(f"{n}. {c['outlet']}: {c['title']}" for n, c in enumerate(cands, 1))
+        out = ask_json(PICK.format(claim=claim[:300], lines=lines), budget=60)
+        same = {int(x) for x in (out.get("same") or []) if str(x).strip().isdigit()}
+        return [c for n, c in enumerate(cands, 1) if n in same]
+    except Exception as e:
+        log(f"tip: report check skipped ({e})")
+        return None
+
+
+def corroboration(text, skip_url, limit=4, info=None):
+    """News and official items about the same thing: the robot's own feeds (last 3 days) plus NSE circulars and
+    BSE notices. With the AI's search words, likely matches are found widely and the AI keeps the real ones;
+    without them, only close word matches count (the old rule)."""
+    info = info or {}
+    words = " ".join([text] + list(info.get("keywords") or []))
+    key = _key_tokens(words)
     if len(key) < 3:
         return []
-    scored = []
-    for it in collect_items(max_age=72):
-        if it.get("gn") or not it.get("link") or it["link"] == skip_url:
-            continue
+    pool = [it for it in collect_items(max_age=72) if not it.get("gn") and it.get("link") and it["link"] != skip_url]
+    try:
+        pool += exchange_items()
+    except Exception as e:
+        log(f"tip: exchange feeds skipped ({e})")
+    base, scored = _key_tokens(text), []
+    for it in pool:
         tt = _key_tokens(it["title"] + " " + (it.get("summary") or "")[:200])
         shared = key & tt
-        if len(shared) >= 3 and len(shared) >= 0.4 * len(_key_tokens(it["title"]) or {1}):
-            scored.append((len(shared) + (2 if it["official"] else 0), it))
+        strict = len(base & tt) >= 3 and len(base & tt) >= 0.4 * len(_key_tokens(it["title"]) or {1})
+        if strict or (info.get("keywords") and len(shared) >= 2):
+            scored.append((len(shared) + (2 if it["official"] else 0) + (5 if strict else 0), strict, it))
+    scored.sort(key=lambda x: -x[0])
+    chosen = None
+    if info.get("claim") and scored:
+        chosen = _pick(info["claim"], [it for _, _, it in scored[:15]])
+    if chosen is None:
+        chosen = [it for _, strict, it in scored if strict]
     out, outlets = [], set()
-    for _, it in sorted(scored, key=lambda x: -x[0]):
+    for it in chosen:
         if it["outlet"] in outlets:
             continue
         outlets.add(it["outlet"])
         out.append(it)
         if len(out) >= limit:
             break
-    log(f"tip: {len(out)} matching reports in the feeds: {[i['outlet'] for i in out]}")
+    log(f"tip: {len(out)} matching reports: {[i['outlet'] + ': ' + i['title'][:60] for i in out]}")
     return out
 
 
@@ -150,7 +239,12 @@ def build_topic(url):
             lead = p["text"]
     elif not is_social(url):
         title = page_title(url)
-        items.append({"outlet": "RBI" if "rbi.org.in" in host else ("SEBI" if "sebi.gov.in" in host else host),
+        if not title and url.lower().split("?")[0].endswith(".pdf"):  # a circular: its subject line is the title
+            txt = fetch_text(url)
+            m = re.search(r"\bSub(?:ject)?\s*[:\-]\s*(.{10,160})", txt)
+            title = re.sub(r"\s+", " ", (m.group(1) if m else txt[:160])).strip()
+        names = {"rbi.org.in": "RBI", "sebi.gov.in": "SEBI", "nseindia": "NSE", "bseindia": "BSE", "irdai.gov.in": "IRDAI"}
+        items.append({"outlet": next((v for k, v in names.items() if k in host), host),
                       "title": title or url, "link": url, "summary": "", "age": 0.5, "official": official_site})
         lead = title
     else:  # LinkedIn, YouTube, Instagram...: usually not readable without login; the note carries it
@@ -162,16 +256,30 @@ def build_topic(url):
     about = " ".join(x for x in (the_note, lead) if x)
     if not about:
         return None
-    items += corroboration(about, url)
-    headline = (lead or the_note)[:220]
+    info = assess(" ".join(x for x in (lead, the_note) if x)) if lead else {}
+    found = corroboration(about, url, info=info)
+    items += found
+    headline = (info.get("claim") if info.get("kind") == "news" and info.get("claim") else lead or the_note)[:220]
     if the_note and lead:
         headline += f" (editor's angle: {the_note})"
     official = official_site or any(s["official"] for s in preset) or any(i["official"] for i in items)
+    if info.get("kind") == "opinion" and not found and not official_site and not wants("opinion"):
+        return {"opinion": True, "claim": lead[:200]}
     return {"headline": headline, "score": 99.0, "outlets": sorted({i["outlet"] for i in items} | {s["outlet"] for s in preset}),
             "official": official, "trend": False, "items": items, "preset_sources": preset,
             "relevance": relevance(about), "freshest_hours": 0.5, "demand": 0, "signals": [],
             "section": section_of(about), "level": level_of(lead or the_note, official), "crowded": False,
             "source_url": url, "trigger": "tip"}
+
+
+def social_only(sources):
+    """Nothing but a social media post backs the story (no official source, no news report)."""
+    return not any(s.get("official") or (s.get("url") and not is_social(s["url"])) for s in sources)
+
+
+def thin(sources):
+    """Little to write from (a post and maybe a short notice): the story must be short, never padded."""
+    return sum(len(s.get("text", "")) for s in sources if not is_social(s.get("url"))) < 2500
 
 
 def confirmed(sources):

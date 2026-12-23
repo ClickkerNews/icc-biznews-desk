@@ -32,7 +32,8 @@ def _nums(text):
 def _source_numbers(sources):
     s = set()
     for src in sources:
-        for n in re.findall(r"\d[\d,]*(?:\.\d+)?", src["text"]):
+        text = re.sub(r"(\d),((?:19|20)\d\d)\b", r"\1 \2", src["text"])  # "January 26,2027" (NSE PDFs) is 26 and 2027
+        for n in re.findall(r"\d[\d,]*(?:\.\d+)?", text):
             n = n.replace(",", "").rstrip(".")
             s.add(n)
             if "." in n:
@@ -129,7 +130,7 @@ def table_ok(table, sources, explainer=False):
     if not isinstance(table, dict):
         return False
     cols, rows = table.get("columns") or [], table.get("rows") or []
-    if not (2 <= len(cols) <= 4 and (1 if explainer else 2) <= len(rows) <= 6):
+    if not (2 <= len(cols) <= 4 and (1 if explainer else 2) <= len(rows) <= 12):  # 12: a holiday list (23 Dec)
         return False
     if any(not isinstance(r, list) or len(r) != len(cols) for r in rows):
         return False
@@ -147,14 +148,53 @@ def table_ok(table, sources, explainer=False):
     return True
 
 
-def check(story, sources, recent_titles, image_ok):
+# Made-up colour (23 Dec 2026, the Bengaluru SIP post): reactions, virality and "experts say" that no source has.
+# Each pattern counts only when none of its words appears in the sources.
+INVENTED = [
+    (r"\bwent viral\b|\bviral\b", r"viral"),
+    (r"\bre-?tweet(?:ed|s)?\b|\breposted\b|\bquote[- ]tweet", r"retweet|repost|quote"),
+    (r"\b(?:garnered|drew|attracted|gained|received) (?:wide |widespread |much |significant |considerable )?"
+     r"(?:attention|traction|reactions?|criticism|praise|support|responses?)\b", r"attention|traction|react|criticis|praise|respon"),
+    (r"\b(?:sparked|triggered|ignited|fuelled|fueled) (?:a |an )?(?:wider |broader |heated |fresh |online |lively )?"
+     r"(?:debate|conversation|discussion|outrage|backlash|reactions?|buzz)\b", r"debate|discuss|backlash|outrage|react|buzz"),
+    (r"\b(?:users|netizens|followers|commentators|observers|critics|many people|social media)\b[^.]{0,60}?"
+     r"\b(?:echo|echoed|echoing|said|say|noted|note|pointed out|argued|argue|feel|felt|believe|have begun|began|"
+     r"reacted|questioned|slammed|agreed|discussing|welcomed)\b", r"users|netizen|follower|commentator|observer|critic"),
+    (r"\b(?:experts?|analysts?|economists?|market watchers|industry watchers|planners)\b[^.]{0,40}?"
+     r"\b(?:say|said|says|believe|note|noted|warn|warned|suggest|suggested|expect|feel)\b", r"expert|analyst|economist|watcher|planner"),
+    (r"\b(?:have|has) been urged\b|\bcalls? (?:are|is) growing\b|\bgrowing calls\b", r"urge|calls"),
+    (r"\b(?:dozens|hundreds|thousands) of (?:users|people|followers|comments|replies|reactions|shares)\b|"
+     r"\bwithin (?:hours|minutes)\b", r"dozens|hundreds|thousands|hours|minutes"),
+]
+
+
+def invented(story, sources):
+    """Phrases about reactions, virality or experts that no source supports."""
+    body = story_text(story) + " " + " ".join(s.get("heading", "") for s in story.get("sections", []))
+    src = " ".join(s.get("text", "") for s in sources).lower()
+    found = []
+    for pat, support in INVENTED:
+        if re.search(support, src):
+            continue
+        for m in list(re.finditer(pat, body, re.I))[:3]:
+            found.append(m.group(0).strip()[:60])
+    return found
+
+
+def check(story, sources, recent_titles, image_ok, short=False):
     problems = []
     body = story_text(story)
     words = len(re.sub(r"<[^>]+>", " ", body).split())
-    if words < 350:
+    if words < (200 if short else 350):
         problems.append(f"story too short ({words} words)")
-    if len(story.get("sections", [])) < 3:
-        problems.append("fewer than 3 sections")
+    if short and words > 550:  # thin sources: a long story can only be padding
+        problems.append(f"story too long for the little the sources say ({words} words): cut it to 250-400 words, "
+                        "removing repetition and anything not in the sources")
+    if len(story.get("sections", [])) < (2 if short else 3):
+        problems.append("fewer than 3 sections" if not short else "fewer than 2 sections")
+    made_up = invented(story, sources)
+    if made_up:
+        problems.append("sentences not supported by the SOURCES (delete them): " + "; ".join(f'"{x}"' for x in made_up))
 
     # 1. every number in the story must exist in a source
     src_nums = _source_numbers(sources)

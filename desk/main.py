@@ -287,7 +287,13 @@ def make_story(topic, posts):
         topic = {**topic, "headline": topic["headline"] + " (many outlets have already reported this: write an "
                  "explainer that adds what it means for readers, the background and the key numbers, not a plain "
                  "news recap)"}
-    story = write_story(topic, sources)
+    short = False
+    if topic.get("trigger") == "tip":  # little to write from: a short story, never padded (23 Dec 2026)
+        from . import tip
+        short = tip.thin(sources)
+        if short:
+            log("tip: thin sources, short story")
+    story = write_story(topic, sources, short=short)
     recent = [p["title"] for p in posts[:80]]
     since3 = (now_ist() - timedelta(days=3)).strftime("%Y-%m-%d")
     recent3 = [p["title"] for p in posts if (p.get("published") or "")[:10] >= since3]
@@ -299,7 +305,7 @@ def make_story(topic, posts):
         topic["duplicate_of"] = same
         return None
     for rnd in range(3):
-        problems = gates.check(story, sources, [] if stage else recent, image_ok=True)
+        problems = gates.check(story, sources, [] if stage else recent, image_ok=True, short=short)
         if stage == "preview":
             ok = [i for i, t in enumerate(story.get("titles", [])) if gates.is_preview(t)]
             if ok and not gates.is_preview(story["titles"][story.get("best_title_index", 0)]):
@@ -317,7 +323,7 @@ def make_story(topic, posts):
             return None
         log(f"fixing (round {rnd + 1}): {problems}")
         try:
-            story = revise(story, problems, sources)
+            story = revise(story, problems, sources, short=short)
         except Exception as e:
             log(f"revision failed: {e}")
             return None
@@ -375,6 +381,12 @@ def run():
         if not t:
             tip.reply("I could not read anything from this link. Send it again with one line about what it says.")
             log("tip: nothing readable")
+            return 0
+        if t.get("opinion"):  # someone's view, not news, and no report or official source carries it (23 Dec 2026)
+            tip.reply("Not written: this post is someone's <b>opinion</b>, not news (no new event, decision or data), "
+                      "and no news report or official source says it.\nTo write it anyway as a short draft, send the "
+                      "link again with the word <b>opinion</b>.")
+            log("tip: opinion, not written")
             return 0
         topics = [t]
         index_lines = []
@@ -483,10 +495,14 @@ def run():
             continue
         story, sources = made
         hold = []
+        draft_only = False  # a story resting only on a social post never goes live from the preview (23 Dec 2026)
         if trigger == "tip":  # published only when confirmed; otherwise a draft the owner checks
             from . import tip
-            if not tip.confirmed(sources):
-                hold.append("only the post itself says this: no official source or second report found yet")
+            if tip.social_only(sources):
+                draft_only = True
+                hold.append("only the social media post says this: no news report or official source found")
+            elif not tip.confirmed(sources):
+                hold.append("only one report found: no official source or second report yet")
             if tip.wants("draft"):
                 hold.append("you asked for a draft")
             if len(today(stories_hist, lambda e: e.get("trigger") == "tip" and e.get("status") == "live")) >= tip.PER_DAY:
@@ -541,7 +557,7 @@ def run():
                 blogger_full = True
                 break
             raise
-        if trigger == "tip" and not draft_mode:  # preview on Telegram, then live by itself (or on a tap)
+        if trigger == "tip" and not draft_mode and not draft_only:  # preview on Telegram, then live by itself
             from . import tip
             auto = not hold
             state = {"image": image}
