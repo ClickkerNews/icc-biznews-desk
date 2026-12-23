@@ -10658,7 +10658,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10750,7 +10750,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -10847,7 +10847,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10993,8 +10993,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4619792006650086859",
     "labels": [
       "mutual funds",
-      "personal finance",
       "Bengaluru",
+      "personal finance",
       "Top Story"
     ],
     "section": "mutual funds",
@@ -11020,6 +11020,8 @@
     "source_urls": [
       "https://x.com/_KiranRajput/status/2135375661288337684?a=9WyM6fS0Xfffm3I9Q0Q&s=20"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
