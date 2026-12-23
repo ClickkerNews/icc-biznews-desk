@@ -10612,7 +10612,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary_try",
@@ -10750,7 +10750,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -10889,6 +10889,54 @@
       "id": "holiday-2026-12-25",
       "stage": "holiday",
       "kind": "holiday"
-    }
+    },
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi examining mutual fund managers' investments in Sagar Defence IPO",
+    "title": "Sebi examines mutual fund managers' ₹3,400 cr Sagar Defence IPO investments",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-mutual-fund-sagar-defence-ipo.html",
+    "post_id": "697129789495465160",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/697129789495465160",
+    "labels": [
+      "mutual funds",
+      "Sebi",
+      "IPO",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 23.12,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Telegraph India",
+      "Livemint Markets"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-23T11:22:02.705959+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7Wg61dvCAhxJVHeWMMzMOakHCuHLau9mu4F3ABxPFav94k146Oqf8bJVsyfyivUvNOThoYM9zrQxvvuj8DhBpH2Q3skOAdTOSGVmV1EcAY9-d8SpSOthR8ZVxSMiM25e4kupTBsX75RtdZg7-KB2EKjq9yyAcZF4enMUnDUDSf_oCEdKh1M-eTSytjgI/s1200/markets-22.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Sebi is reviewing whether fund managers' personal investments in Sagar Defence's ₹3,400 crore IPO breach conflict‑of‑interest rules.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/sebi-examining-mutual-fund-managers-investments-in-sagar-defence-ipo-126122201254_1.html",
+      "https://www.livemint.com/market/ipo/sebi-to-examine-fund-managers-compliance-with-mutual-fund-rules-in-sagar-defence-ipo-11797949089342.html"
+    ],
+    "event": null,
+    "image_library": "markets-22"
   }
 ]
