@@ -10612,7 +10612,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary_try",
@@ -10658,7 +10658,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10848,5 +10848,47 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "STOCK MARKET HOLIDAY: the NSE is closed on Friday, 25 December 2026 for Christmas. Write a short, useful story for investors and traders: the holiday, the next trading day, and the remaining trading holidays of the year as a list. Use ONLY the facts in the SOURCE; do not mention other exchanges, segments, settlement or timings unless the SOURCE states them.",
+    "title": "NSE Christmas Holiday: No Trading on Friday 25 December 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/nse-christmas-holiday-trading-2026.html",
+    "post_id": "4559736332155739862",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4559736332155739862",
+    "labels": [
+      "Indian stock market",
+      "NSE",
+      "trading holidays"
+    ],
+    "section": "Indian stock market",
+    "score": 5.0,
+    "outlets": [
+      "NSE"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T09:22:18.396551+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7fdb610bffd3f11013c2f94782bd2f3fcd47c66c/2026/12/nse-christmas-holiday-trading-2026-230922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The NSE will close on Friday 25 December 2026 for Christmas, the year’s final holiday, and resume trading on Monday 28 December 2026.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf",
+    "source_urls": [
+      "https://nsearchives.nseindia.com/content/circulars/FAOP71777.pdf"
+    ],
+    "event": {
+      "id": "holiday-2026-12-25",
+      "stage": "holiday",
+      "kind": "holiday"
+    }
   }
 ]
