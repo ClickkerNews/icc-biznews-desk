@@ -37,8 +37,10 @@ Rules: the chart must show what the HEADLINE is about. Copy each value EXACTLY a
 work one out. Never mix a figure with a forecast, target or a different period.
 Labels: at most 22 characters, made of words in the figure's own sentence ("November 2025", "Up to Rs 2.5 lakh"). When
 one sentence says "from X to Y", use the labels "Before" and "Now".
-metric: what is measured, at most 38 characters ("Net equity fund inflows").
-good: "up" if a higher number is good news for readers, "down" if a lower one is, "" if neither.
+metric: what is measured AND whose, at most 38 characters ("Net equity fund inflows", "Ujjivan SFB regular FD rate",
+"Gold loan limit, % of gold value"); never a bare word like "Shareholding".
+good: "up" if a higher number is plainly good news (savings rates, inflows, profit), "down" if a lower one is (loan
+rates, bad loans, prices); "" for rules, limits, stakes and anything that has two sides.
 quote: for each value, the story's sentence that states it, word for word.
 Return ONLY JSON: {{"chart": "none", "metric": "", "good": "", "points": [{{"label": "", "value": "", "quote": ""}}]}}"""
 
@@ -69,8 +71,16 @@ def _shown(v):
     return re.sub(r"\blakh crore\b", "lakh cr", re.sub(r"(?<!lakh )\bcrore\b", "cr", v))
 
 
+def _plain(s):
+    """Letters and digits only: a quote still matches when just its quote marks, dashes or spaces differ."""
+    return re.sub(r"[^a-z0-9%.]+", " ", s.lower()).strip(" .")
+
+
+DRAFT = re.compile(r"\b(draft|propos\w+|consultation paper|mulls?|considering|plans? to)\b", re.I)
+
+
 def _words(s):
-    return {w for w in re.findall(r"[a-z0-9]+", _norm(s).lower()) if w not in STOP and (len(w) > 2 or w.isdigit())}
+    return {w for w in re.findall(r"[a-z0-9]+", _norm(s).lower()) if w not in STOP and (len(w) > 2 or w.isdigit() or w in ("fd", "mf", "rd"))}
 
 
 def check(spec, title, text):
@@ -80,7 +90,7 @@ def check(spec, title, text):
         return None, "no chart needed"
     if not (len(pts) == 2 if kind == "change" else 2 <= len(pts) <= 4):
         return None, "wrong number of points"
-    body, metric, out = _norm(text), _norm(spec.get("metric")), []
+    body, metric, out, capped = _norm(text), _norm(spec.get("metric")), [], []
     if not 4 <= len(metric) <= 40:
         return None, "no clear metric"
     for p in pts:
@@ -88,7 +98,7 @@ def check(spec, title, text):
         nums = NUM.findall(val)
         if len(nums) != 1 or not lab or len(lab) > 24:
             return None, f"unclear point {lab} {val}"
-        if len(quote) < 15 or quote.rstrip(".").lower() not in body.lower():
+        if len(quote) < 15 or _plain(quote) not in _plain(body):
             return None, f"quote for {lab} is not in the story"
         if not re.search(rf"(?<![\d.,]){re.escape(nums[0])}(?![\d]|[.,]\d)", quote):
             return None, f"{val} is not in its sentence"
@@ -101,6 +111,7 @@ def check(spec, title, text):
         elif not (_words(lab) & _words(quote)):
             return None, f"label '{lab}' is not in its sentence"
         lim = re.search(rf"\b(below|under|less than|above|over|more than)\s+(?:Rs )?{re.escape(nums[0])}(?![\d]|[.,]\d)", quote, re.I)
+        capped.append(bool(re.search(rf"\b(up to|at most|maximum of|at least)\s+(?:Rs )?{re.escape(nums[0])}(?![\d]|[.,]\d)", quote, re.I)))
         mark = "" if not lim else "<" if lim.group(1).lower() in ("below", "under", "less than") else ">"
         out.append({"label": re.sub(r"\bRs\.?\s*", "₹", lab), "text": mark + _shown(val), "num": float(nums[0].replace(",", "")), "unit": _unit(val)})
     if len({o["unit"] for o in out}) != 1:
@@ -109,9 +120,21 @@ def check(spec, title, text):
         return None, "labels repeat"
     if not all(o["num"] > 0 for o in out) or (kind == "change" and out[0]["num"] == out[1]["num"]):
         return None, "nothing to show"
-    if not (_words(metric) & _words(title)) and not any(NUM.search(o["text"]).group(0) in title for o in out):
+    if len(set(capped)) > 1:
+        return None, "mixes an actual figure with an 'up to' limit"
+    if len(_words(metric) - {"share", "total", "number", "amount", "level"}) < 2:
+        return None, f"the title '{metric}' does not say whose figure it is"
+    if not (_words(metric) & _words(title)):
         return None, "not what the headline is about"
-    return {"kind": kind, "metric": metric, "good": spec.get("good"), "points": out}, ""
+    heads = {float(n.replace(",", "")) for n in NUM.findall(_norm(title)) if not re.fullmatch(r"(19|20)\d\d", n)}
+    if heads and not heads & {o["num"] for o in out}:
+        return None, "the headline's own figure is not in the chart"
+    good = spec.get("good")
+    if DRAFT.search(title + " " + body[:900]) or any(DRAFT.search(_norm(p.get("quote"))) for p in pts):
+        if kind == "change" and [o["label"].lower() for o in out] == ["before", "now"]:
+            out[0]["label"], out[1]["label"] = "Today", "Proposed"   # a draft has changed nothing yet
+        good = ""
+    return {"kind": kind, "metric": metric, "good": good, "points": out}, ""
 
 
 def _font(size, weight="Bold"):
