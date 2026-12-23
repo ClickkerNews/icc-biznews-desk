@@ -32,11 +32,13 @@ ARTICLE:
 - key_points: 3-4 bullets, max 18 words each, the article's most useful points, in its own words where possible.
 - description: one sentence for Google, 120-150 characters.
 - slug_words: 4-6 lowercase words for the web address.
+- section: the ONE section of the site this article belongs to, by its main subject (not by a word it mentions in
+  passing), exactly as written here: {labels}. Jobs, companies, technology and general money topics = Indian economy.
 - labels: 3-5 labels. Section labels first where they fit: {labels}. Then 1-2 specific ones (1-3 words).
 - image_queries: 3 generic stock-photo searches (2-4 words, no company, regulator or person names).
 - image_alt: max 120 characters.
 Use only what the article says: no new facts, figures, names or opinions, and no invented terms.
-Return ONLY JSON: {{"synopsis": "", "key_points": ["", "", ""], "description": "", "slug_words": "", "labels": [""],
+Return ONLY JSON: {{"synopsis": "", "key_points": ["", "", ""], "description": "", "slug_words": "", "section": "", "labels": [""],
 "image_queries": ["", "", ""], "image_alt": ""}}
 """
 
@@ -223,7 +225,7 @@ def links(html, story):
         mark = f"⟦B{i}⟧"
         html = re.sub(rf"<p[^>]*>{re.escape(mark)}</p>", lambda m: block, html)
         html = html.replace(mark, block)
-    if story.get("_own_note"):                   # the owner wrote the "not investment advice" line himself
+    if story.get("_own_note"):                   # the owner wrote his own "not advice" line
         html = html.replace(" This article is for information only and is not investment advice.", "")
     return html
 
@@ -255,6 +257,8 @@ def _extras(title, body, section):
     for k in ("synopsis", "description", "image_alt"):
         if fine(out.get(k)):
             base[k] = _bare(out[k])
+    if out.get("section") in config.SECTION_LABELS:
+        base["section"] = out["section"]
     base["key_points"] = [_bare(k) for k in (out.get("key_points") or []) if fine(k)][:4]
     if isinstance(out.get("slug_words"), str) and out["slug_words"].strip():
         base["slug_words"] = out["slug_words"]
@@ -269,10 +273,12 @@ def make_story(topic):
     title, body, section = topic["own_title"], topic["own_body"], topic["section"]
     lead, sections, held = lay_out(body)
     last = _bare([l for l in body.split("\n") if l.strip()][-1])
-    story = {**_extras(title, body, section), "titles": [title], "best_title_index": 0, "lead": lead,
+    extras = _extras(title, body, section)
+    topic["section"] = section = extras.pop("section", section)  # decides the label and the default byline
+    story = {**extras, "titles": [title], "best_title_index": 0, "lead": lead,
              "sections": sections, "what_it_means": "", "faq": [], "image_caption": "", "glossary_terms": [],
              "comparison_table": None, "hide_sources": True, "own": True, "model": "own", "_held": held,
-             "_own_note": len(last.split()) <= 25 and "investment advice" in last.lower()}
+             "_own_note": len(last.split()) <= 25 and re.search(r"\b(investment|financial) advice\b", last, re.I) is not None}
     sources = [{"outlet": "ICC BizNews", "title": title, "url": "", "official": False, "text": title + "\n" + body}]
     log(f"own: formatted word for word ({len(sections)} sections, {len(held)} lists/boxes)")
     return story, sources

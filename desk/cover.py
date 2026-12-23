@@ -567,12 +567,24 @@ BANNED = re.compile(r"banknote|currency note|rupee note|\bnotes?\b|₹|\bcards?\
 
 TEXT_CHECK = """Read this image carefully. List EVERY word, letter group or number visible anywhere, in ANY language
 or script, exactly as written. Also say if you see any logo, brand mark, emblem or crest, and whether a human
-face is shown close up. Return ONLY JSON: {"words": [], "logo": true/false, "face": true/false}"""
+face is shown close up. Then look at the main person: follow each arm from the shoulder and count every hand that
+belongs to them, also a hand resting on a wall, rail or table (0 if nobody is shown). Say if any paper money is visible.
+Return ONLY JSON: {"words": [], "logo": true/false, "face": true/false, "hands": 0, "paper_money": true/false}"""
+
+
+def _bad_body(v):
+    """Faults the picture model makes: a third hand, or paper money (it draws foreign or made-up notes)."""
+    try:
+        extra = int(v.get("hands") or 0) > 2
+    except (TypeError, ValueError):
+        extra = False
+    return "three hands" if extra else "paper money" if v.get("paper_money") is True else ""
 
 
 def plan(title, summary):
     from . import writer
     recent = [u.get("key", "") for u in _used_since(3, "ai")][-6:]
+    good = None
     for attempt in range(3):
         extra = "" if not attempt else "\nYour last prompt mentioned something not allowed. Write it again."
         p = writer.ask_json(PLAN.format(title=title, summary=(summary or "")[:400],
@@ -581,8 +593,11 @@ def plan(title, summary):
         if p.get("prompt") and not BANNED.search(p["prompt"]):
             if BANNED.search(p.get("prompt_alt") or ""):
                 p["prompt_alt"] = ""
+                if attempt < 2:      # ask again for a usable second picture, but keep this plan
+                    good = p
+                    continue
             return p
-    return {"label": p.get("label", ""), "prompt": "", "object": ""}
+    return good or {"label": p.get("label", ""), "prompt": "", "object": ""}
 
 
 # Fixed rules added in front of every scene (same as bijlinews): they keep scenes Indian and free of letters.
@@ -681,7 +696,7 @@ def ai_scene(p):
         try:
             img = _klein(prompt)
             v = vision(img, TEXT_CHECK)
-            if v and v.get("face"):  # same picture idea once more, from behind
+            if v and (v.get("face") or _bad_body(v)):  # same picture idea once more, from behind
                 img = _klein(prompt + FACE_AWAY)
                 v = vision(img, TEXT_CHECK)
         except Exception as e:
@@ -691,6 +706,9 @@ def ai_scene(p):
             log("cover: could not check the AI scene; not used")
             return None
         words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
+        if _bad_body(v):
+            log(f"cover: AI scene {n} rejected ({_bad_body(v)})")
+            continue
         if words or v.get("logo") or v.get("face"):
             log(f"cover: AI scene {n} rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
             continue
@@ -719,8 +737,11 @@ def _ai_one(prompt, title, key="scene"):
         v = vision(img, TEXT_CHECK)
         if not v:
             return None
-        if not v.get("face"):
+        if not v.get("face") and not _bad_body(v):
             break
+    if _bad_body(v):
+        log(f"cover: AI choice rejected ({_bad_body(v)})")
+        return None
     words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
     if words or v.get("logo") or v.get("face"):
         log(f"cover: AI choice rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
