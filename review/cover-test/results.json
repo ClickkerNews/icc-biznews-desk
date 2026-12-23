@@ -3,14 +3,14 @@
   "title": "Indian Bank internet banking outage hits 1.2 crore customers, day four",
   "pictures": [
    {
-    "prompt": "A massive steel bank shutter, half‑closed, dominates the frame, its rusted surface catching a harsh side light that casts deep shadows. In front, a lone Indian man stands with his back to the camera, holding a phone that emits a cold, blank glow. The background is a dark, unadorned wall, emphasizing the halted access.",
-    "file": "01-1.jpg",
-    "score": 6
-   },
-   {
-    "prompt": "From a side view, an Indian woman in a modest home stands by a silent ATM screen, her hand hovering over the keypad, eyes fixed on the blank display. Soft evening light filters through a window, casting gentle shadows, highlighting the pause in digital banking.",
+    "prompt": "Mid‑morning on a bustling Delhi street, a middle‑aged man in a blue kurta stands beside a vegetable stall, glancing at his smartphone with a frown as the Indian Bank app shows an error. He holds a shopping bag, while the stall owner watches. Bright natural daylight casts soft shadows, medium shot with the man filling half the frame, seen from the side.",
     "file": null,
     "score": null
+   },
+   {
+    "prompt": "Afternoon in a Mumbai apartment, a young woman in a sari sits at a kitchen counter, tapping the Indian Bank mobile app while the screen displays ‘service unavailable’. She sighs, glancing at a pile of utility bills beside her, under soft window daylight.",
+    "file": "01-2.jpg",
+    "score": 7
    }
   ]
  },
@@ -18,14 +18,14 @@
   "title": "Bengaluru income half a crore deemed insufficient, SIP push questioned",
   "pictures": [
    {
-    "prompt": "A close three‑quarter view of a brass balance scale centered in the frame, the left pan holding a single large gold‑coloured rupee coin, the right pan empty, set against a dark slate background, hard side light casting deep shadows, low angle, shallow depth of field, emphasizing the imbalance.",
-    "file": "02-1.jpg",
-    "score": 6
+    "prompt": "A mid‑30s Bengaluru professional stands on the balcony of a modern apartment, side‑profile, holding a smartphone that displays a mutual‑fund app, eyes scanning the screen with a concerned expression. A coffee mug rests on the railing, the city’s skyline faintly visible behind. Bright morning daylight casts soft shadows, natural colours, medium shot with the person filling half the frame.",
+    "file": null,
+    "score": null
    },
    {
-    "prompt": "Medium shot of a Bengaluru professional standing on a modest balcony, seen from behind, holding an empty leather wallet in one hand while the glow of a phone screen shows a SIP investment chart, warm evening light, soft city glow behind, shallow depth of field.",
+    "prompt": "A young Bengaluru woman sits at her kitchen table, side view, scrolling through a financial spreadsheet on a laptop while a calculator and a few printed SIP statements lie beside her. Sunlight streams through the window, illuminating the modest kitchen in soft daylight.",
     "file": "02-2.jpg",
-    "score": 6
+    "score": 7
    }
   ]
  },
@@ -33,14 +33,14 @@
   "title": "India's 2027 market calendar shows only 10 holidays, 5 long weekends",
   "pictures": [
    {
-    "prompt": "A large, open wall calendar for 2027 dominates the frame, its pages spread on a dark slate surface; only ten dates are highlighted in bold red circles, the rest blank. The camera is a close three‑quarter view, hard side light casting deep shadows, emphasizing the sparse markings. Background is plain dark, no text beyond the calendar.",
+    "prompt": "A young male trader in a crisp shirt stands at a bustling Delhi tea stall, glancing at his smartphone displaying a calendar, while a steaming cup of chai sits on the counter; the street is bathed in bright morning light, pedestrians pass by, the camera captures him from the side, filling half the frame.",
     "file": null,
     "score": null
    },
    {
-    "prompt": "A medium‑shot of a lone Indian trader standing in a quiet hallway, holding a single bright red holiday ticket against a plain white wall; his other hand rests on an empty desk. Soft side light creates a gentle glow on the ticket, emphasizing its rarity. The scene feels contemplative and still.",
-    "file": "03-2.jpg",
-    "score": 6
+    "prompt": "An elderly woman in a sari sits on a shaded bench in a Mumbai municipal park, tapping her phone to scroll through the 2027 market holiday list, sunlight filtering through trees, a few joggers pass; she is seen from behind, occupying half the frame.",
+    "file": null,
+    "score": null
    }
   ]
  },
@@ -48,14 +48,14 @@
   "title": "NSE enables ChatGPT and Claude to access five‑year data for 3,500+ stocks",
   "pictures": [
    {
-    "prompt": "An enormous brass key dominates the frame, its teeth etched with faint blue circuitry, thrust against a dark slate surface. A soft side light highlights the key’s polished metal while deep shadows recede behind, suggesting a massive vault door just out of view. Low angle, crisp daylight, shallow depth of field emphasizes the key as the gateway to data.",
-    "file": "04-1.jpg",
-    "score": 8
+    "prompt": "A young Indian data analyst sits at a small kitchen table in a sunny Mumbai apartment, side view, typing on a laptop displaying a code editor, while a smartphone beside shows a chat window with ChatGPT. Natural morning light streams through the window, casting soft shadows. The person is focused, illustrating AI‑driven market data access.",
+    "file": null,
+    "score": null
    },
    {
-    "prompt": "A focused Indian analyst sits at a minimalist desk, one hand hovering over a laptop screen that glows with scrolling stock charts and AI icons. The room is dim, illuminated only by the screen’s blue light, capturing a quiet moment of AI‑driven data discovery.",
-    "file": "04-2.jpg",
-    "score": 7
+    "prompt": "A middle‑aged male trader stands at a bustling Delhi tea stall, side view, holding a smartphone that displays a ChatGPT response with stock charts. Early afternoon sun filters through the awning, highlighting the crowd and the trader’s attentive expression as he queries five‑year market data.",
+    "file": null,
+    "score": null
    }
   ]
  },
@@ -63,14 +63,14 @@
   "title": "HDFC Bank shares dip 0.32% to ₹865.70 as sellers dominate NSE trade",
   "pictures": [
    {
-    "prompt": "A single golden rupee coin perched on the edge of a dark stone ledge, half teetering over the void as if about to fall. Close three‑quarter view, hard side light casts deep shadows, background plain slate. Low angle, shallow depth of field emphasizes the imminent dip, with muted tones and crisp contrast.",
-    "file": null,
-    "score": null
+    "prompt": "A young male investor in a side‑walk tea stall in Mumbai, seen from the side, glances at his smartphone with a concerned expression, his hand holding the phone near his ear. The stall’s metal table and steaming chai cups are visible. Bright morning sunlight casts soft shadows, highlighting the bustling street.",
+    "file": "05-1.jpg",
+    "score": 7
    },
    {
-    "prompt": "From behind, a lone trader in a dim NSE trading hall pushes a large red lever downward, fingers gripping the handle. Medium shot, warm evening light from a single overhead lamp creates a strong silhouette, background empty, emphasizing the sell pressure.",
-    "file": "05-2.jpg",
-    "score": 6
+    "prompt": "A middle‑aged woman on a crowded local train platform in Delhi, viewed from behind, scrolls through stock updates on her phone, her bag slung over her shoulder. Early afternoon light filters through the station’s glass roof, casting gentle illumination on the platform.",
+    "file": null,
+    "score": null
    }
   ]
  },
@@ -78,12 +78,12 @@
   "title": "The 50% Crash That Never Happened: How to Question Your AI About NSE Data.",
   "pictures": [
    {
-    "prompt": "A single polished marble sphere, split cleanly in two perfect halves lying side by side on a matte black slab, the halves perfectly aligned to suggest a broken price, yet the sphere's interior glows faintly, hinting the crash is only an illusion; close three‑quarter view, hard side light from left, deep shadows, dark slate background.",
+    "prompt": "A young investor in a Bengaluru apartment balcony, seated on a railing, glances at a laptop screen displaying a stock chart while holding a smartphone that shows an AI chat window. Sunlight streams from a bright window behind, casting soft shadows. He is cross‑checking the AI‑generated NSE data against the official exchange website, visibly focused on the numbers.",
     "file": "06-1.jpg",
-    "score": 8
+    "score": 7
    },
    {
-    "prompt": "A focused Indian researcher sits at a plain wooden table, side view, holding a smartphone that casts a faint blue glow on his face; his finger hovers over the screen as if probing a hidden answer, shallow depth of field, soft evening light, dark background.",
+    "prompt": "A middle‑aged woman at a bustling Mumbai tea stall leans over the counter, scrolling on her phone to compare an AI‑generated NSE price with the live ticker on the stall’s small TV. The morning sun highlights the steam from the chai, and she nods as the figures match.",
     "file": null,
     "score": null
    }
