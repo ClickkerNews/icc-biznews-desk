@@ -11097,5 +11097,48 @@
       "https://x.com/SarangSood/status/2135578344326590742?s=20"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "The 50% Crash That Never Happened: How to Question Your AI About NSE Data On 26 August 2025, HDFC Bank’s share price appeared to halve overnight. Nobody lost half their money. The bank had issued one bonus share for ever",
+    "title": "HDFC Bank shares dip 0.32% to ₹865.70 as sellers dominate NSE trade",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/hdfc-bank-share-slip-nse.html",
+    "post_id": "942575799556963962",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/942575799556963962",
+    "labels": [
+      "banking",
+      "HDFC Bank"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "BusinessLine Markets",
+      "Livemint Markets",
+      "Livemint Money",
+      "NSE"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T16:56:47.585330+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiiYNfNEtyBy9eYLhuveNMUd5Dg7QtKPspMk8nw1Z4JzRKMxORU2tN1tBbciqHfT23aR5_m7DBv_Y-tKLQ_aI6Asjmvr09qERKcziT1Z2UohYST-ETqBSR5tDsDz81XAoc2WF5IfDDWZ5AlUlESTNANpFwKjeNnbQRi5-raaTmNIDdXPVLtL2ylUSQ7eX4/s1200/markets-down.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "On Dec 22, 2026 HDFC Bank’s stock fell 0.32% to ₹865.70 on the NSE, with sell orders making up 65.54% of the ₹1,561.12 crore traded.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "tip",
+    "level": 3,
+    "source_url": "https://mcp.nseindia.in/bhavcopy/cm/mcp",
+    "source_urls": [
+      "https://www.livemint.com/market/stock-market-news/bank-of-maharashtra-shares-up-50-in-2026-stock-rises-5-after-long-term-consolidation-do-you-own-11798013630760.html",
+      "https://www.livemint.com/money/personal-finance/slopaganda-is-coming-for-your-money-is-your-family-prepared-11797999246400.html",
+      "https://www.thehindubusinessline.com/markets/stock-markets/hdfc-bank-slips-as-sellers-dominate/article71844428.ece"
+    ],
+    "event": null,
+    "image_library": "markets-down"
   }
 ]
