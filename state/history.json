@@ -11140,5 +11140,43 @@
     ],
     "event": null,
     "image_library": "markets-down"
+  },
+  {
+    "kind": "story",
+    "topic": "The 50% Crash That Never Happened: How to Question Your AI About NSE Data.",
+    "title": "The 50% Crash That Never Happened: How to Question Your AI About NSE Data.",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/nse-data-ai-question-crash.html",
+    "post_id": "5867974878843599969",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5867974878843599969",
+    "labels": [
+      "Indian stock market",
+      "HDFC Bank",
+      "NSE"
+    ],
+    "section": "Indian stock market",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T17:12:07.115083+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@f40e7670d848b80c491cf6039128f7095ef0f349/2026/12/nse-data-ai-question-crash-231712-1.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Learn how NSE’s free MCP servers let AI fetch stock data, why bonus issues can mislead, and five questions to verify AI answers.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my02bamo7ctu",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
