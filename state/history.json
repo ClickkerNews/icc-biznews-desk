@@ -11182,5 +11182,43 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Oracle's 500-Person Remark: The Question Every Indian Techie Should Ask Next",
+    "title": "Oracle's 500-Person Remark: The Question Every Indian Techie Should Ask Next",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/oracle-500-techie-question.html",
+    "post_id": "7144055432867281907",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7144055432867281907",
+    "labels": [
+      "insurance",
+      "cloud",
+      "layoffs"
+    ],
+    "section": "insurance",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T18:15:01.562417+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@78083c5f8c2e6328bc4db75c93895ed83480eff0/2026/12/oracle-500-techie-question-231815-1.jpg",
+    "model": "own",
+    "image_by": "Nik",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@helloimnik?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "Oracle’s cloud head says 500 staff could run the unit; learn the real impact and a 7‑day prep plan for Indian tech workers.",
+    "reviewer": "Mammen Philip",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my04k75c34pb",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
