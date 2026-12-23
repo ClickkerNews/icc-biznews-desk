@@ -10982,5 +10982,44 @@
       "https://www.thehindubusinessline.com/money-and-banking/indian-bank-yet-to-restore-internet-baking-outage-impacts-12-cr-customers/article71847899.ece"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "An income of half a crore in a city like Bengaluru isn’t enough to get by, yet we foolishly keep rubbing them the wrong way by asking them to save and invest in SIPs.😃",
+    "title": "Bengaluru income half a crore deemed insufficient, SIP push questioned",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bengaluru-income-sip-savings.html",
+    "post_id": "4619792006650086859",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4619792006650086859",
+    "labels": [
+      "mutual funds",
+      "personal finance",
+      "Bengaluru",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 99.0,
+    "outlets": [
+      "Post on X by Kiran Rajput (@_KiranRajput)"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T15:09:40.903331+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0da6d68cbea5a63d75df9f2df1981ae7016cbf82/2026/12/bengaluru-income-sip-savings-231509-1.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "A Bengaluru professional earning half a crore says rising living costs leave little room for SIP investments, warning that advice may strain budgets.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "tip",
+    "level": 3,
+    "source_url": "https://x.com/_KiranRajput/status/2135375661288337684?a=9WyM6fS0Xfffm3I9Q0Q&s=20",
+    "source_urls": [
+      "https://x.com/_KiranRajput/status/2135375661288337684?a=9WyM6fS0Xfffm3I9Q0Q&s=20"
+    ],
+    "event": null
   }
 ]
