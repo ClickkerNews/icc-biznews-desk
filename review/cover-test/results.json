@@ -46,8 +46,8 @@
  },
  {
   "title": "Kotak Mahindra Bank gets RBI nod to acquire up to 9.99% of IndusInd Bank",
-  "file": "chart-01.jpg",
-  "alt": "Chart: Shareholding %. DIIs 41.3%, FIIs 30.5%, Retail 12.4%, Kotak 9.99%"
+  "file": null,
+  "alt": null
  },
  {
   "title": "RBI repo rate at 6% after December hike, cuts off the table",
@@ -76,8 +76,8 @@
  },
  {
   "title": "IRDAI reclassifies Prudential investor, orders stake below 10% in 18 months",
-  "file": null,
-  "alt": null
+  "file": "chart-01.jpg",
+  "alt": "Chart: Prudential stake in ICICI Life. 30 June 21.89%, 18 months <10%"
  },
  {
   "title": "New SEBI framework mandates daily insurance valuation for gold ETF vaults",
@@ -87,7 +87,7 @@
  {
   "title": "Ujjivan SFB hikes FD rates to 8.20% as City Union Bank caps at 7.80%",
   "file": "chart-02.jpg",
-  "alt": "Chart: Ujjivan regular FD rate. Before 8.10%, Now 8.20%"
+  "alt": "Chart: Ujjivan SFB regular FD rate. Before 8.10%, Now 8.20%"
  },
  {
   "title": "Svatantra Microfin raises Rs 631 crore from anchors ahead of Rs 2,115 crore IPO",
@@ -96,8 +96,8 @@
  },
  {
   "title": "SEBI proposes freeze on dormant demat accounts after 5 years, closure after 7",
-  "file": "chart-03.jpg",
-  "alt": "Chart: Demat account dormancy period. Before 12 months, Now 24 months"
+  "file": null,
+  "alt": null
  },
  {
   "title": "SEBI eases pay disclosure for AMCs, Rs 1.02 crore threshold set",
@@ -140,8 +140,8 @@
   "alt": null
  },
  {
-  "title": "RBI wilful default limit raised to Rs 50 lakh: impact on borrowers",
-  "file": "chart-04.jpg",
-  "alt": "Chart: Wilful default threshold. Before ₹25 lakh, Now ₹50 lakh"
+  "title": "RBI proposes raising wilful default limit to Rs 50 lakh: impact on borrowers",
+  "file": "chart-03.jpg",
+  "alt": "Chart: Wilful default threshold. Today ₹25 lakh, Proposed ₹50 lakh"
  }
 ]
