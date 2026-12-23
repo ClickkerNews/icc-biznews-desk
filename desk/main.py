@@ -455,6 +455,7 @@ def run():
             made = make_story(topic, posts)
         except Exception as e:
             log(f"story failed: {e}")
+            topic["error"] = str(e)
             made = None
         if not made:
             if topic.get("format") == "explainer" and not draft_mode:
@@ -467,6 +468,8 @@ def run():
                 from . import tip
                 tip.reply(f"Not written: the site already has this story: <b>{H.escape(topic['duplicate_of'])}</b>"
                           if topic.get("duplicate_of") else
+                          "Not written: the AI writers (Gemini and Groq) were busy or down just now. "
+                          "Send the same link again in a few minutes." if topic.get("error") else
                           "Not written: I could not find enough readable sources for this, or the checks failed. "
                           "Try another link about the same news (the regulator's page or a news report).")
             if urgent and topic.get("duplicate_of"):
@@ -614,10 +617,10 @@ def run():
             log(f"trackers skipped: {e}")
     if published and not draft_mode:
         google.submit_sitemap()
-    if not draft_mode:
+    if not draft_mode and trigger != "tip":
         from . import desc_queue
         desc_queue.sync(history)
-    if published == 0 and target > 0 and not blogger_full:
+    if published == 0 and target > 0 and not blogger_full and trigger != "tip":  # tips reply on Telegram instead
         report.issue(f"Desk run {now_ist():%d %b %H:%M}: nothing published",
                      "No topic produced a story that passed the checks after automatic fixing. "
                      "See the Actions log for details. The next run will try again.", ["desk-report", "needs-review"])
