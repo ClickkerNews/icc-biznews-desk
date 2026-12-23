@@ -537,6 +537,9 @@ Main objects used in recent covers (do not repeat them): {recent}
    - courts, prosecution, orders: an Indian court building seen from the street
    - deals, licences, company news: a modern Indian office or campus, a factory floor
    - payments, UPI, fintech: a busy market stall or kirana shop, a commuter in a Mumbai street
+   - outages, app or website down, glitches, cyber fraud: a worried customer seen from behind outside an Indian
+     bank branch or ATM kiosk, phone in hand; or people waiting at a closed bank counter. Show the PROBLEM, never
+     an empty, calm hall
    - farm, rural, MSME: farmland, a small workshop, a village market
    - trade, oil, gold, exports: a container port, a refinery, a jewellery market street
    Name a city only if the story names it (Mumbai is fine for markets and RBI). Choose the camera and light that
@@ -684,6 +687,83 @@ def ai_scene(p):
             log(f"cover: AI scene {n} passed (photo editor score {score}{'' if ok else ', flagged: ' + why[:60]})")
         return {"img": _fit(img), "kind": "ai", "key": p.get("object") or "scene", "ai": True, "caption": ""}
     return None
+
+
+def _ai_one(prompt, title, key="scene"):
+    """One AI scene for one prompt, with the same checks as ai_scene (tip line cover choices)."""
+    if not prompt or len(_used_since(1, "ai")) >= AI_PER_DAY:
+        return None
+    try:
+        img = _klein(prompt)
+    except Exception as e:
+        log(f"cover: AI scene failed ({e})")
+        return None
+    v = vision(img, TEXT_CHECK)
+    if not v:
+        return None
+    words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
+    if words or v.get("logo") or v.get("face"):
+        log(f"cover: AI choice rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
+        return None
+    ok, score, why = editor_check(img, title)
+    if ok is not None and score < MIN_EDITOR_SCORE:
+        log(f"cover: AI choice rejected by the photo editor (score {score}: {why})")
+        return None
+    return {"img": _fit(img), "kind": "ai", "key": key, "ai": True, "caption": "", "score": score}
+
+
+def cover_options(title, summary, section, slug, ym, own=None, n=3):
+    """Up to n hosted cover choices for the tip line's Telegram preview (23 Dec 2026): the owner's photo, two
+    different AI scenes, a real Unsplash photo. The first is the default."""
+    from .images import host
+    p = {}
+    try:
+        p = plan(title, summary)
+    except Exception as e:
+        log(f"cover options: plan failed ({e})")
+    raw = []
+    if own is not None:
+        ok, score, why = editor_check(own, title)
+        if ok is None or score >= MIN_EDITOR_SCORE - 1:
+            raw.append({"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""})
+        else:
+            log(f"cover options: the owner's photo was rejected (score {score}: {why})")
+    for pr in (p.get("prompt"), p.get("prompt_alt")):
+        if len(raw) >= n - 1 and own is None or len(raw) >= n:
+            break
+        c = _ai_one(pr, title, p.get("object") or "scene")
+        if c:
+            raw.append(c)
+    if len(raw) < n:
+        try:
+            u = unsplash_photo(dict(p, _title=title), title)
+            if u:
+                raw.append(u)
+        except Exception as e:
+            log(f"cover options: Unsplash failed ({e})")
+    if not raw:
+        try:
+            lib = library_cover(title, summary, section, ())
+            return [lib] if lib else []
+        except Exception:
+            return []
+    label, hook = clean_label(p.get("label", ""), title), clean_hook(p.get("hook", ""), title)
+    out = []
+    for i, c in enumerate(raw, 1):
+        try:
+            url = host(_jpeg(add_mark(c.pop("img"))), f"{ym}/{slug}-{i}.jpg")
+        except Exception as e:
+            log(f"cover options: hosting failed ({e})")
+            continue
+        if url:
+            c.update(hosted_url=url, cover_label=label, cover_hook=hook, fallback=False,
+                     query=f"{c['kind']}: {c.get('key', '')}")
+            out.append(c)
+    for c in out:
+        if c["kind"] in ("ai", "unsplash"):
+            remember(c["kind"], c.get("key", ""), c.get("inst", ""))
+    log(f"cover options: {[c['kind'] for c in out]}")
+    return out
 
 
 # ---------- 3. Unsplash ----------

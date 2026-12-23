@@ -472,7 +472,8 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     else:
         src = "; ".join(f'<a href="{H.escape(s["url"])}" rel="nofollow noopener" target="_blank">'
                         f'{H.escape(s["outlet"])}</a>' for s in sources)
-        parts.append(f'<p style="{S_SMALL}"><em>Sources: {src}. {written_by(reviewer_html, date_str)}. '
+        src_part = "" if story.get("hide_sources") else f"Sources: {src}. "  # tip line: confirmed stories
+        parts.append(f'<p style="{S_SMALL}"><em>{src_part}{written_by(reviewer_html, date_str)}. '
                      f'Read our <a href="/p/editorial-policy.html">editorial policy</a> or '
                      f'<a href="/p/corrections-policy.html">report a correction</a>. This article is for '
                      f'information only and is not investment advice.</em></p>')

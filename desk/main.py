@@ -491,8 +491,8 @@ def run():
                 hold.append("you asked for a draft")
             if len(today(stories_hist, lambda e: e.get("trigger") == "tip" and e.get("status") == "live")) >= tip.PER_DAY:
                 hold.append(f"today's limit of {tip.PER_DAY} published tips is reached")
-            if hold:
-                draft_mode = True
+            if tip.confirmed(sources):
+                story["hide_sources"] = True  # the owner's choice: no "Sources:" line on confirmed tip stories
         title = fix_mojibake(story["titles"][story.get("best_title_index", 0)].strip())
         story["description"] = fix_mojibake(story.get("description", ""))
         labels = fix_labels(story.get("labels"), topic["section"])
@@ -501,14 +501,17 @@ def run():
         now = now_ist()
         queries = list(story.get("image_queries") or []) + [GENERIC_PHOTO.get(topic["section"], "Mumbai skyline")]
         image = None
+        options = []
         try:
             from . import cover
-            own = None
-            if trigger == "tip":
+            if trigger == "tip":  # the tip line: up to 3 cover choices for the Telegram preview
                 from . import tip
-                own = tip.owner_photo()
-            image = cover.make_cover(title, story.get("synopsis", ""), topic["section"], sources,
-                                     f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", own=own)
+                options = cover.cover_options(title, story.get("synopsis", ""), topic["section"],
+                                              f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", own=tip.owner_photo())
+                image = options[0] if options else None
+            else:
+                image = cover.make_cover(title, story.get("synopsis", ""), topic["section"], sources,
+                                         f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}")
         except Exception as e:
             log(f"cover step failed: {e}")
         if not image:
@@ -520,19 +523,51 @@ def run():
                                or (big and len(tops_today) < 3)):
             labels.append("Top Story")
         member = team.reviewer_for(topic["section"], labels)
-        html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}",
-                          reviewer_html=team.byline(member))
-        if trigger == "tip" and tip.wants("embed") and tip.embed_html(topic_url) and "<h2" in html:
-            i = html.index("<h2")
-            html = html[:i] + tip.embed_html(topic_url) + html[i:]
+        rel = related(title, labels, posts, k=4)
+
+        def page_html(img):
+            h = build_html(story, sources, img, terms, rel, f"{now:%d %B %Y}", reviewer_html=team.byline(member))
+            if trigger == "tip" and tip.wants("embed") and tip.embed_html(topic_url) and "<h2" in h:
+                i = h.index("<h2")
+                h = h[:i] + tip.embed_html(topic_url) + h[i:]
+            return h
+
+        html = page_html(image)
         try:
-            post = google.publish_post(title, slug_words, html, labels, draft_mode)
+            post = google.publish_post(title, slug_words, html, labels, draft_mode or trigger == "tip")
         except Exception as e:
             if "429" in str(e):
                 log("Blogger's daily limit reached: stopping this run")
                 blogger_full = True
                 break
             raise
+        if trigger == "tip" and not draft_mode:  # preview on Telegram, then live by itself (or on a tap)
+            from . import tip
+            auto = not hold
+            state = {"image": image}
+
+            def switch(i):
+                state["image"] = options[i - 1]
+                google.update_post(post["id"], content=page_html(state["image"]))
+
+            confirmed_by = [s["outlet"] for s in sources if s.get("official") or not tip.is_social(s.get("url"))] \
+                if tip.confirmed(sources) else []
+            tip.preview(post["id"], title, story.get("synopsis", ""), options, 1, confirmed_by,
+                        f"{member['name']}, {member['title']}", len(re.sub(r"<[^>]+>", " ", html).split()), auto, hold,
+                        f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}")
+            decision = tip.review(post["id"], auto, options, switch)
+            image = state["image"]
+            if decision == "publish":
+                post = google.publish_draft(post["id"], title, slug_words)
+                hold = []
+            else:
+                draft_mode = True
+                if auto:
+                    hold.append("you tapped Hold")
+                elif not hold:
+                    hold.append(f"no tap within {tip.ASK_MIN} minutes")
+        elif trigger == "tip":
+            draft_mode = True
         entry = {"kind": "story", "topic": topic["headline"], "title": title,
                  "status": "draft" if draft_mode else "live", "url": post.get("url"), "post_id": post.get("id"),
                  "edit_url": f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}",

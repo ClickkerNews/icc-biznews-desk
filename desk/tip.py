@@ -210,3 +210,89 @@ def embed_html(url):
     return (f'<blockquote class="twitter-tweet" data-dnt="true" style="margin:1.2em auto"><a href="{H.escape(u)}">'
             f'View the original post on X</a></blockquote>'
             f'<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>')
+
+
+# ---------- preview on Telegram, then publish by itself (23 Dec 2026) ----------
+WAIT_MIN = int(os.getenv("TIP_WAIT_MIN") or "5")        # a confirmed story goes live after this many minutes
+ASK_MIN = int(os.getenv("TIP_ASK_MIN") or "30")         # an unconfirmed one waits this long for a tap, then stays a draft
+WORKER = os.getenv("TIP_WORKER_URL", "https://icc-tip.iccbiznews.workers.dev").rstrip("/")
+
+
+def _tg(method, payload):
+    token = os.getenv("TIP_BOT_TOKEN", "").strip()
+    if not token:
+        return {}
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=40)
+        j = r.json()
+        if not j.get("ok"):
+            log(f"telegram {method} failed: {str(j)[:200]}")
+        return j
+    except Exception as e:
+        log(f"telegram {method} failed: {e}")
+        return {}
+
+
+def _chat():
+    return os.getenv("TIP_CHAT", "").strip() or os.getenv("TIP_CHAT_ID", "").strip()
+
+
+def _key():
+    import hashlib
+    return hashlib.sha256(("icc-tip:" + os.getenv("TIP_BOT_TOKEN", "").strip()).encode()).hexdigest()[:48]
+
+
+def decisions(post_id):
+    """Taps the owner made on the preview's buttons (kept by the Cloudflare relay)."""
+    try:
+        r = requests.get(f"{WORKER}/decision", params={"post": post_id}, headers={"X-Key": _key()}, timeout=20)
+        return r.json() if r.ok else []
+    except Exception:
+        return []
+
+
+def preview(post_id, title, synopsis, options, chosen, confirmed_by, member, words, auto, reasons, edit_url):
+    """Cover choices as an album, then the story card with buttons."""
+    chat = _chat()
+    if not chat:
+        return
+    if len(options) > 1:
+        _tg("sendMediaGroup", {"chat_id": chat, "media": [
+            {"type": "photo", "media": o["hosted_url"],
+             "caption": f"Cover {i}" + (" (your photo)" if o.get("own") else " (AI picture)" if o.get("ai") else
+                                        " (real photo)" if o["kind"] == "unsplash" else "")}
+            for i, o in enumerate(options[:10], 1)]})
+    elif options:
+        _tg("sendPhoto", {"chat_id": chat, "photo": options[0]["hosted_url"], "caption": "Cover"})
+    status = (f"✅ Confirmed by: {H.escape(', '.join(confirmed_by))}" if confirmed_by else
+              "⚠️ Not confirmed: no official source or second report found yet")
+    when = (f"⏱ Goes live by itself in {WAIT_MIN} minutes. Tap a cover to change it, ✋ Hold to stop it."
+            if auto else f"⏸ Waiting for you ({'; '.join(reasons)}). Tap ✅ Publish now to put it live "
+                         f"(I wait {ASK_MIN} minutes, then keep it as a draft).")
+    text = (f"📰 <b>{H.escape(title)}</b>\n\n{H.escape(synopsis)}\n\n{status}\n"
+            f"✍️ {H.escape(member)} · about {words} words · cover {chosen}\n\n{when}\n"
+            f"<a href=\"{edit_url}\">Open the draft in Blogger</a>")
+    kb = [[{"text": f"🖼 {i}", "callback_data": f"{post_id}:img{i}"} for i in range(1, len(options) + 1)]] \
+        if len(options) > 1 else []
+    kb.append([{"text": "✅ Publish now", "callback_data": f"{post_id}:pub"},
+               {"text": "✋ Hold", "callback_data": f"{post_id}:hold"}])
+    _tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML",
+                        "link_preview_options": {"is_disabled": True}, "reply_markup": {"inline_keyboard": kb}})
+
+
+def review(post_id, auto, options, on_cover):
+    """Wait for the owner's taps. Returns 'publish' or 'hold'. on_cover(i) switches to cover i (1-based)."""
+    import time
+    deadline = time.time() + 60 * (WAIT_MIN if auto else ASK_MIN)
+    while time.time() < deadline:
+        time.sleep(15)
+        for act in decisions(post_id):
+            if act == "pub":
+                return "publish"
+            if act == "hold":
+                return "hold"
+            m = re.match(r"img(\d+)$", str(act))
+            if m and 1 <= int(m.group(1)) <= len(options):
+                on_cover(int(m.group(1)))
+                reply(f"🖼 Cover {m.group(1)} chosen.")
+    return "publish" if auto else "hold"

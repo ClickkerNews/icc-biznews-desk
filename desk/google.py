@@ -183,6 +183,15 @@ def republish_post(post_id):
     return r.json()
 
 
+def publish_draft(post_id, title, slug_words):
+    """Publish a draft with the short slug URL (same trick as publish_post), then restore the real title."""
+    requests.patch(f"{BLOG}/posts/{post_id}", headers=_h(), json={"title": slug_words.title()}, timeout=60).raise_for_status()
+    requests.post(f"{BLOG}/posts/{post_id}/publish", headers=_h(), timeout=60).raise_for_status()
+    r = requests.patch(f"{BLOG}/posts/{post_id}", headers=_h(), json={"title": title}, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
 def revert_post(post_id):
     r = requests.post(f"{BLOG}/posts/{post_id}/revert", headers=_h(), timeout=30)
     r.raise_for_status()
