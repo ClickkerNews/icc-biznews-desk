@@ -269,7 +269,7 @@ def build_topic(url):
             "official": official, "trend": False, "items": items, "preset_sources": preset,
             "relevance": relevance(about), "freshest_hours": 0.5, "demand": 0, "signals": [],
             "section": section_of(about), "level": level_of(lead or the_note, official), "crowded": False,
-            "source_url": url, "trigger": "tip"}
+            "source_url": url, "trigger": "tip", "unread": not lead}
 
 
 def social_only(sources):

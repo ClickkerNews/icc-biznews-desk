@@ -513,10 +513,8 @@ def run():
         story, sources = made
         hold = []
         draft_only = False  # a story resting only on a social post never goes live from the preview (23 Dec 2026)
-        if topic.get("own"):  # the owner's own article: no sources line, live after the preview unless a warning
+        if topic.get("own"):  # the owner's own article: formatted only, never checked or held back
             from . import tip
-            if story.get("warn"):
-                hold.append(story["warn"])
         elif trigger == "tip":  # published only when confirmed; otherwise a draft the owner checks
             from . import tip
             if tip.social_only(sources):
@@ -524,6 +522,8 @@ def run():
                 hold.append("only the social media post says this: no news report or official source found")
             elif not tip.confirmed(sources):
                 hold.append("only one report found: no official source or second report yet")
+            elif topic.get("unread"):  # the story came from the note alone (the HDFC Bank mix-up, 23 Dec 2026)
+                hold.append("I could not open your link and wrote this from your note: check it is the right story")
             if tip.wants("draft"):
                 hold.append("you asked for a draft")
             if len(today(stories_hist, lambda e: e.get("trigger") == "tip" and e.get("status") == "live")) >= tip.PER_DAY:
@@ -597,8 +597,7 @@ def run():
             tip.preview(post["id"], title, story.get("synopsis", ""), options, 1, confirmed_by,
                         f"{member['name']}, {member['title']}", len(re.sub(r"<[^>]+>", " ", html).split()), auto, hold,
                         f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}",
-                        status=("✍️ Your article, formatted for the site" + (" (AI could not format it: plain layout)"
-                                if story.get("model") == "plain" else "")) if topic.get("own") else None)
+                        status="✍️ Your article, word for word" if topic.get("own") else None)
             decision = tip.review(post["id"], auto, options, switch)
             image = state["image"]
             if decision == "publish":

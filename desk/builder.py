@@ -448,12 +448,12 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     if story.get("what_it_means"):
         parts.append(f"<h2>{clean(story.get('what_it_means_heading') or 'What it means for you')}</h2>")
         parts.append(f"<p>{clean(story['what_it_means'])}</p>")
-    ex = worked_example(story)
+    ex = "" if story.get("own") else worked_example(story)  # the owner's article: nothing added to it
     if ex:
         if not story.get("what_it_means"):
             parts.append("<h2>What it means for you</h2>")
         parts.append(ex)
-    calc = calculator_box(story)
+    calc = "" if story.get("own") else calculator_box(story)
     if calc:
         parts.append(calc)
     if story.get("faq"):
