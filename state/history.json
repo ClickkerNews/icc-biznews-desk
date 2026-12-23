@@ -11023,5 +11023,41 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "2027 is a pretty bad year for holidays, down to 10 holidays from 15 in 2026.😬",
+    "title": "India's 2027 market calendar shows only 10 holidays, 5 long weekends",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "2077138427188007838",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2077138427188007838",
+    "labels": [
+      "Indian stock market"
+    ],
+    "section": "Indian stock market",
+    "score": 99.0,
+    "outlets": [
+      "Post on X by Nithin Kamath (@Nithin0dha)"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T15:25:28.195440+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@49556a2c2d3ada8de97807603e0dd5e6c80cdf99/2026/12/2027-market-holidays-india-calendar-231525-1.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India's market calendar for 2027 will feature only 10 holidays, down from 15 in 2026, with five long weekends for traders.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "tip",
+    "level": 3,
+    "source_url": "https://x.com/Nithin0dha/status/2135325656422711580?a=hXVDj-mHHh0yhzdJUl8&s=20",
+    "source_urls": [
+      "https://x.com/Nithin0dha/status/2135325656422711580?a=hXVDj-mHHh0yhzdJUl8&s=20"
+    ],
+    "event": null
   }
 ]
