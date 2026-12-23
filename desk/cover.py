@@ -753,7 +753,7 @@ def _ai_one(prompt, title, key="scene"):
     return {"img": _fit(img), "kind": "ai", "key": key, "ai": True, "caption": "", "score": score}
 
 
-def cover_options(title, summary, section, slug, ym, own=None, n=3):
+def cover_options(title, summary, section, slug, ym, own=None, n=3, text=""):
     """Up to n hosted cover choices for the tip line's Telegram preview (23 Dec 2026): the owner's photo, two
     different AI pictures, a real Unsplash photo. The first is the default."""
     from .images import host
@@ -765,6 +765,11 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3):
     raw = []
     if own is not None:
         raw.append({"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""})  # never judged
+    if text and len(raw) < n:                    # a chart of the story's own figures, when its point is a number
+        from . import chart_cover
+        c = chart_cover.make(title, text)
+        if c:
+            raw.append(c)
     for pr in (p.get("prompt"), p.get("prompt_alt")):
         if len(raw) >= n - 1 and own is None or len(raw) >= n:
             break
@@ -788,7 +793,8 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3):
     out = []
     for i, c in enumerate(raw, 1):
         try:
-            url = host(_jpeg(add_mark(c.pop("img"))), f"{ym}/{slug}-{i}.jpg")
+            pic = c.pop("img")                   # a chart carries the logo in its own footer
+            url = host(_jpeg(pic if c.get("chart") else add_mark(pic)), f"{ym}/{slug}-{i}.jpg")
         except Exception as e:
             log(f"cover options: hosting failed ({e})")
             continue
@@ -899,7 +905,7 @@ def library_cover(title, summary, section, avoid):
 
 
 # ---------- main ----------
-def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=(), own=None):
+def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=(), own=None, text=""):
     """Returns the image dict for builder.build_html, or None. own: the owner's photo from the tip line (PIL image),
     used first when the photo editor passes it."""
     from .images import host
@@ -929,6 +935,10 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
             chosen = {"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""}
         else:
             log(f"cover: the owner's photo was rejected by the photo editor (score {score}: {why}); using the usual cover")
+    if not chosen and text and allow_ai:
+        from . import chart_cover
+        if chart_cover.ON_SCHEDULED:
+            chosen = chart_cover.make(title, text)
     for step in ("ai", "unsplash", "library"):     # same order as bijlinews (PIB and Commons no longer used)
         if chosen:
             break
@@ -950,7 +960,8 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         try:
             hook = clean_hook(p.get("hook", ""), title)
             chosen["cover_hook"] = hook
-            data = _jpeg(add_mark(chosen.pop("img")))   # small logo + iccbiznews.com, lower right (from 17 Dec)
+            pic = chosen.pop("img")
+            data = _jpeg(pic if chosen.get("chart") else add_mark(pic))   # small logo + iccbiznews.com, lower right (from 17 Dec)
             url = host(data, f"{ym}/{slug}.jpg")
             if url:
                 chosen["hosted_url"] = url

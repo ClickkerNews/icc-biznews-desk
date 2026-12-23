@@ -375,7 +375,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
     if image and image.get("hosted_url"):
         parts.append(
             f'<div class="separator" style="clear:both;text-align:center;margin:0 0 6px"><img src="{image["hosted_url"]}" '
-            f'alt="{H.escape(story.get("image_alt", title))}" width="1200" height="630" '
+            f'alt="{H.escape(image.get("alt") or story.get("image_alt", title))}" width="1200" height="630" '
             f'style="max-width:100%;height:auto"></div>')
         cap = clean(image.get("caption") or story.get("image_caption") or "")
         if image.get("library") or image.get("ai"):
@@ -385,7 +385,9 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
         else:
             if cap:
                 parts.append(f'<p style="{S_CAP}">{cap}</p>')
-            if image.get("own"):  # the owner's photo from the tip line (23 Dec 2026)
+            if image.get("chart"):  # drawn from the story's own figures (desk/chart_cover.py)
+                credit_line = f'<p style="{S_CREDIT}">Cover chart: figures from this story &middot; ICC BizNews</p>'
+            elif image.get("own"):  # the owner's photo from the tip line (23 Dec 2026)
                 credit_line = f'<p style="{S_CREDIT}">Cover photo: ICC BizNews</p>'
             elif not image.get("fallback"):  # stock photo credit goes at the END of the post
                 credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'

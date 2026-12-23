@@ -544,11 +544,12 @@ def run():
             if trigger == "tip":  # the tip line: up to 3 cover choices for the Telegram preview
                 from . import tip
                 options = cover.cover_options(title, story.get("synopsis", ""), topic["section"],
-                                              f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", own=tip.owner_photo())
+                                              f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", own=tip.owner_photo(),
+                                              text=gates.story_text(story))
                 image = options[0] if options else None
             else:
                 image = cover.make_cover(title, story.get("synopsis", ""), topic["section"], sources,
-                                         f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}")
+                                         f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", text=gates.story_text(story))
         except Exception as e:
             log(f"cover step failed: {e}")
         if not image:

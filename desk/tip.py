@@ -367,7 +367,7 @@ def preview(post_id, title, synopsis, options, chosen, confirmed_by, member, wor
     if len(options) > 1:
         _tg("sendMediaGroup", {"chat_id": chat, "media": [
             {"type": "photo", "media": o["hosted_url"],
-             "caption": f"Cover {i}" + (" (your photo)" if o.get("own") else " (AI picture)" if o.get("ai") else
+             "caption": f"Cover {i}" + (" (your photo)" if o.get("own") else " (AI picture)" if o.get("ai") else " (chart)" if o.get("chart") else
                                         " (real photo)" if o["kind"] == "unsplash" else "")}
             for i, o in enumerate(options[:10], 1)]})
     elif options:
