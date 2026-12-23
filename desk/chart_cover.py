@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw
 
 from .util import log
 
-ON_SCHEDULED = False   # scheduled posts keep photo covers until the owner has approved real samples
+ON_SCHEDULED = True    # switched on after the owner saw real samples (23 Dec 2026); False = photos only
 W, H, K = 1200, 630, 2
 PAPER, INK, MUTE, GOLD, NAVY = (250, 247, 240), (15, 23, 42), (100, 116, 139), (201, 151, 47), (17, 32, 58)
 RED, GREEN, SOFT = (200, 48, 48), (22, 128, 84), (203, 209, 219)
@@ -111,6 +111,9 @@ def check(spec, title, text):
         elif not (_words(lab) & _words(quote)):
             return None, f"label '{lab}' is not in its sentence"
         lim = re.search(rf"\b(below|under|less than|above|over|more than)\s+(?:Rs )?{re.escape(nums[0])}(?![\d]|[.,]\d)", quote, re.I)
+        span = re.fullmatch(r"\d+ (?:days|months|years)", lab)
+        if span and re.search(rf"\b(within|in|after) {re.escape(lab)}\b", quote, re.I):  # "18 months" -> "Within 18 months"
+            lab = re.search(rf"\b(within|in|after) {re.escape(lab)}\b", quote, re.I).group(0).capitalize()
         capped.append(bool(re.search(rf"\b(up to|at most|maximum of|at least)\s+(?:Rs )?{re.escape(nums[0])}(?![\d]|[.,]\d)", quote, re.I)))
         mark = "" if not lim else "<" if lim.group(1).lower() in ("below", "under", "less than") else ">"
         out.append({"label": re.sub(r"\bRs\.?\s*", "₹", lab), "text": mark + _shown(val), "num": float(nums[0].replace(",", "")), "unit": _unit(val)})
