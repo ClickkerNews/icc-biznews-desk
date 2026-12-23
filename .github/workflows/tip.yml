@@ -27,7 +27,7 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -71,6 +71,8 @@ jobs:
           TIP_BOT_TOKEN: ${{ secrets.TIP_BOT_TOKEN }}
           TIP_CHAT_ID: ${{ vars.TIP_CHAT_ID }}
           TIP_PER_DAY: ${{ vars.TIP_PER_DAY }}
+          TIP_WAIT_MIN: ${{ vars.TIP_WAIT_MIN }}
+          TIP_ASK_MIN: ${{ vars.TIP_ASK_MIN }}
           DESK_TRIGGER: tip
           DESK_MODE: publish
           STORIES_PER_RUN: "1"
