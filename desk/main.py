@@ -377,7 +377,20 @@ def run():
     job = os.getenv("DESK_JOB", "story").strip() or "story"
     if urgent and trigger == "tip":       # the tip line (23 Dec 2026): desk/tip.py
         from . import tip
-        t = tip.build_topic(topic_url)
+        if topic_url.startswith("write:"):  # the owner's own article from /write (23 Dec 2026): desk/own.py
+            from . import own
+            t = own.build_topic(topic_url)
+            if not t:
+                tip.reply("I could not find your article (it may have expired). Send /write and paste it again.")
+                log("own: article not found")
+                return 0
+            if "too_short" in t:
+                tip.reply(f"Your article has only {t['too_short']} words after the title. Write at least {own.MIN_WORDS} "
+                          "words, then send /write and paste it again.")
+                log("own: too short")
+                return 0
+        else:
+            t = tip.build_topic(topic_url)
         if not t:
             tip.reply("I could not read anything from this link. Send it again with one line about what it says.")
             log("tip: nothing readable")
@@ -464,7 +477,11 @@ def run():
         if published >= target:
             break
         try:
-            made = make_story(topic, posts)
+            if topic.get("own"):
+                from . import own
+                made = own.make_story(topic)
+            else:
+                made = make_story(topic, posts)
         except Exception as e:
             log(f"story failed: {e}")
             topic["error"] = str(e)
@@ -496,7 +513,11 @@ def run():
         story, sources = made
         hold = []
         draft_only = False  # a story resting only on a social post never goes live from the preview (23 Dec 2026)
-        if trigger == "tip":  # published only when confirmed; otherwise a draft the owner checks
+        if topic.get("own"):  # the owner's own article: no sources line, live after the preview unless a warning
+            from . import tip
+            if story.get("warn"):
+                hold.append(story["warn"])
+        elif trigger == "tip":  # published only when confirmed; otherwise a draft the owner checks
             from . import tip
             if tip.social_only(sources):
                 draft_only = True
@@ -539,6 +560,9 @@ def run():
                                or (big and len(tops_today) < 3)):
             labels.append("Top Story")
         member = team.reviewer_for(topic["section"], labels)
+        if topic.get("own"):
+            from . import own
+            member = own.member(topic.get("own_by"), topic["section"])
         rel = related(title, labels, posts, k=4)
 
         def page_html(img):
@@ -546,6 +570,8 @@ def run():
             if trigger == "tip" and tip.wants("embed") and tip.embed_html(topic_url) and "<h2" in h:
                 i = h.index("<h2")
                 h = h[:i] + tip.embed_html(topic_url) + h[i:]
+            if topic.get("own"):
+                h = own.links(h, story)  # the owner's [text](url) links
             return h
 
         html = page_html(image)
@@ -570,7 +596,9 @@ def run():
                 if tip.confirmed(sources) else []
             tip.preview(post["id"], title, story.get("synopsis", ""), options, 1, confirmed_by,
                         f"{member['name']}, {member['title']}", len(re.sub(r"<[^>]+>", " ", html).split()), auto, hold,
-                        f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}")
+                        f"https://www.blogger.com/blog/post/edit/{config.BLOG_ID}/{post.get('id')}",
+                        status=("✍️ Your article, formatted for the site" + (" (AI could not format it: plain layout)"
+                                if story.get("model") == "plain" else "")) if topic.get("own") else None)
             decision = tip.review(post["id"], auto, options, switch)
             image = state["image"]
             if decision == "publish":

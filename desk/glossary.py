@@ -142,7 +142,7 @@ def _check_numbers(g, sources):
                     [g.get("regulation", "")] + [f.get("value", "") for f in g.get("facts", [])] +
                     [f.get("a", "") for f in g.get("faq", [])])
     src = gates._source_numbers(sources)
-    return sorted({n for n in gates._nums(text) if n not in src and n.rstrip("0").rstrip(".") not in src})
+    return sorted({n for n in gates._nums(text) if not gates.known(n, src)})
 
 
 # ---------- hub page ----------

@@ -359,7 +359,7 @@ def decisions(post_id):
         return []
 
 
-def preview(post_id, title, synopsis, options, chosen, confirmed_by, member, words, auto, reasons, edit_url):
+def preview(post_id, title, synopsis, options, chosen, confirmed_by, member, words, auto, reasons, edit_url, status=None):
     """Cover choices as an album, then the story card with buttons."""
     chat = _chat()
     if not chat:
@@ -372,8 +372,8 @@ def preview(post_id, title, synopsis, options, chosen, confirmed_by, member, wor
             for i, o in enumerate(options[:10], 1)]})
     elif options:
         _tg("sendPhoto", {"chat_id": chat, "photo": options[0]["hosted_url"], "caption": "Cover"})
-    status = (f"✅ Confirmed by: {H.escape(', '.join(confirmed_by))}" if confirmed_by else
-              "⚠️ Not confirmed: no official source or second report found yet")
+    status = H.escape(status) if status else (f"✅ Confirmed by: {H.escape(', '.join(confirmed_by))}" if confirmed_by else
+                                              "⚠️ Not confirmed: no official source or second report found yet")
     when = (f"⏱ Goes live by itself in {WAIT_MIN} minutes. Tap a cover to change it, ✋ Hold to stop it."
             if auto else f"⏸ Waiting for you ({'; '.join(reasons)}). Tap ✅ Publish now to put it live "
                          f"(I wait {ASK_MIN} minutes, then keep it as a draft).")

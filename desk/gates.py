@@ -41,6 +41,12 @@ def _source_numbers(sources):
     return s
 
 
+def known(n, have):
+    """A figure is in the sources: exactly, or as the same decimal (6.50 = 6.5). Trailing zeros of a whole number are
+    never dropped: 10000 is not 1 and 500 is not 5 (fixed 23 Dec 2026: invented round figures used to pass)."""
+    return n in have or ("." in n and n.rstrip("0").rstrip(".") in have)
+
+
 def story_text(story):
     parts = [story.get("synopsis", ""), story.get("lead", ""), story.get("what_it_means", "")]
     for sec in story.get("sections", []):
@@ -143,7 +149,7 @@ def table_ok(table, sources, explainer=False):
         n = n.replace(",", "").rstrip(".")
         if YEARS.match(n):
             continue
-        if n not in src and n.rstrip("0").rstrip(".") not in src:
+        if not known(n, src):
             return False
     return True
 
@@ -200,7 +206,7 @@ def check(story, sources, recent_titles, image_ok, short=False):
     src_nums = _source_numbers(sources)
     title = story["titles"][story.get("best_title_index", 0)]
     missing = sorted({n for n in _nums(body + " " + title + " " + story.get("description", ""))
-                      if n not in src_nums and n.rstrip("0").rstrip(".") not in src_nums})
+                      if not known(n, src_nums)})
     if missing:
         problems.append("numbers not found in sources: " + ", ".join(missing[:8]))
 
