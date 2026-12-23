@@ -521,7 +521,9 @@ Main objects used in recent covers (do not repeat them): {recent}
 2. prompt: an image prompt (45-75 words) for a REAL NEWS PHOTO that a photographer of an Indian newspaper could take
    today: ONE ordinary Indian person (or two) in the middle of doing something that belongs to THIS story, in a real
    Indian place, in daylight. A reader must understand the picture WITHOUT reading the headline. Medium shot, the
-   person fills about half the height of the frame, seen from behind or from the side.
+   person fills about half the height of the frame, seen FROM BEHIND or over the shoulder, head turned away so the
+   face is not visible. Say this in the prompt. Never describe a facial expression or a mood (frown, worried, smile).
+   Never describe what a screen, app, paper or board shows. One device at most, never a phone AND a laptop.
    Ask: who is affected by this story, and what are they doing at that moment? Examples:
    - app or bank outage: a man outside a bank branch in the morning, looking at his phone, others waiting beside him
    - loans, NBFC, gold loan: a woman handing gold bangles across a jeweller's counter; a shopkeeper signing a form
@@ -543,7 +545,9 @@ Main objects used in recent covers (do not repeat them): {recent}
    Person and action first, then the place, then the light.
    NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
    emblems, flags, posters, newspapers, crypto.
-   prompt_alt: a second photo for the same story: a DIFFERENT person, action and place (30-50 words), same rules.
+   prompt_alt: a second photo for the same story: a DIFFERENT person, action and place (30-50 words), same rules,
+   and with NO phone, laptop or screen in it: show the money, work, shop, travel or home side of the story instead
+   (a counter, a queue, a purchase, a signature, a delivery, a festival street, a family).
 3. object: the main object or setting in 2-4 words.
    unsplash: 2-4 English words for a GENERIC stock photo search of the same object or moment, e.g. "indian
    vegetable market", "gold bangles shop", "container port", "man phone balcony". No offices or skylines. Never a person's name,
@@ -585,8 +589,9 @@ def plan(title, summary):
 SCENE_RULES = ("Candid photojournalism, a real photograph from an Indian newspaper, natural daylight, true-to-life "
                "colours, wide 16:9 composition, everyday India: Indian people in ordinary clothes, Indian streets, "
                "shops, homes and vehicles. One clear person or subject near the centre. No text, no words, no letters, "
-               "no signs, no number plates in focus, no logos, no flags, no emblems, no watermarks. People only from "
-               "behind or the side, faces not recognisable; no face masks; natural hands. No studio lighting, no "
+               "no signs, no number plates in focus, no logos, no flags, no emblems, no watermarks. People are seen "
+               "from behind or over the shoulder with the head turned away, the face is not visible; each person has "
+               "exactly two arms and two hands. No studio lighting, no "
                "black background. "
                "One single photograph of one scene: never a collage, split screen, diptych or several panels.")
 
@@ -612,12 +617,13 @@ Reject it (ok=false) if ANY of these is true:
 - it shows a recognisable face in close-up, or people in sinister face masks;
 - it looks clearly foreign when the story is about India (glass office towers and old stone buildings are normal in
   Indian cities like Mumbai; foreign means foreign signs, cars driving on the right, or no Indian people or vehicles);
-- it has obvious AI defects (extra fingers, melted or distorted objects, warped vehicles, impossible scenes);
+- it has obvious AI defects (count the hands of the main person: more than two is a defect; extra fingers, melted or distorted objects, warped vehicles, impossible scenes);
 - it is unrelated to the story's subject, misleading about what happened, graphic or disturbing;
 - it shows sick patients, victims or injured people (for illness, death, crime or accident stories);
 - it is a DULL filler picture: an empty or nearly empty office, desks in rows, a corridor, lobby or meeting room, or a
   glass tower or skyline with nothing else happening. Such a picture gets a score of 4 or less, whatever the story.
-This is a SYMBOLIC illustration: the real people in the story are never shown, and that is correct.
+This is an illustration: the real people in the story are never shown. An ordinary Indian customer, investor, worker or
+shopper who could be affected by the story is the RIGHT subject for it, also for company, market and technology stories.
 Score like this: 9-10 a natural Indian news photo that tells this story without the headline; 7-8 a natural photo that
 clearly fits the subject; 5-6 it fits only after reading the headline, or it is a stock-photo symbol (key, justice
 scales, lever, chess, marble); 0-4 confusing, strange or dull. Take away 2 points if the picture is mostly dark and the
@@ -660,6 +666,9 @@ def editor_check(img, title):
         return None, 0, f"checker failed: {e}"
 
 
+FACE_AWAY = " The person is photographed from directly behind: only the back of the head is visible."
+
+
 def ai_scene(p):
     """A new AI scene: the main prompt, then the simpler second scene if the first fails a check."""
     prompts = [x for x in (p.get("prompt"), p.get("prompt_alt")) if x]
@@ -671,10 +680,13 @@ def ai_scene(p):
             return None
         try:
             img = _klein(prompt)
+            v = vision(img, TEXT_CHECK)
+            if v and v.get("face"):  # same picture idea once more, from behind
+                img = _klein(prompt + FACE_AWAY)
+                v = vision(img, TEXT_CHECK)
         except Exception as e:
             log(f"cover: AI scene {n} failed ({e})")
             return None              # Cloudflare down or out of allowance: a second try would fail too
-        v = vision(img, TEXT_CHECK)
         if not v:
             log("cover: could not check the AI scene; not used")
             return None
@@ -698,14 +710,17 @@ def _ai_one(prompt, title, key="scene"):
     """One AI scene for one prompt, with the same checks as ai_scene (tip line cover choices)."""
     if not prompt or len(_used_since(1, "ai")) >= AI_PER_DAY:
         return None
-    try:
-        img = _klein(prompt)
-    except Exception as e:
-        log(f"cover: AI scene failed ({e})")
-        return None
-    v = vision(img, TEXT_CHECK)
-    if not v:
-        return None
+    for more in ("", FACE_AWAY):
+        try:
+            img = _klein(prompt + more)
+        except Exception as e:
+            log(f"cover: AI scene failed ({e})")
+            return None
+        v = vision(img, TEXT_CHECK)
+        if not v:
+            return None
+        if not v.get("face"):
+            break
     words = [w for w in v.get("words", []) if str(w).strip() and str(w).strip().lower() not in SAFE_WORDS]
     if words or v.get("logo") or v.get("face"):
         log(f"cover: AI choice rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
