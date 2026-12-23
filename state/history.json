@@ -10940,5 +10940,47 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "INDIAN BANK: COS INTERNET BANKING OUTAGE ENTERS FOURTH DAY, AFFECTING 1.2 CR CUSTOMERS|| ISSUE NOT RESOLVED YET",
+    "title": "Indian Bank internet banking outage hits 1.2 crore customers, day four",
+    "status": "draft",
+    "url": "https://www.iccbiznews.com/",
+    "post_id": "4500730065328285523",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4500730065328285523",
+    "labels": [
+      "banking",
+      "public sector banks",
+      "digital banking"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "Post on X by RedboxGlobal India (@REDBOXINDIA)"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-23T14:25:38.361641+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@317ee0d7cf58ecef0fffa46383fb9440dafeb446/2026/12/indian-bank-internet-banking-outage-customers-231425.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Indian Bank's internet banking remains down, affecting 1.2 crore customers as the outage enters its fourth day; the bank urges use of UPI or ATMs.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "tip",
+    "level": 3,
+    "source_url": "https://x.com/REDBOXINDIA/status/2135629742401593722?a=JINZ16gi3Q7oPRfvRnM&s=20",
+    "source_urls": [
+      "https://x.com/REDBOXINDIA/status/2135629742401593722?a=JINZ16gi3Q7oPRfvRnM&s=20",
+      "https://economictimes.indiatimes.com/industry/banking/finance/banking/indian-bank-internet-banking-outage-enters-fourth-day-affecting-1-2-cr-customers/articleshow/136972243.cms",
+      "https://www.thehindubusinessline.com/money-and-banking/indian-bank-yet-to-restore-internet-baking-outage-impacts-12-cr-customers/article71847899.ece"
+    ],
+    "event": null
   }
 ]
