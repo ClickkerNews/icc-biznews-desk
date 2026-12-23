@@ -506,12 +506,9 @@ def commons_photo(title):
 
 
 # ---------- 3. a new AI scene ----------
-LOOKS = ["close three-quarter view, hard side light, deep shadows, dark slate background",
-         "low angle, crisp daylight, shallow depth of field",
-         "medium shot from behind, warm evening light, soft city glow",
-         "macro detail, single warm key light, dark background",
-         "street-level documentary shot, golden hour",
-         "overhead view on a plain coloured surface, strong single shadow"]  # new brief 23 Dec 2026: one strong idea
+LOOKS = ["bright morning daylight, natural colours", "soft overcast daylight, street level",
+         "warm late-afternoon sun, long soft shadows", "daylight from a shop or home window, natural colours",
+         "clear midday light, crisp colours"]  # 23 Dec 2026: real Indian moments in daylight
 
 PLAN = """You plan the cover picture for a news story on ICC BizNews, an Indian banking and finance site.
 Headline: "{title}"
@@ -521,29 +518,35 @@ Main objects used in recent covers (do not repeat them): {recent}
 1. label: 2-4 key words FROM THE HEADLINE that tell a reader what the story is about, separated by " · ",
    e.g. "SEBI · AVADHUT SATHE ACADEMY · ₹100 CR", "RBI CURBS · NAGAR SAHAKARI BANK". Use the headline's own
    spelling. Max 40 characters.
-2. prompt: an image prompt (45-75 words) for ONE STRIKING PICTURE that tells THIS story at a glance, the way a
-   magazine cover does. First find the story's one idea (a fall, a wait, a trap, a race, a lock, a balance, a split,
-   a leak, a queue, a new door), then pick ONE strong, real object or moment that shows it. The subject is large,
-   fills about half the frame and stands near the centre, with a simple, uncluttered background and bold light.
-   Good: a price that looks halved but is not -> one gold coin and its two exact halves on dark slate, hard side
-   light; an app outage -> an Indian man in a dark street, seen from behind, face lit only by the blank glow of his
-   phone, a shut bank shutter in front of him; a penalty -> a judge's gavel mid-strike, dust in the light; a rate cut
-   -> a pair of scissors about to cut a taut red ribbon; new lending limits -> a brass tap being closed by hand over
-   rupee coins; market holiday -> one trader's empty chair turned to a window with Diwali lights; gold loans -> gold
-   bangles on a jeweller's brass scale; an IPO rush -> sprinters exploding off the blocks.
-   For payments, farming, trade, jobs and other stories about people: a real moment in India with ONE person doing
-   something, medium shot, from behind or the side, not a crowd.
-   NEVER: an empty or nearly empty office, desks in rows, a corridor, a lobby, a meeting room, a glass tower, a
-   skyline or any "nice building" picture; people walking away down a hall; generic calculators and folders.
-   A phone or monitor may appear only with a blank glow or one simple rising or falling line on it. Name a city only
-   if the story names it. Main subject first, then background, then camera and light (e.g. {looks}).
+2. prompt: an image prompt (45-75 words) for a REAL NEWS PHOTO that a photographer of an Indian newspaper could take
+   today: ONE ordinary Indian person (or two) in the middle of doing something that belongs to THIS story, in a real
+   Indian place, in daylight. A reader must understand the picture WITHOUT reading the headline. Medium shot, the
+   person fills about half the height of the frame, seen from behind or from the side.
+   Ask: who is affected by this story, and what are they doing at that moment? Examples:
+   - app or bank outage: a man outside a bank branch in the morning, looking at his phone, others waiting beside him
+   - loans, NBFC, gold loan: a woman handing gold bangles across a jeweller's counter; a shopkeeper signing a form
+   - UPI, payments, fintech: a customer holding a phone out over a vegetable stall to pay
+   - savings, FD, pension, insurance: an elderly couple at their dining table going through papers with a daughter
+   - mutual funds, SIP, income: a young professional on a flat's balcony in daylight, looking at a phone
+   - markets, IPO, shares: an investor on a local train or at a tea stall checking a phone; people looking up at an
+     exchange building's entrance
+   - rules, circulars, penalties on banks: a customer at a bank counter seen from behind, a clerk helping
+   - market or bank holiday: a closed shutter on a sunny festive street with marigold garlands, people walking past
+   - technology, AI, data: a person at a tidy desk by a bright window using a laptop, plain screen turned away
+   - trade, oil, farming, jobs: workers at a container port, a fuel pump attendant, a farmer in a field
+   An OBJECT instead of a person ONLY when its meaning is obvious to anybody at one glance (gold jewellery on a scale
+   for gold prices). No clever symbols: no keys, levers, marbles, chess, hourglasses, justice scales, tickets, ropes,
+   dominoes; nobody holding or pointing at a strange object.
+   Light: {looks}. Dark or night scenes ONLY for fraud, cybercrime or a crash.
+   NEVER: an empty office, desks in rows, a corridor, a lobby, a meeting room, a glass tower or a skyline alone.
+   Coins, if any, are plain Indian rupee coins, small in the picture. Name a city only if the story names it.
+   Person and action first, then the place, then the light.
    NO text, signs, letters or numbers anywhere in the picture. Never mention banknotes, cards, logos, seals,
    emblems, flags, posters, newspapers, crypto.
-   prompt_alt: a second picture for the same story built on a DIFFERENT idea: if the first is an object, this one is a
-   person in a moment, and the other way round (30-50 words), same rules.
+   prompt_alt: a second photo for the same story: a DIFFERENT person, action and place (30-50 words), same rules.
 3. object: the main object or setting in 2-4 words.
-   unsplash: 2-4 English words for a GENERIC stock photo search of the same object or moment, e.g. "gold coins
-   scale", "phone night street", "container port", "judge gavel". No offices or skylines. Never a person's name,
+   unsplash: 2-4 English words for a GENERIC stock photo search of the same object or moment, e.g. "indian
+   vegetable market", "gold bangles shop", "container port", "man phone balcony". No offices or skylines. Never a person's name,
    brand, bank, regulator or company.
 4. hook: the caption printed on the cover: ONE short line of at most 38 characters in plain English, taken from
    the headline's facts (e.g. "IRDAI may raise commission caps to 10%", "Bonds flat at 6.94%"). Never a
@@ -579,11 +582,12 @@ def plan(title, summary):
 
 
 # Fixed rules added in front of every scene (same as bijlinews): they keep scenes Indian and free of letters.
-SCENE_RULES = ("Award-winning photorealistic magazine cover photograph, wide 16:9 composition, one clear large main "
-               "subject near the centre, simple background, rich colour, dramatic light. Any people, streets and "
-               "vehicles are Indian. No text, no words, no letters, no signs, "
-               "no number plates in focus, no logos, no flags, no emblems, no watermarks. "
-               "People only from behind or the side, faces not recognisable; no face masks; natural hands. "
+SCENE_RULES = ("Candid photojournalism, a real photograph from an Indian newspaper, natural daylight, true-to-life "
+               "colours, wide 16:9 composition, everyday India: Indian people in ordinary clothes, Indian streets, "
+               "shops, homes and vehicles. One clear person or subject near the centre. No text, no words, no letters, "
+               "no signs, no number plates in focus, no logos, no flags, no emblems, no watermarks. People only from "
+               "behind or the side, faces not recognisable; no face masks; natural hands. No studio lighting, no "
+               "black background. "
                "One single photograph of one scene: never a collage, split screen, diptych or several panels.")
 
 
@@ -614,12 +618,16 @@ Reject it (ok=false) if ANY of these is true:
 - it is a DULL filler picture: an empty or nearly empty office, desks in rows, a corridor, lobby or meeting room, or a
   glass tower or skyline with nothing else happening. Such a picture gets a score of 4 or less, whatever the story.
 This is a SYMBOLIC illustration: the real people in the story are never shown, and that is correct.
-A strong object or moment that stands for the story's main idea (a gavel for a penalty, a closing tap for lending
-limits) is a VERY GOOD fit (score 8-10). A setting that matches the story's subject is a GOOD fit: a cricket ground for a cricket story, a hospital for a
-health story, police vehicles for a security story, a trading screen for a markets story (score 6-8; 9-10 only if
-it is also specific to this story). "Unrelated" means the subject does not match (e.g. a street market for a cricket story).
+Score like this: 9-10 a natural Indian news photo that tells this story without the headline; 7-8 a natural photo that
+clearly fits the subject; 5-6 it fits only after reading the headline, or it is a stock-photo symbol (key, justice
+scales, lever, chess, marble); 0-4 confusing, strange or dull. Take away 2 points if the picture is mostly dark and the
+story is not about fraud, cybercrime, an outage or a crash. Coins that look American or European: score 3 or less.
+A person holding or using an object that makes no sense for the story: score 3 or less.
+A setting that matches the story's subject is a good fit: a cricket ground for a cricket story, a hospital for a
+health story, police vehicles for a security story, a shopper paying by phone for a payments story. "Unrelated" means the subject does not match (e.g. a street market for a cricket story).
 Return only JSON: {{"ok": true or false, "score": 0-10 for how well it fits the story, "reason": "short"}}"""
-MIN_EDITOR_SCORE = 6
+MIN_EDITOR_SCORE = 6      # stock and library photos
+MIN_AI_SCORE = 7          # AI pictures (23 Dec 2026): below this the picture library is used instead
 
 
 def editor_check(img, title):
@@ -677,7 +685,7 @@ def ai_scene(p):
         ok, score, why = editor_check(img, p.get("_title", ""))
         if ok is None:
             log(f"cover: photo editor unavailable ({why}); the text check passed, so the scene is used")
-        elif score < MIN_EDITOR_SCORE:     # the score decides: Gemini's text check above already guards text,
+        elif score < MIN_AI_SCORE:     # the score decides: Gemini's text check above already guards text,
             log(f"cover: AI scene {n} rejected by the photo editor (score {score}: {why})")   # logos and faces
             continue
         else:
@@ -703,7 +711,7 @@ def _ai_one(prompt, title, key="scene"):
         log(f"cover: AI choice rejected (words {words[:5]}, logo {v.get('logo')}, face {v.get('face')})")
         return None
     ok, score, why = editor_check(img, title)
-    if ok is not None and score < MIN_EDITOR_SCORE:
+    if ok is not None and score < MIN_AI_SCORE:
         log(f"cover: AI choice rejected by the photo editor (score {score}: {why})")
         return None
     return {"img": _fit(img), "kind": "ai", "key": key, "ai": True, "caption": "", "score": score}
