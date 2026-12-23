@@ -1,31 +1,16 @@
 [
  {
-  "title": "Indian Bank internet banking outage hits 1.2 crore customers, day four",
-  "pictures": [
-   {
-    "prompt": "Mid‑morning on a bustling Delhi street, a middle‑aged man in a blue kurta stands beside a vegetable stall, glancing at his smartphone with a frown as the Indian Bank app shows an error. He holds a shopping bag, while the stall owner watches. Bright natural daylight casts soft shadows, medium shot with the man filling half the frame, seen from the side.",
-    "file": null,
-    "score": null
-   },
-   {
-    "prompt": "Afternoon in a Mumbai apartment, a young woman in a sari sits at a kitchen counter, tapping the Indian Bank mobile app while the screen displays ‘service unavailable’. She sighs, glancing at a pile of utility bills beside her, under soft window daylight.",
-    "file": "01-2.jpg",
-    "score": 7
-   }
-  ]
- },
- {
   "title": "Bengaluru income half a crore deemed insufficient, SIP push questioned",
   "pictures": [
    {
-    "prompt": "A mid‑30s Bengaluru professional stands on the balcony of a modern apartment, side‑profile, holding a smartphone that displays a mutual‑fund app, eyes scanning the screen with a concerned expression. A coffee mug rests on the railing, the city’s skyline faintly visible behind. Bright morning daylight casts soft shadows, natural colours, medium shot with the person filling half the frame.",
-    "file": null,
-    "score": null
+    "prompt": "A young professional stands on a Bengaluru apartment balcony, holding a smartphone in one hand, scrolling, while the city skyline stretches behind, bright morning daylight casting soft shadows. The person is seen over the shoulder, head turned away from the camera, with a cup of tea on the balcony railing, and a few potted plants nearby, emphasizing a typical home setting.",
+    "file": "01-1.jpg",
+    "score": 7
    },
    {
-    "prompt": "A young Bengaluru woman sits at her kitchen table, side view, scrolling through a financial spreadsheet on a laptop while a calculator and a few printed SIP statements lie beside her. Sunlight streams through the window, illuminating the modest kitchen in soft daylight.",
-    "file": "02-2.jpg",
-    "score": 7
+    "prompt": "A middle‑aged couple sits at a modest Bengaluru kitchen table, sorting through a handful of Indian rupee coins and a small stack of cash, while a steaming cup of chai rests nearby, warm late‑afternoon sun filtering through the window.",
+    "file": "01-2.jpg",
+    "score": 8
    }
   ]
  },
@@ -33,12 +18,12 @@
   "title": "India's 2027 market calendar shows only 10 holidays, 5 long weekends",
   "pictures": [
    {
-    "prompt": "A young male trader in a crisp shirt stands at a bustling Delhi tea stall, glancing at his smartphone displaying a calendar, while a steaming cup of chai sits on the counter; the street is bathed in bright morning light, pedestrians pass by, the camera captures him from the side, filling half the frame.",
-    "file": null,
-    "score": null
+    "prompt": "A trader in a light shirt stands on a Mumbai balcony, holding a printed wall calendar and pointing to a date with his hand, his back to the camera and head turned away. The balcony rail and distant cityscape fill the background. Bright midday sunlight illuminates the scene with crisp natural colours.",
+    "file": "02-1.jpg",
+    "score": 7
    },
    {
-    "prompt": "An elderly woman in a sari sits on a shaded bench in a Mumbai municipal park, tapping her phone to scroll through the 2027 market holiday list, sunlight filtering through trees, a few joggers pass; she is seen from behind, occupying half the frame.",
+    "prompt": "A woman in a sari walks past a bank with its shutters closed and a festive garland draped over the entrance, carrying a basket of groceries. The street is sunny, with other pedestrians strolling nearby, indicating a market holiday.",
     "file": null,
     "score": null
    }
@@ -48,12 +33,12 @@
   "title": "NSE enables ChatGPT and Claude to access five‑year data for 3,500+ stocks",
   "pictures": [
    {
-    "prompt": "A young Indian data analyst sits at a small kitchen table in a sunny Mumbai apartment, side view, typing on a laptop displaying a code editor, while a smartphone beside shows a chat window with ChatGPT. Natural morning light streams through the window, casting soft shadows. The person is focused, illustrating AI‑driven market data access.",
-    "file": null,
-    "score": null
+    "prompt": "A data analyst working inside the NSE building in Mumbai, seated at a tidy desk by a large window, typing on a laptop with the screen turned away, medium shot in bright morning daylight, the person is seen from over the shoulder, filling about half the frame, natural colours and soft shadows.",
+    "file": "03-1.jpg",
+    "score": 7
    },
    {
-    "prompt": "A middle‑aged male trader stands at a bustling Delhi tea stall, side view, holding a smartphone that displays a ChatGPT response with stock charts. Early afternoon sun filters through the awning, highlighting the crowd and the trader’s attentive expression as he queries five‑year market data.",
+    "prompt": "",
     "file": null,
     "score": null
    }
@@ -63,12 +48,12 @@
   "title": "HDFC Bank shares dip 0.32% to ₹865.70 as sellers dominate NSE trade",
   "pictures": [
    {
-    "prompt": "A young male investor in a side‑walk tea stall in Mumbai, seen from the side, glances at his smartphone with a concerned expression, his hand holding the phone near his ear. The stall’s metal table and steaming chai cups are visible. Bright morning sunlight casts soft shadows, highlighting the bustling street.",
-    "file": "05-1.jpg",
-    "score": 7
+    "prompt": "A commuter in a blue kurta, seen from behind with shoulders filling the frame, stands in a crowded local train carriage, glancing at a smartphone held in one hand. The train is bathed in bright morning daylight streaming through large windows, casting soft shadows on the seats and other passengers.",
+    "file": null,
+    "score": null
    },
    {
-    "prompt": "A middle‑aged woman on a crowded local train platform in Delhi, viewed from behind, scrolls through stock updates on her phone, her bag slung over her shoulder. Early afternoon light filters through the station’s glass roof, casting gentle illumination on the platform.",
+    "prompt": "",
     "file": null,
     "score": null
    }
@@ -78,14 +63,29 @@
   "title": "The 50% Crash That Never Happened: How to Question Your AI About NSE Data.",
   "pictures": [
    {
-    "prompt": "A young investor in a Bengaluru apartment balcony, seated on a railing, glances at a laptop screen displaying a stock chart while holding a smartphone that shows an AI chat window. Sunlight streams from a bright window behind, casting soft shadows. He is cross‑checking the AI‑generated NSE data against the official exchange website, visibly focused on the numbers.",
-    "file": "06-1.jpg",
+    "prompt": "A young investor sits at a tidy desk by a bright window, typing on a laptop with the screen turned away, his back to the camera and shoulders filling the frame. The desk is in a modest home office in Bengaluru, daylight streaming through the window, casting soft natural light across the workspace.",
+    "file": "05-1.jpg",
     "score": 7
    },
    {
-    "prompt": "A middle‑aged woman at a bustling Mumbai tea stall leans over the counter, scrolling on her phone to compare an AI‑generated NSE price with the live ticker on the stall’s small TV. The morning sun highlights the steam from the chai, and she nods as the figures match.",
+    "prompt": "A middle‑aged woman stands behind a bank counter, her hands holding a printed share‑certificate booklet, her back to the camera, while a clerk passes her a ledger. The scene is in a bustling NSE‑branch lobby in Mumbai, illuminated by bright morning daylight.",
     "file": null,
     "score": null
+   }
+  ]
+ },
+ {
+  "title": "Oracle's 500-Person Remark: The Question Every Indian Techie Should Ask Next",
+  "pictures": [
+   {
+    "prompt": "A software developer in Bengaluru sits at a tidy desk by a large window, back to the camera, shoulders filling the frame, glancing at a laptop screen while typing, daylight streaming in, the modern co‑working space showing rows of empty desks and a city view.",
+    "file": null,
+    "score": null
+   },
+   {
+    "prompt": "A junior software engineer in Hyderabad stands on a bustling metro platform, back to the camera, holding a printed seven‑day preparation guide, glancing at the pages as commuters pass, bright natural light from the station’s skylight.",
+    "file": "06-2.jpg",
+    "score": 7
    }
   ]
  }
