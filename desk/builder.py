@@ -385,7 +385,9 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
         else:
             if cap:
                 parts.append(f'<p style="{S_CAP}">{cap}</p>')
-            if not image.get("fallback"):  # stock photo credit goes at the END of the post
+            if image.get("own"):  # the owner's photo from the tip line (23 Dec 2026)
+                credit_line = f'<p style="{S_CREDIT}">Cover photo: ICC BizNews</p>'
+            elif not image.get("fallback"):  # stock photo credit goes at the END of the post
                 credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
                                f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
                                f'rel="nofollow noopener" target="_blank">{H.escape(image["site"])}</a>')

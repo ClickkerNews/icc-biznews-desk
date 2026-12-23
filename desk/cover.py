@@ -782,8 +782,9 @@ def library_cover(title, summary, section, avoid):
 
 
 # ---------- main ----------
-def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=()):
-    """Returns the image dict for builder.build_html, or None."""
+def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=(), own=None):
+    """Returns the image dict for builder.build_html, or None. own: the owner's photo from the tip line (PIL image),
+    used first when the photo editor passes it."""
     from .images import host
     p = {}
     try:
@@ -804,7 +805,16 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         except Exception:
             pass
     chosen = None
+    if own is not None:
+        ok, score, why = editor_check(own, title)
+        if ok is None or score >= MIN_EDITOR_SCORE - 1:
+            log(f"cover: the owner's photo is used (photo editor score {score or 'n/a'})")
+            chosen = {"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""}
+        else:
+            log(f"cover: the owner's photo was rejected by the photo editor (score {score}: {why}); using the usual cover")
     for step in ("ai", "unsplash", "library"):     # same order as bijlinews (PIB and Commons no longer used)
+        if chosen:
+            break
         try:
             if step == "ai" and allow_ai:
                 chosen = ai_scene(p)

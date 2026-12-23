@@ -1,5 +1,6 @@
 """ICC BizNews Desk: find the BFSI story people are searching for, write it, fix it, illustrate it,
 publish it, add a glossary explainer, tell Google, and email a report."""
+import html as H
 import os
 import re
 import sys
@@ -346,6 +347,10 @@ def run():
             social.desk("ICC Desk: link already covered",
                         f"This link was already covered: [{done_before[-1].get('title')}]({done_before[-1].get('url')})"
                         f"\n\nLink: {topic_url}")
+            if trigger == "tip":
+                from . import tip
+                tip.reply(f"Already on the site: <a href=\"{done_before[-1].get('url')}\">"
+                          f"{done_before[-1].get('title')}</a>")
             log("this link was already covered")
             return 0
         if trigger == "watch" and len(today(stories_hist, lambda e: e.get("trigger") == "watch")) >= config.URGENT_PER_DAY:
@@ -355,7 +360,8 @@ def run():
             return 0
     posts = google.recent_posts()
     from . import imagestore
-    imagestore.step()                     # move pictures the owner uploaded to Blogger; list new ones
+    if trigger != "tip":                  # tips stay fast; the next desk run does this
+        imagestore.step()                 # move pictures the owner uploaded to Blogger; list new ones
     if backfill_history(history, posts):
         stories_hist = [h for h in history if h.get("kind", "story") == "story"]
     terms = glossary_map(google.live_pages())
@@ -363,7 +369,16 @@ def run():
                                               if h.get("status") == "live"]  # test drafts don't block a topic
     recent_sections = [h.get("section") for h in stories_hist[-2:] if h.get("section")]
     job = os.getenv("DESK_JOB", "story").strip() or "story"
-    if urgent:
+    if urgent and trigger == "tip":       # the tip line (23 Dec 2026): desk/tip.py
+        from . import tip
+        t = tip.build_topic(topic_url)
+        if not t:
+            tip.reply("I could not read anything from this link. Send it again with one line about what it says.")
+            log("tip: nothing readable")
+            return 0
+        topics = [t]
+        index_lines = []
+    elif urgent:
         topics = [topic_from_url(topic_url, os.getenv("DESK_TOPIC_TITLE", "").strip(), trigger)]
         index_lines = []
     else:
@@ -448,6 +463,12 @@ def run():
                     official.mark(topic, "skipped")  # unreadable, failed checks or already covered: not retried
                 except Exception as e:
                     log(f"official mark failed: {e}")
+            if trigger == "tip":
+                from . import tip
+                tip.reply(f"Not written: the site already has this story: <b>{H.escape(topic['duplicate_of'])}</b>"
+                          if topic.get("duplicate_of") else
+                          "Not written: I could not find enough readable sources for this, or the checks failed. "
+                          "Try another link about the same news (the regulator's page or a news report).")
             if urgent and topic.get("duplicate_of"):
                 social.desk("ICC Desk: already covered",
                             f"The robot did not write this link because the site already has a story on the same "
@@ -458,6 +479,17 @@ def run():
                             f"See the Actions log, or write it by hand.\n\nLink: {topic_url}")
             continue
         story, sources = made
+        hold = []
+        if trigger == "tip":  # published only when confirmed; otherwise a draft the owner checks
+            from . import tip
+            if not tip.confirmed(sources):
+                hold.append("only the post itself says this: no official source or second report found yet")
+            if tip.wants("draft"):
+                hold.append("you asked for a draft")
+            if len(today(stories_hist, lambda e: e.get("trigger") == "tip" and e.get("status") == "live")) >= tip.PER_DAY:
+                hold.append(f"today's limit of {tip.PER_DAY} published tips is reached")
+            if hold:
+                draft_mode = True
         title = fix_mojibake(story["titles"][story.get("best_title_index", 0)].strip())
         story["description"] = fix_mojibake(story.get("description", ""))
         labels = fix_labels(story.get("labels"), topic["section"])
@@ -468,8 +500,12 @@ def run():
         image = None
         try:
             from . import cover
+            own = None
+            if trigger == "tip":
+                from . import tip
+                own = tip.owner_photo()
             image = cover.make_cover(title, story.get("synopsis", ""), topic["section"], sources,
-                                     f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}")
+                                     f"{slug}-{now:%d%H%M}", f"{now:%Y/%m}", own=own)
         except Exception as e:
             log(f"cover step failed: {e}")
         if not image:
@@ -483,6 +519,9 @@ def run():
         member = team.reviewer_for(topic["section"], labels)
         html = build_html(story, sources, image, terms, related(title, labels, posts, k=4), f"{now:%d %B %Y}",
                           reviewer_html=team.byline(member))
+        if trigger == "tip" and tip.wants("embed") and tip.embed_html(topic_url) and "<h2" in html:
+            i = html.index("<h2")
+            html = html[:i] + tip.embed_html(topic_url) + html[i:]
         try:
             post = google.publish_post(title, slug_words, html, labels, draft_mode)
         except Exception as e:
@@ -545,8 +584,18 @@ def run():
         report.issue(("🔴 URGENT " if urgent and not draft_mode else "") + f"[{member['name']}] " +
                      ("Published: " if not draft_mode else "Test draft: ") + title,
                      (f"**Urgent story from the official-source watcher. {member['name']}, please review within 30 "
-                      f"minutes and request indexing.**\n\n" if urgent and not draft_mode else "") + body,
+                      f"minutes and request indexing.**\n\n" if urgent and not draft_mode and trigger != "tip" else "")
+                     + (f"**From the owner's tip line.**\n\n" if trigger == "tip" else "") + body,
                      ["desk-report", "published" if not draft_mode else "test"])
+        if trigger == "tip":
+            from . import tip
+            if hold:
+                tip.reply(f"📝 Saved as a <b>draft</b>: {H.escape(title)}\nWhy: {H.escape('; '.join(hold))}.\n"
+                          f"<a href=\"{entry['edit_url']}\">Open the draft in Blogger</a>, check it, then press Publish.")
+            else:
+                tip.reply(f"✅ Published: <a href=\"{entry['url']}\">{H.escape(title)}</a>\n"
+                          f"Cover: {H.escape((image or {}).get('kind', 'none'))} · Sources: {len(sources)}\n"
+                          f"<a href=\"{request_link(entry['url'])}\">Request indexing</a>")
         index_lines = []
         published += 1
         posts.insert(0, {"title": title, "url": entry["url"], "labels": labels})  # next story in this run can't repeat it
