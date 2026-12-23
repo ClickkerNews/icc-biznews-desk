@@ -1,0 +1,90 @@
+name: ICC Tip line
+
+# A link the owner shares (Telegram bot via Cloudflare, or the Chrome right-click) becomes a story (desk/tip.py).
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "The link (X post, news report, regulator page...)"
+        required: true
+      note:
+        description: "Optional: one line about the angle; add 'embed' to show the X post, 'draft' to keep it a draft"
+        default: ""
+      photo:
+        description: "Telegram photo id (set by the bot)"
+        default: ""
+      chat:
+        description: "Telegram chat to reply to (set by the bot)"
+        default: ""
+      source:
+        description: "telegram / chrome / manual"
+        default: "manual"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Brand fonts
+        run: |
+          mkdir -p fonts
+          curl -sfL -o fonts/PlayfairDisplay.ttf "https://github.com/google/fonts/raw/main/ofl/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf" || true
+          curl -sfL -o fonts/Inter.ttf "https://github.com/google/fonts/raw/main/ofl/inter/Inter%5Bopsz%2Cwght%5D.ttf" || true
+      - name: Write the tip
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MEDIA_TOKEN: ${{ secrets.MEDIA_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          REPORT_TO: ${{ secrets.REPORT_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHANNEL: ${{ vars.TELEGRAM_CHANNEL }}
+          DESK_TOPIC_URL: ${{ inputs.url }}
+          TIP_NOTE: ${{ inputs.note }}
+          TIP_PHOTO: ${{ inputs.photo }}
+          TIP_CHAT: ${{ inputs.chat }}
+          TIP_SOURCE: ${{ inputs.source }}
+          TIP_BOT_TOKEN: ${{ secrets.TIP_BOT_TOKEN }}
+          TIP_CHAT_ID: ${{ vars.TIP_CHAT_ID }}
+          TIP_PER_DAY: ${{ vars.TIP_PER_DAY }}
+          DESK_TRIGGER: tip
+          DESK_MODE: publish
+          STORIES_PER_RUN: "1"
+        run: python -m desk.main
+      - name: Tell the owner if the run failed
+        if: failure()
+        env:
+          TIP_BOT_TOKEN: ${{ secrets.TIP_BOT_TOKEN }}
+          CHAT: ${{ inputs.chat || vars.TIP_CHAT_ID }}
+        run: |
+          [ -n "$TIP_BOT_TOKEN" ] && [ -n "$CHAT" ] && curl -s -X POST "https://api.telegram.org/bot${TIP_BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=The tip run failed. Details: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > /dev/null; true
+      - name: Save history (best effort; the next desk run also picks up the post from Blogger)
+        if: always()
+        run: |
+          git config user.name "icc-desk-robot"
+          git config user.email "actions@users.noreply.github.com"
+          for f in state/history.json state/cover_used.json state/img_queue.json; do [ -f "$f" ] && git add "$f"; done; true
+          git diff --cached --quiet && exit 0
+          git commit -m "tip $(date -u +%F-%H%M)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            git rebase --abort 2>/dev/null; sleep 10
+          done
+          echo "could not save the history this time (another run saved at the same moment); nothing is lost on the site"
