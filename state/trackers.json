@@ -223,6 +223,12 @@
       "date": "2026-12-23"
     },
     {
+      "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64239",
+      "title": "RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 23, 2026",
+      "reg": "RBI",
+      "date": "2026-12-23"
+    },
+    {
       "link": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64234",
       "title": "Money Market Operations as on December 21, 2026",
       "reg": "RBI",
@@ -479,15 +485,9 @@
       "title": "Reserve Bank of India (Small Finance Banks - Governance) Second Amendment Directions, 2026",
       "reg": "RBI",
       "date": "2026-12-22"
-    },
-    {
-      "link": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13795&Mode=0",
-      "title": "Reserve Bank of India (Commercial Banks - Governance) Second Amendment Directions, 2026",
-      "reg": "RBI",
-      "date": "2026-12-22"
     }
   ],
-  "webinars_at": "2026-12-23",
+  "webinars_at": "2026-12-24",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call",
@@ -495,23 +495,23 @@
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-23T03:52:36.022639+05:30",
+  "events_at": "2026-12-24T03:38:13.691972+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
-      "title": "How to clean your portfolio",
-      "date": "2026-12-23",
-      "time": "4:00 pm To 5:00 pm",
+      "title": "The Regulatory Framework of Initial Public Offerings (IPOs) of Equity Shares in India",
+      "date": "2026-12-29",
+      "time": "3:30 pm To 4:30 pm",
       "language": "",
       "link": "",
-      "audience": "investors",
-      "source": "https://www.nism.ac.in/investor-education-webinars"
+      "audience": "",
+      "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
       "title": "বিনিয়োগের গুরুত্বপূর্ণ দিকসমূহ (Important aspects of investment)",
       "date": "2026-12-30",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Bengali",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -538,7 +538,7 @@
       "title": "जीवन के विभिन्न मोड़ पर निवेश की सही रणनीति (Managing Investments During Different Life Events)",
       "date": "2027-01-08",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Hindi",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -547,7 +547,7 @@
       "title": "The Secrets of Lasting Wealth",
       "date": "2027-01-13",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -556,7 +556,7 @@
       "title": "નાણાકીય આયોજન વગરનું જીવન એટલે દિશા વગરની સફર! (Life Without Financial Planning Is Like a Journey Without Direction!)",
       "date": "2027-01-15",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Gujarati",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -565,7 +565,7 @@
       "title": "What investors should plan for in 2027?",
       "date": "2027-01-20",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -574,7 +574,7 @@
       "title": "(اپنی بچت کی دانشمندانہ سرمایہ کاری: میوچل فنڈز کا تعارف) Invest Your Savings Wisely: An Introduction to Mutual Funds",
       "date": "2027-01-22",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "Urdu",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
@@ -583,7 +583,7 @@
       "title": "Preparedness, Not Prediction: What Investors Can Learn from Military Planning",
       "date": "2027-01-27",
       "time": "4:00 pm To 5:00 pm",
-      "language": "",
+      "language": "English",
       "link": "",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
