@@ -11461,5 +11461,44 @@
     ],
     "event": null,
     "image_library": "data-security"
+  },
+  {
+    "kind": "story",
+    "topic": "Don't Make AI Your Trader. Make It Your Risk Desk",
+    "title": "Don't Make AI Your Trader. Make It Your Risk Desk",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/kite-cli-risk-desk-ai.html",
+    "post_id": "823715513253974699",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/823715513253974699",
+    "labels": [
+      "fintech",
+      "AI trading",
+      "risk management",
+      "Zerodha"
+    ],
+    "section": "fintech",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T15:41:06.875492+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@03959face4aa8ab8bf07c7f3c71188afd68a2414/2026/12/kite-cli-risk-desk-ai-241541-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Zerodha’s free Kite CLI puts AI on your risk desk, letting you preview trades, calculate exposure, and stay in control while keeping your passwords safe.",
+    "reviewer": "Zak Khan",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my1ei5eytomw",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
