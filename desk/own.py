@@ -18,6 +18,7 @@ from .util import log, now_ist, slugify
 LINK = re.compile(r"\[([^\[\]\n]{1,200})\]\((https?://[^\s)]+)\)")
 BY = re.compile(r"^\s*(?:by|byline|written by)\s*[:\-–]\s*(.{2,60}?)\s*$", re.I)
 MIN_WORDS = 20  # only to catch a message sent by accident
+MAX_GLOSSARY = 6                      # glossary links in one article, one a paragraph or list point
 
 EXTRAS = """The article below is finished and will be published exactly as it is. Do not rewrite it. Write only the
 short texts that go around it on ICC BizNews (iccbiznews.com), an Indian business and finance site. Today is {today}.
@@ -218,10 +219,30 @@ def lay_out(body):
     return lead, sections, held
 
 
-def links(html, story):
+def _glossary(block, terms, used, room):
+    """Glossary links in a held paragraph or list (not in sub-headings or text to copy). Only links are added."""
+    from .builder import link_one
+    if not room or not terms or not re.match(r"<(p|ul|ol)\b", block):
+        return block, 0
+    n = 0
+    parts = re.split(r"(?=<li\b)", block)
+    for i, x in enumerate(parts):
+        if n < room:
+            parts[i], added = link_one(x, terms, used)
+            n += added
+    return "".join(parts), n
+
+
+def links(html, story, terms=()):
     """Puts the held blocks in, and drops the empty heading above opening paragraphs."""
+    used = {u for u in re.findall(r'<a href="([^"]+)"', html + "".join(story.get("_held") or []))}
+    room = MAX_GLOSSARY - len(used & {t[1] for t in terms})
+    from .builder import fitting
+    terms = fitting(terms, re.sub(r"<[^>]+>", " ", html + " ".join(story.get("_held") or [])))
     html = re.sub(r"<h2[^>]*>\s*</h2>\n?", "", html)
     for i, block in enumerate(story.get("_held") or []):
+        block, n = _glossary(block, terms, used, max(0, room))
+        room -= n
         mark = f"⟦B{i}⟧"
         html = re.sub(rf"<p[^>]*>{re.escape(mark)}</p>", lambda m: block, html)
         html = html.replace(mark, block)
@@ -277,7 +298,7 @@ def make_story(topic):
     topic["section"] = section = extras.pop("section", section)  # decides the label and the default byline
     story = {**extras, "titles": [title], "best_title_index": 0, "lead": lead,
              "sections": sections, "what_it_means": "", "faq": [], "image_caption": "", "glossary_terms": [],
-             "comparison_table": None, "hide_sources": True, "own": True, "model": "own", "_held": held,
+             "comparison_table": None, "hide_sources": True, "own": True, "tip": True, "model": "own", "_held": held,
              "_own_note": len(last.split()) <= 25 and re.search(r"\b(investment|financial) advice\b", last, re.I) is not None}
     sources = [{"outlet": "ICC BizNews", "title": title, "url": "", "official": False, "text": title + "\n" + body}]
     log(f"own: formatted word for word ({len(sections)} sections, {len(held)} lists/boxes)")

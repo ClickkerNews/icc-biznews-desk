@@ -48,7 +48,8 @@ def stories_needed(stories_hist):
     now = now_ist()
     now_min = now.hour * 60 + now.minute
     due = sum(1 for h, m in SLOTS if now_min >= h * 60 + m - 20)
-    done = len(today(stories_hist, lambda e: e.get("status") == "live"))
+    # stories the owner sent on Telegram are extra: they never use up a daily slot (24 Dec 2026)
+    done = len(today(stories_hist, lambda e: e.get("status") == "live" and e.get("trigger") != "tip"))
     return max(0, min(2, due - done))
 
 
@@ -173,7 +174,13 @@ def tidy_published(history):
             html = re.sub(r'<p style="font-size:12px;color:#64748b;text-align:right;margin-top:4px">Photo: '
                           r'<a href="">ICC BizNews</a> / <a href="">ICC BizNews</a></p>', "", html)
             html = style_html(html)
-            labels = fix_labels([l for l in post.get("labels", []) if l != "Top Story"], h.get("section"))
+            now_on = [l for l in post.get("labels", []) if l != "Top Story"]
+            sent = [l for l in h.get("labels") or [] if l != "Top Story"]
+            if sent and {l.lower() for l in now_on} != {l.lower() for l in sent}:
+                labels = now_on                   # someone changed the labels by hand: their choice stays (24 Dec 2026)
+                h["section"] = next((l for l in now_on if l in config.SECTION_LABELS), h.get("section"))
+            else:
+                labels = fix_labels(now_on, h.get("section"))
             if "Top Story" in post.get("labels", []):
                 labels.append("Top Story")
             google.update_post(h["post_id"], content=html, labels=labels)
@@ -442,7 +449,7 @@ def run():
     log(f"stories to publish this run: {target}")
     published = 0
     blogger_full = False
-    if not urgent and target > 0 and job != "next-preview":
+    if not urgent and job != "next-preview":      # the Radar runs even when the day's stories are done (24 Dec 2026)
         from . import radar
         now_r = now_ist()
         radar_due = job == "radar" or (trigger in ("schedule", "timer") and now_r.weekday() < 5
@@ -530,6 +537,8 @@ def run():
                 hold.append(f"today's limit of {tip.PER_DAY} published tips is reached")
             if tip.confirmed(sources):
                 story["hide_sources"] = True  # the owner's choice: no "Sources:" line on confirmed tip stories
+        if trigger == "tip":
+            story["tip"] = True                   # up to 6 glossary links
         title = fix_mojibake(story["titles"][story.get("best_title_index", 0)].strip())
         story["description"] = fix_mojibake(story.get("description", ""))
         labels = fix_labels(story.get("labels"), topic["section"])
@@ -572,7 +581,7 @@ def run():
                 i = h.index("<h2")
                 h = h[:i] + tip.embed_html(topic_url) + h[i:]
             if topic.get("own"):
-                h = own.links(h, story)  # the owner's [text](url) links
+                h = own.links(h, story, terms)  # the owner's [text](url) links
             return h
 
         html = page_html(image)

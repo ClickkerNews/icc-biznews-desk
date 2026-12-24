@@ -59,43 +59,132 @@ def _path(url):
     return "/" + parts[3].split("?")[0] if len(parts) > 3 else ""
 
 
+TOO_GENERAL = {"banking", "commission", "calculators", "series b", "about icc biznews",
+               "budget"}  # pages, but not words to link
+ONE_WORD = {"insurance", "gold", "silver"}       # linked as plain words, not inside a name ("Star Health Insurance")
+# short forms with two meanings: linked only when the same paragraph shows ours (EPS is also the EPFO pension scheme)
+MEANT = {"EPS": r"earning|profit|quarter", "ECB": r"borrowing", "CAD": r"current account|deficit", "FIRE": r"incident",
+         "ICI": r"investment company", "RBC": r"responsible business", "CBT": r"trustee|epfo", "ABS": r"securiti[sz]|asset",
+         "LAP": r"property", "MTI": r"tone", "SIF": r"fund", "DMT": r"transfer", "PPI": r"prepaid|wallet",
+         "CCI": r"competition|antitrust|merger", "SAT": r"sebi|tribunal|appeal", "SDI": r"securiti[sz]",
+         "ARC": r"reconstruction|bad loan|stressed|npa", "AGM": r"shareholder|meeting", "SBO": r"beneficial",
+         "BCP": r"continuity", "ROC": r"registrar|compan"}
+COMPANY_END = re.compile(r",?\s+(?:Limited|Ltd\.?|Inc\.?|& Co\.?)$")
+
+
+def _short_for(acr, full):
+    """True when the letters of the short form appear in order in the full name: SEBI is not short for 'Special Court'."""
+    letters = iter(re.sub(r"[^a-z0-9]", "", full.lower()))
+    return all(c in letters for c in re.sub(r"[^a-z0-9]", "", acr.lower()))
+
+
 def glossary_map(pages):
+    """[(words, page address, exact capitals?)], longest first."""
     terms = []
     team = _team_urls()
     hidden = hidden_paths()
+
+    def short(acr, full, url):
+        acr = acr[:-1] if re.fullmatch(r"[A-Z]{2,}s", acr) else acr     # "SIPs" -> "SIP" (the plural is matched too)
+        if 2 < len(acr) <= 8 and acr.isupper() and _short_for(acr, full):
+            terms.append((acr, url, True))
     for p in pages:
-        t = p.get("title", "")
+        t = re.sub(r"\s+", " ", p.get("title", "")).strip()
         url = p.get("url", "").replace("http://", "https://")
-        if "/p/" not in url or t.lower().strip() in NOT_GLOSSARY or _path(url) in hidden:
+        if "/p/" not in url or t.lower() in NOT_GLOSSARY or t.lower() in TOO_GENERAL or _path(url) in hidden:
             continue
         if url in team or any(url.endswith(x) for x in team if x.startswith("/p/")):
             continue
         m = re.match(r"^(.*?)\s*\(([^)]+)\)\s*$", t)
         if m:
-            full, acr = m.group(1).strip(), m.group(2).strip()
-            if len(full) > 3:
+            full, acr = m.group(1).strip(" ,"), m.group(2).strip()
+            if full.isupper() and len(full) <= 8 and " " not in full:    # "NABARD (National Bank for ...)"
+                short(full, acr, url)
+                if _short_for(full, acr) and len(acr) > 12:
+                    terms.append((acr, url, False))
+                continue
+            if len(full) > 3 and full.lower() not in TOO_GENERAL:
                 terms.append((full, url, False))
-            if 2 < len(acr) <= 8 and acr.isupper():
-                terms.append((acr, url, True))
-        elif 3 < len(t) <= 40:
+            short(acr, full, url)
+        elif 3 < len(t) <= 60:
             terms.append((t, url, False))
+            name = COMPANY_END.sub("", t)                                # "HDFC Bank Limited" is written "HDFC Bank"
+            if name != t and len(name) > 5:
+                terms.append((name, url, True))
     terms.sort(key=lambda x: -len(x[0]))
     return terms
 
 
-def link_terms(paragraphs, terms, limit=4):
-    used, n = set(), 0
-    out = []
-    for para in paragraphs:
-        for term, url, case in terms:
-            if n >= limit or url in used:
-                continue
-            flags = 0 if case else re.I
-            pat = re.compile(r"(?<![\w/>])(" + re.escape(term) + r")(?![\w<])", flags)
-            if pat.search(para) and "<a " not in para:
-                para = pat.sub(lambda m: f'<a href="{url}">{m.group(1)}</a>', para, count=1)
+def _pattern(term, case):
+    """The words as they appear in the page's HTML, singular or plural."""
+    w = H.escape(term, quote=False)
+    w = re.escape(w[:-1]) + "s?" if re.search(r"[a-z]s$", w) and not w.endswith("ss") else re.escape(w) + "s?"
+    return re.compile(r"(?<![\w/@#&.-])" + w + r"(?![\w/@]|-\w|\.\w)", 0 if case else re.I)
+
+
+def _inside_a_name(text, m, term):
+    """True when the match is only part of a longer name: 'Bank of India' in 'Reserve Bank of India'."""
+    before = re.search(r"([\w&]+)\s$", text[:m.start()])
+    prev = before.group(1) if before else ""
+    after = re.match(r"\s([\w&]+)", text[m.end():])
+    capital = prev[:1].isupper() and prev not in ("The", "A", "An", "In", "At", "For", "From", "If", "Is", "Your", "By",
+                                                  "And", "But", "Like", "With", "While", "When", "As", "On", "Both")
+    if term.lower().startswith("bank of "):
+        return capital
+    if term.lower() in ONE_WORD and m.group(0)[:1].isupper():
+        return capital or bool(after and after.group(1)[:1].isupper())
+    return False
+
+
+def link_one(para, terms, used):
+    """Links the first glossary term found in one piece of HTML. Text already inside a link is left alone.
+    Returns (html, True when a link was added)."""
+    parts = re.split(r"(<[^>]*>)", para)
+    free, depth = [], 0
+    for i, x in enumerate(parts):
+        if x.startswith("<"):
+            depth += 1 if re.match(r"<a\b", x, re.I) else -1 if re.match(r"</a\b", x, re.I) else 0
+        elif x.strip() and depth <= 0 and "⟦" not in x and "RADARLINK" not in x:
+            free.append(i)
+    if not free:
+        return para, False
+    low = " ".join(parts[i] for i in free).lower()
+    taken = {i: [] for i in free}                 # where longer terms stand, linked already or not
+    for term, url, case in terms:
+        if H.escape(term, quote=False).lower().rstrip("s") not in low:
+            continue
+        if case and term in MEANT and not re.search(MEANT[term], low):
+            continue
+        pat = _pattern(term, case)
+        for i in free:
+            for m in pat.finditer(parts[i]):
+                if any(a < m.end() and m.start() < b for a, b in taken[i]):
+                    continue
+                if _inside_a_name(parts[i], m, term):
+                    continue
+                if url in used:
+                    taken[i].append(m.span())
+                    continue
+                parts[i] = f'{parts[i][:m.start()]}<a href="{url}">{m.group(0)}</a>{parts[i][m.end():]}'
                 used.add(url)
-                n += 1
+                return "".join(parts), True
+    return para, False
+
+
+def fitting(terms, text):
+    """Drops an everyday word the article uses only once or twice in passing ("a strong appraisal is not insurance")."""
+    once = {w for w in ONE_WORD if len(re.findall(rf"\b{w}\b", text, re.I)) < 3}
+    return [t for t in terms if t[0].lower() not in once]
+
+
+def link_terms(paragraphs, terms, limit=4):
+    """At most one glossary link a paragraph, each page once, `limit` in all."""
+    used, n, out = set(), 0, []
+    terms = fitting(terms, " ".join(paragraphs))
+    for para in paragraphs:
+        if n < limit:
+            para, added = link_one(para, terms, used)
+            n += added
         out.append(para)
     return out
 
@@ -412,8 +501,10 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
         bl = [clean(b) for b in sec.get("bullets", []) if b]
         if bl:
             body.append(("ul", bl))
-    flat = paras + [x[1] for x in body if x[0] == "p"]
-    linked = iter(link_terms(flat, terms))
+    flat = list(paras)
+    for kind, val in body:                        # paragraphs and list points, in reading order (24 Dec 2026)
+        flat += [val] if kind == "p" else val if kind == "ul" else []
+    linked = iter(link_terms(flat, terms, limit=6 if story.get("tip") else 4))
     parts.append(f"<p>{next(linked)}</p>")
 
     rel = list(rel_posts or [])
@@ -444,7 +535,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
         elif kind == "p":
             parts.append(f"<p>{next(linked)}</p>")
         else:
-            parts.append("<ul>" + "".join(f"<li>{b}</li>" for b in val) + "</ul>")
+            parts.append("<ul>" + "".join(f"<li>{next(linked)}</li>" for _ in val) + "</ul>")
     if sec_no:
         end_of_section(sec_no)
     if story.get("what_it_means"):
