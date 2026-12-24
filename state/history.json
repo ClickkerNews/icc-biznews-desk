@@ -11185,7 +11185,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11226,7 +11226,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11268,7 +11268,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "glossary",
@@ -11326,7 +11326,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -11376,7 +11376,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11418,7 +11418,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11466,7 +11466,8 @@
     "event": null,
     "image_library": "data-security",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -11507,7 +11508,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -11647,8 +11649,7 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1116194662692661786",
     "labels": [
       "Regulatory Compliance",
-      "Regulatory Radar",
-      "RBI"
+      "Regulatory Radar"
     ],
     "section": "Regulatory Compliance",
     "score": 0,
@@ -11674,7 +11675,9 @@
       "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&Mode=0",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64254",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64251"
-    ]
+    ],
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -11686,10 +11689,10 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7426399977535721338",
     "labels": [
       "RBI",
-      "payment rules",
-      "UPI",
       "FASTag",
-      "remittances"
+      "payment rules",
+      "remittances",
+      "UPI"
     ],
     "section": "RBI",
     "score": 99.0,
@@ -11714,6 +11717,8 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
