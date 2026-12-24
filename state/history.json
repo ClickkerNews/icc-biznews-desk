@@ -11587,5 +11587,44 @@
       ""
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Buffett's Japan Bet Pays 5.6% a Year. Copy It Today and You'd Get 2%",
+    "title": "Buffett's Japan Bet Pays 5.6% a Year. Copy It Today and You'd Get 2%",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/buffett-japan-bet-yen-loan.html",
+    "post_id": "5608091595838704646",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5608091595838704646",
+    "labels": [
+      "Indian stock market",
+      "Japan",
+      "trading houses",
+      "yen loan"
+    ],
+    "section": "Indian stock market",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T19:00:35.735269+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@662cfd9947ef63a817aecdf9b12aaabe0c2accb8/2026/12/buffett-japan-bet-yen-loan-241900-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Buffett turned a $15.4 bn Japan trade into $43 bn using cheap yen loans; today the same move yields about 2%.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my1lmqtp7yh1",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
