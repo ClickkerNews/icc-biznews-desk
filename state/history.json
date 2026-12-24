@@ -10797,7 +10797,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11267,7 +11267,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -11426,8 +11427,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5457380075106558397",
     "labels": [
       "banking",
-      "SBI",
-      "ICICI Bank"
+      "ICICI Bank",
+      "SBI"
     ],
     "section": "banking",
     "score": 23.2,
@@ -11460,7 +11461,9 @@
       "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-bank-of-baroda-icici-bank-axis-bank-seek-to-expand-cyber-insurance-coverage-as-ai-risks-mount/articleshow/137004946.cms"
     ],
     "event": null,
-    "image_library": "data-security"
+    "image_library": "data-security",
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -11498,6 +11501,50 @@
     "source_url": "write:my1ei5eytomw",
     "source_urls": [
       ""
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "UPI payments above ₹2,000: Govt gives no date for merchant fee rollout",
+    "title": "UPI payments above ₹2,000 face delayed MDR rollout, 0.40% fee still pending",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/upi-payments-merchant-fee-rollout.html",
+    "post_id": "5094004436450628883",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5094004436450628883",
+    "labels": [
+      "fintech",
+      "UPI",
+      "digital payments"
+    ],
+    "section": "fintech",
+    "score": 11.93,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:APAC Media",
+      "GN:Business Standard",
+      "GN:CAclubindia",
+      "GN:SAG Infotech Official Tax Blog"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T17:22:45.192114+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@ed680cae1ec79fda61450ec405cd7f89cadb23bd/2026/12/upi-payments-merchant-fee-rollout-241722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Government defers the 0.40% merchant discount rate on UPI payments above Rs 2,000, with no rollout date announced.",
+    "reviewer": "Zak Khan",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html"
     ],
     "event": null
   }
