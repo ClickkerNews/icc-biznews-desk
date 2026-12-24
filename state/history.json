@@ -11675,5 +11675,45 @@
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64254",
       "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64251"
     ]
+  },
+  {
+    "kind": "story",
+    "topic": "RBI's \"New\" Payment Rules Are Up to 16 Years Old. Here's Why You Should Still Care",
+    "title": "RBI's \"New\" Payment Rules Are Up to 16 Years Old. Here's Why You Should Still Care",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-payment-rules-2026-summary.html",
+    "post_id": "7426399977535721338",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7426399977535721338",
+    "labels": [
+      "RBI",
+      "payment rules",
+      "UPI",
+      "FASTag",
+      "remittances"
+    ],
+    "section": "RBI",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T21:35:41.568810+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@b816836b8692ea7630565f76add45f9273e80f6d/2026/12/rbi-payment-rules-2026-summary-242135-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "RBI bundles 16 years of payment rules into a single 2026 rulebook, reminding users of long‑standing rights and how to use them.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my1r65e7g6m3",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
