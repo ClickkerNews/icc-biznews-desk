@@ -10703,7 +10703,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10797,7 +10797,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11385,9 +11385,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2351163235349459655",
     "labels": [
       "banking",
+      "board reforms",
       "foreign investment",
-      "public sector banks",
-      "board reforms"
+      "public sector banks"
     ],
     "section": "banking",
     "score": 99.0,
@@ -11412,6 +11412,54 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Indian banks seek to expand cyber insurance as AI risks mount",
+    "title": "Indian banks push for larger cyber insurance as AI threats rise",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/indian-banks-cyber-insurance-ai-risks.html",
+    "post_id": "5457380075106558397",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5457380075106558397",
+    "labels": [
+      "banking",
+      "SBI",
+      "ICICI Bank"
+    ],
+    "section": "banking",
+    "score": 23.2,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Economic Times BFSI",
+      "GN:BusinessLine",
+      "GN:Traders Union",
+      "GN:TradingView"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "our-searchers:icici prudential crisil ibx aaa bond financial services index dec 2026 fund growth"
+    ],
+    "time": "2026-12-24T15:22:43.326965+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgYPWSIx4t28eeCVQhq7QnccSkJ4w4ziBhYxqxZUV9R34ha3PF3TP0BJT84nz55EU6WfqE_OH2eM_gaCy4UULHFZV92WXqQylH3g148cZ7tQ7SgkdCo1OL6ghQ4plyiYCkBh3SdxRmwAUBMsIu-7NXXhadlVg_UnA_bX722s2bxo5ZMa6k3kg4npYW5Cx4/s1200/data-security.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Indian banks are discussing expanded cyber insurance coverage as AI‑enabled attacks grow, with the market projected at $594 million by FY 2031.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/indian-banks-seek-to-expand-cyber-insurance-as-ai-risks-mount/article71851807.ece",
+      "https://economictimes.indiatimes.com/industry/banking/finance/banking/sbi-bank-of-baroda-icici-bank-axis-bank-seek-to-expand-cyber-insurance-coverage-as-ai-risks-mount/articleshow/137004946.cms"
+    ],
+    "event": null,
+    "image_library": "data-security"
   }
 ]
