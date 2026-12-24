@@ -11547,5 +11547,45 @@
       "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "Kotak's Profit Could \"Jump 22%\" on 23 January Without Growing at All",
+    "title": "Kotak's Profit Could \"Jump 22%\" on 23 January Without Growing at All",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/kotak-profit-jump-22percent.html",
+    "post_id": "1408637104496570771",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1408637104496570771",
+    "labels": [
+      "banking",
+      "profit jump",
+      "net interest margin",
+      "FCNR deposits",
+      "CEO transition"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T18:32:02.364585+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6b24cc5e1e51a6a37b7239b34b836cbac6ae734f/2026/12/kotak-profit-jump-22percent-241832-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Kotak may report a 22% profit jump on Jan 23 even without growth; understand the margin puzzle, deposit surge, and new CEO’s challenge.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my1klzhimqzm",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
