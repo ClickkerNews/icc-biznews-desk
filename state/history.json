@@ -11417,7 +11417,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11634,5 +11635,45 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "radar": true,
+    "topic": "Regulatory Radar",
+    "title": "Regulatory Radar, 24 Dec: RBI issues payment system directions",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/regulatory-radar-24-december-2026.html",
+    "post_id": "1116194662692661786",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1116194662692661786",
+    "labels": [
+      "Regulatory Compliance",
+      "Regulatory Radar",
+      "RBI"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 0,
+    "outlets": [
+      "RBI",
+      "RBI",
+      "RBI",
+      "RBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T21:22:15.524286+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEif_2L_W2HlYtomm6YzpYRe8MOC0t8gkzcfFjbRFXsWzz1fOiAxrjacTKnEWvLmdwkFhUpZaf2oDJyBVuVMTCx8NQ4rQryMz_D4jctJVWexEuKqrCMZxoI9p6HJ6XCyMVZa50c1e92f-b6jCpN7cjqOlJu59oQXJYfJqm5TAia46vLZrPTj-yvjo3Eogp4/s1200/legal-11.jpg",
+    "image_library": "legal-11",
+    "model": "groq:openai/gpt-oss-120b",
+    "description": "The RBI issued new customer‑protection payment‑system directions, released its December 2026 bulletin and named the Hindi finance‑book winner.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "radar",
+    "level": 2,
+    "source_urls": [
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13807&Mode=0",
+      "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13808&Mode=0",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64254",
+      "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64251"
+    ]
   }
 ]
