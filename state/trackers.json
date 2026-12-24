@@ -487,7 +487,7 @@
       "date": "2026-12-22"
     }
   ],
-  "webinars_at": "2026-12-24",
+  "webinars_at": "2026-12-25",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call",
@@ -495,7 +495,7 @@
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-24T03:38:13.691972+05:30",
+  "events_at": "2026-12-25T03:40:33.354178+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
@@ -592,6 +592,15 @@
       "title": "7th AIRCSM 2027",
       "date": "2027-02-12",
       "time": "4:00 pm To 5:00 pm",
+      "language": "",
+      "link": "",
+      "audience": "",
+      "source": "https://www.nism.ac.in/upcoming-webinar/"
+    },
+    {
+      "title": "National Financial Literacy Quiz 2027",
+      "date": "2027-11-30",
+      "time": "9:30 am To 5:30 pm",
       "language": "",
       "link": "",
       "audience": "",
