@@ -11374,5 +11374,44 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "The 49% Question: Why Foreign Investors Can't Buy Half of Your Bank",
+    "title": "The 49% Question: Why Foreign Investors Can't Buy Half of Your Bank",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/foreign-bank-ownership-limit.html",
+    "post_id": "2351163235349459655",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2351163235349459655",
+    "labels": [
+      "banking",
+      "foreign investment",
+      "public sector banks",
+      "board reforms"
+    ],
+    "section": "banking",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T13:56:13.474591+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7d0cde36ded27e4a499314d7fb4a11e6a8cf1ce2/2026/12/foreign-bank-ownership-limit-241356-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Finance Minister proposes raising foreign ownership in sector banks to 49%, yet foreign stakes stay low and the bill reshapes board composition.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my1areed7asu",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
