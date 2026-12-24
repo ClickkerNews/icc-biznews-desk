@@ -10847,7 +10847,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11325,7 +11325,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -11374,7 +11375,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11516,8 +11518,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5094004436450628883",
     "labels": [
       "fintech",
-      "UPI",
-      "digital payments"
+      "digital payments",
+      "UPI"
     ],
     "section": "fintech",
     "score": 11.93,
@@ -11546,7 +11548,9 @@
     "source_urls": [
       "https://www.business-standard.com/finance/news/upi-payments-above-2-000-govt-gives-no-date-for-merchant-fee-rollout-126122400162_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -11558,10 +11562,10 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1408637104496570771",
     "labels": [
       "banking",
-      "profit jump",
-      "net interest margin",
+      "CEO transition",
       "FCNR deposits",
-      "CEO transition"
+      "net interest margin",
+      "profit jump"
     ],
     "section": "banking",
     "score": 99.0,
@@ -11586,7 +11590,9 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -11625,6 +11631,8 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]

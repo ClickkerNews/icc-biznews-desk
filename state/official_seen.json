@@ -114,18 +114,17 @@
     "key": "RBI:directions miscellaneous",
     "date": "2026-12-24",
     "status": "unreadable",
-    "tries": 1
+    "tries": 2
   },
   "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0": {
     "key": "RBI:customer directions protection",
     "date": "2026-12-24",
-    "status": "unreadable",
-    "tries": 1
+    "status": "covered"
   },
   "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0": {
     "key": "RBI:directions governance operational",
     "date": "2026-12-24",
     "status": "unreadable",
-    "tries": 1
+    "tries": 2
   }
 }
