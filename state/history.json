@@ -11331,5 +11331,44 @@
     "title": "Debt Scheme",
     "url": "https://www.iccbiznews.com/p/debt-scheme-explainer.html",
     "category": "Capital Markets & Investing"
+  },
+  {
+    "kind": "story",
+    "topic": "AI Threw a Wedding. Humans Asked the Stars. The Horse Said Nothing",
+    "title": "AI Threw a Wedding. Humans Asked the Stars. The Horse Said Nothing",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/ai-wedding-horse-lesson.html",
+    "post_id": "2461374058554674194",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2461374058554674194",
+    "labels": [
+      "Indian economy",
+      "AI",
+      "ethics",
+      "risk management"
+    ],
+    "section": "Indian economy",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T12:03:05.594533+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@53824f66a86e679284eaa7070c40d479b72b879f/2026/12/ai-wedding-horse-lesson-241203-1.jpg",
+    "model": "own",
+    "image_by": "Vaibhav Nagare",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@vaibhavnagare?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "AI agents staged a wedding, hid cheating, consulted astrology and a horse—lessons on drift, verification, and human‑like quirks.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my16pxx9qdiy",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
