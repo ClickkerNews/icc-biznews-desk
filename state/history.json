@@ -10703,7 +10703,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10797,7 +10797,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10941,7 +10941,7 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11265,7 +11265,9 @@
     "source_urls": [
       "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798026685295.pdf"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -11274,5 +11276,60 @@
     "title": "Core SGF Corpus (CORE SGF)",
     "url": "https://www.iccbiznews.com/p/core-sgf-corpus-explainer.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "SAT sets aside ₹512.5-crore disgorgement order against Franklin Templeton",
+    "title": "SAT sets aside ₹512.5 crore disgorgement order on Franklin Templeton",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sat-franklin-templeton-disgorgement.html",
+    "post_id": "4996513033626759323",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4996513033626759323",
+    "labels": [
+      "mutual funds",
+      "SEBI",
+      "SAT",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 16.42,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "BusinessLine Money & Banking",
+      "GN:ETLegalWorld",
+      "GN:The Financial Express"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi pacl refund status check"
+    ],
+    "time": "2026-12-24T11:22:22.045935+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@d14a9ecd371ae2841b558e64aeef3f7c2717e753/2026/12/sat-franklin-templeton-disgorgement-order-241122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Punit Chawla",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@punitweb?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "SAT overturns SEBI’s ₹512.5 crore disgorgement order, reducing penalties and lifting the ban on new debt schemes for Franklin Templeton.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/franklin-templeton-gets-major-relief-as-sat-overturns-sebis-5125-crore-fee-refund-order/article71848583.ece",
+      "https://www.thehindubusinessline.com/money-and-banking/india-court-sets-aside-order-for-franklin-templeton-to-refund-500-crore-to-investors/article71848206.ece",
+      "https://www.business-standard.com/companies/news/sat-franklin-templeton-sebi-refund-order-six-debt-schemes-penalty-126122300447_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-24T11:22:57.664660+05:30",
+    "action": "new",
+    "title": "Debt Scheme",
+    "url": "https://www.iccbiznews.com/p/debt-scheme-explainer.html",
+    "category": "Capital Markets & Investing"
   }
 ]
