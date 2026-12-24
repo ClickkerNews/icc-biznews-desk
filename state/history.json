@@ -10892,7 +10892,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -10941,7 +10941,7 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11287,8 +11287,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4996513033626759323",
     "labels": [
       "mutual funds",
-      "SEBI",
       "SAT",
+      "SEBI",
       "Top Story"
     ],
     "section": "mutual funds",
@@ -11322,7 +11322,9 @@
       "https://www.thehindubusinessline.com/money-and-banking/india-court-sets-aside-order-for-franklin-templeton-to-refund-500-crore-to-investors/article71848206.ece",
       "https://www.business-standard.com/companies/news/sat-franklin-templeton-sebi-refund-order-six-debt-schemes-penalty-126122300447_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -11369,6 +11371,8 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
