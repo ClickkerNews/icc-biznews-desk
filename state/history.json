@@ -10703,7 +10703,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10892,7 +10892,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -10941,7 +10941,7 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11227,5 +11227,52 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Framework for deployment of funds by Clearing Corporations",
+    "title": "SEBI expands investment avenues for Clearing Corporations from Dec 23, 2026",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-clearing-corporations-fund.html",
+    "post_id": "4660723114427643010",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4660723114427643010",
+    "labels": [
+      "Indian stock market",
+      "SEBI",
+      "securities",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 7.0,
+    "outlets": [
+      "SEBI"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-24T09:22:26.864786+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1fdc65cf1bec628f4aa34a59bcb7f32f3ed48f72/2026/12/sebi-clearing-corporations-fund-deployment-240922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI circular dated Dec 23, 2026 expands permissible investment instruments for recognised clearing corporations and sets new limits.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html",
+    "source_urls": [
+      "https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1798026685295.pdf"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-24T09:23:04.420186+05:30",
+    "action": "new",
+    "title": "Core SGF Corpus (CORE SGF)",
+    "url": "https://www.iccbiznews.com/p/core-sgf-corpus-explainer.html",
+    "category": "Regulators"
   }
 ]

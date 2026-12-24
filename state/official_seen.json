@@ -103,5 +103,11 @@
     "date": "2026-12-23",
     "status": "skipped",
     "post": null
+  },
+  "https://www.sebi.gov.in/legal/circulars/dec-2026/framework-for-deployment-of-funds-by-clearing-corporations_106454.html": {
+    "key": "SEBI:clearing corporations deployment for framework funds",
+    "date": "2026-12-24",
+    "status": "written",
+    "post": "https://www.iccbiznews.com/2026/12/sebi-clearing-corporations-fund.html"
   }
 }
