@@ -11185,7 +11185,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11920,7 +11920,8 @@
     "event": null,
     "image_library": "banking-14",
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -12086,6 +12087,27 @@
     "source_urls": [
       "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "status": "live",
+    "post_id": "7409773433117265445",
+    "url": "https://www.iccbiznews.com/2026/12/iifl-gold-auction-pause.html",
+    "title": "The Auction Has Stopped. The Interest Hasn't",
+    "topic": "The Auction Has Stopped. The Interest Hasn't",
+    "labels": [
+      "NBFC",
+      "auction pause",
+      "gold loans"
+    ],
+    "section": "auction pause",
+    "time": "2026-12-25T21:22:09+05:30",
+    "trigger": "backfill",
+    "backfilled": true,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
