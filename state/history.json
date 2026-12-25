@@ -10941,7 +10941,7 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11681,7 +11681,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11822,7 +11822,9 @@
       "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
       "https://www.thehindubusinessline.com/money-and-banking/failed-upi-transactions-rbi-mandates-100-compensation-for-every-day-of-delay/article71853057.ece"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
