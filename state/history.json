@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11875,7 +11875,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -12047,5 +12048,44 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI sounds out gold loan NBFCs on regulatory relief amid price correction",
+    "title": "Gold loan NBFCs seek 10% capital relief as RBI explores regulatory easing",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/gold-loan-nbfc-rbi-relief.html",
+    "post_id": "2254248975356288954",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/2254248975356288954",
+    "labels": [
+      "RBI",
+      "gold loan"
+    ],
+    "section": "RBI",
+    "score": 14.74,
+    "outlets": [
+      "Business Standard Finance",
+      "GN:Business Standard",
+      "GN:FlipItMoney"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-25T21:22:49.563673+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@9f2853e14259b5aa50d730e3cdc0c722a163aafa/2026/12/gold-loan-nbfc-rbi-relief-252122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Gold loan NBFCs have asked RBI for a temporary cut in Tier I capital to 10% and other relief as gold prices correct.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/finance/news/rbi-sounds-out-gold-loan-nbfcs-on-regulatory-relief-amid-price-correction-126122500609_1.html"
+    ],
+    "event": null
   }
 ]
