@@ -11833,5 +11833,44 @@
     "title": "Turnaround Time (T+5 days)",
     "url": "https://www.iccbiznews.com/p/t-plus-5-days-reversal.html",
     "category": "Payments"
+  },
+  {
+    "kind": "story",
+    "topic": "Charge at Night, Save by Day? Mumbai's Battery Maths Works the Other Way Round",
+    "title": "Charge at Night, Save by Day? Mumbai's Battery Maths Works the Other Way Round",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/tata-power-battery-mumbai-tariff.html",
+    "post_id": "5233884586941582659",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/5233884586941582659",
+    "labels": [
+      "Indian economy",
+      "battery storage",
+      "tariff",
+      "Tata Power"
+    ],
+    "section": "Indian economy",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-25T14:02:35.539550+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@5b83789de6f03a724b23e3265012b4aa63a9a126/2026/12/tata-power-battery-mumbai-tariff-251402-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Explore why Tata Power’s night‑charge battery scheme may not lower Mumbai home bills, but could help hotels with peak‑time savings.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my2qfej32e1k",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
