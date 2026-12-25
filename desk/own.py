@@ -174,6 +174,61 @@ def _table(lines, i):
     return [[_whole(c) for c in r] + [""] * (wide - len(r)) for r in rows], j - i
 
 
+# ---------- tables with every cell on its own line (25 Dec 2026): what Telegram sends when a formatted page is pasted
+VALUE = re.compile(r"^[~<>≈+\-−–(]*\s*(?:₹|\$|€|£|¥|US\$|Rs\.?)?\s*\d|^(?:nil|none|n/?a|[-−–—]|yes|no|(?:about|up to|over|under|at least)\b.*\d.*)$|"
+                   r"^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d", re.I)
+
+
+def _short(line):
+    """A line that can be a table cell: a few words, no sentence, no list or quote sign."""
+    b = _bare(line)
+    return bool(b) and len(b) <= 70 and len(b.split()) <= 11 and not re.search(r"[.!?:;]$", b) \
+        and not re.match(r"[>#|`]|```", line.strip()) and not BULLET.match(line) and not NUMBER.match(line)
+
+
+def _bold(line):
+    return bool(re.fullmatch(r"\s*<b>(?:(?!</b>).)+</b>\s*", line))
+
+
+def _stacked(lines, i):
+    """(rows, lines used, score) when a table with one cell a line starts at line i, or None. The number of columns is the
+    one that fits: as many bold header cells, every row complete, and each column holding the same kind of thing."""
+    j = i
+    while j < len(lines) and _short(lines[j]):
+        j += 1
+    run = lines[i:j]
+    heads = 0
+    while heads < len(run) and _bold(run[heads]):
+        heads += 1
+    best = None
+    for cut in (0, 1, 2):                         # a short line or two after the table may be the next heading
+        cells = run[:len(run) - cut]
+        for n in ([heads] if heads else range(2, 7)):
+            if not 2 <= n <= 6 or len(cells) % n or len(cells) // n < 3:
+                continue
+            rows = [cells[k:k + n] for k in range(0, len(cells), n)]
+            body = rows[1:]
+            kinds = [sum(1 for x in body if VALUE.search(_bare(x[c]))) / len(body) for c in range(n)]
+            if kinds[0] > 0.5 and not heads:
+                continue                          # the first column names the rows
+            even = all(k >= 0.75 or k <= 0.25 for k in kinds)
+            values = sum(1 for k in kinds[1:] if k >= 0.75)
+            head_ok = sum(1 for x in rows[0] if VALUE.search(_bare(x))) == 0 or heads
+            if (heads and (even or not cut)) or (even and values and head_ok and len(body) >= 3):
+                score = (even, -cut, values, n)
+                if best is None or score > best[0]:
+                    best = (score, rows, len(cells))
+    return (best[1], best[2], best[0]) if best else None
+
+
+def _above_table(lines, i):
+    """True when line i is the heading of a table that starts on the next line (not its first header cell)."""
+    if i + 1 >= len(lines) or not _short(lines[i]):
+        return False
+    here, below = _stacked(lines, i), _stacked(lines, i + 1)
+    return bool(below and (not here or below[2] > here[2]))
+
+
 COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 NOT_ITEMS = r"minute|hour|day|week|month|year|crore|lakh|per ?cent|%|times?\b|point"
 
@@ -212,8 +267,15 @@ def _points(out):
         run = [x[1] for x in out[i:j]]
         if j == len(out) and run and re.search(r"\b(advice|as reported|source)\b", _bare(run[-1]), re.I):
             run = run[:-1]                        # the closing note is not a point
-        colon = kind == "p" and _bare(v).endswith(":") and len(run) >= 3
         promised = _how_many(v) if kind == "h2" or re.search(r"[:.]$", _bare(v)) else 0
+        lead = [bool(re.match(r"<b>(?:(?!</b>).){2,80}[.?!:]?</b>", x)) for x in run]
+        if kind == "p" and promised and len(run) >= promised and all(lead[:promised]) and \
+                (len(run) == promised or not lead[promised] or re.match(r"<b>[^<]{2,30}:</b>", run[promised])) and \
+                max(len(_bare(x).split()) for x in run[:promised]) <= 80:
+            res.append(("ol", [(str(k + 1), x) for k, x in enumerate(run[:promised])]))
+            i += promised                         # the numbers were lost in the paste
+            continue
+        colon = kind == "p" and _bare(v).endswith(":") and len(run) >= 3
         if run and max(len(_bare(x).split()) for x in run) <= 45 and (colon or (promised and promised == len(run))):
             res.append(("ul", _leads(run)))
             i += len(run)
@@ -239,6 +301,8 @@ def blocks(body):
         if re.match(r"^#{1,4}\s+\S", l):
             return True
         b = _bare(l)
+        if _above_table(lines, i):
+            return True
         if l.startswith(">") or _cells(l) or b.endswith(("…", "...")) or re.search(r":\s*[\"“]", b):
             return False                          # a quote line, a table row, "What worries me is…", 'X said: "..."'
         if i + 1 < len(lines) and re.match(r">|```", lines[i + 1]) and b.endswith(":"):
@@ -270,6 +334,11 @@ def blocks(body):
         t = _table(lines, i)
         if t:
             out.append(("table", t[0]))
+            i += t[1]
+            continue
+        t = _stacked(lines, i) if _short(l) and not _cells(l) and not _above_table(lines, i) else None
+        if t:
+            out.append(("table", [[_whole(c) for c in row] for row in t[0]]))
             i += t[1]
             continue
         if _cells(l) and i + 1 < len(lines) and _cells(lines[i + 1]):
