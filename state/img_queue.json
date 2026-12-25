@@ -2600,6 +2600,15 @@
       "date": "2026-12-24",
       "hash": 2751363577690995772,
       "done": ""
+    },
+    "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1cc941c89e7bd631e3c7a4442f76fc98f5903739/2026/12/sebi-ups-i-trading-restrictions-phased-250922.jpg": {
+      "posts": [
+        "1809589263601091507"
+      ],
+      "title": "SEBI proposes extending automated trading restrictions to all UPSI events",
+      "date": "2026-12-25",
+      "hash": 2554238881493046838,
+      "done": ""
     }
   },
   "store_seen": [

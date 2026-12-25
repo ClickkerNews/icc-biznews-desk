@@ -10941,7 +10941,7 @@
     "image_library": "markets-22",
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11770,7 +11770,9 @@
       "https://www.thehindubusinessline.com/markets/sebi-proposes-wider-automated-trading-curbs-to-prevent-insider-trading/article71853473.ece",
       "https://www.business-standard.com/markets/news/sebi-proposes-tighter-curbs-on-insider-trading-across-all-upsi-events-126122401049_1.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
@@ -11779,5 +11781,55 @@
     "title": "Unpublished Price Sensitive Information (UPSI)",
     "url": "https://www.iccbiznews.com/p/unpublished-price-sensitive-info.html",
     "category": "Regulators"
+  },
+  {
+    "kind": "story",
+    "topic": "Failed UPI transactions to earn customers  ₹100 per day: RBI makes automatic compensation mandatory",
+    "title": "UPI failed transaction compensation: Rs 100 per day for delayed reversals",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/upi-failed-transaction-compensation-rbi.html",
+    "post_id": "3217478384951935288",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3217478384951935288",
+    "labels": [
+      "RBI",
+      "UPI",
+      "Top Story"
+    ],
+    "section": "RBI",
+    "score": 25.09,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "Livemint Money"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card customer care number"
+    ],
+    "time": "2026-12-25T11:22:30.927575+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@60ac409ee4cfe6f9d9c5a7a75cf8db2ea620549e/2026/12/upi-failed-transaction-compensation-rbi-251122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Effective 24 December 2026, RBI's new directions require automatic Rs 100 per day compensation for each failed UPI transaction not reversed within the deadline.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+      "https://www.thehindubusinessline.com/money-and-banking/failed-upi-transactions-rbi-mandates-100-compensation-for-every-day-of-delay/article71853057.ece"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-25T11:23:10.102029+05:30",
+    "action": "new",
+    "title": "Turnaround Time (T+5 days)",
+    "url": "https://www.iccbiznews.com/p/t-plus-5-days-reversal.html",
+    "category": "Payments"
   }
 ]
