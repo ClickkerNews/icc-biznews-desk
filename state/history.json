@@ -11554,7 +11554,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11681,7 +11681,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11724,6 +11724,60 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi proposes extending automated trading restrictions to all UPSI events",
+    "title": "SEBI proposes extending automated trading restrictions to all UPSI events",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-ups-i-trading-restrictions-phased.html",
+    "post_id": "1809589263601091507",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/1809589263601091507",
+    "labels": [
+      "Regulatory Compliance",
+      "Top Story"
+    ],
+    "section": "Regulatory Compliance",
+    "score": 10.75,
+    "outlets": [
+      "Business Standard Markets",
+      "BusinessLine Markets",
+      "Economic Times Markets",
+      "GN:Business Standard",
+      "GN:BusinessLine",
+      "GN:The Policy Edge"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:sebi grade a exam date 2027"
+    ],
+    "time": "2026-12-25T09:22:36.525296+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@1cc941c89e7bd631e3c7a4442f76fc98f5903739/2026/12/sebi-ups-i-trading-restrictions-phased-250922.jpg",
+    "model": "groq:qwen/qwen3.8-27b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "SEBI proposes extending automated PAN freezing to all UPSI events, starting with Nifty 50 and Sensex firms in April 2027.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://economictimes.indiatimes.com/markets/stocks/news/sebi-proposes-wider-automatic-trading-curbs-to-prevent-insider-trading/articleshow/137020097.cms",
+      "https://www.thehindubusinessline.com/markets/sebi-proposes-wider-automated-trading-curbs-to-prevent-insider-trading/article71853473.ece",
+      "https://www.business-standard.com/markets/news/sebi-proposes-tighter-curbs-on-insider-trading-across-all-upsi-events-126122401049_1.html"
+    ],
+    "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-25T09:24:15.075802+05:30",
+    "action": "new",
+    "title": "Unpublished Price Sensitive Information (UPSI)",
+    "url": "https://www.iccbiznews.com/p/unpublished-price-sensitive-info.html",
+    "category": "Regulators"
   }
 ]
