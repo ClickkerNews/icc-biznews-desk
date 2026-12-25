@@ -15,7 +15,7 @@ from . import config, gates, tip
 from .topics import section_of
 from .util import log, now_ist, slugify
 
-LINK = re.compile(r"\[([^\[\]\n]{1,200})\]\((https?://[^\s)]+)\)")
+LINK = re.compile(r"\[([^\[\]\n]{1,200})\]\((https?://(?:[^\s()]|\([^\s()]*\))+)\)")   # also .../Green_Line_(Mumbai)
 BY = re.compile(r"^\s*(?:by|byline|written by)\s*[:\-–]\s*(.{2,60}?)\s*$", re.I)
 PHOTO_BY = re.compile(r"\b(?:pic(?:ture)?|photo|image)\s*(?:source|credits?|courtesy|by)\s*[:\-–]\s*((?:[^\s]+ ?){1,6})$", re.I | re.M)
 MIN_WORDS = 20  # only to catch a message sent by accident
@@ -183,7 +183,7 @@ def _short(line):
     """A line that can be a table cell: a few words, no sentence, no list or quote sign."""
     b = _bare(line)
     return bool(b) and len(b) <= 70 and len(b.split()) <= 11 and not re.search(r"[.!?:;]$", b) \
-        and not re.match(r"[>#|`]|```", line.strip()) and not BULLET.match(line) and not NUMBER.match(line)
+        and not re.match(r"[>#|`]|```", line.strip()) and not re.match(r"\s*[•●▪◦*]\s", line)
 
 
 def _bold(line):
@@ -191,42 +191,57 @@ def _bold(line):
 
 
 def _stacked(lines, i):
-    """(rows, lines used, score) when a table with one cell a line starts at line i, or None. The number of columns is the
-    one that fits: as many bold header cells, every row complete, and each column holding the same kind of thing."""
+    """(heading or None, rows, lines used) when the short lines from line i on hold a table with one cell a line.
+    The whole block is read at once: a heading perhaps, the header cells, complete rows, then perhaps the next
+    heading. Every number of columns is tried and the one whose columns agree best wins: the same kind of value and
+    the same bold or plain type all the way down."""
     j = i
     while j < len(lines) and _short(lines[j]):
         j += 1
     run = lines[i:j]
-    heads = 0
-    while heads < len(run) and _bold(run[heads]):
-        heads += 1
+    if len(run) < 6:
+        return None
+    bold = [_bold(x) for x in run]
+    counts = [int(m.group(1)) if (m := NUMBER.match(_bare(x))) else 0 for x in run]
+    value = [bool(VALUE.search(re.sub(r"^\d{1,2}[.)]\s+", "", _bare(x)))) for x in run]
+    lead = next((k for k, x in enumerate(bold) if not x), len(bold))      # bold lines the block opens with
+    rich = lead >= 2                              # bold kept in the paste: the header cells are bold
+    intro = i > 0 and _bare(lines[i - 1]).endswith(":")
     best = None
-    for cut in (0, 1, 2):                         # a short line or two after the table may be the next heading
-        cells = run[:len(run) - cut]
-        for n in ([heads] if heads else range(2, 7)):
-            if not 2 <= n <= 6 or len(cells) % n or len(cells) // n < 3:
-                continue
-            rows = [cells[k:k + n] for k in range(0, len(cells), n)]
-            body = rows[1:]
-            kinds = [sum(1 for x in body if VALUE.search(_bare(x[c]))) / len(body) for c in range(n)]
-            if kinds[0] > 0.5 and not heads:
-                continue                          # the first column names the rows
-            even = all(k >= 0.75 or k <= 0.25 for k in kinds)
-            values = sum(1 for k in kinds[1:] if k >= 0.75)
-            head_ok = sum(1 for x in rows[0] if VALUE.search(_bare(x))) == 0 or heads
-            if (heads and (even or not cut)) or (even and values and head_ok and len(body) >= 3):
-                score = (even, -cut, values, n)
+    for off in (0, 1):
+        for n in range(2, 7):
+            if rich and lead - off - n not in (0, 1):
+                continue                          # the header cells, and one more when the first column is bold
+            for rows in range((len(run) - off) // n - 1, 1, -1):
+                end = off + n * (rows + 1)
+                tail = len(run) - end
+                if tail and (not bold[end] if rich else tail > 1):
+                    continue                      # what follows the table must look like a heading
+                body = range(off + n, end, n)
+                col = [[k + c for k in body] for c in range(n)]
+                total = rich and rows >= 3 and all(bold[end - n:end]) and not bold[off + n]   # a bold "Total" row
+                kind = [sum(value[k] for k in ks) / rows for ks in col]
+                thick = [[bold[k] for k in (ks[:-1] if total else ks)] for ks in col]
+                thick = [sum(t) / len(t) for t in thick]
+                if rich and (lead - off - n == 1) != (thick[0] == 1):
+                    continue
+                if rich and all(t == 1 for t in thick):
+                    continue                      # everything bold: headings, not a table
+                first = [counts[k] for k in body]
+                listed = first == list(range(1, rows + 1))      # 1., 2., 3. down the first column
+                if any(counts[k] for ks in col[1:] for k in ks) or (any(first) and not listed):
+                    continue
+                values = sum(1 for x in kind[1:] if x >= 0.7)
+                if not rich and (rows < 3 or any(value[off:off + n]) or kind[0] > 0.5 or not (values or listed)):
+                    continue                      # no bold and no figures: could be anything
+                agree = sum(max(x, 1 - x) for x in kind) / n + sum(max(x, 1 - x) for x in thick) / n
+                if agree < 1.6:
+                    continue
+                score = agree + 0.15 * listed + 0.03 * bool(values) - (0.02 if rich else 0.1) * bool(tail) \
+                    - 0.004 * tail + (-0.3 * off if intro else 0.06 * off)
                 if best is None or score > best[0]:
-                    best = (score, rows, len(cells))
-    return (best[1], best[2], best[0]) if best else None
-
-
-def _above_table(lines, i):
-    """True when line i is the heading of a table that starts on the next line (not its first header cell)."""
-    if i + 1 >= len(lines) or not _short(lines[i]):
-        return False
-    here, below = _stacked(lines, i), _stacked(lines, i + 1)
-    return bool(below and (not here or below[2] > here[2]))
+                    best = (score, run[0] if off else None, [run[k:k + n] for k in range(off, end, n)], end)
+    return best[1:] if best else None
 
 
 COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
@@ -301,8 +316,8 @@ def blocks(body):
         if re.match(r"^#{1,4}\s+\S", l):
             return True
         b = _bare(l)
-        if _above_table(lines, i):
-            return True
+        if i + 1 < len(lines) and _table(lines, i + 1) and not _cells(l) and _short(l):
+            return True                           # the heading right above a table
         if l.startswith(">") or _cells(l) or b.endswith(("…", "...")) or re.search(r":\s*[\"“]", b):
             return False                          # a quote line, a table row, "What worries me is…", 'X said: "..."'
         if i + 1 < len(lines) and re.match(r">|```", lines[i + 1]) and b.endswith(":"):
@@ -317,7 +332,7 @@ def blocks(body):
                   or NUMBER.match(nxt))
         return ends(l) not in ".!:;," and (whole_bold or bool(longer))
 
-    out, i = [], 0
+    out, i, fresh = [], 0, True
     while i < len(lines):
         l = lines[i]
         n = NUMBER.match(l)
@@ -336,10 +351,13 @@ def blocks(body):
             out.append(("table", t[0]))
             i += t[1]
             continue
-        t = _stacked(lines, i) if _short(l) and not _cells(l) and not _above_table(lines, i) else None
+        t = _stacked(lines, i) if fresh and _short(l) and not _cells(l) else None
+        fresh = bool(t) or not _short(l)          # looked at once, where a block of short lines begins
         if t:
-            out.append(("table", [[_whole(c) for c in row] for row in t[0]]))
-            i += t[1]
+            if t[0]:
+                out.append(("h2", t[0]))
+            out.append(("table", [[_whole(c) for c in row] for row in t[1]]))
+            i += t[2]
             continue
         if _cells(l) and i + 1 < len(lines) and _cells(lines[i + 1]):
             out.append(("pre", l + "\n" + lines[i + 1]))  # two short rows: a screen output, not a table
