@@ -441,7 +441,7 @@ def _own(own):
 
 def _marked(pic, c):
     """A chart has the logo in its footer; the owner's cover gets it in an empty place; other pictures lower right."""
-    return pic if c.get("chart") else own_mark(pic) if c.get("own") else add_mark(pic)
+    return pic if c.get("chart") or c.get("card") else own_mark(pic) if c.get("own") else add_mark(pic)
 
 
 # ---------- 1. PIB ----------
@@ -638,23 +638,99 @@ def _bad_body(v):
     return "three hands" if extra else "paper money" if v.get("paper_money") is True else ""
 
 
+# Ready-made scenes (25 Dec 2026) for when the planner gives nothing usable: the first line whose words are in the
+# headline. Every one follows the PLAN rules: an ordinary person in the middle of something, seen from behind.
+READY = [
+    (r"cyber|hack|outage|glitch|fraud|scam|phish|(?:suspend|disrupt|restor).*(?:bank|service|\bapp|upi)|"
+     r"(?:bank|service|\bapp|upi).*(?:disrupt|\bdown\b|restor)", "bank branch entrance",
+     "A middle-aged Indian man in a checked shirt stands outside a neighbourhood bank branch in the morning, seen from "
+     "behind, head bent over the phone in his hand, while a small queue of customers waits at the closed glass door. "
+     "A parked scooter and a neem tree beside the steps. Soft overcast daylight, street level, medium shot.",
+     "An elderly Indian woman in a cotton sari waits at a bank counter, seen from behind, a cloth bag on her shoulder, "
+     "while a clerk leans over the counter to speak to her. Daylight from a side window.", "indian bank customers queue"),
+    (r"\bupi\b|payment|merchant|fintech|wallet|\bqr\b|fastag|remittance", "shop payment",
+     "A young Indian woman with a backpack pays at a small grocery shop, seen from behind, holding her phone out over "
+     "the counter while the shopkeeper packs rice into a bag. Shelves of jars and sacks around them. Bright morning "
+     "daylight from the street, medium shot.",
+     "A tea seller hands a glass of tea to a customer at a busy street stall, both seen from the side and behind, steam "
+     "rising from the kettle. Warm late-afternoon sun.", "indian shop customer"),
+    (r"gold", "jewellery shop",
+     "An Indian woman in a green sari hands gold bangles across a jeweller's counter, seen from behind over her shoulder, "
+     "the jeweller placing them on a small scale. Daylight from the shop window, medium shot.",
+     "Close view of gold bangles and a chain resting on a small brass weighing scale on a wooden shop counter, daylight.",
+     "gold bangles shop"),
+    (r"insur|irdai|health|claim|bima|policyholder", "family papers",
+     "An elderly Indian couple sit at their dining table with their grown daughter, seen from behind the couple, going "
+     "through a folder of papers together. Steel tumblers and a fruit bowl on the table. Daylight from a home window.",
+     "A young Indian father walks with his small daughter along a hospital garden path, seen from behind, holding her "
+     "hand. Clear midday light.", "indian family home"),
+    (r"mutual fund|\bsip\b|\bamcs?\b|\bnfo\b|pension|\bnps\b|epfo|provident|deposit|savings", "home savings",
+     "A young Indian professional stands on the balcony of a city flat in the morning, seen from behind, a cup of tea on "
+     "the railing and a phone in one hand, apartment blocks and trees beyond. Clear daylight, medium shot.",
+     "A retired Indian man walks out of a post office with a cloth bag, seen from behind, others climbing the steps. "
+     "Soft overcast daylight.", "indian man balcony"),
+    (r"sebi|\bipos?\b|\bstocks?\b|\bshares?\b|sensex|nifty|\bmarkets?\b|\bnse\b|\bbse\b|broker|demat|trading", "commuting investor",
+     "An Indian office worker in a light blue shirt stands at the open door of a Mumbai local train, seen from behind, "
+     "one hand on the pole and a phone in the other, the city passing in morning light. Medium shot.",
+     "Two Indian men talk over tea at a roadside stall near old stone office buildings in Mumbai, seen from behind, "
+     "commuters walking past. Warm late-afternoon sun.", "mumbai commuters"),
+    (r"loan|nbfc|lend|credit|\bemis?\b|microfinance|\brepo\b|\brates?\b", "small shop owner",
+     "An Indian shop owner signs a form on the counter of his hardware shop, seen from behind over his shoulder, a loan "
+     "officer standing across from him. Tools and paint tins on the shelves. Daylight from the street, medium shot.",
+     "A woman tailor works at a sewing machine in her small workshop, seen from behind, folded cloth beside her. "
+     "Daylight from a window.", "indian shop owner"),
+    (r"\bgdp\b|inflation|econom|export|\btrade\b|rupee|\boil\b|fiscal|budget|\bgst\b|\bjobs?\b", "market street",
+     "Porters push a loaded handcart through a busy Indian wholesale market, seen from behind, sacks piled high and "
+     "shopkeepers opening their stores. Bright morning daylight, street level, medium shot.",
+     "Workers in helmets walk along stacked containers at an Indian port, seen from behind. Clear midday light.",
+     "indian wholesale market"),
+    (r"", "bank counter",
+     "An Indian customer in a cotton kurta stands at the counter of a busy bank branch, seen from behind, handing over a "
+     "form while a clerk helps, others waiting on a bench. Daylight from large windows, medium shot.",
+     "People walk up the steps of an old stone office building in Mumbai in the morning, seen from behind, bags on their "
+     "shoulders. Soft daylight.", "indian bank branch"),
+]
+
+
+def ready_plan(title):
+    for pat, obj, prompt, alt, search in READY:
+        if re.search(pat, title or "", re.I):
+            return {"label": "", "hook": "", "prompt": prompt, "prompt_alt": alt, "object": obj, "unsplash": search}
+
+
+def _usable(prompt):
+    """The scene without its "no text, no logos" remarks (SCENE_RULES says that already) and without any sentence that
+    asks for something banned. "" when too little is left. Until 25 Dec 2026 one such remark threw the whole plan away,
+    and the story got an unrelated old picture."""
+    s = whole = re.sub(r"\s+", " ", str(prompt or "")).strip()
+    s = re.sub(r"[,;]?\s*\b(?:with(?:out)?\s+)?(?:no|without|never|avoid(?:ing)?|free of|devoid of)\b[^.;]*(?=[.;]|$)", "", s, flags=re.I)
+    keep = [x for x in re.split(r"(?<=[.;])\s+", s) if x.strip(" .;") and not BANNED.search(x)]
+    s = re.sub(r"([.;])(?:\s*[.;])+", r"\1", " ".join(keep)).strip()
+    return s if len(s.split()) >= 20 or s == whole else ""
+
+
 def plan(title, summary):
     from . import writer
     recent = [u.get("key", "") for u in _used_since(3, "ai")][-6:]
-    good = None
+    good, said, p = None, "", {}
     for attempt in range(3):
-        extra = "" if not attempt else "\nYour last prompt mentioned something not allowed. Write it again."
+        extra = f"\nYour last prompt was not usable{said}. Write a different scene." if attempt else ""
         p = writer.ask_json(PLAN.format(title=title, summary=(summary or "")[:400],
                                         recent=", ".join(recent) or "none", looks="; ".join(LOOKS)) + extra,
-                            budget=40)
-        if p.get("prompt") and not BANNED.search(p["prompt"]):
-            if BANNED.search(p.get("prompt_alt") or ""):
-                p["prompt_alt"] = ""
-                if attempt < 2:      # ask again for a usable second picture, but keep this plan
-                    good = p
-                    continue
+                            budget=40, room=3000)
+        words = sorted({m.group(0).lower() for m in BANNED.finditer(str(p.get("prompt") or ""))})
+        said = f": it mentioned {', '.join(words)}" if words else ""
+        p["prompt"], p["prompt_alt"] = _usable(p.get("prompt")), _usable(p.get("prompt_alt"))
+        if p["prompt"] and p["prompt_alt"]:
             return p
-    return good or {"label": p.get("label", ""), "prompt": "", "object": ""}
+        if p["prompt"] or p["prompt_alt"]:       # one usable picture: keep it, ask again for two
+            good = good or dict(p, prompt=p["prompt"] or p["prompt_alt"], prompt_alt="")
+        log(f"cover: plan {attempt + 1} had {'one usable picture' if p['prompt'] or p['prompt_alt'] else 'no usable picture'}{said}")
+    ready = ready_plan(title)
+    if good:
+        return dict(good, prompt_alt=ready["prompt_alt"])
+    log(f"cover: ready-made scene used ({ready['object']})")
+    return dict(ready, label=p.get("label", ""), hook=p.get("hook", ""), unsplash=p.get("unsplash") or ready["unsplash"])
 
 
 # Fixed rules added in front of every scene (same as bijlinews): they keep scenes Indian and free of letters.
@@ -842,10 +918,10 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3, text=""):
             log(f"cover options: Unsplash failed ({e})")
     if not raw:
         try:
-            lib = library_cover(title, summary, section, ())
-            return [lib] if lib else []
-        except Exception:
-            return []
+            raw.append(library_cover(title, summary, section, ()) or headline_cover(title, section))
+        except Exception as e:
+            log(f"cover options: library failed ({e})")
+            raw.append(headline_cover(title, section))
     label, hook = clean_label(p.get("label", ""), title), clean_hook(p.get("hook", ""), title)
     out = []
     for i, c in enumerate(raw, 1):
@@ -856,7 +932,7 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3, text=""):
             log(f"cover options: hosting failed ({e})")
             continue
         if url:
-            c.update(hosted_url=url, cover_label=label, cover_hook=hook, fallback=False,
+            c.update(hosted_url=url, cover_label=label, cover_hook=hook, fallback=bool(c.get("card")),
                      query=f"{c['kind']}: {c.get('key', '')}")
             out.append(c)
     for c in out:
@@ -952,13 +1028,40 @@ def library_cover(title, summary, section, avoid):
             log(f"cover: library image {lib.get('library')} skipped (words {words[:4]}, logo {(v or {}).get('logo')})")
             continue
         ok, score, why = editor_check(img, title)
-        if ok is not None and score < MIN_EDITOR_SCORE:
+        if ok is None:                            # nobody can look at it: an old picture is never used unseen
+            log(f"cover: library not used, photo editor unavailable ({why})")
+            return None
+        if score < MIN_EDITOR_SCORE:
             log(f"cover: library image {lib.get('library')} skipped by the photo editor (score {score}: {why[:60]})")
             continue
         lib["img"] = _fit(img)
         lib["kind"] = "library"
         return lib
     return None
+
+
+# ---------- 5. headline cover: the last resort, never a wrong picture (25 Dec 2026) ----------
+def headline_cover(title, section=""):
+    """The headline itself on the site's navy, inside the crop-safe middle, with the logo. No picture to get wrong."""
+    x0, x1 = 222, 978
+    img = Image.new("RGB", (W, H), (11, 31, 58))
+    d = ImageDraw.Draw(img)
+    lines, size = [], 66
+    while size >= 40:
+        f = _font_w(size, "ExtraBold")
+        lines = _wrap(d, title, f, x1 - x0)
+        if len(lines) * size * 1.16 <= 330 and all(d.textlength(l, font=f) <= x1 - x0 for l in lines):
+            break
+        size -= 2
+    fk = _font_w(22, "Bold")
+    d.rectangle((x0, 78, x0 + 56, 84), fill=GOLD)
+    d.text((x0, 104), str(section or "").upper() or "ICC BIZNEWS", font=fk, fill=KICKER_GOLD, anchor="lt")
+    y = 156
+    for l in lines:
+        d.text((x0, y + size * 0.78), l, font=f, fill=WHITE, anchor="ls")   # on a baseline: even gaps
+        y += size * 1.16
+    return {"img": add_mark(img), "kind": "headline", "key": "headline", "ai": False, "card": True, "caption": "",
+            "alt": f"Headline card: {title}"[:140], "fallback": True}
 
 
 # ---------- main ----------
@@ -979,7 +1082,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
             q = writer.ask_json(PLAN.split("2. prompt")[0].format(title=title, summary=(summary or "")[:300],
                                                                   recent="none", looks="") +
                                 HOOK_RULE +
-                                'Return ONLY JSON: {"label": "", "hook": ""}', budget=20)
+                                'Return ONLY JSON: {"label": "", "hook": ""}', budget=20, room=2000)
             label = clean_label(q.get("label", ""), title)
             p["hook"] = q.get("hook", "")
         except Exception:
@@ -1012,7 +1115,8 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         if chosen:
             break
     if not chosen:
-        return None
+        log("cover: no picture passed the checks, so the headline cover is used")
+        chosen = headline_cover(title, section)
     if chosen.get("img") is not None:
         try:
             hook = clean_hook(p.get("hook", ""), title)

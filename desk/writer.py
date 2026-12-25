@@ -252,10 +252,32 @@ def groq_keys():
     return [k for k in (os.getenv("GROQ_API_KEY", "").strip(), os.getenv("GROQ_API_KEY_2", "").strip()) if k]
 
 
-def _groq(prompt, keys):
+GROQ_WAIT_MAX = 240       # seconds of waiting for the best model in one run, all calls together
+_groq_waited = 0
+
+
+def _wait_for(r):
+    """Seconds until Groq's per-minute limit frees up ("Please try again in 12.4s"), or 0 when waiting is no use."""
+    if r.status_code != 429 or "per day" in r.text:
+        return 0
+    m = re.search(r"try again in (?:(\d+)m)?([\d.]+)(ms|s)", r.text)
+    if m:
+        t = int(m.group(1) or 0) * 60 + float(m.group(2)) / (1000 if m.group(3) == "ms" else 1)
+    else:
+        try:
+            t = float(r.headers.get("retry-after") or 0)
+        except (TypeError, ValueError, AttributeError):
+            t = 0
+    return min(t + 1, 65) if t else 20
+
+
+def _groq(prompt, keys, room=6000):
     """Free writer (Groq, OpenAI-compatible API). For each model, best first, every key is tried before a
-    smaller model is used, so a second key keeps the best model working when the first one hits its limit."""
-    global _groq_ids
+    smaller model is used, so a second key keeps the best model working when the first one hits its limit.
+    room: the longest answer allowed. Groq counts it against the free 8,000 tokens a minute BEFORE the answer is
+    written, so a short job that asks for 6,000 uses up a whole minute (25 Dec 2026: the picture plan went to the
+    weaker model that way). When only the minute is full, the best model is waited for once."""
+    global _groq_ids, _groq_waited
     if isinstance(keys, str):
         keys = [keys]
     if not _groq_ids:            # fetched once per run; a failed fetch is tried again on the next call
@@ -264,20 +286,30 @@ def _groq(prompt, keys):
             if _groq_ids:
                 break
     last = None
-    for model in (_groq_ids or [])[:3]:
+    tries = [(m, w) for i, m in enumerate((_groq_ids or [])[:3]) for w in ((0, 1) if i == 0 else (0,))]
+    waits = []
+    for model, again in tries:
+        if again:                                 # second round for the best model, after a pause
+            if not waits or _groq_waited + min(waits) > GROQ_WAIT_MAX:
+                continue
+            log(f"groq {model}: minute limit reached, waiting {min(waits):.0f}s for it")
+            time.sleep(min(waits))
+            _groq_waited += min(waits)
         for n, key in enumerate(keys, 1):
             if (n, model) in _groq_dead:
                 continue
             try:
                 r = requests.post("https://api.groq.com/openai/v1/chat/completions", timeout=(20, 180),
                                   headers={"Authorization": f"Bearer {key}"},
-                                  json={"model": model, "temperature": 0.4, "max_tokens": 6000,
+                                  json={"model": model, "temperature": 0.4, "max_tokens": room,
                                         "response_format": {"type": "json_object"},
                                         "messages": [{"role": "system", "content": "Reply with valid JSON only."},
                                                      {"role": "user", "content": prompt}]})
                 if r.status_code >= 300:
                     if r.status_code == 429 and "per day" in r.text:
                         _groq_dead.add((n, model))
+                    elif not again and _wait_for(r):
+                        waits.append(_wait_for(r))
                     raise RuntimeError(f"{r.status_code} {r.text[:200]}")
                 story = parse_json(r.json()["choices"][0]["message"]["content"])
                 story["model"] = "groq:" + model
@@ -293,14 +325,14 @@ _gemini_down = False  # once Gemini has failed in a run, later calls go straight
 _good_model = None    # the Gemini model that worked last in this run is tried first
 
 
-def ask_json(prompt, short_prompt=None, budget=150):
-    """Ask Groq (free, fast) for a JSON answer; fall back to Gemini (free) if Groq fails."""
+def ask_json(prompt, short_prompt=None, budget=150, room=6000):
+    """Ask Groq (free, fast) for a JSON answer; fall back to Gemini (free) if Groq fails. room: see _groq."""
     global _gemini_down, _good_model
     last = None
     groq_key = groq_keys()
     if groq_key:
         try:
-            return _groq(short_prompt or prompt, groq_key)
+            return _groq(short_prompt or prompt, groq_key, room=room)
         except Exception as e:
             last = e
             log(f"groq failed, trying Gemini: {e}")

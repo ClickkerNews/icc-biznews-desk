@@ -424,7 +424,7 @@ def _extras(title, body, section):
     try:
         from .writer import ask_json
         out = ask_json(EXTRAS.format(today=f"{now_ist():%d %B %Y}", title=title, body=body,
-                                     labels=", ".join(config.SECTION_LABELS)), budget=90)
+                                     labels=", ".join(config.SECTION_LABELS)), budget=90, room=3500)
     except Exception as e:
         log(f"own: AI summary not available ({e}); the article's own first lines are used")
         return base

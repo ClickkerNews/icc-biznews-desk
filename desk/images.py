@@ -387,9 +387,12 @@ def make_image(queries, slug, ym, section="banking", title="", summary="", avoid
     """Cover image: an AI library image first; stock photos only when STOCK_PHOTOS is on; the branded
     card as the last resort."""
     try:
-        from . import library
-        lib_img = library.image_for(title, summary, section, avoid)
+        from . import cover, library
+        # with a headline, a stored picture must pass the photo editor (25 Dec 2026: milk cans on a cyberattack story)
+        lib_img = (cover.library_cover(title, summary, section, avoid) if title
+                   else library.image_for(title, summary, section, avoid))
         if lib_img:
+            lib_img.pop("img", None)
             log(f"cover image from the library: {lib_img['library']}")
             return lib_img
     except Exception as e:

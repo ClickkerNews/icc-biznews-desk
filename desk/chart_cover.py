@@ -232,7 +232,7 @@ def make(title, text):
         return None
     try:
         from . import writer
-        spec = writer.ask_json(PICK.format(title=title, text=text[:7000]), budget=60)
+        spec = writer.ask_json(PICK.format(title=title, text=text[:7000]), budget=60, room=3000)
         c, why = check(spec, title, text)
     except Exception as e:
         log(f"chart cover: skipped ({e})")

@@ -145,7 +145,7 @@ def assess(text):
     {} when the AI is unavailable (the old word matching is used then)."""
     try:
         from .writer import ask_json
-        out = ask_json(ASSESS.format(text=text[:2500]), budget=60)
+        out = ask_json(ASSESS.format(text=text[:2500]), budget=60, room=3000)
         kw = [str(k).strip() for k in (out.get("keywords") or []) if str(k).strip()][:10]
         res = {"kind": str(out.get("kind") or "").lower().strip(), "claim": str(out.get("claim") or "").strip()[:250],
                "keywords": kw, "body": str(out.get("body") or "").strip()}
@@ -175,7 +175,7 @@ def _pick(claim, cands):
     try:
         from .writer import ask_json
         lines = "\n".join(f"{n}. {c['outlet']}: {c['title']}" for n, c in enumerate(cands, 1))
-        out = ask_json(PICK.format(claim=claim[:300], lines=lines), budget=60)
+        out = ask_json(PICK.format(claim=claim[:300], lines=lines), budget=60, room=2000)
         same = {int(x) for x in (out.get("same") or []) if str(x).strip().isdigit()}
         return [c for n, c in enumerate(cands, 1) if n in same]
     except Exception as e:

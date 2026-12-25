@@ -157,7 +157,7 @@ Return ONLY JSON: {{"picks": ["name", "name", "name"]}}"""
 def _ai_picks(title, summary, lib):
     from . import writer
     names = "\n".join(f"{n}: {describe(n)}" for n in sorted(lib))
-    out = writer.ask_json(PICK_PROMPT.format(title=title, summary=(summary or "")[:400], names=names), budget=60)
+    out = writer.ask_json(PICK_PROMPT.format(title=title, summary=(summary or "")[:400], names=names), budget=60, room=2000)
     return [p.strip().lower() for p in out.get("picks", []) if isinstance(p, str) and p.strip().lower() in lib]
 
 

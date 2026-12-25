@@ -83,6 +83,21 @@ def _long_enough(problem):
     return bool(m) and int(m.group(1)) >= 220
 
 
+def _cover(title, synopsis, now):
+    """A stored picture only when the photo editor passes it, else the headline cover (25 Dec 2026)."""
+    from . import cover, images
+    try:
+        c = cover.library_cover(title + " regulator circular compliance", synopsis, "Regulatory Compliance", ()) \
+            or cover.headline_cover(title, "Regulatory Compliance")
+        pic = c.pop("img")
+        c["hosted_url"] = images.host(cover._jpeg(cover._marked(pic, c)), f"{now:%Y/%m}/regulatory-radar-{now:%d%H%M}.jpg") \
+            or c.get("hosted_url")
+        return c if c.get("hosted_url") else None
+    except Exception as e:
+        log(f"regulatory radar: cover failed ({e})")
+        return None
+
+
 def build(history, posts, terms, draft_mode):
     """Writes and publishes the day's Regulatory Radar. Returns (entry, story, sources) or None."""
     from . import google, library, writer
@@ -144,7 +159,7 @@ def build(history, posts, terms, draft_mode):
             paras = [p for p in sec.get("paragraphs", []) if "RADARLINK" not in p]
             sec["paragraphs"] = paras + [f"RADARLINK{n}"]
         story = fixed
-    image = library.image_for(title + " regulator circular compliance", story["synopsis"], "Regulatory Compliance")
+    image = _cover(title, story["synopsis"], now)
     member = next(m for m in team.TEAM if m["slug"] == team.EDITOR)
     labels = ["Regulatory Compliance", "Regulatory Radar"] + sorted({s["outlet"] for s in used
                                                                      if s["outlet"] in ("RBI", "SEBI")})
