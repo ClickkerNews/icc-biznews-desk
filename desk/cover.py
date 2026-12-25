@@ -24,7 +24,7 @@ import re
 from datetime import timedelta
 
 import requests
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 
 from . import config
 from .util import log, load_json, save_json, now_ist, tokens
@@ -355,11 +355,12 @@ def add_badges(img, kicker):
 
 
 # ---------- logo mark (from 17 Dec 2026): one small signature, no section chip ----------
-def add_mark(img, kicker=None):
+def add_mark(img, kicker=None, at=None):
     """The picture stays clean. One small mark in the lower right: the ICC BizNews pill with iccbiznews.com in
     small letters under it, on a soft shadow. It sits inside the crop-safe middle (x up to 82% of the width),
     so the homepage and phone crops keep it. No section chip (the theme shows the section), no gold line.
-    kicker is accepted and ignored so callers of add_badges can switch without other changes."""
+    kicker is accepted and ignored so callers of add_badges can switch without other changes.
+    at: (left, top) of the mark when it must stand somewhere else (own_mark)."""
     img = img.convert("RGB")
     w_, h_ = img.size
     right = w_ - int(w_ * 0.18) - 12
@@ -371,9 +372,12 @@ def add_mark(img, kicker=None):
     pw = ph + 10 + tw + 16
     sw = d0.textlength("iccbiznews.com", font=fs)
     x, y = right - pw, h_ - 22 - 20 - ph            # pill; the address line sits under it
+    if at:
+        x, y = at
+        right = x + pw
     # soft round shadow behind the mark, so it reads on bright and dark photos
     sh = Image.new("L", (w_, h_), 0)
-    ImageDraw.Draw(sh).rounded_rectangle((x - 26, y - 22, right + 26, h_ - 8), radius=40, fill=120)
+    ImageDraw.Draw(sh).rounded_rectangle((x - 26, y - 22, right + 26, y + ph + 34), radius=40, fill=120)
     from PIL import ImageFilter
     sh = sh.filter(ImageFilter.GaussianBlur(18))
     img = Image.composite(Image.new("RGB", (w_, h_), (0, 0, 0)), img, sh)
@@ -385,6 +389,59 @@ def add_mark(img, kicker=None):
     d.text((x + ph + 6 + d.textlength("ICC ", font=f), y + ph / 2), "BizNews", font=f, fill=KICKER_GOLD, anchor="lm")
     d.text((x + pw / 2, y + ph + 13), "iccbiznews.com", font=fs, fill=WHITE, anchor="mm")
     return img
+
+
+MARK_W, MARK_H = 200, 62                       # room the mark needs on a 1200x630 cover
+
+
+def quiet_spot(img):
+    """(left, top) of an empty place for the mark on the owner's own cover, which often has words on it: the usual
+    lower right first, then the other corners and edges of the crop-safe middle. None when every place is busy."""
+    from PIL import ImageFilter
+    g = img.convert("L")
+    # small and thin strokes (letters, lines) stand out against a blurred copy; soft photo backgrounds do not
+    diff = ImageChops.difference(g, g.filter(ImageFilter.GaussianBlur(6))).point(lambda v: 255 if v > 22 else 0)
+    lo, hi = 216 + 12, 984 - 12 - 190
+    mid = (lo + hi) // 2
+    low, top = 630 - 82, 22
+    for x, y in ((hi, low), (lo, low), (mid, low), (hi, top), (lo, top), (mid, top)):
+        box = diff.crop((x - 14, y - 12, x + MARK_W + 4, y + MARK_H + 10))
+        if ImageStat.Stat(box).mean[0] / 255 < 0.02:
+            return x, y
+    return None
+
+
+def own_mark(img):
+    """The owner's cover with the logo in an empty place, or without a logo when there is none."""
+    spot = quiet_spot(img)
+    log(f"cover: logo on the owner's picture at {spot or 'no empty place, left off'}")
+    return add_mark(img, at=spot) if spot else img.convert("RGB")
+
+
+SEE_OWN = """Describe this cover picture for a blind reader of an Indian business news site. One plain sentence, at most
+120 characters, saying what is really in the picture: people by what they do and wear (never guess a name), objects,
+and any large words or figures on it, copied exactly. No opinion, no "image of".
+Return ONLY JSON: {"alt": ""}"""
+
+
+def describe_own(img):
+    """Alt text from the picture itself. "" when no model answers (the article's own text is used then)."""
+    try:
+        t = re.sub(r"\s+", " ", str((vision(img, SEE_OWN) or {}).get("alt") or "")).strip()
+        return t[:140].rsplit(" ", 1)[0] if len(t) > 140 else t
+    except Exception as e:
+        log(f"cover: the owner's picture was not described ({e})")
+        return ""
+
+
+def _own(own):
+    pic = _fit(own)
+    return {"img": pic, "kind": "own", "key": "owner photo", "own": True, "caption": "", "alt": describe_own(pic)}
+
+
+def _marked(pic, c):
+    """A chart has the logo in its footer; the owner's cover gets it in an empty place; other pictures lower right."""
+    return pic if c.get("chart") else own_mark(pic) if c.get("own") else add_mark(pic)
 
 
 # ---------- 1. PIB ----------
@@ -764,7 +821,7 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3, text=""):
         log(f"cover options: plan failed ({e})")
     raw = []
     if own is not None:
-        raw.append({"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""})  # never judged
+        raw.append(_own(own))                    # never judged
     if text and len(raw) < n:                    # a chart of the story's own figures, when its point is a number
         from . import chart_cover
         c = chart_cover.make(title, text)
@@ -794,7 +851,7 @@ def cover_options(title, summary, section, slug, ym, own=None, n=3, text=""):
     for i, c in enumerate(raw, 1):
         try:
             pic = c.pop("img")                   # a chart carries the logo in its own footer
-            url = host(_jpeg(pic if c.get("chart") else add_mark(pic)), f"{ym}/{slug}-{i}.jpg")
+            url = host(_jpeg(_marked(pic, c)), f"{ym}/{slug}-{i}.jpg")
         except Exception as e:
             log(f"cover options: hosting failed ({e})")
             continue
@@ -932,7 +989,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
         ok, score, why = editor_check(own, title)
         if ok is None or score >= MIN_EDITOR_SCORE - 1:
             log(f"cover: the owner's photo is used (photo editor score {score or 'n/a'})")
-            chosen = {"img": _fit(own), "kind": "own", "key": "owner photo", "own": True, "caption": ""}
+            chosen = _own(own)
         else:
             log(f"cover: the owner's photo was rejected by the photo editor (score {score}: {why}); using the usual cover")
     if not chosen and text and allow_ai:
@@ -961,7 +1018,7 @@ def make_cover(title, summary, section, sources, slug, ym, allow_ai=True, avoid=
             hook = clean_hook(p.get("hook", ""), title)
             chosen["cover_hook"] = hook
             pic = chosen.pop("img")
-            data = _jpeg(pic if chosen.get("chart") else add_mark(pic))   # small logo + iccbiznews.com, lower right (from 17 Dec)
+            data = _jpeg(_marked(pic, chosen))   # small logo + iccbiznews.com (from 17 Dec)
             url = host(data, f"{ym}/{slug}.jpg")
             if url:
                 chosen["hosted_url"] = url

@@ -17,6 +17,7 @@ from .util import log, now_ist, slugify
 
 LINK = re.compile(r"\[([^\[\]\n]{1,200})\]\((https?://[^\s)]+)\)")
 BY = re.compile(r"^\s*(?:by|byline|written by)\s*[:\-–]\s*(.{2,60}?)\s*$", re.I)
+PHOTO_BY = re.compile(r"\b(?:pic(?:ture)?|photo|image)\s*(?:source|credits?|courtesy|by)\s*[:\-–]\s*((?:[^\s]+ ?){1,6})$", re.I | re.M)
 MIN_WORDS = 20  # only to catch a message sent by accident
 MAX_GLOSSARY = 6                      # glossary links in one article, one a paragraph or list point
 
@@ -457,6 +458,9 @@ def make_story(topic):
              "comparison_table": None, "hide_sources": True, "own": True, "tip": True, "model": "own", "_held": held,
              "_own_note": len(last.split()) <= 25 and re.search(r"\b(investment|financial) advice\b", last, re.I) is not None}
     sources = [{"outlet": "ICC BizNews", "title": title, "url": "", "official": False, "text": title + "\n" + body}]
+    m = PHOTO_BY.search(_bare(body))              # the owner names whose picture it is: the credit line says the same
+    if m:
+        story["photo_credit"] = m.group(1).strip(" .")
     log(f"own: formatted word for word ({len(sections)} sections, {len(held)} lists/boxes)")
     return story, sources
 

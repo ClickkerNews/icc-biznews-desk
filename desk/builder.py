@@ -477,7 +477,7 @@ def build_html(story, sources, image, terms, rel_posts, date_str, reviewer_html=
             if image.get("chart"):  # drawn from the story's own figures (desk/chart_cover.py)
                 credit_line = f'<p style="{S_CREDIT}">Cover chart: figures from this story &middot; ICC BizNews</p>'
             elif image.get("own"):  # the owner's photo from the tip line (23 Dec 2026)
-                credit_line = f'<p style="{S_CREDIT}">Cover photo: ICC BizNews</p>'
+                credit_line = f'<p style="{S_CREDIT}">Cover image: {clean(story.get("photo_credit") or "ICC BizNews")}</p>'
             elif not image.get("fallback"):  # stock photo credit goes at the END of the post
                 credit_link = (f'<a href="{H.escape(image["credit_url"] or "")}" rel="nofollow noopener" target="_blank">'
                                f'{H.escape(image["by"])}</a> / <a href="{H.escape(image["site_url"] or "")}" '
