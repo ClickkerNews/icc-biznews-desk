@@ -11962,5 +11962,44 @@
       "https://www.livemint.com/market/ipo/kkrbacked-vertis-invit-files-draft-papers-for-public-offer-11798191125122.html"
     ],
     "event": null
+  },
+  {
+    "kind": "story",
+    "topic": "For Every Dollar Sent to Foreign Campuses, Indians Now Send $2.66 to Foreign Markets",
+    "title": "For Every Dollar Sent to Foreign Campuses, Indians Now Send $2.66 to Foreign Markets",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/indians-foreign-investments-education.html",
+    "post_id": "670600277363376051",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/670600277363376051",
+    "labels": [
+      "Indian economy",
+      "outward remittances",
+      "foreign investment",
+      "education spending"
+    ],
+    "section": "Indian economy",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-25T18:02:58.411168+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@c31877ae38fd6798c20a225e59eb46190c7e8298/2026/12/indians-foreign-investments-education-outflows-251802-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Indians now send $2.66 abroad for markets for every $1 for education, with study outflows down 38% and investment outflows up 71%.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my2z0kedwf6x",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
