@@ -10892,7 +10892,7 @@
     },
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11144,7 +11144,7 @@
     "event": null,
     "image_library": "markets-down",
     "credit_moved": 1,
-    "index": "check failed (500 Server Error: Internal Server Error for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11185,7 +11185,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11226,7 +11226,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11554,7 +11554,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11681,7 +11681,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11871,6 +11871,50 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Bank of India suspends digital banking services amid cyberattack attempts",
+    "title": "Bank of India suspends digital banking services amid cyberattack attempts",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/bank-india-digital-banking-cyberattack.html",
+    "post_id": "3067750978006571089",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3067750978006571089",
+    "labels": [
+      "banking",
+      "cybersecurity"
+    ],
+    "section": "banking",
+    "score": 8.55,
+    "outlets": [
+      "BusinessLine Money & Banking",
+      "GN:KarloBag.eu",
+      "GN:Moneycontrol.com",
+      "GN:The Hawk",
+      "GN:The Indian Express"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-25T15:22:46.322784+05:30",
+    "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEis93CkLtrrBDk3XQS6mZK0NmEFAFVDER58DoVDvu6Wq1EDWzQFO0p1YLVPLCEZWhKvl_FwCDBvRoi4ys3V_fLIqRuQd76pfe2j5DmPI6_VWVEM_pw2iuD7LmpOW0CJisXYuvc3prkHtS2OjjX9ic4gsUTI2r2CcFA4wz0fCXwXuvCTQ7aRV8jdmP_cooQ/s1200/banking-14.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "AI illustration",
+    "image_site": "ICC BizNews",
+    "image_credit_url": "",
+    "image_site_url": "",
+    "description": "Bank of India halted its Omni Retail and Omni Biz internet banking, mobile transactions and QR payments after detecting cyberattack attempts.",
+    "reviewer": "Masood Shaikh",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/money-and-banking/bank-of-india-suspends-digital-banking-services-amid-cyberattack-attempts/article71855432.ece"
+    ],
+    "event": null,
+    "image_library": "banking-14"
   }
 ]
