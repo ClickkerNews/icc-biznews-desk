@@ -179,6 +179,27 @@ VALUE = re.compile(r"^[~<>≈+\-−–(]*\s*(?:₹|\$|€|£|¥|US\$|Rs\.?)?\s*\
                    r"^(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+\d", re.I)
 
 
+SPAN = re.compile(r"^(?:(?:after|in|within|under|over|up to|about)\s+)?\d+(?:\s*(?:[-–—]|to)\s*\d+)?\+?\s*(?:day|week|month|year|hour|minute)s?\b", re.I)
+
+
+def _sort(cell):
+    """What a table cell holds: money, percent, time, number, blank or text. One column holds one sort."""
+    b = re.sub(r"^\d{1,2}[.)]\s+", "", _bare(cell))
+    if re.fullmatch(r"nil|none|n/?a|[-−–—]", b, re.I):
+        return "blank"
+    if SPAN.match(b):
+        return "time"
+    if not VALUE.search(b):
+        return "text"
+    return "percent" if re.search(r"%|per ?cent", b, re.I) else "money" if re.search(r"[₹$€£¥]|\bRs\b", b) else "number"
+
+
+def _same(cells):
+    """How far the cells of a column agree (1 = all one sort); blanks fit anywhere."""
+    known = [c for c in cells if c != "blank"]
+    return (max(known.count(c) for c in set(known)) + len(cells) - len(known)) / len(cells) if known else 1
+
+
 def _short(line):
     """A line that can be a table cell: a few words, no sentence, no list or quote sign."""
     b = _bare(line)
@@ -204,6 +225,7 @@ def _stacked(lines, i):
     bold = [_bold(x) for x in run]
     counts = [int(m.group(1)) if (m := NUMBER.match(_bare(x))) else 0 for x in run]
     value = [bool(VALUE.search(re.sub(r"^\d{1,2}[.)]\s+", "", _bare(x)))) for x in run]
+    sort = [_sort(x) for x in run]
     lead = next((k for k, x in enumerate(bold) if not x), len(bold))      # bold lines the block opens with
     rich = lead >= 2                              # bold kept in the paste: the header cells are bold
     intro = i > 0 and _bare(lines[i - 1]).endswith(":")
@@ -232,9 +254,13 @@ def _stacked(lines, i):
                 if any(counts[k] for ks in col[1:] for k in ks) or (any(first) and not listed):
                     continue
                 values = sum(1 for x in kind[1:] if x >= 0.7)
-                if not rich and (rows < 3 or any(value[off:off + n]) or kind[0] > 0.5 or not (values or listed)):
+                names = sum(value[k] and sort[k] != "time" for k in col[0]) / rows     # "3 months" is a row's name
+                if not rich and (rows < 3 or any(value[off:off + n]) or names > 0.5 or not (values or listed)):
                     continue                      # no bold and no figures: could be anything
-                agree = sum(max(x, 1 - x) for x in kind) / n + sum(max(x, 1 - x) for x in thick) / n
+                if not rich and kind[0] and all(sort[k] in ("time", "blank") for ks in col[1:] for k in ks):
+                    continue                      # nothing but lengths of time: the columns cannot be told apart
+                agree = sum(_same([sort[k] for k in ks]) for ks in col[1:]) / (n - 1) * 0.5 \
+                    + sum(max(x, 1 - x) for x in kind) / n * 0.5 + sum(max(x, 1 - x) for x in thick) / n
                 if agree < 1.6:
                     continue
                 score = agree + 0.15 * listed + 0.03 * bool(values) - (0.02 if rich else 0.1) * bool(tail) \
@@ -246,6 +272,30 @@ def _stacked(lines, i):
 
 COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
 NOT_ITEMS = r"minute|hour|day|week|month|year|crore|lakh|per ?cent|%|times?\b|point"
+
+
+def _unmarked(lines, i):
+    """How many lines from line i on are list points whose bullets were lost, after a line ending in a colon.
+    Points are lines without an end mark, up to the first full sentence or bold heading. The last one could be the
+    next heading: it counts as a point only when headings are bold in this text, or it opens like the others do."""
+    j = i
+    while j < len(lines):
+        b = _bare(lines[j])
+        if len(b.split()) > 25 or re.search(r"[.!?:…][\"”’')]*$", b) or _bold(lines[j]) or _cells(lines[j]) \
+                or BULLET.match(lines[j]) or NUMBER.match(lines[j]) or re.match(r"[>#`|]", lines[j]) or "http" in b:
+            break
+        j += 1
+    n = j - i
+    if n < 2:
+        return 0
+
+    def opens(x):
+        c = _bare(x)[:1]
+        return "low" if c.islower() else "fig" if c.isdigit() or c in "₹$€£" else "cap"
+    like = {opens(x) for x in lines[i:j - 1]}
+    if j < len(lines) and not _bold(lines[j]) and not any(_bold(x) for x in lines) and not (like == {opens(lines[j - 1])} and like != {"cap"}):
+        n -= 1                                    # no bold anywhere: this one is the next heading
+    return n if n >= 2 else 0
 
 
 def _how_many(s):
@@ -307,6 +357,7 @@ def blocks(body):
     """[(kind, value)] in the owner's order: h2 text, h3 text, p text, ul [items], ol [(number, item)], box text,
     table [rows], pre text (plain rows kept as typed), quote [lines]."""
     lines = [l.strip(" ") if _cells(l) else l.strip() for l in body.split("\n") if l.strip()]
+    lines = [l if _bold(l) else re.sub(r"^<b>(\d{1,2}[.)])\s+", r"\1 <b>", l) for l in lines]   # "<b>1. Pay.</b> Then ..."
 
     def ends(s):
         return _bare(s).rstrip("”\"’')")[-1:]
@@ -389,6 +440,12 @@ def blocks(body):
                 i += 1
             out.append(("ol", items))
             continue
+        if out and out[-1][0] == "p" and _bare(out[-1][1]).endswith(":"):
+            k = _unmarked(lines, i)               # "a lender must:" + short lines: bullets lost in the paste
+            if k:
+                out.append(("ul", lines[i:i + k]))
+                i += k
+                continue
         if is_head(i):
             out.append(("h2", re.sub(r"^#{1,4}\s+", "", l)))
         elif out and out[-1][0] == "p" and re.match(r"(copy|paste|try|use) (this|these|the)\b.*:$", _bare(out[-1][1]), re.I):

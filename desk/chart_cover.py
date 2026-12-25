@@ -79,6 +79,13 @@ def _plain(s):
 DRAFT = re.compile(r"\b(draft|propos\w+|consultation paper|mulls?|considering|plans? to)\b", re.I)
 
 
+# a change somebody only wants or expects has not happened: no before-and-after chart (25 Dec 2026, gold loan story)
+WISH = re.compile(r"\b(seek(?:s|ing)?|sought|ask(?:s|ed|ing)? (?:for|the)|request\w*|urg(?:e|es|ed|ing)|want(?:s|ed)?|demand(?:s|ed|ing)?|"
+                  r"push(?:es|ed|ing)? for|pitch(?:es|ed)?|lobb\w+|recommend\w*|suggest\w*|may|might|could|likely|expect\w*|hopes?)\b", re.I)
+UNDECIDED = re.compile(r"\b(?:not|never|yet to) (?:yet )?(?:been )?(?:given any |made any |made a )?(?:commit\w*|approv\w*|decid\w*|accept\w*|notified)|"
+                       r"\bno (?:formal |final )?(?:decision|commitment|approval)\b", re.I)
+
+
 def _words(s):
     return {w for w in re.findall(r"[a-z0-9]+", _norm(s).lower()) if w not in STOP and (len(w) > 2 or w.isdigit() or w in ("fd", "mf", "rd"))}
 
@@ -132,6 +139,12 @@ def check(spec, title, text):
     heads = {float(n.replace(",", "")) for n in NUM.findall(_norm(title)) if not re.fullmatch(r"(19|20)\d\d", n)}
     if heads and not heads & {o["num"] for o in out}:
         return None, "the headline's own figure is not in the chart"
+    if kind == "change":
+        around = [x for x in re.split(r"(?<=[.!?])\s+", body) if any(_plain(_norm(p.get("quote"))) in _plain(x) or
+                                                                     _plain(x) in _plain(_norm(p.get("quote"))) for p in pts if _plain(x))]
+        official = DRAFT.search(title) or any(DRAFT.search(x) for x in around)      # a regulator's draft: "Proposed"
+        if WISH.search(title) or not official and (any(WISH.search(x) for x in around) or UNDECIDED.search(body)):
+            return None, "the change is only asked for or expected"
     good = spec.get("good")
     if DRAFT.search(title + " " + body[:900]) or any(DRAFT.search(_norm(p.get("quote"))) for p in pts):
         if kind == "change" and [o["label"].lower() for o in out] == ["before", "now"]:
