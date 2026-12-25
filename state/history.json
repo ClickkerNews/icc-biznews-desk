@@ -11144,7 +11144,7 @@
     "event": null,
     "image_library": "markets-down",
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "check failed (500 Server Error: Internal Server Error for url: https://searchconsole.googleapis.com/v1/urlInspection/index:inspect)"
   },
   {
     "kind": "story",
