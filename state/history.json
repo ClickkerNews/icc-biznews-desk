@@ -11639,7 +11639,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "Submitted and indexed"
   },
   {
     "kind": "story",
@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11825,7 +11825,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -11930,8 +11931,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7558194723819637268",
     "labels": [
       "Indian stock market",
-      "Vertis",
-      "KKR"
+      "KKR",
+      "Vertis"
     ],
     "section": "Indian stock market",
     "score": 14.28,
@@ -11961,7 +11962,9 @@
       "https://www.thehindubusinessline.com/markets/stock-markets/vertis-infrastructure-trust-files-draft-papers-with-sebi-for-public-invit-ipo/article71856236.ece",
       "https://www.livemint.com/market/ipo/kkrbacked-vertis-invit-files-draft-papers-for-public-offer-11798191125122.html"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -11973,9 +11976,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/670600277363376051",
     "labels": [
       "Indian economy",
-      "outward remittances",
+      "education spending",
       "foreign investment",
-      "education spending"
+      "outward remittances"
     ],
     "section": "Indian economy",
     "score": 99.0,
@@ -12000,7 +12003,9 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "story",
@@ -12012,9 +12017,9 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/3280862491482224265",
     "labels": [
       "fintech",
-      "real estate",
       "infrastructure",
-      "monorail"
+      "monorail",
+      "real estate"
     ],
     "section": "fintech",
     "score": 99.0,
@@ -12039,6 +12044,8 @@
     "source_urls": [
       ""
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   }
 ]
