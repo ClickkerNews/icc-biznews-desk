@@ -487,7 +487,7 @@
       "date": "2026-12-22"
     }
   ],
-  "webinars_at": "2026-12-25",
+  "webinars_at": "2026-12-26",
   "events": [],
   "reported_seen": [
     "Alpha Connect Conference Call",
@@ -495,7 +495,7 @@
   ],
   "reported": [],
   "conf_url": "https://www.iccbiznews.com/p/bfsi-conferences-events.html",
-  "events_at": "2026-12-25T03:40:33.354178+05:30",
+  "events_at": "2026-12-26T03:39:20.583555+05:30",
   "old_conf_reverted": "2026-12-06T17:22:30.991222+05:30",
   "webinars": [
     {
@@ -503,8 +503,8 @@
       "date": "2026-12-29",
       "time": "3:30 pm To 4:30 pm",
       "language": "",
-      "link": "",
-      "audience": "",
+      "link": "https://zoom.us/webinar/register/WN_VqMiS2lYT0i2w08o_Yt3Zg",
+      "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
@@ -512,7 +512,7 @@
       "date": "2026-12-30",
       "time": "4:00 pm To 5:00 pm",
       "language": "Bengali",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_3ySKanlGRbK5LNQmlcg8Mw",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
@@ -521,8 +521,8 @@
       "date": "2026-12-31",
       "time": "",
       "language": "",
-      "link": "",
-      "audience": "",
+      "link": "https://zoom.us/webinar/register/WN_VqMiS2lYT0i2w08o_Yt3Zg",
+      "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
@@ -530,8 +530,8 @@
       "date": "2026-12-31",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "",
-      "audience": "",
+      "link": "https://zoom.us/webinar/register/WN_VqMiS2lYT0i2w08o_Yt3Zg",
+      "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
@@ -539,7 +539,7 @@
       "date": "2027-01-08",
       "time": "4:00 pm To 5:00 pm",
       "language": "Hindi",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_4WENSROkRLaunTzjZpYxrw",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
@@ -548,7 +548,7 @@
       "date": "2027-01-13",
       "time": "4:00 pm To 5:00 pm",
       "language": "English",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_9ro3dVrGTbWjqeIJ20exkg",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
@@ -557,7 +557,7 @@
       "date": "2027-01-15",
       "time": "4:00 pm To 5:00 pm",
       "language": "Gujarati",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_G6AI8CFtT5WztjyYYalWwg",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
@@ -566,16 +566,16 @@
       "date": "2027-01-20",
       "time": "4:00 pm To 5:00 pm",
       "language": "English",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_bir3odIYTMaebKf99ZLjwA",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
     {
-      "title": "(اپنی بچت کی دانشمندانہ سرمایہ کاری: میوچل فنڈز کا تعارف) Invest Your Savings Wisely: An Introduction to Mutual Funds",
+      "title": "اپنی بچت کی دانشمندانہ سرمایہ کاری: میوچل فنڈز کا تعارف (Invest Your Savings Wisely: An Introduction to Mutual Funds)",
       "date": "2027-01-22",
       "time": "4:00 pm To 5:00 pm",
       "language": "Urdu",
-      "link": "",
+      "link": "https://zoom.us/webinar/register/WN_vstiBU0YT5CY2iKsniMy7g",
       "audience": "investors",
       "source": "https://www.nism.ac.in/investor-education-webinars"
     },
@@ -593,8 +593,8 @@
       "date": "2027-02-12",
       "time": "4:00 pm To 5:00 pm",
       "language": "",
-      "link": "",
-      "audience": "",
+      "link": "https://zoom.us/webinar/register/WN_VqMiS2lYT0i2w08o_Yt3Zg",
+      "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     },
     {
@@ -602,8 +602,8 @@
       "date": "2027-11-30",
       "time": "9:30 am To 5:30 pm",
       "language": "",
-      "link": "",
-      "audience": "",
+      "link": "https://zoom.us/webinar/register/WN_VqMiS2lYT0i2w08o_Yt3Zg",
+      "audience": "investors",
       "source": "https://www.nism.ac.in/upcoming-webinar/"
     }
   ]
