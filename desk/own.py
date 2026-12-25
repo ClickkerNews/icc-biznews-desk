@@ -54,6 +54,17 @@ def fetch(aid):
         return None
 
 
+TAGS = r"</?(?:[bi]|code)>"
+
+
+def _markdown(s):
+    """**bold**, *italic* and `code` typed as signs (an article copied from an AI chat) -> the tags Telegram's own
+    formatting becomes. Only the signs change, never a word."""
+    s = re.sub(r"\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=[^\s*])\*(?![\w*])", r"<i>\1</i>", s)
+    return re.sub(r"(?<!`)`([^`\n]+)`(?!`)", r"<code>\1</code>", s)
+
+
 def parse(text):
     """(title, byline name, body). Title = first line (a 'Title:' or '#' prefix is dropped); a 'By: name' line
     anywhere in the first three or the last line chooses the byline."""
@@ -62,17 +73,17 @@ def parse(text):
         lines.pop(0)
     if not lines:
         return "", "", ""
-    title = re.sub(r"^\s*(?:title\s*[:\-–]\s*|#+\s*)", "", re.sub(r"</?[bi]>", "", lines.pop(0)), flags=re.I).strip()
+    title = re.sub(r"^\s*(?:title\s*[:\-–]\s*|#+\s*)", "", re.sub(TAGS, "", _markdown(lines.pop(0))), flags=re.I).strip()
     title = re.sub(r"(?<!\.)\.$", "", title)  # a headline has no full stop at the end
     by = ""
     idx = [i for i, l in enumerate(lines) if l.strip()]
     for i in idx[:3] + idx[-1:]:
-        m = BY.match(re.sub(r"</?[bi]>", "", lines[i]))
+        m = BY.match(re.sub(TAGS, "", lines[i]))
         if m:
             by = m.group(1).strip(" .")
             lines[i] = ""
             break
-    body = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+    body = _markdown(re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip("\n"))
     return title, by, body
 
 
@@ -108,12 +119,116 @@ NUMBER = re.compile(r"^\s*(\d{1,2})[.)]\s+(.+)$")
 
 
 def _bare(s):
-    return re.sub(r"</?[bi]>", "", LINK.sub(r"\1", s)).strip()
+    return re.sub(TAGS, "", LINK.sub(r"\1", s)).strip()
+
+
+# ---------- tables (25 Dec 2026): Telegram turns a pasted table into lines with two spaces or a tab between the cells
+def _cells(line):
+    """The cells of a line that looks like a table row, else []."""
+    l = line.strip()
+    if l.startswith("|") and l.count("|") >= 3:
+        return [c.strip() for c in l.strip("|").split("|")]
+    if "\t" in line.strip(" "):
+        out = [c.strip() for c in line.strip(" ").rstrip().split("\t")]
+        if sum(1 for c in out if c) < 2:
+            return []
+    else:
+        out = [c.strip() for c in re.split(r" {2,}", l)]
+        if not all(out) or any(len(_bare(c).split()) > 30 for c in out):
+            return []
+    if re.fullmatch(r"\d{1,2}[.)]|[•●▪◦*\-–—>]|#+", _bare(out[0])):
+        return []                                 # "1.  text" and "•  text" are list points
+    if any(len(_bare(c).split()) >= 4 and re.search(r"[.!?][\"”’)]?$", _bare(c)) for c in out[:-1]):
+        return []                                 # two spaces after a full stop: ordinary writing
+    return out if len(out) >= 2 else []
+
+
+def _whole(cell):
+    """A cell whose bold or italic started in another cell: its loose tags are dropped."""
+    for t in ("b", "i", "code"):
+        if cell.count(f"<{t}>") != cell.count(f"</{t}>"):
+            cell = re.sub(rf"</?{t}>", "", cell)
+    return cell
+
+
+def _table(lines, i):
+    """(rows, lines used) for a table starting at line i, or None. A table = 3+ rows, or 2 rows of 3+ cells."""
+    rows, j = [], i
+    while j < len(lines):
+        c = _cells(lines[j])
+        if not c:
+            break
+        if re.fullmatch(r"[\s|:\-–—]+", lines[j]):    # the |---|---| line
+            j += 1
+            continue
+        if rows and abs(len(c) - max(len(r) for r in rows)) > 1:
+            break
+        rows.append(c)
+        j += 1
+    wide = max((len(r) for r in rows), default=0)
+    if len(rows) < 2 or (len(rows) == 2 and wide < 3) or wide > 8:
+        return None
+    if len(rows[0]) == wide - 1:                  # an empty corner cell is lost when the text is pasted
+        rows[0] = [""] + rows[0]
+    return [[_whole(c) for c in r] + [""] * (wide - len(r)) for r in rows], j - i
+
+
+COUNT = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10}
+NOT_ITEMS = r"minute|hour|day|week|month|year|crore|lakh|per ?cent|%|times?\b|point"
+
+
+def _how_many(s):
+    """'Three things to watch' -> 3: the number of points a line promises, or 0."""
+    m = re.search(r"\b(" + "|".join(COUNT) + r"|[2-9])\b(?![-.,%])\s+(?!" + NOT_ITEMS + r")[a-z]", _bare(s), re.I)
+    return (COUNT.get(m.group(1).lower()) or int(m.group(1))) if m else 0
+
+
+LABEL = re.compile(r"^([A-Z][^:.?!<\n]{1,38}:)\s+(?=\S+\s+\S+\s+\S)")
+OPENING = re.compile(r"^([^.?!:<\[\n]{2,80}[.?!:])\s+(?=\S+\s+\S+)")
+
+
+def _leads(run):
+    """Points that all open with a short sentence or label ("Cash. Berkshire had ...") get it in bold."""
+    ms = [OPENING.match(x) for x in run]
+    if all(m and len(m.group(1).split()) <= 11 for m in ms):
+        return [f"<b>{m.group(1)}</b> {x[m.end():]}" for m, x in zip(ms, run)]
+    return run
+
+
+def _points(out):
+    """Bullets lost in the paste come back: the paragraphs after 'Before the year ends:' (3 or more, up to the next
+    heading), or exactly as many as the line before them promises ('Three things to watch' + 3 paragraphs)."""
+    res, i = [], 0
+    while i < len(out):
+        kind, v = out[i]
+        res.append((kind, v))
+        i += 1
+        if kind not in ("p", "h2"):
+            continue
+        j = i
+        while j < len(out) and out[j][0] == "p":
+            j += 1
+        run = [x[1] for x in out[i:j]]
+        if j == len(out) and run and re.search(r"\b(advice|as reported|source)\b", _bare(run[-1]), re.I):
+            run = run[:-1]                        # the closing note is not a point
+        colon = kind == "p" and _bare(v).endswith(":") and len(run) >= 3
+        promised = _how_many(v) if kind == "h2" or re.search(r"[:.]$", _bare(v)) else 0
+        if run and max(len(_bare(x).split()) for x in run) <= 45 and (colon or (promised and promised == len(run))):
+            res.append(("ul", _leads(run)))
+            i += len(run)
+    labels = [LABEL.match(v).group(1) if k == "p" and LABEL.match(v) and len(LABEL.match(v).group(1).split()) <= 5
+              else "" for k, v in res]
+    for n, lab in enumerate(labels):              # "Depositors: ...", "Shareholders: ..." in a row, or "Do this:" often
+        near = (n and labels[n - 1]) or (n + 1 < len(labels) and labels[n + 1])
+        if lab and (near or labels.count(lab) >= 2):
+            res[n] = ("p", f"<b>{lab}</b> " + res[n][1][LABEL.match(res[n][1]).end():])
+    return res
 
 
 def blocks(body):
-    """[(kind, value)] in the owner's order: h2 text, h3 text, p text, ul [items], ol [(number, item)], box text."""
-    lines = [l.strip() for l in body.split("\n") if l.strip()]
+    """[(kind, value)] in the owner's order: h2 text, h3 text, p text, ul [items], ol [(number, item)], box text,
+    table [rows], pre text (plain rows kept as typed), quote [lines]."""
+    lines = [l.strip(" ") if _cells(l) else l.strip() for l in body.split("\n") if l.strip()]
 
     def ends(s):
         return _bare(s).rstrip("”\"’')")[-1:]
@@ -123,6 +238,10 @@ def blocks(body):
         if re.match(r"^#{1,4}\s+\S", l):
             return True
         b = _bare(l)
+        if l.startswith(">") or _cells(l) or b.endswith(("…", "...")) or re.search(r":\s*[\"“]", b):
+            return False                          # a quote line, a table row, "What worries me is…", 'X said: "..."'
+        if i + 1 < len(lines) and re.match(r">|```", lines[i + 1]) and b.endswith(":"):
+            return False
         if i + 1 >= len(lines) or BULLET.match(l) or NUMBER.match(l) or len(b.split()) > 12 or "http" in b:
             return False
         if i and ends(lines[i - 1]) == ":" :
@@ -137,6 +256,32 @@ def blocks(body):
     while i < len(lines):
         l = lines[i]
         n = NUMBER.match(l)
+        if l.startswith("```"):                   # a block of code or a prompt, kept as typed
+            j = i + 1
+            while j < len(lines) and not lines[j].startswith("```"):
+                j += 1
+            out.append(("pre", "\n".join(lines[i + 1:j])))
+            i = j + 1
+            continue
+        if re.fullmatch(r"[-*_–—]{3,}", l):       # a divider line
+            i += 1
+            continue
+        t = _table(lines, i)
+        if t:
+            out.append(("table", t[0]))
+            i += t[1]
+            continue
+        if _cells(l) and i + 1 < len(lines) and _cells(lines[i + 1]):
+            out.append(("pre", l + "\n" + lines[i + 1]))  # two short rows: a screen output, not a table
+            i += 2
+            continue
+        if l.startswith(">"):
+            q = []
+            while i < len(lines) and lines[i].startswith(">"):
+                q.append(re.sub(r"^>+\s?", "", lines[i]).strip())
+                i += 1
+            out.append(("quote", q))
+            continue
         if BULLET.match(l):
             items = []
             while i < len(lines) and BULLET.match(lines[i]):
@@ -163,7 +308,7 @@ def blocks(body):
         else:
             out.append(("p", l))
         i += 1
-    return out
+    return _points(out)
 
 
 def _inline(s):
@@ -174,7 +319,7 @@ def _inline(s):
         keep.append(x)
         return f"\x00{len(keep) - 1}\x00"
     s = LINK.sub(lambda m: put(f'<a href="{H.escape(m.group(2))}" target="_blank" rel="noopener">{H.escape(_bare(m.group(1)))}</a>'), s)
-    s = re.sub(r"</?[bi]>", lambda m: put(m.group(0)), s)
+    s = re.sub(TAGS, lambda m: put(m.group(0).replace("<code>", f'<code style="{S_CODE}">')), s)
     s = re.sub(r"https?://[^\s<\x00]+", lambda m: put(f'<span style="{S_CODE}">{H.escape(m.group(0))}</span>'), s)
     s = H.escape(s, quote=False)
     return re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m.group(1))], s)
@@ -186,6 +331,17 @@ def _html(kind, v):
         return f'<h3 style="{S_SUB}">{_inline(v)}</h3>'
     if kind == "box":
         return f'<div style="{S_BOX}">{_inline(v)}</div>'
+    if kind == "table":
+        from .builder import S_TABLE, S_TABLE_WRAP, S_TD, S_TH
+        head = "".join(f'<th style="{S_TH}">{_inline(re.sub("</?b>", "", c))}</th>' for c in v[0])
+        rows = "".join("<tr>" + "".join(f'<td style="{S_TD}">{_inline(c)}</td>' for c in r) + "</tr>" for r in v[1:])
+        return (f'<div style="{S_TABLE_WRAP}"><table style="{S_TABLE}"><thead><tr>{head}</tr></thead>'
+                f'<tbody>{rows}</tbody></table></div>')
+    if kind == "pre":
+        return (f'<div style="{S_BOX};font-family:Consolas,Menlo,monospace;font-size:.92em;white-space:pre-wrap;'
+                f'overflow-wrap:anywhere">{_inline(v)}</div>')
+    if kind == "quote":
+        return f'<div style="{S_BOX}">' + "<br>".join(_inline(x) for x in v) + "</div>"
     if kind == "ul":
         return ('<ul style="margin:0 0 1.2em 1.4em;padding:0;line-height:1.7">'
                 + "".join(f"<li {li}>{_inline(x)}</li>" for x in v) + "</ul>")
@@ -206,7 +362,7 @@ def lay_out(body):
             sections.append({"heading": _bare(v), "paragraphs": [], "bullets": []})
             continue
         if kind == "p":
-            special = LINK.search(v) or "http" in v
+            special = LINK.search(v) or "http" in v or "<code>" in v
             text = hold(f'<p style="margin:0 0 1.15em;line-height:1.75">{_inline(v)}</p>') if special else v
         else:
             text = hold(_html(kind, v))
