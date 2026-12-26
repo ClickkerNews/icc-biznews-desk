@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11826,7 +11826,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -12093,7 +12093,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -12203,7 +12203,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -12296,8 +12297,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/821755392301261724",
     "labels": [
       "RBI",
-      "monetary policy",
-      "government finances"
+      "government finances",
+      "monetary policy"
     ],
     "section": "RBI",
     "score": 8.42,
@@ -12323,7 +12324,9 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254"
     ],
-    "event": null
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
   },
   {
     "kind": "glossary",
