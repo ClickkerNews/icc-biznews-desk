@@ -12203,5 +12203,44 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "UPI Took Cash's Job. So Cash Found a New One",
+    "title": "UPI Took Cash's Job. So Cash Found a New One",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/cash-upi-new-role.html",
+    "post_id": "6999976426640891309",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/6999976426640891309",
+    "labels": [
+      "Indian economy",
+      "cash",
+      "UPI",
+      "digital payments"
+    ],
+    "section": "Indian economy",
+    "score": 99.0,
+    "outlets": [
+      "ICC BizNews"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-26T14:52:56.964751+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@eb62bbb863ad342a21235b34b0a8254f5a991249/2026/12/cash-upi-new-role-261452-1.jpg",
+    "model": "own",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "India’s cash stock has surged despite UPI’s rise, revealing cash’s new role as a safety‑net and store of value for households.",
+    "reviewer": "Dayanand Paithane",
+    "trigger": "tip",
+    "level": 2,
+    "source_url": "write:my47o0eai323",
+    "source_urls": [
+      ""
+    ],
+    "event": null
   }
 ]
