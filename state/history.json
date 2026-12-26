@@ -11226,7 +11226,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11773,7 +11773,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "glossary",
@@ -12093,7 +12093,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -12113,7 +12113,7 @@
     "backfilled": true,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -12158,7 +12158,8 @@
     ],
     "event": null,
     "tidy": 1,
-    "credit_moved": 1
+    "credit_moved": 1,
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -12281,6 +12282,55 @@
     "source_urls": [
       "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0"
     ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "RBI Bulletin – December 2026",
+    "title": "RBI Bulletin December 2026 highlights 50 bps rate hike and economic outlook",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-bulletin-december-2026-policy-rate.html",
+    "post_id": "821755392301261724",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/821755392301261724",
+    "labels": [
+      "RBI",
+      "monetary policy",
+      "government finances"
+    ],
+    "section": "RBI",
+    "score": 8.42,
+    "outlets": [
+      "GN:IndiaIPO",
+      "RBI press releases"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-26T17:22:17.250744+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0db94b311cd2c7e1bbb150d39f60477443ee039d/2026/12/rbi-bulletin-december-2026-policy-rate-261722.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "The RBI's December 2026 Bulletin notes a 50‑basis‑point policy rate increase and reviews the economy, monetary aggregates and government finances.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64254"
+    ],
     "event": null
+  },
+  {
+    "kind": "glossary",
+    "time": "2026-12-26T17:23:33.752201+05:30",
+    "action": "new",
+    "title": "Flexible Inflation Targeting (FIT)",
+    "url": "https://www.iccbiznews.com/p/flexible-inflation-targeting.html",
+    "category": "Regulators"
   }
 ]
