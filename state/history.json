@@ -11554,7 +11554,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11681,7 +11681,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "URL is unknown to Google"
+    "index": "Discovered - currently not indexed"
   },
   {
     "kind": "story",
@@ -12125,8 +12125,8 @@
     "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4135949678108103400",
     "labels": [
       "mutual funds",
-      "SIF",
       "NISM",
+      "SIF",
       "Top Story"
     ],
     "section": "mutual funds",
@@ -12155,6 +12155,50 @@
     "source_url": null,
     "source_urls": [
       "https://www.business-standard.com/markets/news/sebi-s-certification-reset-gives-sif-distribution-a-boost-enrolments-rise-126122500497_1.html"
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Global investors return to Indian financial stocks, favour banks over NBFCs: Nuvama",
+    "title": "Global investors return to Indian financial stocks, favour banks over NBFCs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/global-investors-indian-financial.html",
+    "post_id": "7289031520079533881",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/7289031520079533881",
+    "labels": [
+      "Indian stock market",
+      "Nuvama",
+      "Top Story"
+    ],
+    "section": "Indian stock market",
+    "score": 8.12,
+    "outlets": [
+      "BusinessLine Markets",
+      "GN:FlipItMoney",
+      "GN:Public TV English"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:credit card interest rate"
+    ],
+    "time": "2026-12-26T11:22:31.830964+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@0a5ebccdf3b07e2122439b5e9ec993b55a83c974/2026/12/global-investors-indian-financial-stocks-banks-261122.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Nuvama reports global investors are returning to Indian financial stocks, preferring banks over NBFCs due to better margins and asset quality.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.thehindubusinessline.com/markets/global-investors-return-to-indian-financial-stocks-favour-banks-over-nbfcs-nuvama/article71855619.ece"
     ],
     "event": null
   }
