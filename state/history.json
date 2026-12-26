@@ -11226,7 +11226,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11773,7 +11773,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "glossary",
@@ -12215,8 +12215,8 @@
     "labels": [
       "Indian economy",
       "cash",
-      "UPI",
-      "digital payments"
+      "digital payments",
+      "UPI"
     ],
     "section": "Indian economy",
     "score": 99.0,
@@ -12240,6 +12240,46 @@
     "source_url": "write:my47o0eai323",
     "source_urls": [
       ""
+    ],
+    "event": null,
+    "tidy": 1,
+    "credit_moved": 1
+  },
+  {
+    "kind": "story",
+    "topic": "Reserve Bank of India (All India Financial Institutions - Miscellaneous) Amendment Directions, 2026",
+    "title": "Reserve Bank of India Amendment Directions 2026 Set New Governance Rules for AIFIs",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/rbi-amendment-directions-aifi.html",
+    "post_id": "4427956220085730200",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4427956220085730200",
+    "labels": [
+      "RBI",
+      "All India Financial Institutions",
+      "risk management"
+    ],
+    "section": "RBI",
+    "score": 7.93,
+    "outlets": [
+      "RBI notifications"
+    ],
+    "official": true,
+    "trend": false,
+    "signals": [],
+    "time": "2026-12-26T15:22:24.881265+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@6cc5f27644e81285a2cfca9fe171d6b3f04f4754/2026/12/rbi-amendment-directions-aifi-governance-2026-261522.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": "Skytech Aviation",
+    "image_site": "Unsplash",
+    "image_credit_url": "https://unsplash.com/@skytechaviation0?utm_source=icc_biznews&utm_medium=referral",
+    "image_site_url": "https://unsplash.com/?utm_source=icc_biznews&utm_medium=referral",
+    "description": "RBI's 2026 amendment directions mandate risk, compliance and internal audit functions for AIFIs, effective from July 1, 2027.",
+    "reviewer": "Ashok Kumar",
+    "trigger": "slot",
+    "level": 2,
+    "source_url": null,
+    "source_urls": [
+      "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13800&Mode=0"
     ],
     "event": null
   }
