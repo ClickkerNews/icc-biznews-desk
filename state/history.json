@@ -11681,7 +11681,7 @@
     ],
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -11724,7 +11724,7 @@
     "event": null,
     "tidy": 1,
     "credit_moved": 1,
-    "index": "Discovered - currently not indexed"
+    "index": "URL is unknown to Google"
   },
   {
     "kind": "story",
@@ -12114,5 +12114,48 @@
     "tidy": 1,
     "credit_moved": 1,
     "index": "Discovered - currently not indexed"
+  },
+  {
+    "kind": "story",
+    "topic": "Sebi's certification reset gives SIF distribution a boost, enrolments rise",
+    "title": "Sebi certification reset lifts SIF distributor enrolments to 1,500 monthly",
+    "status": "live",
+    "url": "https://www.iccbiznews.com/2026/12/sebi-certification-sif-distributors.html",
+    "post_id": "4135949678108103400",
+    "edit_url": "https://www.blogger.com/blog/post/edit/5309869344449401587/4135949678108103400",
+    "labels": [
+      "mutual funds",
+      "SIF",
+      "NISM",
+      "Top Story"
+    ],
+    "section": "mutual funds",
+    "score": 15.28,
+    "outlets": [
+      "Business Standard Markets",
+      "GN:Business Standard",
+      "GN:Magzter"
+    ],
+    "official": false,
+    "trend": false,
+    "signals": [
+      "search:mutual fund calculator"
+    ],
+    "time": "2026-12-26T09:22:35.922940+05:30",
+    "image": "https://cdn.jsdelivr.net/gh/ClickkerNews/iccbiznews-media@7779db7ae666b5d85952049bd1c340811f2db39d/2026/12/sebi-certification-sif-distributors-enrolments-260922.jpg",
+    "model": "groq:openai/gpt-oss-120b",
+    "image_by": null,
+    "image_site": null,
+    "image_credit_url": null,
+    "image_site_url": null,
+    "description": "Sebi's unified certification for mutual fund and SIF distributors lifts average monthly registrations to about 1,500, up from 740 earlier.",
+    "reviewer": "Rakesh Yelve",
+    "trigger": "slot",
+    "level": 3,
+    "source_url": null,
+    "source_urls": [
+      "https://www.business-standard.com/markets/news/sebi-s-certification-reset-gives-sif-distribution-a-boost-enrolments-rise-126122500497_1.html"
+    ],
+    "event": null
   }
 ]
